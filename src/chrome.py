@@ -5,6 +5,20 @@ active: "rechner" | "ratgeber" | "pro" | None – markiert den aktuellen Menüpu
 """
 
 IG = "https://www.instagram.com/speicherklar/"
+FB = "https://www.facebook.com/profile.php?id=61596168527114"
+
+# Icons für Instagram und Facebook (inline, kein fremder Server), Farbe über currentColor.
+ICON_IG = ('<svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+           '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/>'
+           '<circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/>'
+           '<circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg>')
+ICON_FB = ('<svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false">'
+           '<path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg>')
+
+
+def social(href, label, icon):
+    """Link mit Icon; der Name ist am Desktop nur für Screenreader da, im Burger-Menü sichtbar."""
+    return f'<a class="soc" href="{href}" target="_blank" rel="noopener" aria-label="{label}" title="{label}">{icon} <span class="soc-t">{label}</span></a>'
 
 # Reichweitenmessung mit Umami Cloud (ohne Cookies). Leer = kein Skript und kein Abschnitt in der Datenschutzerklärung.
 UMAMI_ID = "f4570047-b7d7-42e7-944e-a06941b94082"
@@ -51,7 +65,8 @@ def header(prefix="./", active=None):
         item(f"{prefix}ratgeber/", "Ratgeber", "ratgeber"),
         item(f"{prefix}#annahmen", "Annahmen"),
         item(f"{prefix}ueber-mich.html", "Über mich", "ueber"),
-        f'<a href="{IG}" target="_blank" rel="noopener">Instagram</a>',
+        social(IG, "Instagram", ICON_IG),
+        social(FB, "Facebook", ICON_FB),
     ])
     return f"""<header class="top">
   <div class="wrap">
@@ -306,7 +321,7 @@ def footer(prefix="./"):
     <span>Speicherklar ist eine Schätzung, keine Anlagen- oder Finanzberatung. Für eine Kaufentscheidung hol dir Angebote von Fachbetrieben.</span>
     <span>Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Der Rechenweg ist <a href="{prefix}methodik.html">offen</a>.</span>
     <span>Sonnendaten: PVGIS © Europäische Union, 2001–2026.</span>
-    <span><a href="{IG}" target="_blank" rel="noopener">Instagram @speicherklar</a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a></span>
+    <span><a class="soc-f" href="{IG}" target="_blank" rel="noopener">{ICON_IG}<span>Instagram @speicherklar</span></a> · <a class="soc-f" href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span>Facebook</span></a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>"""
 

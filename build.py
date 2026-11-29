@@ -9,7 +9,7 @@ import json
 SITE = "https://speicherklar.de/"
 # Strukturierte Daten der Startseite: Website, Betreiber und der kostenlose Rechner als Web-Anwendung
 _org = {"@type": "Organization", "@id": SITE + "#org", "name": "Speicherklar", "url": SITE, "logo": SITE + "img/icon-512.png",
-        "email": "kontakt@speicherklar.de", "sameAs": ["https://www.instagram.com/speicherklar/"]}
+        "email": "kontakt@speicherklar.de", "sameAs": ["https://www.instagram.com/speicherklar/", "https://www.facebook.com/profile.php?id=61596168527114"]}
 HOME_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https://schema.org", "@graph": [
     {"@type": "WebSite", "@id": SITE + "#website", "name": "Speicherklar", "url": SITE, "inLanguage": "de", "publisher": {"@id": SITE + "#org"}},
     _org,

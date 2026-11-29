@@ -297,7 +297,7 @@ items = "\n".join(f'<li><a href="{a["slug"]}.html">{sp(a)}<b>{a["title"]}</b> <s
 ABOUT_URL = "https://speicherklar.de/ueber-mich.html"
 ABOUT_HEAD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"AboutPage","url":"' + ABOUT_URL + '",'
   '"mainEntity":{"@type":"Person","name":"Manuel Maurer","url":"' + ABOUT_URL + '","image":"https://speicherklar.de/img/manuel-960.jpg",'
-  '"homeLocation":{"@type":"Place","name":"Krefeld"},"sameAs":["https://www.instagram.com/speicherklar/","https://www.linkedin.com/in/manuel-maurer-36821295/"]}}</script>')
+  '"homeLocation":{"@type":"Place","name":"Krefeld"},"sameAs":["https://www.instagram.com/speicherklar/","https://www.facebook.com/profile.php?id=61596168527114","https://www.linkedin.com/in/manuel-maurer-36821295/"]}}</script>')
 (ROOT / "ueber-mich.html").write_text(page("Über mich | Speicherklar", "Wer hinter Speicherklar steckt, warum der Rechner ein ganzes Jahr simuliert und womit sich die Seite finanziert.",
     ABOUT_URL, (ROOT / "src/ueber-mich.html").read_text(), ABOUT_HEAD, prefix="./", active="ueber", og_image="img/manuel-og.jpg"))
 
@@ -305,8 +305,8 @@ ABOUT_HEAD = ('<script type="application/ld+json">{"@context":"https://schema.or
 KONTAKT_URL = "https://speicherklar.de/kontakt.html"
 KONTAKT_HEAD = ('<script type="application/ld+json">{"@context":"https://schema.org","@type":"ContactPage","url":"' + KONTAKT_URL + '",'
   '"mainEntity":{"@type":"Organization","name":"Speicherklar","url":"https://speicherklar.de/","email":"kontakt@speicherklar.de",'
-  '"sameAs":["https://www.instagram.com/speicherklar/"]}}</script>')
-(ROOT / "kontakt.html").write_text(page("Kontakt | Speicherklar", "So erreichst du Speicherklar: per Mail an kontakt@speicherklar.de, auf Instagram oder LinkedIn. Fragen zum Rechner, zu Pro oder Fehler gefunden? Schreib mir.",
+  '"sameAs":["https://www.instagram.com/speicherklar/","https://www.facebook.com/profile.php?id=61596168527114"]}}</script>')
+(ROOT / "kontakt.html").write_text(page("Kontakt | Speicherklar", "So erreichst du Speicherklar: per Mail an kontakt@speicherklar.de, auf Instagram, Facebook oder LinkedIn. Fragen zum Rechner, zu Pro oder Fehler gefunden? Schreib mir.",
     KONTAKT_URL, (ROOT / "src/kontakt.html").read_text(), KONTAKT_HEAD, prefix="./", active="kontakt", og_type="website"))
 
 # So funktioniert Speicherklar: Landingpage mit Erklärvideo (/so-gehts/). Eine Bitte: Rechner starten.

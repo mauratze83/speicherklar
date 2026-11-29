@@ -46,6 +46,12 @@ nav{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:15px}
 nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--ink)}
 nav a[aria-current]{color:var(--ink);font-weight:600}
+nav a.soc{display:inline-flex;align-items:center;gap:8px}
+nav a.soc .soc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.soc-i{flex:none;vertical-align:-3px}
+a.soc-f{white-space:nowrap;text-decoration:none}
+a.soc-f span{text-decoration:underline}
+a.soc-f .soc-i{width:15px;height:15px;margin-right:5px}
 .menu-btn{display:none}
 @media (max-width:840px){
   header.top.js .menu-btn{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;margin:-6px -10px -6px 0;padding:0;border:0;border-radius:8px;background:none;color:var(--ink);cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -57,6 +63,8 @@ nav a[aria-current]{color:var(--ink);font-weight:600}
   header.top.js.open nav{display:flex}
   header.top.js nav a{display:block;padding:12px 2px;border-bottom:1px solid var(--line)}
   header.top.js nav a:last-child{border-bottom:0}
+  header.top.js nav a.soc{display:flex}
+  header.top.js nav a.soc .soc-t{position:static;width:auto;height:auto;clip:auto}
 }
 @media (max-width:840px) and (prefers-reduced-motion:reduce){.menu-btn path{transition:none}}
 
