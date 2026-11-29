@@ -59,6 +59,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -176,7 +177,16 @@ def _body(a):
     return _with_figure(a).replace("<!--BARS-->", bars(a))
 
 
+_NUM_TD = re.compile(r'(<td class="num"[^>]*>)(.*?)(</td>)', re.S)
+
+
+def nbsp_num(s):
+    """In Zahlenzellen Zahl und Einheit nicht trennen (am Handy dürfen diese Zellen umbrechen)."""
+    return _NUM_TD.sub(lambda m: m[1] + re.sub(r"(?<=\d) (?=[€%a-zA-ZÄÖÜäöü])", "\u00a0", m[2]) + m[3], s)
+
+
 def page(title, desc, canonical, main, extra_head="", prefix="../", active="ratgeber", robots=False, og_image=None, og_type="article"):
+    main = nbsp_num(main)
     base = BASE.replace("url(fonts/", f"url({prefix}fonts/")
     meta = '<meta name="robots" content="noindex">' if robots else (f'<link rel="canonical" href="{canonical}"><meta property="og:title" content="{html.escape(title)}"><meta property="og:description" content="{html.escape(desc)}"><meta property="og:url" content="{canonical}"><meta property="og:type" content="{og_type}"><meta property="og:locale" content="de_DE">')
     return f"""<!doctype html>

@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -515,12 +525,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table>
 <thead><tr><th>Speicher</th><th>Autarkie</th><th>Ersparnis/Jahr</th><th>Amortisation</th><th>Bilanz nach 15 Jahren</th></tr></thead>
 <tbody>
-<tr><td>ohne</td><td class="num">36 %</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
-<tr><td>4 kWh</td><td class="num">65 %</td><td class="num">304 €</td><td class="num">6,6 Jahre</td><td class="num">+2.556 €</td></tr>
-<tr class="hl"><td>6 kWh</td><td class="num">74 %</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
-<tr><td>8 kWh</td><td class="num">78 %</td><td class="num">443 €</td><td class="num">9,0 Jahre</td><td class="num">+2.646 €</td></tr>
-<tr><td>10 kWh</td><td class="num">81 %</td><td class="num">470 €</td><td class="num">10,6 Jahre</td><td class="num">+2.053 €</td></tr>
-<tr><td>15 kWh</td><td class="num">84 %</td><td class="num">504 €</td><td class="num">14,9 Jahre</td><td class="num">+55 €</td></tr>
+<tr><td>ohne</td><td class="num">36 %</td><td class="num">–</td><td class="num">–</td><td class="num">–</td></tr>
+<tr><td>4 kWh</td><td class="num">65 %</td><td class="num">304 €</td><td class="num">6,6 Jahre</td><td class="num">+2.556 €</td></tr>
+<tr class="hl"><td>6 kWh</td><td class="num">74 %</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
+<tr><td>8 kWh</td><td class="num">78 %</td><td class="num">443 €</td><td class="num">9,0 Jahre</td><td class="num">+2.646 €</td></tr>
+<tr><td>10 kWh</td><td class="num">81 %</td><td class="num">470 €</td><td class="num">10,6 Jahre</td><td class="num">+2.053 €</td></tr>
+<tr><td>15 kWh</td><td class="num">84 %</td><td class="num">504 €</td><td class="num">14,9 Jahre</td><td class="num">+55 €</td></tr>
 </tbody></table></div>
 <p>Am meisten bleibt bei 6 kWh übrig. Ein 15-kWh-Speicher macht das Haus kaum unabhängiger als einer mit 8 kWh, kostet aber fast doppelt so viel. Er braucht fast die vollen 15 Jahre, bis er seine Kosten wieder reingeholt hat. Übrig bleibt praktisch nichts.</p>
 
@@ -530,8 +540,8 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table>
 <thead><tr><th>Szenario</th><th>Beste Größe</th><th>Ersparnis/Jahr</th><th>Amortisation</th><th>Bilanz nach 15 Jahren</th></tr></thead>
 <tbody>
-<tr><td>EEG heute</td><td class="num">6 kWh</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
-<tr><td>EEG-Reform</td><td class="num">7 kWh</td><td class="num">598 €</td><td class="num">5,9 Jahre</td><td class="num">+5.467 €</td></tr>
+<tr><td>EEG heute</td><td class="num">6 kWh</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
+<tr><td>EEG-Reform</td><td class="num">7 kWh</td><td class="num">598 €</td><td class="num">5,9 Jahre</td><td class="num">+5.467 €</td></tr>
 </tbody></table></div>
 
 <h2>Was am stärksten zählt: der Speicherpreis</h2>

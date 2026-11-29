@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -520,10 +530,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Regel</th><th>Speichergröße</th><th>Bilanz nach 15 Jahren</th></tr></thead>
 <tbody>
-<tr class="hl"><td>Simulation (beste Größe)</td><td class="num">6 kWh</td><td class="num">+2.899 €</td></tr>
-<tr><td>1 kWh je 1.000 kWh</td><td class="num">5 kWh</td><td class="num">+2.830 €</td></tr>
-<tr><td>1,5 kWh je 1.000 kWh</td><td class="num">7 kWh</td><td class="num">+2.815 €</td></tr>
-<tr><td>1 kWh je kWp</td><td class="num">9 kWh</td><td class="num">+2.385 €</td></tr>
+<tr class="hl"><td>Simulation (beste Größe)</td><td class="num">6 kWh</td><td class="num">+2.899 €</td></tr>
+<tr><td>1 kWh je 1.000 kWh</td><td class="num">5 kWh</td><td class="num">+2.830 €</td></tr>
+<tr><td>1,5 kWh je 1.000 kWh</td><td class="num">7 kWh</td><td class="num">+2.815 €</td></tr>
+<tr><td>1 kWh je kWp</td><td class="num">9 kWh</td><td class="num">+2.385 €</td></tr>
 </tbody></table></div>
 <p>Die beiden Verbrauchs-Regeln liegen nur rund 70 bis 85 € neben dem besten Wert. Die kWp-Regel verschenkt schon hier rund 510 €.</p>
 
@@ -532,15 +542,15 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Verbrauch, Anlage</th><th>Beste Größe</th><th>Regel 1 kWh je 1.000 kWh</th><th>Regel 1 kWh je kWp</th></tr></thead>
 <tbody>
-<tr><td>3.000 kWh<br>6 kWp</td><td class="num">4 kWh<br>+1.711 €</td><td class="num">3 kWh<br>+1.568 €</td><td class="num">6 kWh<br>+1.395 €</td></tr>
-<tr><td>3.000 kWh<br>9 kWp</td><td class="num">4 kWh<br>+1.858 €</td><td class="num">3 kWh<br>+1.687 €</td><td class="num">9 kWh<br>+536 €</td></tr>
-<tr><td>3.000 kWh<br>12 kWp</td><td class="num">5 kWh<br>+1.907 €</td><td class="num">3 kWh<br>+1.696 €</td><td class="num">12 kWh<br>−640 €</td></tr>
-<tr><td>4.500 kWh<br>6 kWp</td><td class="num">6 kWh<br>+2.550 €</td><td class="num">5 kWh<br>+2.528 €</td><td class="num">6 kWh<br>+2.550 €</td></tr>
-<tr class="hl"><td>4.500 kWh<br>9 kWp</td><td class="num">6 kWh<br>+2.899 €</td><td class="num">5 kWh<br>+2.830 €</td><td class="num">9 kWh<br>+2.385 €</td></tr>
-<tr><td>4.500 kWh<br>12 kWp</td><td class="num">6 kWh<br>+3.050 €</td><td class="num">5 kWh<br>+2.960 €</td><td class="num">12 kWh<br>+1.533 €</td></tr>
-<tr><td>6.000 kWh<br>6 kWp</td><td class="num">7 kWh<br>+3.179 €</td><td class="num">6 kWh<br>+3.109 €</td><td class="num">6 kWh<br>+3.109 €</td></tr>
-<tr><td>6.000 kWh<br>9 kWp</td><td class="num">8 kWh<br>+3.787 €</td><td class="num">6 kWh<br>+3.634 €</td><td class="num">9 kWh<br>+3.680 €</td></tr>
-<tr><td>6.000 kWh<br>12 kWp</td><td class="num">8 kWh<br>+4.085 €</td><td class="num">6 kWh<br>+3.865 €</td><td class="num">12 kWh<br>+3.294 €</td></tr>
+<tr><td>3.000 kWh<br>6 kWp</td><td class="num">4 kWh<br>+1.711 €</td><td class="num">3 kWh<br>+1.568 €</td><td class="num">6 kWh<br>+1.395 €</td></tr>
+<tr><td>3.000 kWh<br>9 kWp</td><td class="num">4 kWh<br>+1.858 €</td><td class="num">3 kWh<br>+1.687 €</td><td class="num">9 kWh<br>+536 €</td></tr>
+<tr><td>3.000 kWh<br>12 kWp</td><td class="num">5 kWh<br>+1.907 €</td><td class="num">3 kWh<br>+1.696 €</td><td class="num">12 kWh<br>−640 €</td></tr>
+<tr><td>4.500 kWh<br>6 kWp</td><td class="num">6 kWh<br>+2.550 €</td><td class="num">5 kWh<br>+2.528 €</td><td class="num">6 kWh<br>+2.550 €</td></tr>
+<tr class="hl"><td>4.500 kWh<br>9 kWp</td><td class="num">6 kWh<br>+2.899 €</td><td class="num">5 kWh<br>+2.830 €</td><td class="num">9 kWh<br>+2.385 €</td></tr>
+<tr><td>4.500 kWh<br>12 kWp</td><td class="num">6 kWh<br>+3.050 €</td><td class="num">5 kWh<br>+2.960 €</td><td class="num">12 kWh<br>+1.533 €</td></tr>
+<tr><td>6.000 kWh<br>6 kWp</td><td class="num">7 kWh<br>+3.179 €</td><td class="num">6 kWh<br>+3.109 €</td><td class="num">6 kWh<br>+3.109 €</td></tr>
+<tr><td>6.000 kWh<br>9 kWp</td><td class="num">8 kWh<br>+3.787 €</td><td class="num">6 kWh<br>+3.634 €</td><td class="num">9 kWh<br>+3.680 €</td></tr>
+<tr><td>6.000 kWh<br>12 kWp</td><td class="num">8 kWh<br>+4.085 €</td><td class="num">6 kWh<br>+3.865 €</td><td class="num">12 kWh<br>+3.294 €</td></tr>
 </tbody></table></div>
 <p>Die Verbrauchs-Regel liegt höchstens rund 220 € neben dem besten Wert. Die kWp-Regel kostet bei 4.500 kWh und 12 kWp rund 1.520 €. Bei 3.000 kWh und 12 kWp holt der 12-kWh-Speicher seine Kosten in 15 Jahren gar nicht rein.</p>
 

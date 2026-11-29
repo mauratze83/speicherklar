@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -522,12 +532,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Gemessen an 336 Tagen</th><th>Wert</th></tr></thead>
 <tbody>
-<tr><td>Erzeugung</td><td class="num">9.405 kWh</td></tr>
-<tr><td>Verbrauch</td><td class="num">17.610 kWh</td></tr>
-<tr><td>Netzbezug</td><td class="num">9.493 kWh</td></tr>
-<tr><td>Einspeisung</td><td class="num">1.149 kWh</td></tr>
-<tr class="hl"><td>Autarkie</td><td class="num">46,1 %</td></tr>
-<tr><td>Eigenverbrauch der Erzeugung</td><td class="num">87,8 %</td></tr>
+<tr><td>Erzeugung</td><td class="num">9.405 kWh</td></tr>
+<tr><td>Verbrauch</td><td class="num">17.610 kWh</td></tr>
+<tr><td>Netzbezug</td><td class="num">9.493 kWh</td></tr>
+<tr><td>Einspeisung</td><td class="num">1.149 kWh</td></tr>
+<tr class="hl"><td>Autarkie</td><td class="num">46,1 %</td></tr>
+<tr><td>Eigenverbrauch der Erzeugung</td><td class="num">87,8 %</td></tr>
 </tbody></table></div>
 <p>Mein Haus ist kein typischer Fall. Gerade deshalb ist es ein guter Test: Wo ein Rechner nur für den Durchschnitt passt, fällt es hier auf.</p>
 
@@ -536,9 +546,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>336 Tage</th><th>Gemessen</th><th>Rechner</th></tr></thead>
 <tbody>
-<tr class="hl"><td>Netzbezug</td><td class="num">9.493 kWh</td><td class="num">9.716 kWh</td></tr>
-<tr><td>Einspeisung</td><td class="num">1.149 kWh</td><td class="num">1.052 kWh</td></tr>
-<tr><td>Autarkie</td><td class="num">46,1 %</td><td class="num">44,8 %</td></tr>
+<tr class="hl"><td>Netzbezug</td><td class="num">9.493 kWh</td><td class="num">9.716 kWh</td></tr>
+<tr><td>Einspeisung</td><td class="num">1.149 kWh</td><td class="num">1.052 kWh</td></tr>
+<tr><td>Autarkie</td><td class="num">46,1 %</td><td class="num">44,8 %</td></tr>
 </tbody></table></div>
 <p>Der Netzbezug liegt 2,3 % daneben, und zwar in die vorsichtige Richtung. Mein Speicher ist dabei anders gebaut als der im Rechner: Er verliert weniger (94 % statt 88 % Wirkungsgrad je Zyklus), lädt aber langsamer (rund 2,5 statt 5 kW). Beides gleicht sich fast aus. Der Speicher-Teil stimmt also.</p>
 
@@ -547,10 +557,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Jahr</th><th>Erzeugung gemessen</th></tr></thead>
 <tbody>
-<tr><td>2022</td><td class="num">10.334 kWh</td></tr>
-<tr><td>2023</td><td class="num">10.034 kWh</td></tr>
-<tr><td>2024</td><td class="num">9.027 kWh</td></tr>
-<tr><td>2025</td><td class="num">9.993 kWh</td></tr>
+<tr><td>2022</td><td class="num">10.334 kWh</td></tr>
+<tr><td>2023</td><td class="num">10.034 kWh</td></tr>
+<tr><td>2024</td><td class="num">9.027 kWh</td></tr>
+<tr><td>2025</td><td class="num">9.993 kWh</td></tr>
 </tbody></table></div>
 <p>Der Rechner liegt mitten in dieser Spanne. 2024 war ein schwaches Sonnenjahr, der Rechner nimmt ein Mittel aus zehn Jahren. Im Tagesverlauf sieht man die Bäume: Im Juni liefert meine Anlage zwischen 19 und 21 Uhr nur 3,7 % ihres Tagesertrags, der Rechner erwartet 8,1 %. Dafür ist es mittags etwas mehr. Verschattung kennt der Rechner nicht, das steht auch in den Annahmen.</p>
 
@@ -568,9 +578,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Mein Haus, 10 kWh</th><th>Autarkie ohne Speicher</th><th>mit Speicher</th></tr></thead>
 <tbody>
-<tr><td>Gemessen</td><td class="num">35,3 %</td><td class="num">45,0 %</td></tr>
-<tr><td>Rechner vorher</td><td class="num">22,4 %</td><td class="num">37,2 %</td></tr>
-<tr class="hl"><td>Rechner heute</td><td class="num">33,1 %</td><td class="num">42,1 %</td></tr>
+<tr><td>Gemessen</td><td class="num">35,3 %</td><td class="num">45,0 %</td></tr>
+<tr><td>Rechner vorher</td><td class="num">22,4 %</td><td class="num">37,2 %</td></tr>
+<tr class="hl"><td>Rechner heute</td><td class="num">33,1 %</td><td class="num">42,1 %</td></tr>
 </tbody></table></div>
 <p class="note">Gemessen: ein volles Jahr, 29 Lückentage aus dem Vorjahr ergänzt; „ohne Speicher“ gerechnet aus den gemessenen 5-Minuten-Werten. Im Rechner: 4.500 kWh als Haushaltsstrom angenommen, der Rest als gleichmäßiger Verbrauch nach meinen echten Monatswerten. Die Lücke bei der Autarkie kommt vor allem vom Ertrag: Mit dem Wetterjahr rechnet der Rechner etwas weniger, als meine Anlage im Prüfjahr erzeugt hat.</p>
 
@@ -579,10 +589,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Autarkie, Speicher je 4.500 kWh</th><th>ohne</th><th>4 kWh</th><th>6 kWh</th><th>8 kWh</th><th>10 kWh</th></tr></thead>
 <tbody>
-<tr><td>30 Häuser gemessen</td><td class="num">39 %</td><td class="num">61 %</td><td class="num">69 %</td><td class="num">74 %</td><td class="num">76 %</td></tr>
-<tr class="hl"><td>Rechner</td><td class="num">35 %</td><td class="num">62 %</td><td class="num">70 %</td><td class="num">75 %</td><td class="num">77 %</td></tr>
-<tr><td>dieselben Häuser mit Wärmepumpe</td><td class="num">25 %</td><td class="num">35 %</td><td class="num">39 %</td><td class="num">42 %</td><td class="num">45 %</td></tr>
-<tr><td>Rechner mit Wärmepumpe</td><td class="num">30 %</td><td class="num">39 %</td><td class="num">43 %</td><td class="num">46 %</td><td class="num">48 %</td></tr>
+<tr><td>30 Häuser gemessen</td><td class="num">39 %</td><td class="num">61 %</td><td class="num">69 %</td><td class="num">74 %</td><td class="num">76 %</td></tr>
+<tr class="hl"><td>Rechner</td><td class="num">35 %</td><td class="num">62 %</td><td class="num">70 %</td><td class="num">75 %</td><td class="num">77 %</td></tr>
+<tr><td>dieselben Häuser mit Wärmepumpe</td><td class="num">25 %</td><td class="num">35 %</td><td class="num">39 %</td><td class="num">42 %</td><td class="num">45 %</td></tr>
+<tr><td>Rechner mit Wärmepumpe</td><td class="num">30 %</td><td class="num">39 %</td><td class="num">43 %</td><td class="num">46 %</td><td class="num">48 %</td></tr>
 </tbody></table></div>
 <p>Mit Speicher liegt der Rechner auf 1–2 Punkte genau. Ohne Speicher rechnet er etwas zu wenig Eigenverbrauch, das macht den Speicher eher einen Hauch zu gut. Mit Wärmepumpe liegt die Autarkie rund 4 Punkte zu hoch. Was der Speicher beiträgt, trifft er aber: 19 Punkte im Rechner, 20 Punkte gemessen. Für die Frage nach der Speichergröße zählt genau dieser Zugewinn.</p>
 

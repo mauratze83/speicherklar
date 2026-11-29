@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -516,11 +526,11 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Preis beim Kauf</th><th>Beste Größe</th><th>Jetzt kaufen</th><th>1 Jahr warten</th><th>2 Jahre warten</th></tr></thead>
 <tbody>
-<tr class="hl"><td>500 €/kWh</td><td class="num">6 kWh</td><td class="num">+2.899 €</td><td class="num">+2.506 €</td><td class="num">+2.112 €</td></tr>
-<tr><td>450 €/kWh</td><td class="num">6 kWh</td><td class="num">–</td><td class="num">+2.806 €</td><td class="num">+2.412 €</td></tr>
-<tr><td>400 €/kWh</td><td class="num">7 kWh</td><td class="num">–</td><td class="num">+3.122 €</td><td class="num">+2.729 €</td></tr>
-<tr><td>350 €/kWh</td><td class="num">7 kWh</td><td class="num">–</td><td class="num">+3.472 €</td><td class="num">+3.079 €</td></tr>
-<tr><td>300 €/kWh</td><td class="num">8 kWh</td><td class="num">–</td><td class="num">+3.853 €</td><td class="num">+3.459 €</td></tr>
+<tr class="hl"><td>500 €/kWh</td><td class="num">6 kWh</td><td class="num">+2.899 €</td><td class="num">+2.506 €</td><td class="num">+2.112 €</td></tr>
+<tr><td>450 €/kWh</td><td class="num">6 kWh</td><td class="num">–</td><td class="num">+2.806 €</td><td class="num">+2.412 €</td></tr>
+<tr><td>400 €/kWh</td><td class="num">7 kWh</td><td class="num">–</td><td class="num">+3.122 €</td><td class="num">+2.729 €</td></tr>
+<tr><td>350 €/kWh</td><td class="num">7 kWh</td><td class="num">–</td><td class="num">+3.472 €</td><td class="num">+3.079 €</td></tr>
+<tr><td>300 €/kWh</td><td class="num">8 kWh</td><td class="num">–</td><td class="num">+3.853 €</td><td class="num">+3.459 €</td></tr>
 </tbody></table></div>
 <p>Die Grenze liegt bei rund 435 €/kWh. Kostet der Speicher nach einem Jahr mehr, war Warten ein Verlust. Wartest du zwei Jahre, muss er unter rund 376 €/kWh fallen. Das wären gut 13 % weniger in einem Jahr oder knapp 25 % in zwei Jahren.</p>
 <figure class="chart"><figcaption><b>Bilanz nach 15 Jahren: jetzt kaufen oder warten</b> <span>9 kWp Süd, 4.500 kWh, Strom 33 ct/kWh, Einspeisung 7,7 ct, beste Speichergröße zum jeweiligen Preis. Beim Warten ist die entgangene Ersparnis schon abgezogen.</span></figcaption><div class="hbars" role="img" aria-label="Bilanz nach 15 Jahren: jetzt kaufen oder warten: Jetzt, 500 €/kWh +2.899 €, 1 Jahr warten, 450 €/kWh +2.806 €, 1 Jahr warten, 400 €/kWh +3.122 €, 2 Jahre warten, 400 €/kWh +2.729 €"><div class="hbar mark"><span class="hl">Jetzt, 500 €/kWh</span> <span class="ht"><i style="width:92.9%"></i></span> <span class="hv">+2.899 €</span></div>

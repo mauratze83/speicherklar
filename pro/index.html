@@ -172,6 +172,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}

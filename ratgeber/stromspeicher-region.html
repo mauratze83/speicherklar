@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -515,16 +525,16 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Region</th><th>Ertrag<br>je kWp</th><th>Plus nach 15 J.<br>bezahlt nach</th></tr></thead>
 <tbody>
-<tr><td>PLZ 0: Sachsen, Thüringen-Ost, Sachsen-Anhalt-Süd</td><td class="num">1.064 kWh</td><td class="num">+2.918 €<br>7,6 J.</td></tr>
-<tr><td>PLZ 1: Berlin, Brandenburg, Mecklenburg-Vorpommern</td><td class="num">1.010 kWh</td><td class="num">+2.726 €<br>7,9 J.</td></tr>
-<tr><td>PLZ 2: Schleswig-Holstein, Bremen, Niedersachsen-Nord</td><td class="num">969 kWh</td><td class="num">+2.668 €<br>7,9 J.</td></tr>
-<tr><td>PLZ 3: Hannover, Braunschweig, Magdeburg, Kassel</td><td class="num">992 kWh</td><td class="num">+2.732 €<br>7,9 J.</td></tr>
-<tr class="hl"><td>PLZ 4: Ruhrgebiet, Niederrhein, Münsterland, Westfalen</td><td class="num">1.004 kWh</td><td class="num">+2.899 €<br>7,6 J.</td></tr>
-<tr><td>PLZ 5: Köln, Bonn, Aachen, Koblenz, Trier</td><td class="num">1.013 kWh</td><td class="num">+2.932 €<br>7,6 J.</td></tr>
-<tr><td>PLZ 6: Rhein-Main, Pfalz, Saarland, Mannheim</td><td class="num">1.095 kWh</td><td class="num">+2.947 €<br>7,6 J.</td></tr>
-<tr><td>PLZ 7: Stuttgart, Baden, Bodensee</td><td class="num">1.121 kWh</td><td class="num">+3.283 €<br>7,2 J.</td></tr>
-<tr><td>PLZ 8: München, Augsburg, Allgäu, Oberbayern</td><td class="num">1.115 kWh</td><td class="num">+3.380 €<br>7,1 J.</td></tr>
-<tr><td>PLZ 9: Nürnberg, Würzburg, Franken, Thüringen-Süd</td><td class="num">1.061 kWh</td><td class="num">+2.944 €<br>7,6 J.</td></tr>
+<tr><td>PLZ 0: Sachsen, Thüringen-Ost, Sachsen-Anhalt-Süd</td><td class="num">1.064 kWh</td><td class="num">+2.918 €<br>7,6 J.</td></tr>
+<tr><td>PLZ 1: Berlin, Brandenburg, Mecklenburg-Vorpommern</td><td class="num">1.010 kWh</td><td class="num">+2.726 €<br>7,9 J.</td></tr>
+<tr><td>PLZ 2: Schleswig-Holstein, Bremen, Niedersachsen-Nord</td><td class="num">969 kWh</td><td class="num">+2.668 €<br>7,9 J.</td></tr>
+<tr><td>PLZ 3: Hannover, Braunschweig, Magdeburg, Kassel</td><td class="num">992 kWh</td><td class="num">+2.732 €<br>7,9 J.</td></tr>
+<tr class="hl"><td>PLZ 4: Ruhrgebiet, Niederrhein, Münsterland, Westfalen</td><td class="num">1.004 kWh</td><td class="num">+2.899 €<br>7,6 J.</td></tr>
+<tr><td>PLZ 5: Köln, Bonn, Aachen, Koblenz, Trier</td><td class="num">1.013 kWh</td><td class="num">+2.932 €<br>7,6 J.</td></tr>
+<tr><td>PLZ 6: Rhein-Main, Pfalz, Saarland, Mannheim</td><td class="num">1.095 kWh</td><td class="num">+2.947 €<br>7,6 J.</td></tr>
+<tr><td>PLZ 7: Stuttgart, Baden, Bodensee</td><td class="num">1.121 kWh</td><td class="num">+3.283 €<br>7,2 J.</td></tr>
+<tr><td>PLZ 8: München, Augsburg, Allgäu, Oberbayern</td><td class="num">1.115 kWh</td><td class="num">+3.380 €<br>7,1 J.</td></tr>
+<tr><td>PLZ 9: Nürnberg, Würzburg, Franken, Thüringen-Süd</td><td class="num">1.061 kWh</td><td class="num">+2.944 €<br>7,6 J.</td></tr>
 </tbody></table></div>
 <p>Zwischen dem besten und dem schwächsten Ort liegen beim Ertrag rund 16 %. Beim Plus durch den Speicher sind es 712 € in 15 Jahren. Die beste Größe bleibt überall dieselbe.</p>
 
@@ -533,10 +543,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Region</th><th>Juni<br>kWh am Tag</th><th>Dezember<br>kWh am Tag</th><th>Speicher voll<br>Juni / Dezember</th></tr></thead>
 <tbody>
-<tr><td>Oberbayern (PLZ 8)</td><td class="num">39,3</td><td class="num">12,5</td><td class="num">99 % / 65 %</td></tr>
-<tr><td>Rhein-Main (PLZ 6)</td><td class="num">40,8</td><td class="num">7,7</td><td class="num">99 % / 38 %</td></tr>
-<tr class="hl"><td>Ruhrgebiet (PLZ 4)</td><td class="num">37,7</td><td class="num">7,8</td><td class="num">98 % / 39 %</td></tr>
-<tr><td>Schleswig-Holstein (PLZ 2)</td><td class="num">38,5</td><td class="num">6,0</td><td class="num">99 % / 33 %</td></tr>
+<tr><td>Oberbayern (PLZ 8)</td><td class="num">39,3</td><td class="num">12,5</td><td class="num">99 % / 65 %</td></tr>
+<tr><td>Rhein-Main (PLZ 6)</td><td class="num">40,8</td><td class="num">7,7</td><td class="num">99 % / 38 %</td></tr>
+<tr class="hl"><td>Ruhrgebiet (PLZ 4)</td><td class="num">37,7</td><td class="num">7,8</td><td class="num">98 % / 39 %</td></tr>
+<tr><td>Schleswig-Holstein (PLZ 2)</td><td class="num">38,5</td><td class="num">6,0</td><td class="num">99 % / 33 %</td></tr>
 </tbody></table></div>
 <p>„Speicher voll“ heißt: so weit ist der 6-kWh-Speicher am Nachmittag eines Durchschnittstags geladen. Im Juni wird er überall voll. Mehr Sonne bringt dann nichts mehr, der Rest geht ins Netz. Im Dezember wird er nirgends voll, auch nicht in Oberbayern. Wie groß der Speicher sein sollte, entscheidet deshalb dein Verbrauch am Abend und in der Nacht. Und der hängt nicht an der Postleitzahl.</p>
 

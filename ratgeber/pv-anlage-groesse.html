@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -525,14 +535,14 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>PV-Anlage</th><th>EEG heute<br>Überschuss, Speicher</th><th>EEG-Entwurf<br>Überschuss, Speicher</th></tr></thead>
 <tbody>
-<tr><td>4,5 kWp</td><td class="num">+6.369 €<br>6 kWh</td><td class="num">+3.456 €<br>6 kWh</td></tr>
-<tr><td>5,5 kWp</td><td class="num">+7.740 €<br>6 kWh</td><td class="num">+3.529 €<br>7 kWh</td></tr>
-<tr><td>7,5 kWp</td><td class="num">+9.873 €<br>6 kWh</td><td class="num">+2.899 €<br>7 kWh</td></tr>
-<tr><td>9 kWp (Angebot)</td><td class="num">+11.242 €<br>6 kWh</td><td class="num">+2.078 €<br>7 kWh</td></tr>
-<tr><td>10,5 kWp</td><td class="num">+12.406 €<br>6 kWh</td><td class="num">+1.124 €<br>8 kWh</td></tr>
-<tr><td>12,5 kWp</td><td class="num">+13.634 €<br>7 kWh</td><td class="num">−338 €<br>8 kWh</td></tr>
-<tr class="hl"><td>14,5 kWp</td><td class="num">+14.748 €<br>7 kWh</td><td class="num">−1.930 €<br>8 kWh</td></tr>
-<tr><td>15 kWp</td><td class="num">+15.013 €<br>7 kWh</td><td class="num">−2.340 €<br>8 kWh</td></tr>
+<tr><td>4,5 kWp</td><td class="num">+6.369 €<br>6 kWh</td><td class="num">+3.456 €<br>6 kWh</td></tr>
+<tr><td>5,5 kWp</td><td class="num">+7.740 €<br>6 kWh</td><td class="num">+3.529 €<br>7 kWh</td></tr>
+<tr><td>7,5 kWp</td><td class="num">+9.873 €<br>6 kWh</td><td class="num">+2.899 €<br>7 kWh</td></tr>
+<tr><td>9 kWp (Angebot)</td><td class="num">+11.242 €<br>6 kWh</td><td class="num">+2.078 €<br>7 kWh</td></tr>
+<tr><td>10,5 kWp</td><td class="num">+12.406 €<br>6 kWh</td><td class="num">+1.124 €<br>8 kWh</td></tr>
+<tr><td>12,5 kWp</td><td class="num">+13.634 €<br>7 kWh</td><td class="num">−338 €<br>8 kWh</td></tr>
+<tr class="hl"><td>14,5 kWp</td><td class="num">+14.748 €<br>7 kWh</td><td class="num">−1.930 €<br>8 kWh</td></tr>
+<tr><td>15 kWp</td><td class="num">+15.013 €<br>7 kWh</td><td class="num">−2.340 €<br>8 kWh</td></tr>
 </tbody></table></div>
 <p><b>Mit heutiger Vergütung</b> steigt der Überschuss bis zum vollen Dach. 14,5 kWp bringen 3.506 € mehr als die angebotenen 9 kWp. Speicherklar Pro empfiehlt die kleinste Größe, die höchstens 500 € unter der besten liegt, deshalb 14,5 und nicht 15 kWp. Der Speicher wächst dabei kaum mit: von 6 auf 7 kWh.</p>
 <p><b>Mit dem EEG-Entwurf</b> (keine Vergütung, höchstens 50 % der Leistung einspeisen) ist es umgekehrt. Am meisten bleibt bei 5,5 kWp übrig, die Empfehlung liegt bei 4,5 kWp. Ab 12,5 kWp bleibt zusammen mit dem Speicher nichts mehr übrig. Ohne Vergütung zählt nur der Strom, den du selbst nutzt, und den deckt eine kleine Anlage mit Speicher schon weitgehend.</p>
@@ -548,10 +558,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>PV-Anlage</th><th>Erzeugung<br>im Jahr</th><th>Autarkie ohne<br>mit Speicher</th><th>Beste Größe<br>Plus nach 15 J.</th></tr></thead>
 <tbody>
-<tr><td>6 kWp</td><td class="num">6.024 kWh</td><td class="num">32 %<br>67 %</td><td class="num">6 kWh<br>+2.550 €</td></tr>
-<tr class="hl"><td>9 kWp</td><td class="num">9.035 kWh</td><td class="num">36 %<br>74 %</td><td class="num">6 kWh<br>+2.899 €</td></tr>
-<tr><td>12 kWp</td><td class="num">12.047 kWh</td><td class="num">38 %<br>77 %</td><td class="num">6 kWh<br>+3.050 €</td></tr>
-<tr><td>15 kWp</td><td class="num">15.059 kWh</td><td class="num">40 %<br>80 %</td><td class="num">6 kWh<br>+3.126 €</td></tr>
+<tr><td>6 kWp</td><td class="num">6.024 kWh</td><td class="num">32 %<br>67 %</td><td class="num">6 kWh<br>+2.550 €</td></tr>
+<tr class="hl"><td>9 kWp</td><td class="num">9.035 kWh</td><td class="num">36 %<br>74 %</td><td class="num">6 kWh<br>+2.899 €</td></tr>
+<tr><td>12 kWp</td><td class="num">12.047 kWh</td><td class="num">38 %<br>77 %</td><td class="num">6 kWh<br>+3.050 €</td></tr>
+<tr><td>15 kWp</td><td class="num">15.059 kWh</td><td class="num">40 %<br>80 %</td><td class="num">6 kWh<br>+3.126 €</td></tr>
 </tbody></table></div>
 <p>Die Anlage wird zweieinhalbmal so groß, der beste Speicher bleibt bei 6 kWh. Was der Speicher abends liefern kann, hängt an deinem Verbrauch, nicht an der Dachfläche. Die Regel „1 kWh Speicher je kWp“ führt deshalb bei großen Anlagen zu großen Speichern, die sich nicht rechnen. Siehe <a href="stromspeicher-groesse-berechnen.html">Stromspeicher-Größe berechnen</a>.</p>
 <p>Der kostenlose Rechner bewertet nur den Speicher, nicht die Kosten der PV-Anlage. Welche PV-Größe und welcher Speicher zusammen am meisten bringen, rechnet der <a href="../pro/" data-umami-event="artikel-zu-pro" data-umami-event-artikel="pv-anlage-groesse">Angebots-Check</a> von Speicherklar Pro aus deinem Angebot. Vorab bekommst du kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot, für Speichergröße, Größe der PV-Anlage, Speicherpreis je kWh und PV-Preis je kWp. Trag dafür ein, wie viel kWp höchstens aufs Dach passen. Der Bericht zeigt dann die beste Kombination, mit heutiger Vergütung und mit dem EEG-Entwurf.</p>

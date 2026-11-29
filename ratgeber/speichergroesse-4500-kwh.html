@@ -159,6 +159,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -430,6 +439,7 @@ main.page{padding-block:36px 40px}
 .doc th,.doc td{text-align:left;padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:top}
 .doc th{font-family:var(--f-mono);font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);font-weight:500}
 .doc td.num{font-family:var(--f-mono);font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media (max-width:560px){.doc table{min-width:0;font-size:14.5px}.doc th,.doc td{padding:8px 6px 8px 0}.doc th{font-size:11px;letter-spacing:.03em;hyphens:auto;-webkit-hyphens:auto}.doc td{hyphens:auto;-webkit-hyphens:auto}.doc td.num{font-size:13px;letter-spacing:-.01em;white-space:normal}}
 .doc tr.hl td{background:var(--sun-soft);font-weight:700}
 .doc tr.hl td:first-child{box-shadow:inset 4px 0 0 var(--sun);padding-left:12px}
 .art{display:grid;grid-template-columns:minmax(0,760px) minmax(0,1fr);column-gap:48px;align-items:start}
@@ -514,9 +524,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <div class="tablewrap"><table>
 <thead><tr><th>PV-Anlage (Süd)</th><th>Beste Speichergröße</th><th>Amortisation</th><th>Autarkie mit Speicher</th><th>Zum Vergleich: 8 kWh</th></tr></thead>
 <tbody>
-<tr><td>6 kWp</td><td class="num">6 kWh</td><td class="num">8,1 Jahre</td><td class="num">67 %</td><td class="num">9,7 Jahre</td></tr>
-<tr class="hl"><td>9 kWp</td><td class="num">6 kWh</td><td class="num">7,6 Jahre</td><td class="num">74 %</td><td class="num">9,0 Jahre</td></tr>
-<tr><td>12 kWp</td><td class="num">6 kWh</td><td class="num">7,4 Jahre</td><td class="num">77 %</td><td class="num">8,7 Jahre</td></tr>
+<tr><td>6 kWp</td><td class="num">6 kWh</td><td class="num">8,1 Jahre</td><td class="num">67 %</td><td class="num">9,7 Jahre</td></tr>
+<tr class="hl"><td>9 kWp</td><td class="num">6 kWh</td><td class="num">7,6 Jahre</td><td class="num">74 %</td><td class="num">9,0 Jahre</td></tr>
+<tr><td>12 kWp</td><td class="num">6 kWh</td><td class="num">7,4 Jahre</td><td class="num">77 %</td><td class="num">8,7 Jahre</td></tr>
 </tbody></table></div>
 <p>Auffällig: Ob 6, 9 oder 12 kWp, die beste Speichergröße bleibt 6 kWh. Ab 9 kWp ist im Sommer ohnehin mehr Strom da, als das Haus abends und nachts verbraucht. Der Engpass ist der Verbrauch in der Nacht, nicht die Erzeugung.</p>
 

@@ -173,6 +173,15 @@ th,td{text-align:left;padding:10px 12px 10px 0;border-bottom:1px solid var(--lin
 th{font-family:var(--f-mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);font-weight:500}
 td.num{font-family:var(--f-mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 td small{color:var(--muted)}
+/* Tabelle „So rechnet Speicherklar“: am Handy jede Zeile als Block (Annahme, Wert, Quelle), statt seitlich zu scrollen */
+@media (max-width:640px){
+  table.stack{min-width:0}
+  table.stack thead{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+  table.stack tr{display:block;padding:14px 0;border-bottom:1px solid var(--line)}
+  table.stack td{display:block;border:0;padding:0}
+  table.stack td:first-child{font-weight:600}
+  table.stack td.num{white-space:normal;margin:2px 0 6px;color:var(--sun-ink)}
+}
 
 section.pro{padding-block:36px 44px}
 .procard{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px;position:relative}
@@ -632,7 +641,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <h2 class="sec">So rechnet Speicherklar</h2>
       <p class="intro">Keine Blackbox. Jede Annahme steht hier, mit Quelle. Was dein Solarteur anders rechnet, kannst du hier nachprüfen.</p>
       <div class="tablewrap">
-        <table>
+        <table class="stack">
           <thead><tr><th>Annahme</th><th>Wert</th><th>Woher</th></tr></thead>
           <tbody>
             <tr><td>Sonneneinstrahlung</td><td class="num">Monatsmittel 2014–2023</td><td>PVGIS-SARAH3 der EU-Kommission, je PLZ-Region. Daraus berechnet der Rechner Stunde für Stunde die Einstrahlung auf dein Dach, nach Sonnenstand, Ausrichtung und Neigung. <small>Abweichung zu PVGIS-Jahreserträgen: unter 4 %</small></td></tr>
