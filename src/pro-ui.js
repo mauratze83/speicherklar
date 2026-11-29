@@ -83,11 +83,29 @@
   function regionOf(plz) {
     plz = String(plz || "").replace(/\D/g, ""); if (plz.length !== 5) return null;
     var a = typeof PLZ2 !== "undefined" && PLZ2[plz.slice(0, 2)];
-    if (a) return { lat: a.lat, lon: a.lon, H: a.H, Kd: a.Kd, n: a.n, area: "PLZ-Gebiet " + plz.slice(0, 2) };
+    if (a) return { lat: a.lat, lon: a.lon, H: a.H, Kd: a.Kd, n: a.n, area: "PLZ-Gebiet " + plz.slice(0, 2), plz2: plz.slice(0, 2) };
     var R = REGIONS[plz[0]]; return R ? { lat: R.lat, lon: R.lon, H: R.H, Kd: R.Kd, n: R.n, area: "PLZ-Region " + plz[0] } : null;
+  }
+  // Stundenwetter des PLZ-Gebiets 2014–2023 mit Temperatur (wetter/<PLZ2>.bin.gz, rund 140 KB vom eigenen Server,
+  // Aufbau in scripts/pvgis_wetter.py). Fehlt es, rechnet Pro wie bisher mit dem Wetterjahr aus sim.js.
+  var WXC = {};
+  function gunzip(buf) {
+    var u = new Uint8Array(buf);
+    if (u[0] !== 0x1f || u[1] !== 0x8b) return Promise.resolve(u); // Server hat schon entpackt
+    if (typeof DecompressionStream === "undefined") return Promise.reject(new Error("kein gzip"));
+    return new Response(new Blob([u]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer().then(function (b) { return new Uint8Array(b); });
+  }
+  function loadWeather(region) {
+    if (!region || !region.plz2 || typeof fetch === "undefined") return Promise.resolve(null);
+    var k = region.plz2;
+    if (!WXC[k]) WXC[k] = fetch("/wetter/" + k + ".bin.gz").then(function (res) { if (!res.ok) throw new Error(res.status); return res.arrayBuffer(); })
+      .then(gunzip).then(function (u) { return weatherData(u); })
+      .catch(function () { delete WXC[k]; return null; });
+    return WXC[k];
   }
   $("f-plz").addEventListener("input", function () {
     var r = regionOf(this.value);
+    if (r) loadWeather(r);
     var empty = !this.value.trim();
     $("o-plz").textContent = r ? r.area + ": " + r.n : empty ? "für die Sonnendaten" : "5-stellige PLZ";
     $("o-plz").className = r || empty ? "" : "warn";
@@ -206,13 +224,14 @@
     if (err) { var el = $(err[0]); if (el && el.focus) el.focus(); return; }
     store(KEY_IN, o);
     var btn = $("go"); btn.disabled = true; btn.textContent = "Rechne…";
-    setTimeout(function () {
+    loadWeather(o.region).then(function (W) { setTimeout(function () {
+      if (W) o.region.weather = W;
       state.input = o; state.result = PRO.check(o);
       btn.disabled = false; btn.textContent = "Angebot prüfen";
       showTeaser(); track("pro-geprueft", state.ampel);
       if (state.unlocked) { renderReport(); if (scroll) { $("report-wrap").scrollIntoView({ behavior: SCROLL }); $("report-wrap").focus({ preventScroll: true }); } }
       else if (scroll) $("teaser").scrollIntoView({ behavior: SCROLL, block: "start" });
-    }, 30);
+    }, 30); });
   }
   $("offer").addEventListener("submit", function (e) { e.preventDefault(); runCheck(true); });
 
@@ -475,6 +494,7 @@
     else if (pv.verdict === "offen") lead += " Die PV-Anlage passt. Jedes weitere kWp würde sich lohnen, wenn dein Dach Platz hat.";
     else lead += " Die Größe der PV-Anlage passt.";
     h += '<p class="rlead">' + lead + "</p>";
+    if (r.years) h += '<p class="fine">Gerechnet Stunde für Stunde mit Sonne, Wolken und Lufttemperatur im ' + o.region.area + " und gegengeprüft mit allen zehn echten Wetterjahren " + r.years[0].year + "–" + r.years[r.years.length - 1].year + " (Abschnitt 6).</p>";
     h += '<div class="amps">' + amps(t, o) + "</div>";
     var cols = same || r.verdict === "nolohn" ? [["Angebot · " + kwh(r.cap), off]] : [["Angebot · " + kwh(r.cap), off], ["Empfehlung · " + kwh(rec.cap), rec]];
     var row = function (label, f, note) { return "<tr><td>" + label + (note ? " <small>" + note + "</small>" : "") + "</td>" + cols.map(function (c) { return '<td class="num">' + f(c[1]) + "</td>"; }).join("") + "</tr>"; };
@@ -545,7 +565,20 @@
     r.scen.forEach(function (s, i) {
       h += "<tr" + (i === 0 ? ' class="hl-base"' : "") + "><td>" + s.name + '</td><td class="num">' + (s.best ? s.best + " kWh" : "ohne") + '</td><td class="num ' + (s.offerNet >= 0 ? "pos" : "neg") + '">' + signed(s.offerNet) + "</td><td>" + VERDICT[s.verdict][1] + "</td></tr>";
     });
-    h += "</tbody></table></div></section>";
+    h += "</tbody></table></div>";
+    if (r.years) {
+      var Y = r.years, ys = Y.filter(function (y) { return y.verdict === r.verdict; }).length;
+      var bs = Y.map(function (y) { return y.best; }), bmin = Math.min.apply(null, bs), bmax = Math.max.apply(null, bs);
+      var bTxt = bmin === bmax ? (bmin ? "in jedem Jahr bei " + kwh(bmin) : "in jedem Jahr bei „ohne Speicher“") : "zwischen " + (bmin ? kwh(bmin) : "ohne") + " und " + kwh(bmax);
+      h += '<h3 class="rsub">Zehn echte Wetterjahre</h3>';
+      h += "<p>Auch das Wetter schwankt von Jahr zu Jahr. Deshalb rechnet der Bericht dein Angebot zusätzlich mit jedem Jahr von " + Y[0].year + " bis " + Y[Y.length - 1].year + " im " + o.region.area + ", Stunde für Stunde so, wie die Sonne damals schien. In <b>" + ys + " von " + Y.length + "</b> Jahren bleibt die Einordnung gleich, die beste Größe liegt " + bTxt + ".</p>";
+      h += '<div class="tablewrap"><table class="rtab"><thead><tr><th>Wetterjahr</th><th>Solarstrom</th><th>beste Größe</th><th>Bilanz Angebot</th><th>Einordnung</th></tr></thead><tbody>';
+      Y.forEach(function (y) {
+        h += "<tr><td>" + y.year + '</td><td class="num">' + nf0.format(Math.round(y.gen / 10) * 10) + ' kWh</td><td class="num">' + (y.best ? y.best + " kWh" : "ohne") + '</td><td class="num ' + (y.offerNet >= 0 ? "pos" : "neg") + '">' + signed(y.offerNet) + "</td><td>" + VERDICT[y.verdict][1] + "</td></tr>";
+      });
+      h += '</tbody></table></div><p class="fine">Bilanz nach ' + life + " Jahren, als wäre jedes Jahr wie dieses. Die Rechnung oben nimmt das Mittel aller zehn Jahre.</p>";
+    }
+    h += "</section>";
 
     // 6 Fragen
     h += '<section class="rsec"><h2><span>7</span>Fragen an deinen Installateur</h2><p>Zum Ausdrucken und Mitnehmen. Die ersten Fragen ergeben sich direkt aus deinem Angebot.</p><ol class="qs">';
@@ -557,7 +590,7 @@
       "<tr><td>Deine Eingaben</td><td>" + kwh(o.cap) + " " + (o.capKind === "brutto" ? "brutto, gerechnet mit " + Math.round(PRO.BRUTTO * 100) + " % nutzbar" : o.capKind === "unklar" ? "(Art nicht angegeben, gerechnet als nutzbar)" : "nutzbar") +
       (o.pow ? ", " + nf1.format(o.pow) + " kW Leistung" : ", Leistung nicht angegeben (gerechnet: halbe Kapazität pro Stunde, höchstens 5 kW)") +
       "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG-Reform 2027 (keine Vergütung, Einspeisung höchstens 50 %)" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
-      "<tr><td>Rechnung</td><td>Jahressimulation in 5-Minuten-Schritten mit Sonnendaten PVGIS-SARAH3 2014–2023 für " + o.region.area + " (Mittelpunkt " + nf2.format(o.region.lat) + "° N, " + nf2.format(o.region.lon) + "° O), Standardlastprofil H0" + (o.hp ? ", Wärmepumpe nach Heizmonaten verteilt und gleichmäßig über den Tag" : "") + ". Speicher mit 88 % Wirkungsgrad je Zyklus und 25 W Standby. Erzeugung im Jahr: " + nf0.format(Math.round(r.gen / 10) * 10) + " kWh, Verbrauch: " + nf0.format(Math.round(r.load / 10) * 10) + " kWh.</td></tr>" +
+      "<tr><td>Rechnung</td><td>Jahressimulation in 5-Minuten-Schritten mit Sonnendaten PVGIS-SARAH3 2014–2023 für " + o.region.area + " (Mittelpunkt " + nf2.format(o.region.lat) + "° N, " + nf2.format(o.region.lon) + "° O)" + (r.years ? ": Stundenwerte von Sonne und Wolken mit Lufttemperatur und Wind (ERA5), Verlauf des Jahres " + WX_MAIN + " auf das Mittel 2014–2023 gebracht. Die Module werden in der Sonne warm und verlieren dabei Leistung: Modultemperatur nach dem Modell von PVGIS, −0,35 % je Grad über 25 °C" : "") + ". Standardlastprofil H0" + (o.hp ? ", Wärmepumpe nach Heizmonaten verteilt und gleichmäßig über den Tag" : "") + ". Speicher mit 88 % Wirkungsgrad je Zyklus und 25 W Standby. Erzeugung im Jahr: " + nf0.format(Math.round(r.gen / 10) * 10) + " kWh, Verbrauch: " + nf0.format(Math.round(r.load / 10) * 10) + " kWh.</td></tr>" +
       "<tr><td>Ort</td><td>Mittelpunkt des PLZ-Gebiets aus den Postleitzahlen von GeoNames (geonames.org, CC BY 4.0). Innerhalb eines Gebiets ändert sich die Sonneneinstrahlung im Monatsmittel nur wenig.</td></tr>" +
       "<tr><td>PV-Anlage</td><td>Rechenzeitraum " + PRO.PVLIFE + " Jahre. Wert = selbst genutzter Solarstrom zum Strompreis plus Einspeisung zur Vergütung. Größere Anlagen nutzen die zusätzliche Dachfläche, kleinere verkleinern alle Dachflächen gleichmäßig.</td></tr>" +
       "<tr><td>Andere Größen</td><td>" + Math.round(PRO.FIX * 100) + " % des Speicherpreises als fester Anteil. Ladeleistung wie im Angebot, bei kleineren Größen höchstens halbe Kapazität pro Stunde, mindestens 2,5 kW.</td></tr>" +

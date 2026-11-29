@@ -737,15 +737,15 @@ ARTICLES = [
 "kennzahl": {"v": "14,5 kWp", "t": "statt 9 kWp: Empfehlung im Beispiel mit der heutigen Einspeisevergütung"},
 "related": ["pv-angebot-pruefen", "stromspeicher-groesse-berechnen", "stromspeicher-lohnt-sich-2027"],
 "bars": {"title": "Überschuss je PV-Größe mit heutiger Einspeisevergütung", "caption": "Speicherklar Pro, PLZ-Gebiet 47, Süddach 35°, 4.500 kWh, Dach bis 15 kWp. PV über 20 Jahre plus bester Speicher über 15 Jahre, abzüglich aller Kosten.",
-         "rows": [["6,5 kWp", 8867], ["9 kWp", 11242, "Angebot"], ["10,5 kWp", 12406], ["12,5 kWp", 13634], ["14,5 kWp", 14748, "Empfehlung"], ["15 kWp", 15013]], "best": "14,5 kWp", "mark": "9 kWp"},
+         "rows": [["6,5 kWp", 9111], ["9 kWp", 11435, "Angebot"], ["10,5 kWp", 12576], ["12,5 kWp", 13774], ["14,5 kWp", 14838, "Empfehlung"], ["15 kWp", 15092]], "best": "14,5 kWp", "mark": "9 kWp"},
 "title": "Wie groß soll meine PV-Anlage sein?",
 "h1": "Wie groß soll meine PV-Anlage sein?",
 "desc": "Mit heutiger Einspeisevergütung lohnt sich meist ein volles Dach: im Beispiel 14,5 statt 9 kWp. Nach dem EEG-Entwurf wären es 4,5 bis 5,5 kWp.",
 "date": "2026-11-23",
-"updated": "2026-11-24",
+"updated": "2026-11-29",
 "lead": "Mit der heutigen Einspeisevergütung meist so groß, wie dein Dach es hergibt. In meinem Beispiel empfiehlt Speicherklar Pro 14,5 statt der angebotenen 9 kWp. Käme die EEG-Reform so, wie das Kabinett sie im Juli beschlossen hat, wäre es umgekehrt: dann eher 4,5 bis 5,5 kWp.",
 "body": """
-<p>Das Beispiel ist mein Musterangebot: 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher mit 10 kWh nutzbar, Gesamtpreis 19.000 €, davon 6.500 € für den Speicher. Die PV-Anlage allein kostet also 12.500 €, rund 1.390 € je kWp. Aufs Dach passen höchstens 15 kWp. Gerechnet hab ich mit Speicherklar Pro und den Sonnendaten für das PLZ-Gebiet 47 (Duisburg, Niederrhein): 1.031 kWh je kWp im Jahr. Strompreis 33 ct, Einspeisevergütung 7,70 ct bis 10 kWp und 6,66 ct für den Teil darüber.</p>
+<p>Das Beispiel ist mein Musterangebot: 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher mit 10 kWh nutzbar, Gesamtpreis 19.000 €, davon 6.500 € für den Speicher. Die PV-Anlage allein kostet also 12.500 €, rund 1.390 € je kWp. Aufs Dach passen höchstens 15 kWp. Gerechnet hab ich mit Speicherklar Pro und den Sonnendaten für das PLZ-Gebiet 47 (Duisburg, Niederrhein), Stunde für Stunde mit Sonne, Wolken und Temperatur: 1.031 kWh je kWp im Jahr. Strompreis 33 ct, Einspeisevergütung 7,70 ct bis 10 kWp und 6,66 ct für den Teil darüber.</p>
 
 <h2>Wie die Rechnung funktioniert</h2>
 <p>Jede kWp mehr bringt Strom, den du entweder selbst nutzt (33 ct gespart) oder einspeist (7,70 ct bzw. 6,66 ct). Dagegen stehen die Kosten. Gerüst, Zählerschrank, Anmeldung und Planung zahlst du einmal, egal wie groß die Anlage wird. In der Rechnung sind das 25 % des PV-Preises. Jedes weitere kWp kostet deshalb nicht 1.390 €, sondern rund 1.040 €.</p>
@@ -756,16 +756,16 @@ ARTICLES = [
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>PV-Anlage</th><th>EEG heute<br>Überschuss, Speicher</th><th>EEG-Entwurf<br>Überschuss, Speicher</th></tr></thead>
 <tbody>
-<tr><td>4,5 kWp</td><td class="num">+6.369 €<br>6 kWh</td><td class="num">+3.456 €<br>6 kWh</td></tr>
-<tr><td>5,5 kWp</td><td class="num">+7.740 €<br>6 kWh</td><td class="num">+3.529 €<br>7 kWh</td></tr>
-<tr><td>7,5 kWp</td><td class="num">+9.873 €<br>6 kWh</td><td class="num">+2.899 €<br>7 kWh</td></tr>
-<tr><td>9 kWp (Angebot)</td><td class="num">+11.242 €<br>6 kWh</td><td class="num">+2.078 €<br>7 kWh</td></tr>
-<tr><td>10,5 kWp</td><td class="num">+12.406 €<br>6 kWh</td><td class="num">+1.124 €<br>8 kWh</td></tr>
-<tr><td>12,5 kWp</td><td class="num">+13.634 €<br>7 kWh</td><td class="num">−338 €<br>8 kWh</td></tr>
-<tr class="hl"><td>14,5 kWp</td><td class="num">+14.748 €<br>7 kWh</td><td class="num">−1.930 €<br>8 kWh</td></tr>
-<tr><td>15 kWp</td><td class="num">+15.013 €<br>7 kWh</td><td class="num">−2.340 €<br>8 kWh</td></tr>
+<tr><td>4,5 kWp</td><td class="num">+6.614 €<br>6 kWh</td><td class="num">+3.788 €<br>6 kWh</td></tr>
+<tr><td>5,5 kWp</td><td class="num">+7.966 €<br>6 kWh</td><td class="num">+3.843 €<br>7 kWh</td></tr>
+<tr><td>7,5 kWp</td><td class="num">+10.110 €<br>6 kWh</td><td class="num">+3.225 €<br>7 kWh</td></tr>
+<tr><td>9 kWp (Angebot)</td><td class="num">+11.435 €<br>6 kWh</td><td class="num">+2.382 €<br>8 kWh</td></tr>
+<tr><td>10,5 kWp</td><td class="num">+12.576 €<br>7 kWh</td><td class="num">+1.371 €<br>8 kWh</td></tr>
+<tr><td>12,5 kWp</td><td class="num">+13.774 €<br>7 kWh</td><td class="num">−124 €<br>8 kWh</td></tr>
+<tr class="hl"><td>14,5 kWp</td><td class="num">+14.838 €<br>7 kWh</td><td class="num">−1.774 €<br>8 kWh</td></tr>
+<tr><td>15 kWp</td><td class="num">+15.092 €<br>7 kWh</td><td class="num">−2.204 €<br>8 kWh</td></tr>
 </tbody></table></div>
-<p><b>Mit heutiger Vergütung</b> steigt der Überschuss bis zum vollen Dach. 14,5 kWp bringen 3.506 € mehr als die angebotenen 9 kWp. Speicherklar Pro empfiehlt die kleinste Größe, die höchstens 500 € unter der besten liegt, deshalb 14,5 und nicht 15 kWp. Der Speicher wächst dabei kaum mit: von 6 auf 7 kWh.</p>
+<p><b>Mit heutiger Vergütung</b> steigt der Überschuss bis zum vollen Dach. 14,5 kWp bringen 3.403 € mehr als die angebotenen 9 kWp. Speicherklar Pro empfiehlt die kleinste Größe, die höchstens 500 € unter der besten liegt, deshalb 14,5 und nicht 15 kWp. Der Speicher wächst dabei kaum mit: von 6 auf 7 kWh.</p>
 <p><b>Mit dem EEG-Entwurf</b> (keine Vergütung, höchstens 50 % der Leistung einspeisen) ist es umgekehrt. Am meisten bleibt bei 5,5 kWp übrig, die Empfehlung liegt bei 4,5 kWp. Ab 12,5 kWp bleibt zusammen mit dem Speicher nichts mehr übrig. Ohne Vergütung zählt nur der Strom, den du selbst nutzt, und den deckt eine kleine Anlage mit Speicher schon weitgehend.</p>
 <p>In beiden Fällen ist der 10-kWh-Speicher aus dem Angebot größer als nötig. Mehr dazu unter <a href="pv-angebot-pruefen.html">PV-Angebot prüfen</a>.</p>
 
@@ -789,8 +789,8 @@ ARTICLES = [
 
 <h2>Wann eine große Anlage eher nicht passt</h2>
 <ul>
-<li><b>Der EEG-Entwurf kommt so wie im Juli geplant:</b> Ohne Vergütung landet das volle Dach im Beispiel bei −2.340 €, die 9 kWp aus dem Angebot bei +2.078 €.</li>
-<li><b>Kleiner Verbrauch und keine Vergütung:</b> Bei 3.000 kWh im Jahr bleiben nach dem EEG-Entwurf mit 4,5 kWp nur +264 €, mit 9 kWp sind es −2.579 €. Mit heutiger Vergütung lohnt sich das volle Dach auch hier: 15 kWp bringen +11.055 €, 9 kWp +7.978 €.</li>
+<li><b>Der EEG-Entwurf kommt so wie im Juli geplant:</b> Ohne Vergütung landet das volle Dach im Beispiel bei −2.204 €, die 9 kWp aus dem Angebot bei +2.382 €.</li>
+<li><b>Kleiner Verbrauch und keine Vergütung:</b> Bei 3.000 kWh im Jahr bleiben nach dem EEG-Entwurf mit 4,5 kWp nur +490 €, mit 9 kWp sind es −2.457 €. Mit heutiger Vergütung lohnt sich das volle Dach auch hier: 15 kWp bringen +11.098 €, 9 kWp +8.042 €.</li>
 <li><b>Teure Zusatzmodule:</b> Die Rechnung nimmt an, dass jedes weitere kWp rund 1.040 € kostet. Wird es deutlich teurer, etwa wegen einer zweiten Dachfläche mit eigenem Gerüst, kippt die Rechnung früher.</li>
 <li><b>Schatten oder Norddach:</b> Flächen, die wenig Sonne abbekommen, bringen weniger, als die Tabelle zeigt.</li>
 </ul>

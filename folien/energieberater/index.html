@@ -213,9 +213,9 @@ body.ui #nav,#nav:focus-within{opacity:1}
 <div class="arr"><x-shape kind="arrow-right" style="background:#E39A0B;width:36px;height:32px"></x-shape></div>
 <div class="card accent"><p class="num" style="color:#F2B33D">05</p><h3>Bilanz</h3><p class="sm" style="color:#CBD3DA">Plus über die Laufzeit je Speichergröße; die Größe mit dem höchsten Plus ist die beste</p></div>
 </div>
-<p class="note">Speicherklar Pro rechnet zusätzlich mit Sonnendaten je zweistelligem PLZ-Gebiet und setzt beim Speicherpreis 30 % Fixkosten an, damit verschiedene Größen fair verglichen werden.</p>
+<p class="note">Speicherklar Pro rechnet zusätzlich mit dem Stundenwetter je zweistelligem PLZ-Gebiet samt Modultemperatur (−0,35 % je Grad über 25 °C), prüft die Empfehlung an allen zehn Wetterjahren 2014–2023 und setzt beim Speicherpreis 30 % Fixkosten an, damit verschiedene Größen fair verglichen werden.</p>
 <div class="foot"><p>SPEICHERKLAR · Code: src/sim.js, src/pro.js auf GitHub</p><p>03 / 14</p></div>
-<aside>Der kostenlose Rechner läuft vollständig im Browser. Jede Zahl auf der Website kommt aus diesem Simulationskern. Speicherklar Pro nutzt denselben Kern mit genaueren Sonnendaten.</aside>
+<aside>Der kostenlose Rechner läuft vollständig im Browser. Jede Zahl auf der Website kommt aus diesem Simulationskern. Speicherklar Pro nutzt denselben Kern mit dem Wetter des eigenen PLZ-Gebiets, der Temperatur der Module und zehn echten Wetterjahren als Gegenprobe.</aside>
 </section>
 <section id="daten">
 <p class="kicker">Datengrundlagen</p>
@@ -224,7 +224,8 @@ body.ui #nav,#nav:focus-within{opacity:1}
 <tr><th>Quelle</th><th>Wofür</th><th>Umfang</th></tr>
 <tr><td>PVGIS-SARAH3</td><td>Sonnendaten der 10 Regionen (erste PLZ-Ziffer)</td><td>Monatssummen 2014–2023</td></tr>
 <tr><td>PVGIS-SARAH3, Jahr 2020</td><td>Stündlicher Wetterverlauf</td><td>8.760 Stunden, je Region skaliert</td></tr>
-<tr><td>PVGIS je PLZ-Gebiet</td><td>Sonnendaten in Speicherklar Pro</td><td>zweistelliges PLZ-Gebiet</td></tr>
+<tr><td>PVGIS je PLZ-Gebiet</td><td>Sonnendaten in Speicherklar Pro</td><td>Monatsmittel und Stundenwerte 2014–2023, zweistelliges PLZ-Gebiet</td></tr>
+<tr><td>ERA5 über PVGIS</td><td>Modultemperatur in Speicherklar Pro</td><td>Lufttemperatur und Wind, stündlich 2014–2023</td></tr>
 <tr><td>WPuQ, ISFH Hameln</td><td>Verteilung der Wärmepumpe, Prüfung des Modells</td><td>30 Häuser, Minutenwerte 2019; Stundenwerte 2020</td></tr>
 <tr><td>Eigene Anlage, Krefeld</td><td>Prüfung des Speichermodells</td><td>5-Minuten-Werte, Okt. 2021 bis Okt. 2026</td></tr>
 </table>
@@ -347,7 +348,7 @@ body.ui #nav,#nav:focus-within{opacity:1}
 <div class="item"><h3>Ohne Speicher</h3><p class="txt">Rund 3 Punkte zu wenig Eigenverbrauch, weil das Haushaltsprofil spitzer ist als gemessen. Der Speicher wirkt dadurch leicht zu gut.</p></div>
 <div class="item"><h3>Mit Wärmepumpe</h3><p class="txt">Autarkie rund 4 Punkte zu hoch. Den Zugewinn durch den Speicher trifft der Rechner.</p></div>
 <div class="item"><h3>Speicherannahmen</h3><p class="txt">88 % je Zyklus, volle Kapazität. Mit den Werten der HTW Berlin sinkt das Plus im Standard-Beispiel von 2.899 auf rund 2.390 €.</p></div>
-<div class="item" style="border-bottom:none"><h3>Sonnendaten</h3><p class="txt">Kostenloser Rechner: 10 Regionen nach erster PLZ-Ziffer. Speicherklar Pro: zweistelliges PLZ-Gebiet.</p></div>
+<div class="item" style="border-bottom:none"><h3>Sonnendaten</h3><p class="txt">Kostenloser Rechner: 10 Regionen nach erster PLZ-Ziffer. Speicherklar Pro: zweistelliges PLZ-Gebiet mit eigenem Stundenwetter und Modultemperatur. Die Temperatur bewegt die Bilanz im Standard-Beispiel nur um rund 60 €.</p></div>
 </div>
 <p class="note">Quellen: Prüfung an 30 WPuQ-Häusern und Vergleich HTW Berlin, sim.js, Modellstand 14.11.2026.</p>
 <div class="foot"><p>SPEICHERKLAR</p><p>12 / 14</p></div>

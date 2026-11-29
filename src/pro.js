@@ -30,7 +30,8 @@ var PRO = (function () {
   }
   function kwpOf(roofs) { return roofs.reduce(function (s, r) { return s + r.kwp; }, 0); }
 
-  function clone(o) { return JSON.parse(JSON.stringify(o)); }
+  // Kopie der Eingaben; die Sonnendaten der Region (mit Stundenwetter) werden nicht kopiert, sondern mitgenommen
+  function clone(o) { var c = JSON.parse(JSON.stringify(Object.assign({}, o, { region: null }))); c.region = o.region; return c; }
 
   // Nutzbare Kapazität und Ladeleistung des Angebots
   function usable(o) { return o.capKind === "brutto" ? o.cap * BRUTTO : o.cap; }
@@ -148,6 +149,17 @@ var PRO = (function () {
     });
   }
 
+  // Zehn echte Wetterjahre (nur mit eigenem Stundenwetter des PLZ-Gebiets): dasselbe Angebot in jedem Jahr 2014–2023
+  // so gerechnet, wie die Sonne damals schien, ohne Ausgleich auf das Mittel
+  function weatherYears(o, cap, sp) {
+    var W = o.region && o.region.weather; if (!W) return null;
+    return W.years.map(function (y) {
+      var c = clone(o); c.region = Object.assign({}, o.region, { wx: W.wx(y), raw: true });
+      var en = energy(c, cap), ec = econ(en, c, cap, sp);
+      return { year: y, gen: en.runs[0].r.gen, best: ec.best.cap, rec: ec.rec.cap, offerNet: ec.offer.net, recNet: ec.rec.net, offerSave: ec.offer.save, verdict: ec.verdict };
+    });
+  }
+
   function questions(o, r) {
     var q = [], nf = function (v) { return Math.round(v).toLocaleString("de-DE"); }, kw = function (v) { return (Math.round(v * 10) / 10).toLocaleString("de-DE") + " kWp"; };
     var pv = r.pvSize;
@@ -171,6 +183,10 @@ var PRO = (function () {
   }
 
   function check(o) {
+    // Mit eigenem Stundenwetter (Pro im Browser): Hauptrechnung mit dem Wetterverlauf des Gebiets (Jahr W.main) und
+    // Modultemperatur, auf die Monatsmittel 2014–2023 gebracht; ohne fällt die Rechnung auf das Wetterjahr aus sim.js zurück
+    var W = o.region && o.region.weather;
+    if (W && !o.region.wx) { o = clone(o); o.region = Object.assign({}, o.region, { wx: W.wx(W.main) }); }
     var cap = usable(o), sp = storePrice(o, cap);
     var en = energy(o, cap), ec = econ(en, o, cap, sp.v);
     var kwp = o.roofs.reduce(function (s, r) { return s + r.kwp; }, 0);
@@ -195,6 +211,8 @@ var PRO = (function () {
     res.pvAlt = pvGrid(alt, cap, sp.v, P);
     res.scen = scenarios(o, cap, sp.v, en, ec);
     res.robust = res.scen.every(function (s) { return s.verdict === res.verdict; });
+    res.weather = !!W;
+    res.years = weatherYears(o, cap, sp.v);
     res.questions = questions(o, res);
     return res;
   }

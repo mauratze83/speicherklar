@@ -34,3 +34,16 @@ pvrun("Ost-West max 8+8",{roofs:[{kwp:5,tilt:30,aspect:-90,max:8},{kwp:5,tilt:30
 assert(Math.abs(P.tariff({feed:7.7},12)-7.527)<0.01,"Mischsatz 12 kWp");
 var rr=P.check(Object.assign({},base,{region:A}));assert(rr.pvSize.offer.bestCap===rr.best.cap||rr.best.cap>15,"Speicher im Raster = Speicher-Optimum");
 console.log("PV OK");
+// Eigenes Stundenwetter je PLZ-Gebiet mit Temperatur und zehn Wetterjahren (wetter/<PLZ2>.bin.gz, seit 29.11.2026)
+var fs=require("fs"),zlib=require("zlib");
+var WX=S.weatherData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(__dirname+"/../wetter/47.bin.gz"))));
+assert(Math.abs(S.tempFactor(0,25,0)*0.9906-1)<1e-9,"Temperaturfaktor bei 25 °C ohne Sonne");
+assert(S.tempFactor(800,30,1)<S.tempFactor(300,5,1),"warme Module verlieren Leistung");
+var t1=Date.now(),rw=P.check(Object.assign({},base,{region:Object.assign({},A,{weather:WX})}));
+assert(rw.weather&&rw.years&&rw.years.length===10,"zehn Wetterjahre");
+assert(rw.years.every(function(y){return y.gen>7500&&y.gen<11500;}),"Erzeugung je Jahr plausibel");
+assert(Math.abs(rw.gen/9-1031)<15,"Jahresertrag PLZ 47 nahe am Mittel "+(rw.gen/9));
+console.log("Wetter PLZ 47: verdict",rw.verdict,"best",rw.best.cap,"Jahre",rw.years.map(function(y){return y.year+":"+y.best;}).join(" "),(Date.now()-t1)+"ms");
+// ohne Wetterdatei bleibt alles wie vorher (kostenloser Rechner und Fallback in Pro)
+var r0=P.check(Object.assign({},base,{region:A}));assert(r0.years===null&&!r0.weather,"Fallback ohne Wetter");
+console.log("Wetter OK");

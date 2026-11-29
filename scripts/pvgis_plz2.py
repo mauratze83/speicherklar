@@ -11,7 +11,7 @@ import io, json, time, urllib.request, zipfile, datetime, collections, pathlib, 
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 # Großkunden-Postleitzahlen (Behörden, Firmen) taugen nicht als Gebietsname
-NO_PLACE = re.compile(r"GmbH|\bAG\b|\bSE\b|\bKG\b|[Aa]mt\b|Bank|Post|Versand|Logistik|Service|Agentur|Niederlassung|Verwaltung|Versicherung|Inkasso|Bundes|Elektronik|Electronic")
+NO_PLACE = re.compile(r"GmbH|\bAG\b|\bSE\b|\bKG\b|[Aa]mt\b|Bank|Post|Versand|Logistik|Service|Agentur|Niederlassung|Verwaltung|Versicherung|Inkasso|Bundes|Elektronik|Electronic|[Kk]asse\b|Krankenkasse|HUK")
 GEONAMES = "https://download.geonames.org/export/zip/DE.zip"
 PVGIS = ("https://re.jrc.ec.europa.eu/api/v5_3/MRcalc?lat={lat:.3f}&lon={lon:.3f}&raddatabase=PVGIS-SARAH3"
          "&startyear=2014&endyear=2023&horirrad=1&d2g=1&outputformat=json")
@@ -42,13 +42,19 @@ def areas_from_geonames(raw):
     for code, rows in codes.items():
         lat = sum(r[1] for r in rows) / len(rows)
         lon = sum(r[2] for r in rows) / len(rows)
-        groups[code[:2]].append((rows[0][0], lat, lon))
+        groups[code[:2]].append((rows[0][0], lat, lon, code))
     out = {}
     for k, rows in sorted(groups.items()):
         # Name: die zwei Orte mit den meisten Postleitzahlen im Gebiet. Ein zweiter Name zählt nur mit mindestens
         # 3 Postleitzahlen, sonst wäre es oft eine Großkunden-PLZ (Behörde, Firma) statt eines Orts.
-        common = [(n, c) for n, c in collections.Counter(r[0] for r in rows).most_common() if not NO_PLACE.search(n)][:2]
-        names = [common[0][0]] + [n for n, c in common[1:] if c >= 3]
+        # Stadtteile und Zusätze des ersten Orts („Berlin Kreuzberg“, „Chemnitz, Sachsen“) zählen nicht als zweiter Name.
+        common = [(n, c) for n, c in collections.Counter(r[0] for r in rows).most_common() if not NO_PLACE.search(n)]
+        first = common[0][0].split(",")[0].strip()
+        # Zweiter Name: meiste Postleitzahlen, bei Gleichstand der Ort mit der kleinsten PLZ (stabil gegen die Dateireihenfolge)
+        low = {}
+        for r in rows: low[r[0]] = min(low.get(r[0], r[3]), r[3])
+        rest = sorted(((n, c) for n, c in common[1:] if first not in n), key=lambda x: (-x[1], low[x[0]]))
+        names = [first] + [n for n, c in rest[:1] if c >= 3]
         out[k] = {"n": ", ".join(names), "lat": round(sum(r[1] for r in rows) / len(rows), 3),
                   "lon": round(sum(r[2] for r in rows) / len(rows), 3), "codes": len(rows)}
     return out
