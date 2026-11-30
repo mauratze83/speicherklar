@@ -50,7 +50,7 @@
     $("o-price").textContent=nf2.format(p.price)+" ct/kWh";
     $("o-feed").textContent=nf2.format(p.feed)+" ct/kWh";
     $("h-eeg").textContent=state.eeg==="reform"
-      ?"Kabinettsentwurf: keine feste Vergütung nach der Übergangszeit, Einspeisung höchstens 50 % der Anlagenleistung. Noch nicht beschlossen, die Koalition will die Vergütung bis 25 kW inzwischen behalten."
+      ?"Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die Vergütung für kleine Anlagen zu behalten. Beschlossen ist noch nichts, die Höhe ist offen (Stand 30.11.2026)."
       :"Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp.";
   }
 
