@@ -436,6 +436,39 @@ posts["post11-norden"] = [
   frame(f'<h1>Rechne dein Haus <em>mit deinem Verbrauch.</em></h1><p>Region, Dach und Verbrauch eingeben, Ergebnis sofort. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Beispiel Haus Schleswig-Holstein: Region Schleswig-Holstein/Bremen/Niedersachsen-Nord, 8 kWp Ost-West (je 4 kWp, 35°), 3.000 kWh/Jahr, Speicher 500 €/kWh, Strom {pr} ct, Einspeisung 7,70 ct, 15 Jahre, ohne Zinsen und Alterung. Sonnendaten PVGIS (EU-Kommission), eigene Simulation.</p>', 8, T, tp, dark=True),
 ]
 
+# ---------- Post 12: So sieht der Bericht aus (Musterangebot, PRO.check mit Stundenwetter PLZ 47), Stand 30.11.2026, Titel: Hell ----------
+_js12 = r"""
+const R=process.argv[1],S=require(R+"/src/sim.js"),P=require(R+"/src/pro.js"),fs=require("fs"),zlib=require("zlib");
+const A=require(R+"/src/plz2.json").gebiete["47"];
+const WX=S.weatherData(new Uint8Array(zlib.gunzipSync(fs.readFileSync(R+"/wetter/47.bin.gz"))));
+const o={region:Object.assign({},A,{weather:WX}),roofs:[{kwp:9,tilt:35,aspect:0,max:15}],cons:4500,ev:0,evTime:"eve",hp:0,price:%s,feed:7.7,feedLimit:0,eeg:"now",life:15,
+ cap:10,capKind:"nutzbar",pow:5,total:19000,store:6500,model:"Musterangebot"};
+const r=P.check(o),t=P.teaser(r);
+console.log(JSON.stringify({t:t,rec:r.rec.cap,offerNet:r.offer.net,recNet:r.rec.net,offerCost:r.offer.cost,recCost:r.rec.cost,perKwh:r.storePerKwh,pvPerKwp:r.pvPerKwp,
+ pvRec:r.pvSize.rec.K,pvRecCap:r.pvSize.rec.bestCap,pvPlus:r.pvSize.rec.total-r.pvSize.offer.total,altK:r.pvAlt.best.K,nq:r.questions.length}));
+"""
+B = json.loads(subprocess.run(["node", "-e", _js12 % _price, str(SITE)], capture_output=True, text=True, check=True).stdout)
+assert B["t"] == {"verdict": "gross", "pvSize": "mehr", "storeRate": "ueblich", "pvRate": "ueblich", "storeEst": False}, B["t"]
+assert B["rec"] == 5 and B["pvRec"] == 14.5 and B["pvRecCap"] == 7, "Zahlen haben sich verschoben, Post 12 umschreiben"
+BW = round(B["offerCost"] - B["recCost"]); BP = round(B["recNet"]) - round(B["offerNet"])
+def ampel(rows):
+    col = {"gelb": "#E3A008", "gruen": "#2E7D5B", "rot": "#B4412F"}
+    li = "".join(f'<div style="display:grid;grid-template-columns:54px 1fr auto;gap:22px;align-items:center;padding:20px 0;{"border-top:1px solid var(--line)" if i else ""}"><i style="width:46px;height:46px;border-radius:50%;background:{col[c]};display:inline-block"></i><span style="font-size:38px;font-weight:600">{k}</span><span style="font-size:32px;color:var(--muted);text-align:right">{v}</span></div>' for i, (c, k, v) in enumerate(rows))
+    return f'<div class="card" style="padding:16px 36px">{li}</div>'
+T = 8; tp = "Speicherklar Pro"
+posts["post12-bericht"] = [
+  frame('<h1>Ampel gelb. <em>Bericht: 5 statt 10&nbsp;kWh.</em></h1><p class="promise">So sieht Speicherklar Pro an einem Musterangebot aus. Von der kostenlosen Einschätzung bis zum Bericht.</p>', 1, T, tp),
+  frame(f'<h2>So viel weniger kostet der Speicher</h2>{wheels(BW)}<p>Euro, im Musterangebot. Und nach 15 Jahren steht der kleinere Speicher {fmt(BP)}&nbsp;€ besser da. Die Prüfung kostet 49&nbsp;€ bis 31.01.2027, danach 89&nbsp;€.</p>', 2, T, tp),
+  frame('<h2>Kostenlos: die erste Einschätzung</h2><p class="muted" style="font-size:32px">Musterangebot: 9 kWp Süd, 10 kWh Speicher, 19.000 €, davon 6.500 € Speicher, PLZ 47051</p>'
+        + ampel([("gelb", "Speichergröße", "eher zu groß"), ("gelb", "Größe der PV-Anlage", "größer lohnt sich"), ("gruen", "Speicherpreis", f"{fmt(round(B['perKwh']))} €/kWh, üblich"), ("gruen", "PV-Preis", f"{fmt(round(B['pvPerKwp']))} €/kWp, üblich")])
+        + '<p>Grün, gelb oder rot, für vier Punkte. Sie zeigt, wo du hinschauen solltest. Nicht, was stattdessen passt.</p>', 3, T, tp),
+  frame(f'<h2>Im Bericht: die passende Speichergröße</h2><div class="pair"><div class="card"><div class="k">Angebot: 10 kWh</div><div class="v" style="white-space:nowrap;font-size:84px">{eur(B["offerNet"])}</div><div class="d">nach 15 Jahren, Speicher {fmt(round(B["offerCost"]))} €</div></div><div class="card"><div class="k">Bericht: {B["rec"]} kWh</div><div class="v" style="white-space:nowrap;font-size:84px;color:var(--sun-ink)">{eur(B["recNet"])}</div><div class="d">nach 15 Jahren, Speicher rund {fmt(round(B["recCost"]))} €</div></div></div><p>Gerechnet wird jede Größe von 0 bis 20 kWh. Dazu die Frage an den Installateur: Gibt es dasselbe System mit {B["rec"]} kWh?</p>', 4, T, tp),
+  frame(f'<h2>Und passt die PV&#8209;Anlage dazu?</h2><p class="muted" style="font-size:32px">Wenn 15 kWp aufs Dach passen</p><div class="pair"><div class="card"><div class="k">Angebot</div><div class="v" style="white-space:nowrap;font-size:84px">9 kWp</div><div class="d">mit 10 kWh Speicher</div></div><div class="card"><div class="k">beste Kombination</div><div class="v" style="white-space:nowrap;font-size:84px;color:var(--sun-ink)">{de(B["pvRec"])} kWp</div><div class="d">mit {B["pvRecCap"]} kWh Speicher</div></div></div><p>Das bringt rund {fmt(int(round(B["pvPlus"], -2)))} € mehr. Mit der geplanten EEG-Reform wären es {de(B["altK"])} kWp. Die ist noch nicht beschlossen.</p>', 5, T, tp),
+  frame('<h2>Das brauchst du aus deinem Angebot</h2>' + summary(["Größe der PV-Anlage in kWp", "Größe des Speichers in kWh", "Gesamtpreis und Preis des Speichers", "deine PLZ und deinen Stromverbrauch"]) + '<p><b>Und wenn dein Angebot passt, sage ich dir das auch.</b></p>', 6, T, tp),
+  frame('<h2>Kurz gesagt</h2>' + summary(["Die erste Einschätzung ist kostenlos: vier Punkte, grün, gelb oder&nbsp;rot.", "Der Bericht sagt, welche PV-Anlage und welcher Speicher zusammenpassen.", f"Im Beispiel: {B['rec']} statt 10&nbsp;kWh, {fmt(BW)}&nbsp;€ weniger.", f"Dazu {B['nq']} Fragen an deinen Installateur."]), 7, T, tp),
+  frame(f'<h1>Prüf dein Angebot, <em>bevor du unterschreibst.</em></h1><p>Erste Einschätzung kostenlos. Der Bericht mit Speicherklar Pro: 49 € bis 31.01.2027, danach 89 €, einmalig. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Musterangebot (erfunden): PLZ 47051, 9 kWp Süd 35°, Platz für 15 kWp, 4.500 kWh/Jahr, 10 kWh Speicher für 6.500 € (19.000 € gesamt), Strom {pr} ct, Einspeisung 7,70 ct, Speicher 15 Jahre, PV-Anlage 20 Jahre. Preis anderer Speichergrößen geschätzt (30 % Fixkosten). Stundenwetter PVGIS/ERA5, Rechnung Speicherklar Pro, Stand 30.11.2026.</p>', 8, T, tp, dark=True),
+]
+
 PROFILE = f"""<div style="width:1080px;height:1080px;background:#15212B;display:flex;align-items:center;justify-content:center">
 <svg width="620" height="620" viewBox="0 0 26 26"><rect x="5.6" y="4.4" width="14.8" height="19" rx="2.6" fill="none" stroke="#E6ECF1" stroke-width="1.7"/><rect x="10" y="1.7" width="6" height="2.6" rx="0.9" fill="#E6ECF1"/><rect x="8.2" y="13.6" width="9.6" height="7.4" rx="1" fill="#E39A0B"/><rect x="8.2" y="9.4" width="9.6" height="2.8" rx="1" fill="#E39A0B" opacity=".45"/></svg></div>"""
 
