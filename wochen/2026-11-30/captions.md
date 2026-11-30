@@ -173,7 +173,7 @@ Aus dem Artikel `stromspeicher-rechner-test-echte-daten` und dem Faktenblatt (Me
 
 ### Reel D (aktuell): reel9-einspeiseverguetung-haken „Einspeisevergütung bleibt. Mit Haken.“
 
-**Termin:** Montag, 30.11.2026, 18:30 (Instagram, Facebook, YouTube Short), zusätzlich zur Woche, auf Wunsch von Manuel am selben Tag
+**Termin:** Montag, 30.11.2026, 18:00 (Instagram, Facebook, YouTube Short), zusätzlich zur Woche, auf Wunsch von Manuel am selben Tag
 **Titelbild:** Dunkel, Datei `reel9-einspeiseverguetung-haken-titelbild.png`
 **Video:** `reel9-einspeiseverguetung-haken.mp4`, 34,6 s, 9:16. Schnitt der Slide 7 von Hand gesetzt (`satz_zeiten`), weil Whisper den Satz falsch erkannt hatte.
 **Hook-Stack:** Kontext: gesprochen + Text („Einspeisevergütung bleibt. Mit Haken.“) · Zug: unerwartet („mit Haken“) + aktuelle Nachricht · Du: ja („Deine“)
@@ -196,6 +196,8 @@ Quellen: SPD-Fraktion laut t-online und dpa, 30.11.2026; Bundesnetzagentur.
 #### Facebook-Kommentar
 
 Rechne mit der Vergütung von heute durch, welcher Speicher zu deinem Haus passt: https://speicherklar.de/?von=facebook
+
+(Eingeplant mit Link auf die Startseite; Artikel https://speicherklar.de/ratgeber/einspeiseverguetung-2027.html ist seit 30.11.2026 online.)
 
 #### YouTube
 
