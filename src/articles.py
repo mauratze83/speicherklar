@@ -525,14 +525,22 @@ ARTICLES = [
 "chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße und Verbrauch", "caption": "9 kWp Süd, 35°, Speicher 500 €/kWh, Strom 33 ct/kWh, Einspeisung 7,7 ct, 15 Jahre. Der Punkt markiert die wirtschaftlichste Größe.",
   "series": [{"label": "3.000 kWh Verbrauch", "p": {"cons": 3000}}, {"label": "4.500 kWh", "p": {}}, {"label": "6.000 kWh", "p": {"cons": 6000}}]},
 "title": "Stromspeicher-Größe berechnen: Wie viel kWh brauche ich?",
-"seo_title": "Stromspeicher-Größe berechnen: Wie viel kWh?",
+"seo_title": "PV-Speicher-Größe berechnen: Wie viel kWh?",
 "h1": "Stromspeicher-Größe berechnen: Wie viel kWh brauche ich?",
-"desc": "Faustregel: 1 kWh Speicher je 1.000 kWh Verbrauch. Die Regel „1 kWh je kWp“ kostet bei großen Anlagen über 1.000 €. Tabelle für 3.000 bis 6.000 kWh.",
+"desc": "PV-Speicher-Größe berechnen: rund 1 kWh je 1.000 kWh Verbrauch. Bei 10 kWp und 4.500 kWh sind es 6 kWh. Tabellen für 3.000 bis 6.000 kWh und Rechner.",
 "date": "2026-11-12",
-"updated": "2026-11-14",
+"updated": "2026-11-30",
 "lead": "Rechne mit deinem Verbrauch, nicht mit der Anlagengröße. Rund 1 kWh nutzbarer Speicher je 1.000 kWh Jahresverbrauch liegt fast immer nah an der wirtschaftlichsten Größe. Die oft genannte Regel „1 kWh je kWp“ führt bei großen Anlagen zu Speichern, die sich kaum noch rechnen.",
 "body": """
 <p>Ob du Stromspeicher, Batteriespeicher, PV-Speicher oder Solarspeicher liest: Gemeint ist dasselbe, eine Batterie im Haus, die Solarstrom vom Mittag für den Abend aufhebt. Für ihre Größe kursieren drei Faustformeln. Ich habe alle drei gegen eine Jahressimulation in 5-Minuten-Schritten gerechnet.</p>
+
+<h2>So berechnest du die Größe in drei Schritten</h2>
+<ol>
+<li><b>Jahresverbrauch nehmen:</b> Er steht auf deiner Stromrechnung. Ein E-Auto oder eine Wärmepumpe zählst du getrennt, siehe unten.</li>
+<li><b>Durch 1.000 teilen:</b> Das Ergebnis ist die nutzbare Speichergröße in kWh als Startwert. Bei 4.500 kWh also rund 5 kWh.</li>
+<li><b>Im Rechner prüfen:</b> Trag Verbrauch, Dach und Speicherpreis in den <a href="../#rechner">kostenlosen Rechner</a> ein. Er rechnet jede Größe von 1 bis 15 kWh ein ganzes Jahr lang durch und zeigt die wirtschaftlichste. Im Beispiel landet er bei 6 kWh.</li>
+</ol>
+<p>Die Dimensionierung eines Batteriespeichers ist damit kein Hexenwerk. Wichtig ist nur, dass du vom Verbrauch ausgehst und nicht von der Anlagengröße. Warum, zeigen die Zahlen unten.</p>
 
 <h2>Drei Faustformeln im Test</h2>
 <ul>
@@ -568,6 +576,19 @@ ARTICLES = [
 </tbody></table></div>
 <p>Die Verbrauchs-Regel liegt höchstens rund 220 € neben dem besten Wert. Die kWp-Regel kostet bei 4.500 kWh und 12 kWp rund 1.520 €. Bei 3.000 kWh und 12 kWp holt der 12-kWh-Speicher seine Kosten in 15 Jahren gar nicht rein.</p>
 
+<h2>Wie groß sollte der Speicher bei 10 kWp sein?</h2>
+<p>Diese Frage kommt oft, weil viele Angebote rund 10 kWp haben. Die Antwort hängt am Verbrauch. Gerechnet mit 10 kWp Süd, 35°, sonst wie im Beispiel unten:</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Verbrauch</th><th>Beste Größe</th><th>Bilanz nach 15 Jahren</th><th>Autarkie ohne → mit</th></tr></thead>
+<tbody>
+<tr><td>3.000 kWh</td><td class="num">4 kWh</td><td class="num">+1.884 €<br>bezahlt nach 7,7 J.</td><td class="num">40 → 79 %</td></tr>
+<tr><td>4.000 kWh</td><td class="num">5 kWh</td><td class="num">+2.605 €<br>bezahlt nach 7,3 J.</td><td class="num">38 → 75 %</td></tr>
+<tr class="hl"><td>4.500 kWh</td><td class="num">6 kWh</td><td class="num">+2.969 €<br>bezahlt nach 7,5 J.</td><td class="num">37 → 75 %</td></tr>
+<tr><td>5.000 kWh</td><td class="num">7 kWh</td><td class="num">+3.281 €<br>bezahlt nach 7,7 J.</td><td class="num">36 → 75 %</td></tr>
+<tr><td>6.000 kWh</td><td class="num">8 kWh</td><td class="num">+3.902 €<br>bezahlt nach 7,6 J.</td><td class="num">34 → 71 %</td></tr>
+</tbody></table></div>
+<p>Ein 10-kWh-Speicher nach der kWp-Regel bringt bei 4.500 kWh nach 15 Jahren +2.158 €, also rund 810 € weniger als 6 kWh. Bei 3.000 kWh bleiben mit 10 kWh nur noch +177 €.</p>
+
 <h2>Warum die Anlagengröße kaum zählt</h2>
 <p>Ein Speicher lohnt sich nur mit dem Strom, den du abends und nachts verbrauchst. Der hängt an deinem Haushalt, nicht am Dach. Im Sommer liefert schon eine mittelgroße Anlage mehr, als das Haus abends und nachts braucht. Eine größere Anlage füllt den Speicher nur früher am Tag, und im Winter reicht der Strom vom Dach trotzdem nicht. Bei 4.500 kWh Verbrauch ist die beste Größe deshalb mit 9 kWp und mit 12 kWp dieselbe: 6 kWh.</p>
 
@@ -584,7 +605,8 @@ ARTICLES = [
 <p>Was das Modell außerdem nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife.</p>
 """,
 "faq": [
- ("Wie viel kWh Speicher brauche ich bei 10 kWp?", "Das hängt vom Verbrauch ab, nicht von den 10 kWp. Im Beispiel mit Süddach: 4 kWh bei 3.000 kWh, 6 kWh bei 4.500 kWh und 8 kWh bei 6.000 kWh Jahresverbrauch."),
+ ("Wie viel kWh Speicher brauche ich bei 10 kWp?", "Das hängt vom Verbrauch ab, nicht von den 10 kWp. Mit 10 kWp Süd: 4 kWh bei 3.000 kWh, 6 kWh bei 4.500 kWh und 8 kWh bei 6.000 kWh Jahresverbrauch."),
+ ("Gibt es einen Rechner für die Speichergröße?", "Ja. Der kostenlose Speicherklar-Rechner auf der Startseite rechnet mit deinem Verbrauch, deinem Dach und deinem Speicherpreis jede Größe von 1 bis 15 kWh durch und zeigt die wirtschaftlichste. Ohne Anmeldung."),
  ("Gilt die Faustformel für brutto oder nutzbare Kapazität?", "Für die nutzbare Kapazität. Die Bruttokapazität im Datenblatt liegt meist etwas höher. Steht im Angebot nur eine Zahl, frag nach."),
  ("Ist ein etwas zu großer Speicher schlimm?", "Im Standard-Beispiel (4.500 kWh, 9 kWp) kostet 1 kWh mehr oder weniger rund 70 bis 85 €. Teuer wird es erst, wenn der Speicher deutlich größer ist, als der Verbrauch am Abend und in der Nacht hergibt."),
 ],
