@@ -18,14 +18,16 @@ Erledigt:
 - 2026-11-23 reel4-passt-7-kwh: Reel A „7 kWh im Angebot? Passt. Das sag ich dir auch.“ Angebots-Check Familie Dortmund (10 kWp, 5.500 kWh, 7 kWh = beste Größe, +3.146 €), Titel Dunkel, geplant 25.11.2026 (wochen/2026-11-23)
 - 2026-11-23 reel5-pv-groesse-9-statt-15: Reel B „9 kWp im Angebot? Dein Dach kann 15.“ zum Artikel pv-anlage-groesse (14,5 statt 9 kWp, +3.506 €; EEG-Entwurf 4,5–5,5 kWp), Titel Hell, geplant 29.11.2026 (wochen/2026-11-23)
 - 2026-11-30 post12-bericht: „Ampel gelb. Bericht: 5 statt 10 kWh.“ So sieht der Bericht aus (Musterangebot PLZ 47051, PRO.check mit Stundenwetter: 5 kWh, −2.275 €, +476 €; 14,5 kWp + 7 kWh), Thema aus Umsatz-Review 29.11., Titel Hell, geplant 04.12.2026 10:00 (wochen/2026-11-30)
+- 2026-11-30 reel6-pruefung-49-euro: Reel A „10 kWh im Angebot? 5 kosten 2.275 € weniger.“ Speicherklar Pro, Prüfung 49 € gegen Musterangebot (PLZ 47051, 5 statt 10 kWh, +476 €), Titel Bernstein, geplant 01.12.2026 18:00 (wochen/2026-11-30)
+- 2026-11-30 reel7-e-auto-7-kwh: Reel B „E-Auto lädt tagsüber? 7 kWh reichen.“ zum Artikel speicher-e-auto (abends 10 kWh, tagsüber 7 kWh, rund 3.360 € weniger in 15 J.), Titel Dunkel, geplant 03.12.2026 18:00 (wochen/2026-11-30)
+- 2026-11-30 reel8-rechner-geprueft: Reel C „Mein Rechner lag 959 kWh daneben.“ (1.860 gemessen / 2.819 vorher / 1.735 heute; 30 Häuser 76 / 77 %), Titel Bernstein, geplant 05.12.2026 10:00; dazu Anzeigen-Fassung reel8-rechner-geprueft-anzeige (wochen/2026-11-30)
 
-Nächste freie Post-Nummer: post13. Nächste freie Reel-Nummer: reel6.
+Nächste freie Post-Nummer: post13. Nächste freie Reel-Nummer: reel9.
 
 Offen (oben zuerst; jede Woche zwei, eins davon passend zum neuen Ratgeber-Artikel):
 - EEG-Update: Koalition will feste Vergütung bis 25 kW behalten (Reuters 14.11.2026, noch nicht beschlossen); erst nach Bundestagsbeschluss, korrigiert post3
 - kW oder kWh? Woran du ein schlampiges Angebot erkennst
 - Was kostet ein zu großer Speicher über 15 Jahre?
-- E-Auto abends laden: wie viel Speicher bringt das?
 - Beispielhaus Oberbayern: Wärmepumpe und Winter (10 kWp, 4.500 + 3.500 kWh, beste Größe 8 kWh)
 - Notstrom: was der Speicher kann und was nicht
 - Speicher nach 4 Jahren: echte Zahlen (nur mit Manuels Daten, nicht automatisch)

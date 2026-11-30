@@ -1,0 +1,49 @@
+{
+ "name": "reel7-e-auto-7-kwh",
+ "audio": "reels/vo/reel7-e-auto-7-kwh.mp3",
+ "tempo": 1.0,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Dein E-Auto lädt tagsüber?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Stromspeicher mit E-Auto</div><h1>E-Auto lädt tagsüber?<br><em>7&nbsp;kWh reichen.</em></h1></div>"
+  },
+  {
+   "dark": true,
+   "text": "Dann reichen [[7 kWh|sieben Kilowattstunden]] Speicher.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Stromspeicher mit E-Auto</div><h1>E-Auto lädt tagsüber?<br><em>7&nbsp;kWh reichen.</em></h1></div>"
+  },
+  {
+   "text": "Und dein Strom kostet in [[15|fünfzehn]] Jahren rund [[3.360 €|dreitausenddreihundertsechzig Euro]] weniger als abends geladen.",
+   "html": "<div class=\"tag\">In 15 Jahren</div>{{wheels:3360}}<h2>Euro weniger <em>für Strom und Speicher.</em></h2><p class=\"muted\">Tagsüber mit 7 kWh: 9.840 €. Abends mit 10 kWh: 13.203 €.</p>"
+  },
+  {
+   "text": "Mein Standard-Haus: [[9 kWp|neun Kilowatt Peak]], [[4.500 kWh|viertausendfünfhundert Kilowattstunden]], dazu [[2.500|zweitausendfünfhundert]] fürs Auto.",
+   "html": "<div class=\"tag\">Hab's durchgerechnet</div><h2>Gleiches Haus, <em>gleiches Auto.</em></h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Haushalt</div><div class=\"v\">4.500 kWh</div><div class=\"k\" style=\"margin-top:22px\">E-Auto</div><div class=\"v\">2.500 kWh</div></div>"
+  },
+  {
+   "text": "Lädt das Auto abends, wird der Speicher zum Zwischenlager.",
+   "html": "<div class=\"tag\">Abends geladen</div><h2>Der Speicher wird <em>zum Zwischenlager fürs Auto.</em></h2>"
+  },
+  {
+   "text": "Dann rechnen sich [[10 kWh|zehn Kilowattstunden]].",
+   "html": "<div class=\"tag\">Beste Größe</div><h2>Nur die Ladezeit <em>ist anders.</em></h2><div class=\"pair\"><div class=\"card\"><div class=\"k\">abends</div><div class=\"v\">10 kWh</div><div class=\"d\">+4.507 € nach 15 J.</div></div><div class=\"card best\"><div class=\"k\">tagsüber</div><div class=\"v\">7 kWh</div><div class=\"d\">+3.929 € nach 15 J.</div></div></div>"
+  },
+  {
+   "text": "Tagsüber nimmt es den Strom direkt vom Dach.",
+   "html": "<div class=\"tag\">Tagsüber geladen</div><h2>Das Auto nimmt den Strom <em>direkt vom Dach.</em></h2><p>Der Speicher muss nur noch den Abend im Haus schaffen.</p>"
+  },
+  {
+   "text": "Die Ladezeit macht hier mehr aus als die Speichergröße.",
+   "html": "<div class=\"tag\">Kurz gesagt</div><h2>Die Ladezeit zählt <em>mehr als die Speichergröße.</em></h2><p class=\"muted\">10 statt 7 kWh bei Laden tagsüber: 581&nbsp;€ weniger Plus.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Trag ein, wann dein Auto wirklich lädt. Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenloser Rechner</div><h1 style=\"font-size:112px\">Rechne dein Haus <em>mit Auto.</em></h1><p>Ohne Anmeldung, mit Feld „E-Auto pro Jahr“ und Ladezeit.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh Haushalt + 2.500 kWh E-Auto (abends 18–23 Uhr bzw. tagsüber 10–16 Uhr), Speicher 500 €/kWh, Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre. Kosten = Netzstrom minus Einspeisung plus Speicher. Gerechnet mit dem kostenlosen Rechner, 30.11.2026.</p>"
+  }
+ ]
+}

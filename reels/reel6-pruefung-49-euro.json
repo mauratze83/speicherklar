@@ -1,0 +1,49 @@
+{
+ "name": "reel6-pruefung-49-euro",
+ "audio": "reels/vo/reel6-pruefung-49-euro.mp3",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "bernstein",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[10 kWh|Zehn Kilowattstunden]] Speicher in deinem Angebot?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot mit Speicher</div><h1>10&nbsp;kWh im Angebot?<br><em>5 kosten 2.275&nbsp;€ weniger.</em></h1></div>"
+  },
+  {
+   "dark": true,
+   "text": "Ich hab nachgerechnet: [[5|Fünf]] kosten [[2.275 €|zweitausendzweihundertfünfundsiebzig Euro]] weniger.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot mit Speicher</div><h1>10&nbsp;kWh im Angebot?<br><em>5 kosten 2.275&nbsp;€ weniger.</em></h1></div>"
+  },
+  {
+   "text": "Das Beispiel: [[9 kWp|neun Kilowatt Peak]], [[4.500 kWh|viertausendfünfhundert Kilowattstunden]] im Jahr.",
+   "html": "<div class=\"tag\">Musterangebot</div><h2>Das steht <em>im Angebot.</em></h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">4.500 kWh</div><div class=\"k\" style=\"margin-top:22px\">Speicher</div><div class=\"v\">10 kWh</div><div class=\"d\">Speicher 6.500 €, gesamt 19.000 €</div></div>"
+  },
+  {
+   "text": "Und nach [[15|fünfzehn]] Jahren steht der kleinere trotzdem [[476 €|vierhundertsechsundsiebzig Euro]] besser da.",
+   "html": "<div class=\"tag\">Nach 15 Jahren</div>{{wheels:476}}<h2>Euro mehr mit 5&nbsp;kWh. <em>Obwohl er 2.275&nbsp;€ weniger kostet.</em></h2>"
+  },
+  {
+   "text": "Die letzten fünf sparen nur rund [[120 €|hundertzwanzig Euro]] im Jahr.",
+   "html": "<div class=\"tag\">Warum?</div><h2>Die letzten 5&nbsp;kWh sparen nur <em>rund 120&nbsp;€ im Jahr.</em></h2><p>Und kosten 2.275 € mehr.</p>"
+  },
+  {
+   "text": "Die erste Einschätzung ist kostenlos, als Ampel: grün, gelb oder rot.",
+   "html": "<div class=\"tag\">Speicherklar Pro · dieses Angebot</div><h2>Erste Einschätzung. <em>Kostenlos.</em></h2><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div><div><i class=\"g\"></i><span>PV-Anlage<small>passt, mehr könnte sich lohnen</small></span></div><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>üblich</small></span></div><div><i class=\"g\"></i><span>PV-Preis je kWp<small>üblich</small></span></div></div>"
+  },
+  {
+   "text": "Der Bericht zeigt, welche PV-Anlage und welcher Speicher am besten zusammenpassen.",
+   "html": "<div class=\"tag\">Der Bericht</div><h2 style=\"font-size:76px\">Welche PV-Anlage und welcher Speicher <em>am besten zusammenpassen.</em></h2><p class=\"promise\">Bevor du unterschreibst.</p>"
+  },
+  {
+   "text": "Die Prüfung kostet [[49 €|neunundvierzig Euro]].",
+   "html": "<div class=\"tag\">Im Beispiel</div><h2>Prüfung gegen <em>zu viel Speicher.</em></h2><div class=\"pair\"><div class=\"card\"><div class=\"k\">Prüfung</div><div class=\"v\">49 €</div><div class=\"d\">bis 31.01.2027</div></div><div class=\"card best\"><div class=\"k\">5 statt 10 kWh</div><div class=\"v\">−2.275 €</div><div class=\"d\">Speicherpreis</div></div></div>"
+  },
+  {
+   "dark": true,
+   "text": "Und passt dein Angebot, sag ich dir das auch. Speicherklar Pro, Link in der Bio.",
+   "html": "<div class=\"tag\">Ab sofort für alle</div><h1 style=\"font-size:116px\">Speicherklar Pro</h1><div class=\"price\">49 €</div><p>bis 31.01.2027, danach 89 €. Einmalig, kein Abo.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel (Musterangebot, erfunden): PLZ 47051, 9 kWp Süd, 35°, 4.500 kWh, 10 kWh Speicher für 6.500 € (19.000 € gesamt), Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre. Empfehlung 5 kWh mit 30 % Fixanteil im Speicherpreis. Gerechnet mit Speicherklar Pro (Stundenwetter PLZ 47), 30.11.2026.</p>"
+  }
+ ]
+}
