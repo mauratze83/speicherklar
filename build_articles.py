@@ -283,7 +283,7 @@ THEMEN = [
      ["stromspeicher-groesse-berechnen", "speichergroesse-4500-kwh", "ost-west-dach-speicher", "stromspeicher-region", "speicher-e-auto"]),
     ("Lohnt sich das überhaupt?",
      "Ob sich ein Speicher rechnet, entscheiden Strompreis, Einspeisevergütung und Politik. Hier rechne ich die Fälle durch, auch für bestehende Anlagen.",
-     ["stromspeicher-lohnt-sich-2027", "stromspeicher-preisentwicklung-2027", "stromspeicher-nachruesten", "stromsteuer-stromspeicher"]),
+     ["einspeiseverguetung-2027", "stromspeicher-lohnt-sich-2027", "stromspeicher-preisentwicklung-2027", "stromspeicher-nachruesten", "stromsteuer-stromspeicher"]),
     ("Kann ich dem Rechner trauen?",
      "Ich habe den Rechner an meiner eigenen Anlage und an gemessenen Häusern geprüft. Wie das ausging und wie er rechnet, steht offen hier.",
      ["stromspeicher-rechner-test-echte-daten"]),
