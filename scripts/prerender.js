@@ -19,7 +19,16 @@ else if (best.net > 0) v += " Das ist auch die wirtschaftlichste Größe.";
 const sweep = best.net > 0
   ? `Am meisten bleibt bei <b>${best.cap}&nbsp;kWh</b>: ${(best.net >= 0 ? "+" : "") + euro(best.net).replace(" €", "&nbsp;€")} nach ${p.life} Jahren, bezahlt nach ${nf1.format(best.payback)} Jahren.`
   : "Bei diesen Preisen rechnet sich keine Speichergröße.";
+// Hausgrafik im Seitenkopf (Juli/November): dieselben Werte wie in ui.js, damit die Seite sie beim Laden
+// nicht rechnen muss. key = Eingaben wie read() in ui.js plus PLZ; weicht der Browser davon ab, rechnet ui.js selbst.
+const pRead = { region: String(d.region), roofs: [{ kwp: d.pv, tilt: d.tilt, aspect: 0 }], cons: d.cons, ev: d.ev, hp: d.hp, evTime: "eve",
+  bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: 0 };
+const days = sim.dayProfile(pRead, pRead.bat), sum24 = a => { let s = 0; for (let i = 0; i < 24; i++) s += a[i]; return s; };
+const scene = { key: JSON.stringify(pRead) + "|" + d.plz, data: {} };
+for (const [k, i] of [["jul", 6], ["nov", 10]]) { const m = days[i];
+  scene.data[k] = { gen: sum24(m.gen), load: sum24(m.load), imp: sum24(m.imp), direct: sum24(m.direct), charge: sum24(m.charge), dis: sum24(m.discharge), exp: sum24(m.exp) }; }
 console.log(JSON.stringify({
+  scene,
   verdict: v,
   save: euro(c.save),
   pay: isFinite(c.payback) ? nf1.format(c.payback) + " J." : "nie",

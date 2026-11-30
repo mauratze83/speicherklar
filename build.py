@@ -22,8 +22,9 @@ def prerender(body):
     """Ergebnis des Standard-Beispiels fest ins HTML schreiben (für Crawler ohne JavaScript).
     Startwerte kommen aus body.html und ui.js, gerechnet wird mit src/sim.js (scripts/prerender.js)."""
     val = lambda i: float(_re0.search(rf'id="{i}"[^>]*value="([^"]+)"', body).group(1))
-    d = {k: val(k) for k in ("pv", "tilt", "cons", "ev", "bat", "bprice", "life", "price", "feed")}
+    d = {k: val(k) for k in ("pv", "tilt", "cons", "ev", "hp", "bat", "bprice", "life", "price", "feed")}
     d = {k: int(v) if v == int(v) else v for k, v in d.items()}
+    d["plz"] = _re0.search(r'id="plz"[^>]*value="([^"]+)"', body).group(1)
     d["region"] = _re0.search(r'region:"(\d)"', (S / "ui.js").read_text()).group(1)
     r = json.loads(subprocess.run(["node", str(S.parent / "scripts/prerender.js"), json.dumps(d)], check=True, capture_output=True, text=True).stdout)
     global PRERENDER; PRERENDER = r
@@ -58,7 +59,7 @@ head = f"""<!doctype html>
 </head>
 <body>
 """
-html = head + prerender((S / "body.html").read_text()).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
+html = head + prerender((S / "body.html").read_text()).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
 _cfg = (S / "pro-config.js").read_text()
 _cv = lambda k: re.search(k + r'\s*:\s*"?([^",\n]*)"?', _cfg).group(1)
 PRO_VALUES = {"{{PRO_PUBLIC}}": _cv("publicFrom"), "{{PRO_INTRO}}": _cv("introUntil"), "{{PRO_PRICE}}": _cv("price"), "{{PRO_REGULAR}}": _cv("regularPrice")}

@@ -9,12 +9,19 @@
 <!-- Nur für Manuel: Bewertungen von Käufern freigeben oder ablehnen. Nirgends verlinkt, nicht in Sitemap, ohne Umami.
      Gebaut von build.py aus src/freigabe.html. Der Admin-Schlüssel bleibt nur in diesem Browser (localStorage). -->
 <style>
-@font-face{font-family:"Archivo";src:url(../fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(../fonts/archivo-var.woff2) format("woff2");font-weight:700 800;font-stretch:72% 118%;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(../fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(../fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Ersatzschriften mit angepassten Maßen: bis die Webschrift geladen ist, nimmt der Text fast denselben Platz ein,
+   sonst springt der Text beim Wechsel (Layout-Verschiebung, CLS). Werte gemessen mit fontTools an Arial/Liberation Sans
+   und Roboto (scripts/schriften.py). */
+@font-face{font-family:"SS3 Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto"),local("Helvetica");font-weight:100 500;size-adjust:93.2%;ascent-override:109.8%;descent-override:42.9%;line-gap-override:0%}
+@font-face{font-family:"SS3 Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto"),local("Helvetica Bold");font-weight:600 900;size-adjust:93.2%;ascent-override:109.8%;descent-override:42.9%;line-gap-override:0%}
+@font-face{font-family:"Archivo Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");font-weight:100 900;size-adjust:103.5%;ascent-override:84.8%;descent-override:20.3%;line-gap-override:0%}
+@font-face{font-family:"Archivo Ersatz R";src:local("Roboto Bold"),local("Roboto");font-weight:100 900;size-adjust:108.6%;ascent-override:80.9%;descent-override:19.3%;line-gap-override:0%}
 
 :root{--bg:#EDF0F2;--surface:#fff;--ink:#15212B;--muted:#56666F;--line:#CBD3DA;--sun:#E39A0B;--sun-ink:#8A5A00;--pos:#2E7D5B;--neg:#B4412F;color-scheme:light dark}
 @media (prefers-color-scheme:dark){:root{--bg:#0F161C;--surface:#17212A;--ink:#E6ECF1;--muted:#97A7B3;--line:#2A3742;--sun:#F0AE2E;--sun-ink:#F0AE2E;--pos:#5FBF93;--neg:#E07A66}}

@@ -240,7 +240,7 @@
   (function () {
     var t = $("teaser");
     function fit() { t.style.top = Math.min(80, window.innerHeight - t.offsetHeight - 20) + "px"; t.classList.add("stick"); }
-    fit(); window.addEventListener("resize", fit);
+    requestAnimationFrame(fit); window.addEventListener("resize", fit);
     if ("ResizeObserver" in window) { try { new ResizeObserver(fit).observe(t); } catch (e) {} }
   })();
 

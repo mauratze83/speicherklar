@@ -13,15 +13,22 @@
 <meta property="og:type" content="website">
 <meta property="og:locale" content="de_DE">
 <meta name="theme-color" content="#EDF0F2">
-<link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Speicherklar"><meta property="og:site_name" content="Speicherklar"><meta property="og:image" content="https://speicherklar.de/img/og/start.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Speicherklar: Lohnt sich dein Stromspeicher? Verkäufer rechnen mit Juli, ich rechne mit November."><meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin><link rel="icon" href="/favicon.ico" sizes="48x48"><link rel="icon" href="/favicon.svg" type="image/svg+xml"><link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png"><link rel="apple-touch-icon" href="/apple-touch-icon.png"><link rel="manifest" href="/site.webmanifest"><meta name="apple-mobile-web-app-title" content="Speicherklar"><meta property="og:site_name" content="Speicherklar"><meta property="og:image" content="https://speicherklar.de/img/og/start.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="Speicherklar: Lohnt sich dein Stromspeicher? Verkäufer rechnen mit Juli, ich rechne mit November."><meta name="twitter:card" content="summary_large_image">
 <script>try{var u=new URL(location.href),q=u.searchParams.get('ich');if(q==='1')localStorage.setItem('umami.disabled','1');else if(q==='0')localStorage.removeItem('umami.disabled');if(q!==null){u.searchParams.delete('ich');history.replaceState(null,'',u.pathname+u.search+u.hash);console.info('Speicherklar: Zählung in diesem Browser '+(q==='1'?'aus':'an'));}}catch(e){}</script><script defer src="https://cloud.umami.is/script.js" data-website-id="f4570047-b7d7-42e7-944e-a06941b94082" data-domains="speicherklar.de"></script>
 <style>
-@font-face{font-family:"Archivo";src:url(fonts/archivo-var.woff2) format("woff2");font-weight:100 900;font-stretch:62% 125%;font-display:swap}
+@font-face{font-family:"Archivo";src:url(fonts/archivo-var.woff2) format("woff2");font-weight:700 800;font-stretch:72% 118%;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Source Sans 3";src:url(fonts/source-sans-3-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-500-normal.woff2) format("woff2");font-weight:500;font-display:swap}
 @font-face{font-family:"JetBrains Mono";src:url(fonts/jetbrains-mono-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+/* Ersatzschriften mit angepassten Maßen: bis die Webschrift geladen ist, nimmt der Text fast denselben Platz ein,
+   sonst springt der Text beim Wechsel (Layout-Verschiebung, CLS). Werte gemessen mit fontTools an Arial/Liberation Sans
+   und Roboto (scripts/schriften.py). */
+@font-face{font-family:"SS3 Ersatz";src:local("Arial"),local("ArialMT"),local("Liberation Sans"),local("Roboto"),local("Helvetica");font-weight:100 500;size-adjust:93.2%;ascent-override:109.8%;descent-override:42.9%;line-gap-override:0%}
+@font-face{font-family:"SS3 Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Roboto Bold"),local("Roboto"),local("Helvetica Bold");font-weight:600 900;size-adjust:93.2%;ascent-override:109.8%;descent-override:42.9%;line-gap-override:0%}
+@font-face{font-family:"Archivo Ersatz";src:local("Arial Bold"),local("Arial-BoldMT"),local("Liberation Sans Bold"),local("Helvetica Bold");font-weight:100 900;size-adjust:103.5%;ascent-override:84.8%;descent-override:20.3%;line-gap-override:0%}
+@font-face{font-family:"Archivo Ersatz R";src:local("Roboto Bold"),local("Roboto");font-weight:100 900;size-adjust:108.6%;ascent-override:80.9%;descent-override:19.3%;line-gap-override:0%}
 /* Layout: ein Werkzeug als Bühne. Kurze These oben, darunter Eingaben | Ergebnis im Zählerkasten, dann offene Annahmen, dann Pro-Vorschau. */
 :root{
   --bg:#EDF0F2; --surface:#FFFFFF; --ink:#15212B; --muted:#56666F; --line:#CBD3DA;
@@ -31,8 +38,8 @@
   --c-charge:#9FD3B8; --c-exp:#F6D99A; --c-imp:#AEB9C2; --sky:#DCE8F0; --cloud:#C3CDD5; --house:#FFFFFF;
   --bar-bg:#15212B; --bar-ink:#EDF0F2; --bar-accent:#F2B33D; --btn-ink:#15212B;
   --ease-out:cubic-bezier(0.23, 1, 0.32, 1); --ease-in-out:cubic-bezier(0.77, 0, 0.175, 1);
-  --f-display:"Archivo", "Arial Narrow", system-ui, sans-serif;
-  --f-body:"Source Sans 3", "Segoe UI", system-ui, sans-serif;
+  --f-display:"Archivo", "Archivo Ersatz", "Archivo Ersatz R", "Arial Narrow", system-ui, sans-serif;
+  --f-body:"Source Sans 3", "SS3 Ersatz", "Segoe UI", system-ui, sans-serif;
   --f-mono:"JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 }
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
@@ -710,7 +717,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 <dialog class="vid-dlg" id="vid-dlg" aria-label="Erklärvideo Speicherklar">
   <div class="vid-box">
     <button type="button" class="vid-x" aria-label="Video schließen"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    <video class="vid-player" controls playsinline preload="none" poster="./video/erklaer.jpg" data-quer="./video/erklaer-16x9.mp4" data-hoch="./video/erklaer-9x16.mp4"></video>
+    <video class="vid-player" controls playsinline preload="none" data-poster="./video/erklaer.jpg" data-quer="./video/erklaer-16x9.mp4" data-hoch="./video/erklaer-9x16.mp4"></video>
     <div class="vid-foot"><a class="btn btn-on btn-sun vid-cta" href="./#rechner">Rechner starten</a> <a class="vid-more" href="./so-gehts/">Mehr dazu</a></div>
   </div>
 </dialog>
@@ -722,7 +729,7 @@ v.addEventListener('playing',function(){if(!st){st=true;T('video-start',{ort:v.d
 v.addEventListener('ended',function(){if(!done){done=true;T('video-ende',{ort:v.dataset.ort||'seite'})}});});
 var d=document.getElementById('vid-dlg');if(!d||!d.showModal)return;var v=d.querySelector('video'),ort='';
 function zu(){v.pause();d.close();}
-document.addEventListener('click',function(e){var b=e.target.closest('.vid-open');if(!b)return;ort=b.dataset.vidOrt||'';v.dataset.ort=ort;src(v);d.showModal();T('video-open',{ort:ort});try{v.play()}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest('.vid-open');if(!b)return;ort=b.dataset.vidOrt||'';v.dataset.ort=ort;src(v);if(v.dataset.poster&&!v.getAttribute('poster'))v.setAttribute('poster',v.dataset.poster);d.showModal();T('video-open',{ort:ort});try{v.play()}catch(x){}});
 d.querySelector('.vid-x').addEventListener('click',zu);
 d.addEventListener('click',function(e){if(e.target===d)zu()});
 d.addEventListener('close',function(){v.pause()});
@@ -864,7 +871,7 @@ var handy=matchMedia('(max-width:560px)');
 function scroll(){var weg=handy.matches&&!V.length&&window.scrollY<innerHeight*0.6;fab.classList.toggle('spaeter',weg);
  if(!weg&&handy.matches&&!gezeigt){gezeigt=true;var schon=false;schon=S.get('klara.hinweis')===1;S.set('klara.hinweis',1);
   if(!schon){fab.classList.add('hinweis');setTimeout(function(){fab.classList.remove('hinweis')},4500)}}}
-var gezeigt=false;addEventListener('scroll',scroll,{passive:true});handy.addEventListener('change',scroll);scroll();
+var gezeigt=false;addEventListener('scroll',scroll,{passive:true});handy.addEventListener('change',scroll);requestAnimationFrame(scroll);
 if(S.get('klara.offen')===1&&V.length)auf();})();</script><footer>
   <div class="wrap">
     <span>Speicherklar ist eine Schätzung, keine Anlagen- oder Finanzberatung. Für eine Kaufentscheidung hol dir Angebote von Fachbetrieben.</span>
@@ -1214,6 +1221,7 @@ var DRAW = (function () {
 })();
 
 
+var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":0,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7.7,\"feedLimit\":0}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 9.889331092803017, "imp": 0.023985832845317974, "direct": 5.36608203612737, "charge": 5.438955308906562, "dis": 4.786120732476004, "exp": 24.23509054723552}, "nov": {"gen": 12.876956126196774, "load": 13.366726483977859, "imp": 5.227798969287155, "direct": 2.9762983414704807, "charge": 6.271183437546725, "dis": 5.6083499009251705, "exp": 3.4751950748845193}}};
 (function(){
   var nf0=new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -1460,14 +1468,27 @@ var DRAW = (function () {
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
-  render();
+  // Erste Rechnung erst, wenn der Rechner in die Nähe des Bildschirms kommt. Die Startwerte (Kennzahlen,
+  // Urteil, beste Größe) stehen schon vorgerechnet im HTML (build.py, prerender), so blockiert die
+  // Jahressimulation beim Laden nicht den Browser. Eingaben rechnen wie bisher sofort.
+  (function(){
+    var done=false;function first(){if(done)return;done=true;render();}
+    $("inputs").addEventListener("input",function(){done=true;},true);
+    if(typeof SCENE0==="undefined"||SCENE0.key!==JSON.stringify(read())+"|"+$("plz").value||!("IntersectionObserver" in window)){first();return;}
+    try{var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){fio.disconnect();first();}},{rootMargin:"300px 0px 300px 0px"});fio.observe($("rechner"));}
+    catch(e){first();}
+  })();
 
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
-    var p0=read(),days=dayProfile(p0,p0.bat),IDX={jul:6,nov:10};
-    var sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
-    var data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+    var p0=read(),IDX={jul:6,nov:10},data;
+    // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
+    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
+    else{
+      var days=dayProfile(p0,p0.bat),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
+      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+    }
     var SUN={jul:[150,58],nov:[62,226]};
     var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp"};
     var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};

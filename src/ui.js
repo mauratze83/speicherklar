@@ -244,14 +244,27 @@
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
-  render();
+  // Erste Rechnung erst, wenn der Rechner in die Nähe des Bildschirms kommt. Die Startwerte (Kennzahlen,
+  // Urteil, beste Größe) stehen schon vorgerechnet im HTML (build.py, prerender), so blockiert die
+  // Jahressimulation beim Laden nicht den Browser. Eingaben rechnen wie bisher sofort.
+  (function(){
+    var done=false;function first(){if(done)return;done=true;render();}
+    $("inputs").addEventListener("input",function(){done=true;},true);
+    if(typeof SCENE0==="undefined"||SCENE0.key!==JSON.stringify(read())+"|"+$("plz").value||!("IntersectionObserver" in window)){first();return;}
+    try{var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){fio.disconnect();first();}},{rootMargin:"300px 0px 300px 0px"});fio.observe($("rechner"));}
+    catch(e){first();}
+  })();
 
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
-    var p0=read(),days=dayProfile(p0,p0.bat),IDX={jul:6,nov:10};
-    var sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
-    var data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+    var p0=read(),IDX={jul:6,nov:10},data;
+    // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
+    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
+    else{
+      var days=dayProfile(p0,p0.bat),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
+      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+    }
     var SUN={jul:[150,58],nov:[62,226]};
     var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp"};
     var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};

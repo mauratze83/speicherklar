@@ -99,11 +99,13 @@ def video_trigger(ort, label="In 75 Sekunden erklärt"):
     if not video_live(): return ""
     return f'<button type="button" class="vid-open" data-vid-ort="{ort}">{PLAY} <span>{label}</span></button>'
 
-def video_tag(prefix, cls="vid-player", preload="none"):
-    """Video-Element mit Quer- und Hochkant-Fassung; die Auswahl trifft VIDEO_JS je nach Bildschirm."""
+def video_tag(prefix, cls="vid-player", preload="none", lazy_poster=False):
+    """Video-Element mit Quer- und Hochkant-Fassung; die Auswahl trifft VIDEO_JS je nach Bildschirm.
+    lazy_poster: Vorschaubild nur als data-poster, VIDEO_JS setzt es erst beim Öffnen des Overlays
+    (sonst lädt jede Seite die 92 KB, auch wenn niemand das Video öffnet; seit 30.11.2026)."""
     v = VIDEO
     attrs = f' data-quer="{prefix}{v["quer"]}"' + (f' data-hoch="{prefix}{v["hoch"]}"' if v["hoch"] else "")
-    poster = f' poster="{prefix}{v["bild"]}"' if v["bild"] else ""
+    poster = (f' data-poster="{prefix}{v["bild"]}"' if lazy_poster else f' poster="{prefix}{v["bild"]}"') if v["bild"] else ""
     track = f'<track kind="subtitles" srclang="de" label="Deutsch" src="{prefix}{v["untertitel"]}" default>' if v["untertitel"] else ""
     return f'<video class="{cls}" controls playsinline preload="{preload}"{poster}{attrs}>{track}</video>'
 
@@ -117,7 +119,7 @@ v.addEventListener('playing',function(){if(!st){st=true;T('video-start',{ort:v.d
 v.addEventListener('ended',function(){if(!done){done=true;T('video-ende',{ort:v.dataset.ort||'seite'})}});});
 var d=document.getElementById('vid-dlg');if(!d||!d.showModal)return;var v=d.querySelector('video'),ort='';
 function zu(){v.pause();d.close();}
-document.addEventListener('click',function(e){var b=e.target.closest('.vid-open');if(!b)return;ort=b.dataset.vidOrt||'';v.dataset.ort=ort;src(v);d.showModal();T('video-open',{ort:ort});try{v.play()}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest('.vid-open');if(!b)return;ort=b.dataset.vidOrt||'';v.dataset.ort=ort;src(v);if(v.dataset.poster&&!v.getAttribute('poster'))v.setAttribute('poster',v.dataset.poster);d.showModal();T('video-open',{ort:ort});try{v.play()}catch(x){}});
 d.querySelector('.vid-x').addEventListener('click',zu);
 d.addEventListener('click',function(e){if(e.target===d)zu()});
 d.addEventListener('close',function(){v.pause()});
@@ -132,7 +134,7 @@ def video_overlay(prefix):
     return f"""<dialog class="vid-dlg" id="vid-dlg" aria-label="Erklärvideo Speicherklar">
   <div class="vid-box">
     <button type="button" class="vid-x" aria-label="Video schließen"><svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M4 4l10 10M14 4L4 14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
-    {video_tag(prefix)}
+    {video_tag(prefix, lazy_poster=True)}
     <div class="vid-foot"><a class="btn btn-on btn-sun vid-cta" href="{prefix}#rechner">Rechner starten</a> <a class="vid-more" href="{prefix}so-gehts/">Mehr dazu</a></div>
   </div>
 </dialog>
@@ -311,7 +313,7 @@ var handy=matchMedia('(max-width:560px)');
 function scroll(){var weg=handy.matches&&!V.length&&window.scrollY<innerHeight*0.6;fab.classList.toggle('spaeter',weg);
  if(!weg&&handy.matches&&!gezeigt){gezeigt=true;var schon=false;schon=S.get('klara.hinweis')===1;S.set('klara.hinweis',1);
   if(!schon){fab.classList.add('hinweis');setTimeout(function(){fab.classList.remove('hinweis')},4500)}}}
-var gezeigt=false;addEventListener('scroll',scroll,{passive:true});handy.addEventListener('change',scroll);scroll();
+var gezeigt=false;addEventListener('scroll',scroll,{passive:true});handy.addEventListener('change',scroll);requestAnimationFrame(scroll);
 if(S.get('klara.offen')===1&&V.length)auf();})();</script>"""
 
 
@@ -331,7 +333,11 @@ SITE = "https://speicherklar.de"
 def head_meta(og_image=None, og_alt=""):
     """Icons für Browser und Homescreen, Web-App-Manifest und Vorschaubild für geteilte Links."""
     # Google-Suchergebnis: eigene Datei, Vielfaches von 48 px. favicon.ico liegt zusätzlich im Hauptordner.
-    s = ('<link rel="icon" href="/favicon.ico" sizes="48x48">'
+    # Die zwei Schriften des ersten Bildschirms früh laden (Fließtext und Überschriften), damit der Text
+    # nicht erst spät von der Ersatzschrift wechselt (PageSpeed, seit 30.11.2026). Pfade wie in src/fonts.css.
+    s = ('<link rel="preload" href="/fonts/source-sans-3-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="preload" href="/fonts/archivo-var.woff2" as="font" type="font/woff2" crossorigin>'
+         '<link rel="icon" href="/favicon.ico" sizes="48x48">'
          '<link rel="icon" href="/favicon.svg" type="image/svg+xml">'
          '<link rel="icon" href="/img/favicon-96.png" sizes="96x96" type="image/png">'
          '<link rel="apple-touch-icon" href="/apple-touch-icon.png">'
