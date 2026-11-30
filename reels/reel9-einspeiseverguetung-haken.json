@@ -1,0 +1,50 @@
+{
+ "name": "reel9-einspeiseverguetung-haken",
+ "audio": "reels/vo/reel9-einspeiseverguetung-haken.mp3",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Deine Einspeisevergütung bleibt, aber mit Haken.",
+   "html": "<div class=\"hook\"><div class=\"tag\">EEG-Einigung · Stand 30.11.2026</div><h1 style=\"font-size:122px\">Einspeise&shy;vergütung bleibt.<br><em>Mit Haken.</em></h1></div>"
+  },
+  {
+   "text": "Union und SPD haben sich geeinigt: Die Vergütung soll doch nicht wegfallen.",
+   "html": "<div class=\"tag\">30.11.2026 · Koalition einig</div><h2>Die feste Vergütung <em>soll doch nicht wegfallen.</em></h2><p class=\"muted\">Der Kabinettsentwurf vom Juli wollte sie für neue kleine Anlagen streichen.</p>"
+  },
+  {
+   "text": "Haken eins: Laut Berichten nur noch [[5|fünf]] Jahre, danach Direktvermarktung.",
+   "html": "<div class=\"tag\">Haken 1 · befristet</div>{{wheels:5}}<h2>Jahre, <em>laut Berichten.</em></h2><p class=\"muted\">Danach geförderte Direktvermarktung. Wie genau, steht erst im Gesetz.</p>"
+  },
+  {
+   "text": "Haken zwei: Wie hoch die Vergütung ab [[2027|zweitausendsiebenundzwanzig]] ist, steht nirgends.",
+   "html": "<div class=\"tag\">Haken 2 · Höhe offen</div><h2>Vergütung ab 2027: <em>? ct je kWh</em></h2><p class=\"muted\">Kein Bericht nennt eine Zahl. Auch die Grenze ist unklar: 20 oder 25 kW.</p>"
+  },
+  {
+   "text": "Haken drei: Beschlossen ist nichts, Bundestag, Bundesrat und Brüssel fehlen noch.",
+   "html": "<div class=\"tag\">Haken 3 · nicht beschlossen</div><h2>Es fehlen noch:</h2><div class=\"card\"><div class=\"v\" style=\"font-size:64px\">Bundestag</div><div class=\"v\" style=\"font-size:64px;margin-top:18px\">Bundesrat</div><div class=\"v\" style=\"font-size:64px;margin-top:18px\">EU-Genehmigung</div></div>"
+  },
+  {
+   "text": "Sicher ist nur: Läuft deine Anlage bis Ende Dezember, gibt's [[7,70 ct|sieben Komma sieben Cent]] für [[20|zwanzig]] Jahre.",
+   "html": "<div class=\"tag\">Geltendes Recht</div><h2>Sicher ist nur <em>das:</em></h2><div class=\"card best\"><div class=\"k\">Inbetriebnahme bis 31.12.2026</div><div class=\"v\">7,70 ct</div><div class=\"d\">je kWh, 20 Jahre lang, Anteil bis 10 kWp</div></div><p class=\"src\" style=\"color:var(--muted)\">Quelle: Bundesnetzagentur</p>"
+  },
+  {
+   "text": "Ich rechne deshalb weiter mit der Vergütung von heute, bis ein Gesetz da ist.",
+   "html": "<div class=\"tag\">Mein Rechner</div><h2>Ich rechne weiter <em>mit „EEG heute“.</em></h2><p>Bis ein Gesetz mit Zahl da ist.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Rechne dein Haus selbst durch. Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenloser Rechner</div><h1 style=\"font-size:112px\">Rechne dein Haus <em>selbst durch.</em></h1><p>Ohne Anmeldung. Einspeisevergütung frei einstellbar.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Stand 30.11.2026, nicht beschlossen. Einigung von Union und SPD laut SPD-Fraktion (t-online, dpa, 30.11.2026); „fünf Jahre“ und 20/25 kW laut Berichten (t-online, cleanthinking). 7,70 ct: Bundesnetzagentur, Inbetriebnahme 01.08.–31.12.2026, Teileinspeisung bis 10 kWp.</p>"
+  }
+ ],
+ "satz_zeiten": {
+  "7": [
+   27.3,
+   30.8
+  ]
+ }
+}

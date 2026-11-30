@@ -168,3 +168,42 @@ Aus dem Artikel `stromspeicher-rechner-test-echte-daten` und dem Faktenblatt (Me
 **Primärtext:** Mein Stromspeicher-Rechner lag bei meinem eigenen Haus 959 kWh daneben. Also hab ich ihn an 30 gemessenen Häusern geprüft: Mit 10 kWh Speicher 76 % Autarkie gemessen, 77 % gerechnet. Zwei Fehler sind behoben. Rechne dein Haus kostenlos nach, ohne Anmeldung.
 **Überschrift (29 Zeichen):** Rechner an 30 Häusern geprüft
 **Link:** https://speicherklar.de/?utm_source=meta&utm_medium=paid&utm_campaign=reel-rechner-geprueft
+
+---
+
+### Reel D (aktuell): reel9-einspeiseverguetung-haken „Einspeisevergütung bleibt. Mit Haken.“
+
+**Termin:** Montag, 30.11.2026, 18:30 (Instagram, Facebook, YouTube Short), zusätzlich zur Woche, auf Wunsch von Manuel am selben Tag
+**Titelbild:** Dunkel, Datei `reel9-einspeiseverguetung-haken-titelbild.png`
+**Video:** `reel9-einspeiseverguetung-haken.mp4`, 34,6 s, 9:16. Schnitt der Slide 7 von Hand gesetzt (`satz_zeiten`), weil Whisper den Satz falsch erkannt hatte.
+**Hook-Stack:** Kontext: gesprochen + Text („Einspeisevergütung bleibt. Mit Haken.“) · Zug: unerwartet („mit Haken“) + aktuelle Nachricht · Du: ja („Deine“)
+**Stand:** 30.11.2026, nicht beschlossen. Quellen: SPD-Fraktion laut t-online/dpa und Stuttgarter Zeitung (30.11.2026), cleanthinking (30.11.2026), Bundesnetzagentur (7,70 ct).
+
+#### Caption
+
+Einspeisevergütung für kleine PV-Anlagen bleibt. Aber befristet, Höhe offen und noch nicht beschlossen (Stand 30.11.2026).
+
+Union und SPD haben sich auf die EEG-Novelle geeinigt. Die feste Vergütung, die der Kabinettsentwurf streichen wollte, soll bleiben. Laut Berichten aber nur noch fünf Jahre, danach geht's in die Direktvermarktung.
+
+Was fehlt: die Höhe ab 2027, ein Gesetzestext und die Zustimmung von Bundestag, Bundesrat und EU. Ob die Grenze bei 20 oder 25 kW liegt, ist auch noch unklar.
+
+Sicher ist nur: Geht deine Anlage bis 31.12.2026 in Betrieb, bekommst du 7,70 ct je kWh für den Anteil bis 10 kWp, 20 Jahre lang (Bundesnetzagentur). Damit rechne ich weiter, bis ein Gesetz da ist. Wie groß dein Stromspeicher dabei sein sollte, rechnest du selbst durch. Link in der Bio.
+
+Quellen: SPD-Fraktion laut t-online und dpa, 30.11.2026; Bundesnetzagentur.
+
+#photovoltaik #pvanlage #einspeisevergütung #stromspeicher #eegnovelle
+
+#### Facebook-Kommentar
+
+Rechne mit der Vergütung von heute durch, welcher Speicher zu deinem Haus passt: https://speicherklar.de/?von=facebook
+
+#### YouTube
+
+**Titel:** Einspeisevergütung bleibt, aber mit 3 Haken (Stand 30.11.) #shorts
+
+**Beschreibung:**
+Union und SPD haben sich am 30.11.2026 geeinigt: Die feste Einspeisevergütung für kleine PV-Anlagen soll bleiben, laut Berichten aber nur noch fünf Jahre. Höhe ab 2027 offen, Bundestag, Bundesrat und EU fehlen noch, beschlossen ist nichts. Sicher gilt: Inbetriebnahme bis 31.12.2026 bringt 7,70 ct je kWh für 20 Jahre (Anteil bis 10 kWp, Bundesnetzagentur).
+Stromspeicher selbst durchrechnen, ohne Anmeldung: https://speicherklar.de/?von=youtube
+#einspeisevergütung #photovoltaik #stromspeicher
+
+**Tags:** Einspeisevergütung, EEG-Novelle, EEG 2027, PV-Anlage, Stromspeicher, Photovoltaik, Solaranlage

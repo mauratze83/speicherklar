@@ -17,6 +17,7 @@ Spec (JSON):
 - "cover": Nummer der Slide fürs Titelbild (Standard 1; bei geteiltem Hook die Slide mit dem ganzen Hook).
   Das Titelbild wird eigens gerendert: Inhalt mittig im 3:4-Ausschnitt des Profilrasters (y 240–1680),
   Hook innerhalb des 1:1-Ausschnitts (y 420–1500), keine Untertitel.
+- "satz_zeiten" (optional): {"Slide-Nr": [Start, Ende]} korrigiert falsch erkannte Wort-Zeitpunkte einer Slide.
 - Ausgabe: out/<name>.mp4, out/<name>-titelbild.png, out/<name>-<n>.png (Slides) und out/<name>-uebersicht.png (zum Prüfen).
 
 Bausteine für "html" (CSS unten): .tag (kleine Zeile in Versalien), h1 / h1 em (Bernstein), h2, p, p.muted,
@@ -198,6 +199,16 @@ def main(spec_path):
     # 3. Wort-Zeitpunkte (Whisper) und Schnitte: kurz vor dem ersten Wort der nächsten Slide
     words = [w for s in slides for _, sp in units(s["text"]) for w in sp]
     times = word_times(audio, words, " ".join(spoken(s["text"]) for s in slides))
+    # Optional: "satz_zeiten": {"7": [27.3, 30.8]} – Whisper hat einen Satz falsch verortet (Sekunden nach Tempo,
+    # aus ffmpeg silencedetect auf out/.<name>/vo.m4a). Die Wörter der Slide werden nach Zeichenzahl neu verteilt.
+    fix, wi0 = spec.get("satz_zeiten", {}), 0
+    for k, s in enumerate(slides, 1):
+        n = sum(len(sp) for _, sp in units(s["text"]))
+        if str(k) in fix:
+            a, e = fix[str(k)]; ws = words[wi0:wi0 + n]; tot = sum(len(w) + 1 for w in ws); t = a
+            for j, w in enumerate(ws):
+                d = (e - a) * (len(w) + 1) / tot; times[wi0 + j] = (t, t + d * 0.92); t += d
+        wi0 += n
     cuts, wi = [0.0], 0
     for s in slides[:-1]:
         wi += sum(len(sp) for _, sp in units(s["text"]))
