@@ -29,6 +29,7 @@ Nicht im Modell: Wärmepumpen-Lastprofil (nur in Speicherklar Pro), Notstrom, Ve
 - [Was darf ein Stromspeicher pro kWh kosten?](https://speicherklar.de/ratgeber/stromspeicher-preis-pro-kwh.html): Im Beispiel bringt ein 10-kWh-Speicher ab rund 700 € je kWh nach 15 Jahren nichts mehr. Je teurer der Speicher, desto kleiner sollte er sein.
 - [Stromspeicher im Süden oder Norden: Was ändert die Region?](https://speicherklar.de/ratgeber/stromspeicher-region.html): Im Süden gibt's mehr Sonne, die beste Speichergröße bleibt aber gleich: im Beispielhaus überall 6 kWh. Die Region ändert nur, wie viel übrig bleibt.
 - [Wie groß soll meine PV-Anlage sein?](https://speicherklar.de/ratgeber/pv-anlage-groesse.html): Mit heutiger Einspeisevergütung lohnt sich meist ein volles Dach: im Beispiel 14,5 statt 9 kWp. Nach dem EEG-Entwurf wären es 4,5 bis 5,5 kWp.
+- [Stromspeicher mit E-Auto: Welche Größe passt?](https://speicherklar.de/ratgeber/speicher-e-auto.html): Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.
 
 ## Optional
 

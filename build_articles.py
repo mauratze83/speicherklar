@@ -280,7 +280,7 @@ THEMEN = [
      ["pv-angebot-pruefen", "stromspeicher-preis-pro-kwh", "pv-anlage-groesse"]),
     ("Welche Speichergröße passt zu meinem Haus?",
      "Die Größe hängt an deinem Verbrauch, deinem Dach und deiner Region. Hier steht, wie stark jeder dieser Punkte das Ergebnis verschiebt.",
-     ["stromspeicher-groesse-berechnen", "speichergroesse-4500-kwh", "ost-west-dach-speicher", "stromspeicher-region"]),
+     ["stromspeicher-groesse-berechnen", "speichergroesse-4500-kwh", "ost-west-dach-speicher", "stromspeicher-region", "speicher-e-auto"]),
     ("Lohnt sich das überhaupt?",
      "Ob sich ein Speicher rechnet, entscheiden Strompreis, Einspeisevergütung und Politik. Hier rechne ich die Fälle durch, auch für bestehende Anlagen.",
      ["stromspeicher-lohnt-sich-2027", "stromspeicher-preisentwicklung-2027", "stromspeicher-nachruesten", "stromsteuer-stromspeicher"]),

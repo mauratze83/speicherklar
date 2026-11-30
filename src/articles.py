@@ -295,7 +295,7 @@ ARTICLES = [
 </ul>
 
 <h2>Und das E-Auto?</h2>
-<p>Ein E-Auto mit 2.500 kWh im Jahr verschiebt die Rechnung. Lädt es meist abends, nutzt es den Speicher kräftig: Dann darf er größer sein, bis etwa 10 kWh. Lädt es tagsüber direkt vom Dach, reichen 7 kWh. Bevor du einen großen Speicher fürs Auto kaufst, prüf also, ob es nicht einfach tagsüber laden kann.</p>
+<p>Ein E-Auto mit 2.500 kWh im Jahr verschiebt die Rechnung. Lädt es meist abends, nutzt es den Speicher kräftig: Dann darf er größer sein, bis etwa 10 kWh. Lädt es tagsüber direkt vom Dach, reichen 7 kWh. Bevor du einen großen Speicher fürs Auto kaufst, prüf also, ob es nicht einfach tagsüber laden kann. Alle Zahlen dazu stehen unter <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>.</p>
 """,
 "faq": [
  ("Wie lange hält ein Stromspeicher?", "Hersteller geben meist 10 Jahre Garantie und 6.000 und mehr Ladezyklen an. Ich rechne mit 15 Jahren Nutzung."),
@@ -305,7 +305,7 @@ ARTICLES = [
 },
 {
 "slug": "speichergroesse-4500-kwh",
-"related": ["stromspeicher-groesse-berechnen", "pv-angebot-pruefen", "stromspeicher-lohnt-sich-2027"],
+"related": ["stromspeicher-groesse-berechnen", "speicher-e-auto", "pv-angebot-pruefen"],
 "kennzahl": {"v": "5–7 kWh", "t": "rechnen sich bei Süddach am besten"},
 "chart": {"kind": "day", "title": "Ein Durchschnittstag mit 6 kWh Speicher", "caption": "9 kWp Süd, 4.500 kWh Verbrauch. Alles unter der schwarzen Linie versorgt das Haus, darüber geht der Überschuss in den Speicher oder ins Netz.",
   "p": {}, "cap": 6, "months": [5, 11]},
@@ -336,7 +336,7 @@ ARTICLES = [
 <p>Rund 1 bis 1,5 kWh Speicher je 1.000 kWh Jahresverbrauch. Bei 4.500 kWh sind das 4,5 bis 7 kWh. Meine Simulation landet genau in diesem Bereich.</p>
 <p>Etwas größer darf es sein, wenn</p>
 <ul>
-<li>ein E-Auto meist abends oder nachts lädt,</li>
+<li>ein E-Auto meist abends oder nachts lädt (siehe <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>),</li>
 <li>die geplante EEG-Reform kommt (dann 7 statt 6 kWh),</li>
 <li>du den Speicher deutlich günstiger als 500 €/kWh bekommst.</li>
 </ul>
@@ -800,6 +800,77 @@ ARTICLES = [
  ("Wie viel kWp brauche ich bei 4.500 kWh Verbrauch?", "Mit heutiger Einspeisevergütung lohnt sich im Beispiel mehr, als du verbrauchst: Speicherklar Pro empfiehlt 14,5 kWp, wenn 15 aufs Dach passen. Nach dem EEG-Entwurf ohne Vergütung wären es 4,5 bis 5,5 kWp. Der Entwurf ist noch nicht beschlossen (Stand 23.11.2026)."),
  ("Brauche ich bei einer größeren PV-Anlage auch einen größeren Speicher?", "Kaum. Im kostenlosen Rechner bleibt die beste Größe bei 4.500 kWh Verbrauch von 6 bis 15 kWp bei 6 kWh. Der Speicher richtet sich nach deinem Verbrauch am Abend, nicht nach der Dachfläche."),
  ("Lohnt sich ein volles Dach auch ohne Einspeisevergütung?", "Im Beispiel nicht. Ohne Vergütung und mit höchstens 50 % Einspeisung kosten 15 kWp mehr, als sie in 20 Jahren sparen. Am meisten bleibt bei 5,5 kWp übrig."),
+],
+},
+{
+"slug": "speicher-e-auto",
+"kennzahl": {"v": "7 kWh", "t": "reichen im Beispiel, wenn das E-Auto tagsüber lädt. Abends geladen sind es 10 kWh"},
+"related": ["stromspeicher-groesse-berechnen", "speichergroesse-4500-kwh", "pv-angebot-pruefen"],
+"chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße: E-Auto abends oder tagsüber geladen", "caption": "9 kWp Süd, 35°, 4.500 kWh Haushalt plus 2.500 kWh E-Auto, Speicher 500 €/kWh, Strom 33 ct/kWh, Einspeisung 7,7 ct, 15 Jahre. Der Punkt markiert die wirtschaftlichste Größe.",
+  "series": [{"label": "ohne E-Auto", "p": {}}, {"label": "E-Auto lädt abends", "p": {"ev": 2500, "evTime": "eve"}}, {"label": "E-Auto lädt tagsüber", "p": {"ev": 2500, "evTime": "day"}}]},
+"title": "Stromspeicher mit E-Auto: Welche Größe passt?",
+"h1": "Stromspeicher mit E-Auto: Welche Größe passt?",
+"desc": "Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.",
+"date": "2026-11-30",
+"lead": "Das hängt vor allem daran, wann das Auto lädt. Im Beispiel mit 2.500 kWh fürs E-Auto ist abends geladen ein 10-kWh-Speicher am wirtschaftlichsten. Lädt das Auto tagsüber vom Dach, reichen 7 kWh, und du zahlst unterm Strich deutlich weniger.",
+"body": """
+<p>Das Beispiel ist mein Standard-Haus: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Haushaltsstrom im Jahr. Dazu kommt ein E-Auto, das zu Hause 2.500 kWh im Jahr lädt, also knapp 7 kWh am Tag. Speicher 500 € je kWh nutzbar inklusive Einbau, Strompreis 33 ct, Einspeisevergütung 7,70 ct, 15 Jahre. Im Rechner gibst du das Auto mit dem Feld „E-Auto pro Jahr“ ein und wählst, ob es meist abends oder tagsüber lädt. Abends heißt im Rechner 18 bis 23 Uhr, tagsüber 10 bis 16 Uhr.</p>
+
+<h2>Abends oder tagsüber: zwei verschiedene Speicher</h2>
+<p>Gleiches Haus, gleiches Auto, gleiche Strommenge. Nur die Ladezeit ist anders.</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Speicher</th><th>Auto lädt abends<br>Plus nach 15 J.</th><th>Auto lädt tagsüber<br>Plus nach 15 J.</th></tr></thead>
+<tbody>
+<tr><td>4 kWh</td><td class="num">+2.627 €</td><td class="num">+3.364 €</td></tr>
+<tr><td>6 kWh</td><td class="num">+3.579 €</td><td class="num">+3.927 €</td></tr>
+<tr class="hl"><td>7 kWh</td><td class="num">+3.945 €</td><td class="num">+3.929 €<br>bezahlt nach 7,1 J.</td></tr>
+<tr><td>8 kWh</td><td class="num">+4.232 €</td><td class="num">+3.827 €</td></tr>
+<tr class="hl"><td>10 kWh</td><td class="num">+4.507 €<br>bezahlt nach 7,9 J.</td><td class="num">+3.348 €</td></tr>
+<tr><td>12 kWh</td><td class="num">+4.145 €</td><td class="num">+2.540 €</td></tr>
+</tbody></table></div>
+<p>Lädt das Auto abends, ist der Speicher tagsüber das Zwischenlager für den Autostrom. Dann lohnt sich jede kWh bis 10 kWh. Lädt das Auto tagsüber, nimmt es den Solarstrom direkt vom Dach. Der Speicher muss nur noch den Haushalt am Abend versorgen, und da reichen 6 bis 7 kWh. Beide Größen liegen fast gleichauf, 6 kWh sind schon nach 6,5 Jahren bezahlt. Ohne E-Auto sind es im selben Haus 6 kWh mit +2.899 €.</p>
+
+<h2>Was dich das Laden insgesamt kostet</h2>
+<p>Die Tabelle oben zeigt nur, was der Speicher bringt. Für die Entscheidung zählt aber, was du am Ende für Strom bezahlst. Dafür hab ich Netzstrom minus Einspeisevergütung über 15 Jahre plus den Kaufpreis des Speichers zusammengezählt. Die PV-Anlage selbst ist in allen Zeilen gleich und fehlt deshalb.</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Fall</th><th>Netzstrom<br>im Jahr</th><th>Kosten in 15 J.<br>inkl. Speicher</th></tr></thead>
+<tbody>
+<tr><td>abends laden, ohne Speicher</td><td class="num">5.288 kWh</td><td class="num">17.710 €</td></tr>
+<tr><td>abends laden, 10 kWh</td><td class="num">2.599 kWh</td><td class="num">13.203 €</td></tr>
+<tr><td>tagsüber laden, ohne Speicher</td><td class="num">4.250 kWh</td><td class="num">13.769 €</td></tr>
+<tr class="hl"><td>tagsüber laden, 7 kWh</td><td class="num">2.132 kWh</td><td class="num">9.840 €</td></tr>
+</tbody></table></div>
+<p>Tagsüber laden mit 7 kWh kostet in 15 Jahren rund 3.360 € weniger als abends laden mit 10 kWh. Und wer tagsüber lädt und gar keinen Speicher hat, zahlt etwa so viel wie jemand mit 10-kWh-Speicher, der abends lädt. Die Ladezeit macht hier mehr aus als die Speichergröße.</p>
+<p>Die Autarkie steigt dabei von 24 auf 63 % (abends, 10 kWh) bzw. von 39 auf 70 % (tagsüber, 7 kWh).</p>
+
+<h2>Wie viel kWh fährt dein Auto?</h2>
+<p>Mehr Autostrom verschiebt die Größe nur, wenn abends geladen wird. Gleiches Haus, drei Strommengen fürs Auto:</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>E-Auto<br>im Jahr</th><th>abends<br>beste Größe</th><th>tagsüber<br>beste Größe</th></tr></thead>
+<tbody>
+<tr><td class="num">1.500 kWh</td><td class="num">9 kWh<br>+3.980 €</td><td class="num">6 kWh<br>+3.497 €</td></tr>
+<tr class="hl"><td class="num">2.500 kWh</td><td class="num">10 kWh<br>+4.507 €</td><td class="num">7 kWh<br>+3.929 €</td></tr>
+<tr><td class="num">3.500 kWh</td><td class="num">10 kWh<br>+4.796 €</td><td class="num">7 kWh<br>+4.285 €</td></tr>
+</tbody></table></div>
+<p>Über 10 kWh geht es auch bei viel Autostrom nicht. Jede weitere kWh kostet 500 €, bringt in 15 Jahren aber weniger zurück: Im Dezember wird schon der 10-kWh-Speicher an einem Durchschnittstag nur zu rund einem Drittel voll. Mit einer größeren PV-Anlage ändert sich das kaum: Bei 12 kWp und 2.500 kWh fürs Auto bleiben es 10 kWh abends (+4.993 €) und 7 kWh tagsüber (+4.001 €).</p>
+
+<h2>Wann ein großer Speicher fürs Auto eher nicht passt</h2>
+<ul>
+<li><b>Das Auto kann tagsüber laden.</b> Homeoffice, Wochenende, Zweitwagen, der oft zu Hause steht: Dann ist ein 10-kWh-Speicher im Beispiel 581 € schlechter als 7 kWh.</li>
+<li><b>Der Speicher lädt das Auto gar nicht mit.</b> Ob der Speicher ins Auto entladen darf, hängt an Wechselrichter und Wallbox. Frag deinen Installateur, wie es bei deinem Angebot eingestellt ist. Lädt das Auto nur aus Netz und Dach, rechne im Rechner mit „lädt meist tagsüber“ oder ganz ohne Auto.</li>
+<li><b>Die Wallbox lädt schnell.</b> Der Rechner verteilt das Laden über mehrere Stunden. Eine Wallbox zieht oft mehr Leistung, als ein Speicher abgeben kann (im Rechner höchstens 5 kW). Dann kommt ein Teil aus dem Netz, obwohl der Speicher noch voll ist. Der Vorteil des großen Speichers fällt in echt eher kleiner aus.</li>
+<li><b>Das Auto kommt erst in ein paar Jahren.</b> Dann reicht heute die Größe für den Haushalt. Viele Speicher lassen sich später um Module erweitern. Frag danach, bevor du kaufst.</li>
+</ul>
+<p>Was das Modell sonst nicht abbildet: Das Auto lädt im Rechner jeden Tag gleich viel, auch am Wochenende und im Urlaub. Überschussladen, das nur bei genug Sonne startet, Verschattung, Alterung des Speichers, Notstrom und dynamische Stromtarife rechnet er nicht. Den Strompreis setzt er 15 Jahre lang auf 33 ct, einen eigenen Autostromtarif kennt er nicht.</p>
+<p>Zur Einspeisevergütung, Stand 24.11.2026: Die 7,70 ct je kWh gelten für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026. Für Anlagen ab 01.01.2027 gibt es noch keine beschlossene Regelung (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Wie sich der Speicher mit dem Entwurf rechnet, steht unter <a href="stromspeicher-lohnt-sich-2027.html">Lohnt sich ein Stromspeicher 2027?</a></p>
+
+<h2>Du hast schon ein Angebot mit E-Auto-Paket?</h2>
+<p>Kommt dein Angebot mit Wallbox und großem Speicher, kann das passen, wenn das Auto abends lädt. Trag im Rechner dein Auto mit der Ladezeit ein, die bei dir wirklich vorkommt, und vergleich die beste Größe mit dem Angebot. Wenn du das Angebot direkt prüfen willst: <a href="../pro/">Speicherklar Pro</a> rechnet mit E-Auto und zeigt dir kostenlos eine erste Einschätzung als Ampel (grün, gelb oder rot). Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen.</p>
+""",
+"faq": [
+ ("Brauche ich mit E-Auto einen größeren Stromspeicher?", "Nur wenn das Auto meist abends lädt. Im Beispiel mit 9 kWp, 4.500 kWh Haushalt und 2.500 kWh fürs Auto sind es dann 10 kWh. Lädt das Auto tagsüber vom Dach, reichen 7 kWh, kaum mehr als ohne Auto (6 kWh)."),
+ ("Kann ich mein E-Auto nachts aus dem Stromspeicher laden?", "Rechnerisch ja, wenn der Speicher dafür freigegeben ist. Ein Speicher mit 10 kWh reicht im Beispiel aber im Winter nicht für Haus und Auto, er wird im Dezember an einem Durchschnittstag nur zu rund einem Drittel voll. Und eine schnelle Wallbox zieht oft mehr Leistung, als der Speicher abgibt."),
+ ("Was ist günstiger: großer Speicher oder tagsüber laden?", "Im Beispiel tagsüber laden. Mit 7 kWh Speicher kostet dich der Strom in 15 Jahren rund 3.360 € weniger als abends laden mit 10 kWh. Tagsüber laden ohne Speicher kostet etwa so viel wie abends laden mit 10 kWh."),
 ],
 },
 ]
