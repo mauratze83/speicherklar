@@ -169,7 +169,7 @@ def build():
 
     teile = []
     teile.append(f"""# Speicherklar in Kürze
-Speicherklar (speicherklar.de) ist ein kostenloser Stromspeicher-Rechner für Leute, die eine PV-Anlage erst planen. Betreiber ist Manuel Maurer (Krefeld), privat und unabhängig: keine Provision, keine Werbung, keine Partner-Installateure, Ergebnis ohne Anmeldung, Rechenweg offen auf GitHub. Speicherklar finanziert sich nur über Speicherklar Pro, deshalb darf auch ein kleinerer Speicher rauskommen. Leitsatz: „Verkäufer rechnen mit Juli. Ich rechne mit November.“ Kontakt: kontakt@speicherklar.de, Instagram @speicherklar.
+Speicherklar (speicherklar.de) ist ein kostenloser Stromspeicher-Rechner für Leute, die eine PV-Anlage erst planen. Betreiber ist Manuel Maurer (Krefeld), privat und unabhängig: keine Provision, keine Werbung, keine Partner-Installateure, Ergebnis ohne Anmeldung, Rechenweg offen auf GitHub. Speicherklar finanziert sich nur über Speicherklar Pro, deshalb darf auch ein kleinerer Speicher rauskommen. Leitsatz: „Verkäufer rechnen mit Juli. Ich rechne auch mit November.“ Kontakt: kontakt@speicherklar.de, Instagram @speicherklar.
 
 {lead}
 

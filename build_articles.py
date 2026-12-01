@@ -339,7 +339,7 @@ _sg_desc = "Stromspeicher-Rechner ohne Anmeldung und Speicherklar Pro: die zweit
 if video_live():
     _sg_video = video_tag("../", preload="metadata").replace('<video ', '<video data-ort="so-gehts" ', 1)
 else:
-    _sg_video = '<div class="sg-ph" role="img" aria-label="Platzhalter für das Erklärvideo"><b>Verkäufer rechnen mit Juli.<br>Ich rechne mit November.</b> <span>Video folgt</span></div>'
+    _sg_video = '<div class="sg-ph" role="img" aria-label="Platzhalter für das Erklärvideo"><b>Verkäufer rechnen mit Juli.<br>Ich rechne auch mit November.</b> <span>Video folgt</span></div>'
 _sg = (ROOT / "src/so-gehts.html").read_text()
 for k, v in {"{{VIDEO}}": _sg_video, "{{PRO_PRICE}}": _cv("price"), "{{PRO_REGULAR}}": _cv("regularPrice"), "{{PRO_INTRO_DE}}": _de2(_cv("introUntil")),
              "{{PRO_INTRO_END}}": _intro_end, "{{PRO_PUBLIC}}": _cv("publicFrom"), "{{PRO_PUBLIC_DE}}": _de2(_cv("publicFrom")), "{{PRO_DAYS}}": _cv("accessDays"),
