@@ -41,7 +41,7 @@
       return '<div class="roof" data-i="' + i + '"><div class="roofhead"><span class="flabel">Dachfläche ' + (i + 1) + "</span>" +
         (state.roofs.length > 1 ? '<button type="button" class="linkbtn rm" data-rm="' + i + '" aria-label="Dachfläche ' + (i + 1) + ' entfernen">entfernen</button>' : "") + "</div>" +
         '<div class="roofgrid">' +
-        '<label>Leistung<span class="unitin"><input class="in" type="number" min="0.5" max="50" step="0.01" inputmode="decimal" data-k="kwp" value="' + r.kwp + '"><span>kWp</span></span></label>' +
+        '<label>Leistung<span class="unitin"><input class="in" type="number" min="0.5" max="50" step="0.01" inputmode="decimal" data-k="kwp" value="' + (r.kwp > 0 ? r.kwp : "") + '"><span>kWp</span></span></label>' +
         "<label>Ausrichtung<select class=\"in\" data-k=\"aspect\">" + opts + "</select></label>" +
         '<label>Neigung<span class="unitin"><input class="in" type="number" min="0" max="90" step="1" inputmode="numeric" data-k="tilt" value="' + r.tilt + '"><span>°</span></span></label>' +
         '<label>Höchstens<span class="unitin"><input class="in" type="number" min="0" max="60" step="0.01" inputmode="decimal" data-k="max" placeholder="optional" value="' + (r.max > 0 ? r.max : "") + '"><span>kWp</span></span></label>' +
@@ -58,7 +58,7 @@
     var i = e.target.getAttribute("data-rm"); if (i === null) return;
     state.roofs.splice(+i, 1); drawRoofs();
   });
-  $("add-roof").addEventListener("click", function () { state.roofs.push({ kwp: 3, aspect: 0, tilt: 30 }); drawRoofs(); });
+  $("add-roof").addEventListener("click", function () { state.roofs.push({ kwp: "", aspect: 0, tilt: 30 }); drawRoofs(); });
 
   // ---------- Monatswerte ----------
   function drawMonths() {
@@ -115,6 +115,7 @@
   seg("eeg", "eeg", function () {
     if (state.eeg === "reform") { state.prevFeed = $("f-feed").value; $("f-feed").value = 0; }
     else $("f-feed").value = state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7;
+    assumeSum();
   });
 
   // ---------- Eingaben lesen, speichern, vorbefüllen ----------
@@ -144,19 +145,21 @@
     $("f-cons").value = o.cons || ""; $("f-ev").value = o.ev || ""; $("f-hp").value = o.hp || "";
     $("f-price").value = o.price || ""; $("f-feed").value = o.feed != null ? o.feed : 7.7; $("f-life").value = o.life || 15;
     setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
-    state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: 9, aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
+    state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
     if (o.monthly) { state.monthly = o.monthly.slice(); $("months").hidden = false; $("tog-month").setAttribute("aria-expanded", "true"); $("tog-month").textContent = "Nur Jahreswert verwenden"; drawMonths(); }
     $("f-plz").dispatchEvent(new Event("input"));
   }
-  // Übergabe aus dem kostenlosen Rechner: speicherklar.de/pro/#plz=…&kwp=… (Hash, geht nicht an einen Server)
+  // Übergabe aus dem kostenlosen Rechner: speicherklar.de/pro/#plz=…&kwp=… (Hash, geht nicht an einen Server).
+  // Übernommen werden nur Haus, Dachrichtung und Annahmen. Speichergröße und kWp kommen aus dem Angebot, sonst
+  // vergliche die Ampel die Empfehlung des Rechners mit sich selbst und zeigte immer Grün (seit 02.12.2026).
   function fromHash() {
     var h = location.hash.slice(1); if (!/plz=|kwp=/.test(h)) return null;
     var q = {}; h.split("&").forEach(function (kv) { var p = kv.split("="); q[p[0]] = decodeURIComponent(p[1] || ""); });
-    var kwp = +q.kwp || 9, tilt = +q.tilt || 35;
-    var roofs = q.aspect === "ow" ? [{ kwp: kwp / 2, aspect: -90, tilt: tilt }, { kwp: kwp / 2, aspect: 90, tilt: tilt }] : [{ kwp: kwp, aspect: +q.aspect || 0, tilt: tilt }];
+    var tilt = +q.tilt || 35;
+    var roofs = q.aspect === "ow" ? [{ kwp: "", aspect: -90, tilt: tilt }, { kwp: "", aspect: 90, tilt: tilt }] : [{ kwp: "", aspect: +q.aspect || 0, tilt: tilt }];
     history.replaceState(null, "", location.pathname + location.search);
-    return { plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: +q.bat || "",
+    return { plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",
       price: +q.price || 33, eeg: q.eeg === "reform" ? "reform" : "now", feed: q.feed != null ? +q.feed : 7.7, life: +q.life || 15 };
   }
 
@@ -187,17 +190,24 @@
   var COLOR = { ok: "gruen", warn: "gelb", bad: "rot", na: "offen" };
   function ampelData(t) {
     var c = [VERDICT[t.verdict][0], PVSIZE[t.pvSize][0], t.storeRate ? RATE[t.storeRate][0] : "na", t.pvRate ? RATE[t.pvRate][0] : "na"];
-    var all = c.indexOf("bad") >= 0 ? "rot" : c.indexOf("warn") >= 0 ? "gelb" : "gruen";
+    var all = c.indexOf("bad") >= 0 ? "rot" : c.indexOf("warn") >= 0 ? "gelb" : c.indexOf("na") >= 0 ? "unvollstaendig" : "gruen";
     return { ampel: all, groesse: COLOR[c[0]], pv: COLOR[c[1]], speicherpreis: COLOR[c[2]], pvpreis: COLOR[c[3]] };
   }
   // Was die Ampel nicht sagt: Richtung kostenlos, Größe und Betrag nur im Bericht
   function gap(t, r, o) {
     var d = ampelData(t), life = o.life || 15;
-    if (t.verdict === "passt" && t.pvSize === "passt" && d.speicherpreis !== "gelb" && d.speicherpreis !== "rot" && d.pvpreis !== "gelb" && d.pvpreis !== "rot")
+    var open = (d.speicherpreis === "offen") + (d.pvpreis === "offen");
+    var priceLink = '<a href="#f-total" class="to-price">Preise eintragen</a>';
+    if (d.ampel === "unvollstaendig")
+      return '<div class="gap gap-open"><h3>Noch unvollständig.</h3><p>Bei der Größe sehe ich nichts, wo du genauer hinschauen müsstest. ' +
+        (open === 2 ? "Ob der Preis passt, kann ich ohne Preise nicht sagen." : "Ein Preispunkt ist noch offen.") +
+        " Trag die Preise aus deinem Angebot ein und prüf noch einmal.</p><p class=\"gap-foot\">" + priceLink + "</p></div>";
+    if (t.verdict === "passt" && t.pvSize === "passt" && d.ampel === "gruen")
       return '<div class="gap gap-ok"><h3>Dein Angebot passt.</h3><p>Nach der Ampel gibt es nichts, wo du genauer hinschauen müsstest. Den Bericht brauchst du dafür nicht. Er lohnt sich, wenn du die Zahlen schwarz auf weiß willst, mehrere Angebote vergleichst oder Fragen für das Gespräch mit dem Installateur suchst.</p></div>';
     var blk = function (n) { return '<span class="blk" aria-hidden="true">' + new Array(n + 1).join("0") + '</span> <span class="sr-only">im Bericht</span>'; };
     var row = function (k, v, off) { return "<li><span class=\"gk\">" + k + "</span> <span class=\"gv\">" + v + (off ? ' <small>statt ' + off + "</small>" : "") + "</span></li>"; };
-    var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3><ul>';
+    var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
+      (open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
     s += row("Unterschied zu deinem Angebot in " + life + " Jahren", blk(3) + " €");
     s += row("Beste Kombination für dein Dach", blk(2) + " kWp + " + (t.verdict === "nolohn" ? blk(2) : blk(1) + " kWh"), kwp(r.kwp) + " + " + kwh(r.cap));
     s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="#buy" id="t-gap-buy">Bericht ansehen</a></p></div>';
@@ -212,28 +222,71 @@
     $("t-gap-wrap").innerHTML = gap(t, r, state.input);
     var gb = $("t-gap-buy");
     if (gb) gb.addEventListener("click", function (e) { e.preventDefault(); track("pro-luecke-klick", state.ampel); $("buy").scrollIntoView({ behavior: SCROLL, block: "start" }); });
+    Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .to-price"), function (a) {
+      a.addEventListener("click", function (e) { e.preventDefault(); showStep(1, "f-total"); });
+    });
     state.checks = (state.checks || 0) + 1;
     state.ampel = ampelData(t);
     // wievielte Prüfung in diesem Seitenaufruf (zeigt, ob Leute so lange probieren, bis alles grün ist)
     state.ampel.nr = state.checks >= 5 ? "5+" : String(state.checks);
   }
 
-  function runCheck(scroll) {
-    var o = read(), err = validate(o);
-    $("formerr").textContent = err ? err[1] : "";
-    if (err) { var el = $(err[0]); if (el && el.focus) el.focus(); return; }
+  // manual: von Hand auf „Angebot prüfen“ gedrückt. Nur das zählt Umami als Prüfung; das stille Nachrechnen
+  // gespeicherter Eingaben beim Laden nicht (vor dem 02.12.2026 wurde auch das als pro-geprueft gezählt).
+  function runCheck(manual) {
+    var scroll = manual, o = read(), err = validate(o);
+    $("formerr").textContent = err ? err[1] : ""; $("formerr1").textContent = "";
+    if (err) {
+      var el = $(err[0]);
+      if (el && step1Has(el)) { $("formerr").textContent = ""; $("formerr1").textContent = err[1]; showStep(1); }
+      if (el && el.focus) el.focus(); return;
+    }
     store(KEY_IN, o);
     var btn = $("go"); btn.disabled = true; btn.textContent = "Rechne…";
     loadWeather(o.region).then(function (W) { setTimeout(function () {
       if (W) o.region.weather = W;
       state.input = o; state.result = PRO.check(o);
       btn.disabled = false; btn.textContent = "Angebot prüfen";
-      showTeaser(); track("pro-geprueft", state.ampel);
+      showTeaser(); if (manual) track("pro-geprueft", state.ampel);
       if (state.unlocked) { renderReport(); if (scroll) { $("report-wrap").scrollIntoView({ behavior: SCROLL }); $("report-wrap").focus({ preventScroll: true }); } }
       else if (scroll) $("teaser").scrollIntoView({ behavior: SCROLL, block: "start" });
     }, 30); });
   }
-  $("offer").addEventListener("submit", function (e) { e.preventDefault(); runCheck(true); });
+  $("offer").addEventListener("submit", function (e) {
+    e.preventDefault();
+    if ($("step-2").hidden) next(); else runCheck(true);
+  });
+
+  // ---------- Zwei Schritte: erst das Angebot, dann Haus und Dach ----------
+  function step1Has(el) { return $("step-1").contains(el); }
+  function showStep(n, focusId) {
+    $("step-1").hidden = n !== 1; $("step-2").hidden = n !== 2;
+    var f = focusId ? $(focusId) : n === 1 ? $("f-cap") : $("f-plz");
+    $("offer").scrollIntoView({ behavior: SCROLL, block: "start" });
+    if (f && f.focus) f.focus({ preventScroll: true });
+  }
+  function next() {
+    var o = read();
+    var err = !(o.cap >= 1) ? ["f-cap", "Bitte gib die Speicherkapazität aus dem Angebot ein."]
+      : o.store > 0 && o.total > 0 && o.store >= o.total ? ["f-store", "Der Speicheranteil ist größer als der Gesamtpreis. Bitte prüf die beiden Werte."] : null;
+    $("formerr1").textContent = err ? err[1] : "";
+    if (err) { $(err[0]).focus(); return; }
+    track("pro-schritt-1");
+    showStep(2);
+  }
+  $("next").addEventListener("click", next);
+  $("back").addEventListener("click", function () { showStep(1); });
+  // Formular angefangen: einmal je Seitenaufruf, beim ersten Feld, das jemand anfasst
+  (function () {
+    var done = false;
+    $("offer").addEventListener("focusin", function () { if (done) return; done = true; track("pro-formular-start"); });
+  })();
+  function assumeSum() {
+    var p = $("f-price").value, f = $("f-feed").value, l = $("f-life").value;
+    var de = function (v) { return String(v).replace(".", ","); };
+    $("assume-sum").textContent = "(" + de(p || "?") + " ct Strom, " + de(f || "0") + " ct Einspeisung, " + (l || "15") + " Jahre)";
+  }
+  ["f-price", "f-feed", "f-life"].forEach(function (id) { $(id).addEventListener("input", assumeSum); });
 
   // Ergebnisspalte neben dem Formular mitlaufen lassen: passt sie in den Bildschirm, bleibt sie oben stehen,
   // sonst scrollt sie bis zu ihrem unteren Ende mit und bleibt dann stehen
@@ -641,12 +694,14 @@
   })();
 
   $("print").addEventListener("click", function () { track("pro-pdf"); window.print(); });
-  $("edit").addEventListener("click", function () { $("offer").scrollIntoView({ behavior: SCROLL }); $("f-model").focus({ preventScroll: true }); });
+  $("edit").addEventListener("click", function () { showStep(1); });
   window.addEventListener("beforeprint", function () { document.title = "Speicherklar Angebots-Check " + (state.input && state.input.model ? state.input.model : ""); });
 
   // ---------- Start ----------
-  var start = fromHash() || load(KEY_IN) || { roofs: [{ kwp: 9, aspect: 0, tilt: 35 }], cons: 4500, price: 33, feed: 7.7, life: 15 };
-  fill(start);
+  var start = fromHash() || load(KEY_IN) || { roofs: [{ kwp: "", aspect: 0, tilt: 35 }], cons: 4500, price: 33, feed: 7.7, life: 15 };
+  fill(start); assumeSum();
+  // Wer schon einmal geprüft hat, landet mit seinen Werten gleich in Schritt 2
+  if (start.cap) { $("step-1").hidden = true; $("step-2").hidden = false; }
   setupBuy();
   if (!afterPurchase() && !keyFromLink()) restoreLicense();
   if (start.cap) runCheck(false);

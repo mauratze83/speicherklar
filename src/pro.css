@@ -200,3 +200,16 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .bw-stars .bw-off{color:var(--line)}
 .bw-kurz a{text-decoration:none;color:var(--ink)}
 .bw-kurz a:hover{text-decoration:underline}
+/* Formular in zwei Schritten (seit 02.12.2026) */
+.step[hidden]{display:none}
+.stepnr{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);margin:0 0 14px}
+.step-hint{display:block;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
+details.more{margin:0 0 16px}
+details.more>summary{cursor:pointer;font-size:14.5px;color:var(--sun-ink);padding:4px 0;margin-bottom:6px}
+details.more>summary small{color:var(--muted);font-size:13px}
+details.more[open]>summary{margin-bottom:14px}
+fieldset details.more{display:grid;gap:16px;margin:0}
+.linkbtn.back{display:block;margin:12px auto 0;text-align:center}
+.gap-open{border-style:solid;border-color:var(--sun)}
+.gap-open p{margin:0;font-size:14.5px}
+.gap-na{margin:0 0 10px;font-size:14px;color:var(--muted)}

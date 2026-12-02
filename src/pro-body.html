@@ -37,10 +37,10 @@
       <h2>Dein Angebot</h2>
       <p class="sub">Die Werte stehen im Angebot. Was du nicht weißt, lässt du leer, dann schätzt der Bericht und sagt dir, wonach du fragen solltest. Worauf ich bei einem Angebot achte, steht im Ratgeber: <a href="../ratgeber/pv-angebot-pruefen.html">PV-Angebot prüfen</a>.</p>
 
+      <div class="step" id="step-1">
+        <p class="stepnr">Schritt 1 von 2</p>
       <fieldset>
         <legend>Speicher laut Angebot</legend>
-        <div class="field"><label for="f-model">Modell</label>
-          <input class="in" type="text" id="f-model" maxlength="60" placeholder="z. B. Hersteller und Typ" autocomplete="off"></div>
         <div class="field"><label for="f-cap">Kapazität</label>
           <div class="unitin"><input class="in" type="number" id="f-cap" min="1" max="40" step="0.01" inputmode="decimal" required><span>kWh</span></div>
           <div class="seg" role="group" aria-label="Art der Kapazitätsangabe" id="capkind">
@@ -49,8 +49,12 @@
             <button type="button" data-v="unklar" aria-pressed="false">steht nicht dabei</button>
           </div>
           <span class="hint">Brutto ist die Gesamtkapazität, nutzbar etwas weniger. Ohne Angabe rechnet der Bericht mit dem Wert wie angegeben.</span></div>
+        <details class="more"><summary>Modell und Leistung des Speichers <small>(optional)</small></summary>
+        <div class="field"><label for="f-model">Modell</label>
+          <input class="in" type="text" id="f-model" maxlength="60" placeholder="z. B. Hersteller und Typ" autocomplete="off"></div>
         <div class="field"><label for="f-pow">Lade- und Entladeleistung <small>(optional)</small></label>
           <div class="unitin"><input class="in" type="number" id="f-pow" min="0" max="30" step="0.1" inputmode="decimal"><span>kW</span></div></div>
+        </details>
       </fieldset>
 
       <fieldset>
@@ -62,13 +66,19 @@
           <div class="unitin"><input class="in" type="number" id="f-store" min="0" max="100000" step="1" inputmode="numeric"><span>€</span></div>
           <span class="hint">Steht oft als eigene Position im Angebot. Fehlt sie, schätzt der Bericht mit Marktpreisen.</span></div>
       </fieldset>
+        <p class="hint step-hint">Ohne Preise prüft die Ampel nur, ob die Größen passen.</p>
+        <p class="formerr" id="formerr1" role="alert"></p>
+        <button class="btn btn-on wide" type="button" id="next">Weiter</button>
+      </div>
 
+      <div class="step" id="step-2" hidden>
+        <p class="stepnr">Schritt 2 von 2</p>
       <fieldset>
         <legend>Dach</legend>
         <div class="field"><div class="row"><label for="f-plz">Postleitzahl</label><output id="o-plz"></output></div>
           <input class="in txt" type="text" id="f-plz" inputmode="numeric" maxlength="5" autocomplete="postal-code"></div>
         <div id="roofs" class="roofs"></div>
-        <span class="hint">„Höchstens“: so viel kWp passen maximal auf die Dachfläche. Damit prüft der Bericht auch, ob sich eine größere Anlage lohnt.</span>
+        <span class="hint">„Leistung“ ist die Größe der PV-Anlage laut Angebot. „Höchstens“: so viel kWp passen maximal auf die Dachfläche. Damit prüft der Bericht auch, ob sich eine größere Anlage lohnt.</span>
         <button type="button" class="linkbtn" id="add-roof">+ Dachfläche hinzufügen</button>
       </fieldset>
 
@@ -89,6 +99,7 @@
           <span class="hint">Leer lassen, wenn keine Wärmepumpe da oder geplant ist.</span></div>
       </fieldset>
 
+      <details class="more" id="assume"><summary>Annahmen anpassen <small id="assume-sum"></small></summary>
       <fieldset>
         <legend>Preise &amp; Regeln</legend>
         <div class="field"><label for="f-price">Dein Strompreis</label>
@@ -103,9 +114,11 @@
         <div class="field"><label for="f-life">Lebensdauer des Speichers</label>
           <div class="unitin"><input class="in" type="number" id="f-life" min="8" max="25" step="1" inputmode="numeric"><span>Jahre</span></div></div>
       </fieldset>
-
+      </details>
       <p class="formerr" id="formerr" role="alert"></p>
       <button class="btn btn-on wide" type="submit" id="go">Angebot prüfen</button>
+        <button class="linkbtn back" type="button" id="back">Zurück zu Schritt 1</button>
+      </div>
     </form>
 
     <div class="panel result" id="teaser" aria-live="polite">
