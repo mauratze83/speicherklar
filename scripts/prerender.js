@@ -21,12 +21,16 @@ const sweep = best.net > 0
   : "Bei diesen Preisen rechnet sich keine Speichergröße.";
 // Hausgrafik im Seitenkopf (Juli/November): dieselben Werte wie in ui.js, damit die Seite sie beim Laden
 // nicht rechnen muss. key = Eingaben wie read() in ui.js plus PLZ; weicht der Browser davon ab, rechnet ui.js selbst.
-const pRead = { region: String(d.region), roofs: [{ kwp: d.pv, tilt: d.tilt, aspect: 0 }], cons: d.cons, ev: d.ev, hp: d.hp, evTime: "eve",
+// Beispielhaus mit Heizungs-Wärmepumpe: SCENE_HP muss gleich sein wie SCENE_HP in src/ui.js.
+const SCENE_HP = 3500;
+const pRead = { region: String(d.region), roofs: [{ kwp: d.pv, tilt: d.tilt, aspect: 0 }], cons: d.cons, ev: d.ev, hp: SCENE_HP, evTime: "eve",
   bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: 0 };
-const days = sim.dayProfile(pRead, pRead.bat), sum24 = a => { let s = 0; for (let i = 0; i < 24; i++) s += a[i]; return s; };
+const pr = sim.profiles(pRead), days = sim.daySeries(pr.gen, pr.load, pRead.bat, pr.fc), sum24 = a => { let s = 0; for (let i = 0; i < 24; i++) s += a[i]; return s; };
+const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+const hpDay = m => { let h0 = 0, s = 0; for (let i = 0; i < m; i++) h0 += MD[i] * 24; for (let j = h0; j < h0 + MD[m] * 24; j++) s += pr.load.steady[j]; return s / MD[m]; };
 const scene = { key: JSON.stringify(pRead) + "|" + d.plz, data: {} };
 for (const [k, i] of [["jul", 6], ["nov", 10]]) { const m = days[i];
-  scene.data[k] = { gen: sum24(m.gen), load: sum24(m.load), imp: sum24(m.imp), direct: sum24(m.direct), charge: sum24(m.charge), dis: sum24(m.discharge), exp: sum24(m.exp) }; }
+  scene.data[k] = { gen: sum24(m.gen), load: sum24(m.load), imp: sum24(m.imp), direct: sum24(m.direct), charge: sum24(m.charge), dis: sum24(m.discharge), exp: sum24(m.exp), hp: hpDay(i) }; }
 console.log(JSON.stringify({
   scene,
   verdict: v,

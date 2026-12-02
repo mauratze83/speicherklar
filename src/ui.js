@@ -258,15 +258,17 @@
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
-    var p0=read(),IDX={jul:6,nov:10},data;
+    // Beispielhaus = Startwerte des Rechners plus Heizungs-Wärmepumpe (SCENE_HP kWh im Jahr, gleich in scripts/prerender.js)
+    var SCENE_HP=3500,p0=read(),IDX={jul:6,nov:10},data;p0.hp=SCENE_HP;
     // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
     if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
     else{
-      var days=dayProfile(p0,p0.bat),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
-      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+      var pr=profiles(p0),days=daySeries(pr.gen,pr.load,p0.bat,pr.fc,undefined),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
+      var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};
+      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp),hp:hpDay(IDX[k])};});
     }
     var SUN={jul:[150,58],nov:[62,226]};
-    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp"};
+    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp",hp:"f-hp"};
     var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};
     var dots=[];
     function runDots(){
@@ -283,11 +285,11 @@
       var v=data[season];fig.setAttribute("data-season",season);
       sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
       Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
       if(animate)setTimeout(runDots,450);
     }
-    $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+nf0.format(p0.cons)+" kWh im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
+    $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+p0.roofs[0].tilt+"°, "+nf0.format(p0.cons)+" kWh Haushalt und "+nf0.format(p0.hp)+" kWh Wärmepumpe im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
     var touched=false;
     Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"),true);});});
     // Startbild Juli; einmal nach dem Laden wechselt die Szene in den November, die Kernaussage der Seite

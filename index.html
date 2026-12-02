@@ -320,6 +320,17 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .scene .flow{fill:none;stroke-linecap:round;transition:stroke-width 700ms var(--ease-out),opacity 500ms ease}
 .scene .f-direct{stroke:var(--sun)} .scene .f-exp{stroke:var(--c-exp)} .scene .f-charge{stroke:var(--c-charge)}
 .scene .f-dis{stroke:var(--pos)} .scene .f-imp{stroke:var(--c-imp)}
+.scene .f-hp{stroke:var(--neg)}
+.scene .hp-box{fill:var(--house);stroke:var(--ink);stroke-width:2} .scene .fan-ring{fill:none;stroke:var(--ink);stroke-width:1.5}
+.scene .fan-blade{stroke:var(--ink);stroke-width:2;stroke-linecap:round} .scene .hp-grille{stroke:var(--muted);stroke-width:1.5}
+.scene .fan{transform-box:fill-box;transform-origin:center;animation:sk-fan 1.4s linear infinite;animation-play-state:paused}
+.scene[data-season="nov"] .fan{animation-play-state:running}
+.scene .hpval{fill:var(--ink);font-weight:700}
+.scene .rain{opacity:0;transition:opacity 700ms var(--ease-out)} .scene[data-season="nov"] .rain{opacity:1}
+.scene .drop{stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;animation:sk-rain 1.1s linear infinite}
+.scene .drop:nth-child(3n+2){animation-delay:-.4s} .scene .drop:nth-child(3n){animation-delay:-.75s}
+@keyframes sk-fan{to{transform:rotate(360deg)}}
+@keyframes sk-rain{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
 .scene .flow.dots{stroke:var(--surface);stroke-dasharray:1 14;stroke-width:3;opacity:.9;transition:none}
 .scene-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
 .scene-stats div{border-top:2px solid var(--ink);padding-top:6px;display:grid}
@@ -328,7 +339,7 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .scene figcaption{font-size:12.5px;color:var(--muted)}
 .scene.no-trans,.scene.no-trans *{transition:none!important}
 .scene.wait{animation-play-state:paused}
-@media (prefers-reduced-motion:reduce){.scene{animation:none}.scene .sun,.scene .cloud,.scene .flow{transition:opacity 200ms ease}}
+@media (prefers-reduced-motion:reduce){.scene{animation:none}.scene .sun,.scene .cloud,.scene .flow,.scene .rain{transition:opacity 200ms ease}.scene .fan,.scene .drop{animation:none}}
 
 /* Kernzahl auf Ratgeber-Karten */
 .rlist .kz{font-style:normal;display:grid;gap:2px;padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line)}
@@ -457,13 +468,18 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <span class="scene-cap">Ein Durchschnittstag im Beispielhaus</span>
         </div>
         <svg viewBox="0 0 480 320" role="img" aria-labelledby="scene-desc">
-          <desc id="scene-desc">Haus mit Solardach, Speicher und Stromnetz. Die Linienstärke zeigt, wie viel Strom fließt.</desc>
+          <desc id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz. Im November regnet es. Die Linienstärke zeigt, wie viel Strom fließt.</desc>
           <rect class="sky" x="0" y="0" width="480" height="290" rx="14"/>
           <g class="sun"><circle r="34" class="sun-glow"/><circle r="20" class="sun-core"/></g>
           <g class="clouds">
             <path class="cloud" d="M48 92a18 18 0 0 1 34-8a14 14 0 0 1 24 10a12 12 0 0 1-2 24H50a14 14 0 0 1-2-26z"/>
             <path class="cloud" d="M150 64a14 14 0 0 1 27-6a11 11 0 0 1 19 8a10 10 0 0 1-2 19h-42a11 11 0 0 1-2-21z"/>
             <path class="cloud" d="M300 70a12 12 0 0 1 23-5a9 9 0 0 1 16 7a8 8 0 0 1-2 16h-35a9 9 0 0 1-2-18z"/>
+          </g>
+          <g class="rain" aria-hidden="true">
+            <path class="drop" d="M60 126l-4 12"/><path class="drop" d="M74 128l-4 12"/><path class="drop" d="M88 126l-4 12"/><path class="drop" d="M100 129l-4 12"/>
+            <path class="drop" d="M158 92l-4 12"/><path class="drop" d="M171 94l-4 12"/><path class="drop" d="M184 92l-4 12"/>
+            <path class="drop" d="M306 94l-4 12"/><path class="drop" d="M318 96l-4 12"/><path class="drop" d="M330 94l-4 12"/>
           </g>
           <line class="ground" x1="0" y1="290" x2="480" y2="290"/>
           <g class="flows">
@@ -480,6 +496,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
             <rect x="170" y="222" width="30" height="24" rx="2" class="window"/>
             <rect x="240" y="246" width="26" height="44" rx="2" class="door"/>
           </g>
+          <path class="flow f-hp" id="f-hp" d="M196 266C178 266 160 272 142 274"/>
+          <g class="heatpump">
+            <rect x="104" y="258" width="38" height="32" rx="3" class="hp-box"/>
+            <g class="fan"><circle cx="119" cy="274" r="10" class="fan-ring"/><path d="M119 274l0-8M119 274l7 4M119 274l-7 4" class="fan-blade"/></g>
+            <path d="M133 264v20M137 264v20" class="hp-grille"/>
+          </g>
           <path class="flow f-direct" id="f-direct" d="M184 180C190 196 196 206 208 216"/>
           <g class="battery">
             <rect x="320" y="236" width="26" height="54" rx="4" class="bat"/>
@@ -491,13 +513,14 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           </g>
           <text class="slabel2" x="333" y="226" text-anchor="middle">Speicher</text>
           <text class="slabel2" x="410" y="124" text-anchor="middle">Netz</text>
+          <text class="slabel2" x="123" y="306" text-anchor="middle">Wärmepumpe <tspan id="sc-hp" class="hpval">–</tspan></text>
         </svg>
         <div class="scene-stats">
           <div><span class="k">Vom Dach</span><b id="sc-gen">–</b></div>
           <div><span class="k">Haus braucht</span><b id="sc-load">–</b></div>
           <div><span class="k">Aus dem Netz</span><b id="sc-imp">–</b></div>
         </div>
-        <figcaption id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 4.500 kWh, 8 kWh Speicher, Ruhrgebiet.</figcaption>
+        <figcaption id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</figcaption>
       </figure>
     </div>
   </section>
@@ -1221,7 +1244,7 @@ var DRAW = (function () {
 })();
 
 
-var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":0,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7.7,\"feedLimit\":0}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 9.889331092803017, "imp": 0.023985832845317974, "direct": 5.36608203612737, "charge": 5.438955308906562, "dis": 4.786120732476004, "exp": 24.23509054723552}, "nov": {"gen": 12.876956126196774, "load": 13.366726483977859, "imp": 5.227798969287155, "direct": 2.9762983414704807, "charge": 6.271183437546725, "dis": 5.6083499009251705, "exp": 3.4751950748845193}}};
+var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":3500,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7.7,\"feedLimit\":0}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 11.581187623369225, "imp": 0.06494657654573051, "direct": 6.264978741353902, "charge": 6.306435784710903, "dis": 5.551725706672765, "exp": 22.48231925876214, "hp": 1.691856530566206}, "nov": {"gen": 12.876956126196774, "load": 26.769989887241266, "imp": 16.94042070148369, "direct": 5.78792863274871, "charge": 5.1355045282266385, "dis": 4.540374433711185, "exp": 1.8522568459237618, "hp": 13.403263403263406}}};
 (function(){
   var nf0=new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
@@ -1482,15 +1505,17 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
-    var p0=read(),IDX={jul:6,nov:10},data;
+    // Beispielhaus = Startwerte des Rechners plus Heizungs-Wärmepumpe (SCENE_HP kWh im Jahr, gleich in scripts/prerender.js)
+    var SCENE_HP=3500,p0=read(),IDX={jul:6,nov:10},data;p0.hp=SCENE_HP;
     // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
     if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
     else{
-      var days=dayProfile(p0,p0.bat),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
-      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp)};});
+      var pr=profiles(p0),days=daySeries(pr.gen,pr.load,p0.bat,pr.fc,undefined),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
+      var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};
+      data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp),hp:hpDay(IDX[k])};});
     }
     var SUN={jul:[150,58],nov:[62,226]};
-    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp"};
+    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp",hp:"f-hp"};
     var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};
     var dots=[];
     function runDots(){
@@ -1507,11 +1532,11 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
       var v=data[season];fig.setAttribute("data-season",season);
       sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
       Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
       if(animate)setTimeout(runDots,450);
     }
-    $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+nf0.format(p0.cons)+" kWh im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
+    $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+p0.roofs[0].tilt+"°, "+nf0.format(p0.cons)+" kWh Haushalt und "+nf0.format(p0.hp)+" kWh Wärmepumpe im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
     var touched=false;
     Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"),true);});});
     // Startbild Juli; einmal nach dem Laden wechselt die Szene in den November, die Kernaussage der Seite
