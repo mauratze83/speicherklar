@@ -332,7 +332,8 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 @keyframes sk-fan{to{transform:rotate(360deg)}}
 @keyframes sk-rain{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
 .scene .flow.dots{stroke:var(--surface);stroke-dasharray:1 14;stroke-width:3;opacity:.9;transition:none}
-.scene-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scene-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:440px){.scene-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scene-stats div{border-top:2px solid var(--ink);padding-top:6px;display:grid}
 .scene-stats .k{font-size:13px;color:var(--muted)}
 .scene-stats b{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
@@ -519,6 +520,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <div><span class="k">Vom Dach</span><b id="sc-gen">–</b></div>
           <div><span class="k">Haus braucht</span><b id="sc-load">–</b></div>
           <div><span class="k">Aus dem Netz</span><b id="sc-imp">–</b></div>
+          <div><span class="k">Ins Netz</span><b id="sc-exp">–</b></div>
         </div>
         <figcaption id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</figcaption>
       </figure>
@@ -1532,7 +1534,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
       var v=data[season];fig.setAttribute("data-season",season);
       sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
       Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
       if(animate)setTimeout(runDots,450);
     }

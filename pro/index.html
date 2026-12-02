@@ -331,7 +331,8 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 @keyframes sk-fan{to{transform:rotate(360deg)}}
 @keyframes sk-rain{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
 .scene .flow.dots{stroke:var(--surface);stroke-dasharray:1 14;stroke-width:3;opacity:.9;transition:none}
-.scene-stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.scene-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+@media (max-width:440px){.scene-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .scene-stats div{border-top:2px solid var(--ink);padding-top:6px;display:grid}
 .scene-stats .k{font-size:13px;color:var(--muted)}
 .scene-stats b{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}

@@ -285,7 +285,7 @@
       var v=data[season];fig.setAttribute("data-season",season);
       sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
       Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
       if(animate)setTimeout(runDots,450);
     }
