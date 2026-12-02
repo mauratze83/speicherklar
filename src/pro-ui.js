@@ -172,7 +172,7 @@
   };
   var PVSIZE = {
     passt: ["ok", "Größe passt", "Die Größe der PV-Anlage passt."],
-    offen: ["ok", "Passt, mehr könnte sich lohnen", "Mehr Leistung würde sich lohnen, falls dein Dach Platz hat.", "Trag ein, wie viel kWp maximal aufs Dach passen."],
+    offen: ["warn", "Größer könnte sich lohnen", "Mehr Leistung würde sich lohnen, falls dein Dach Platz hat.", "Trag ein, wie viel kWp maximal aufs Dach passen."],
     mehr: ["warn", "Größer lohnt sich", "Eine größere PV-Anlage würde sich lohnen."],
     weniger: ["warn", "Kleiner reicht", "Eine kleinere PV-Anlage würde fast genauso viel bringen."]
   };
