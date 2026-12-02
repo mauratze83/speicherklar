@@ -270,17 +270,19 @@
     var SUN={jul:[150,58],nov:[62,226]};
     var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp",hp:"f-hp"};
     var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};
-    var dots=[];
+    // Punkte laufen dauerhaft die Leitungen entlang; außerhalb des Bildschirms pausieren sie (auch Lüfter und Regen, Klasse "off")
+    var dots=[],anims=[],onScreen=true;
     function runDots(){
       if(REDUCE||!fig.animate)return;
-      dots.forEach(function(el){el.remove();});dots=[];
+      anims.forEach(function(a){a.cancel();});dots.forEach(function(el){el.remove();});dots=[];anims=[];
       Object.keys(flows).forEach(function(k){
         var base=$(flows[k]);if(!base||parseFloat(base.style.strokeWidth)<1)return;
         var d=base.cloneNode();d.removeAttribute("id");d.setAttribute("class","flow dots");d.removeAttribute("style");d.removeAttribute("stroke-width");base.parentNode.appendChild(d);dots.push(d);
-        var an=d.animate([{strokeDashoffset:30},{strokeDashoffset:0}],{duration:900,iterations:4,easing:"linear"});
-        an.onfinish=function(){d.remove();};
+        var an=d.animate([{strokeDashoffset:30},{strokeDashoffset:0}],{duration:1100,iterations:Infinity,easing:"linear"});
+        if(!onScreen)an.pause();anims.push(an);
       });
     }
+    if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);anims.forEach(function(a){onScreen?a.play():a.pause();});}).observe(fig);}catch(e){}
     function show(season,animate){
       var v=data[season];fig.setAttribute("data-season",season);
       sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
