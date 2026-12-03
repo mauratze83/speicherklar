@@ -759,6 +759,7 @@ ARTICLES = [
 },
 {
 "slug": "pv-anlage-groesse",
+"cta": "pro",
 "kennzahl": {"v": "14,5 kWp", "t": "statt 9 kWp: Empfehlung im Beispiel mit der heutigen Einspeisevergütung"},
 "related": ["pv-angebot-pruefen", "stromspeicher-groesse-berechnen", "stromspeicher-lohnt-sich-2027"],
 "bars": {"title": "Überschuss je PV-Größe mit heutiger Einspeisevergütung", "caption": "Speicherklar Pro, PLZ-Gebiet 47, Süddach 35°, 4.500 kWh, Dach bis 15 kWp. PV über 20 Jahre plus bester Speicher über 15 Jahre, abzüglich aller Kosten.",
