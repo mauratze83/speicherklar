@@ -644,7 +644,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
       <fieldset id="f-bat" hidden>
         <legend>Speicher</legend>
-        <p class="hint bat-note">Startet bei der Größe, bei der am meisten übrig bleibt. Schieb sie, um andere Größen zu vergleichen.</p>
+        <p class="hint bat-note">Die Größe steht zuerst dort, wo am meisten übrig bleibt. Schieb sie, um andere Größen zu vergleichen.</p>
         <div class="field big nr"><div class="row"><label for="bat">Speichergröße (nutzbar)</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="bat" data-min="1" data-max="15" data-w="4" aria-label="Speichergröße nutzbar in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <div class="stepper">
             <button type="button" class="stepbtn" id="bat-minus" aria-label="Speicher 1 kWh kleiner">−</button>
@@ -692,7 +692,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         <button type="button" class="btn leer-btn" id="beispiel" data-plz="44135" data-aspect="0" data-pv="9" data-cons="4500">Mit Beispielhaus ausfüllen</button>
       </div>
       <div class="res-body" id="res-body" hidden>
-      <p class="res-tag" id="res-tag" hidden>Beispielhaus, nicht dein Haus. Trag deine Werte ein, dann rechne ich für dich.</p>
+      <p class="res-tag" id="res-tag" hidden>Das ist das Beispielhaus. Trag deine Werte ein, dann rechne ich für dein Haus.</p>
       <div>
         <p class="verdict" id="verdict">Mit 8 kWh <span class="ok">rechnet sich der Speicher nach etwa 9,0 Jahren.</span> Am meisten bleibt bei 6 kWh übrig.</p>
         <p class="yield" id="yield"></p>
