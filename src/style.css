@@ -261,6 +261,8 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"head scene" "body scene";column-gap:28px;align-items:center}
 .hero-head{grid-area:head;align-self:end}.hero-body{grid-area:body;align-self:start;display:flex;flex-direction:column}.hero-grid .scene{grid-area:scene}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.hero-cta .btn{flex:1 1 0;text-align:center;max-width:260px}
+.hero-vid{margin-top:16px}
 .btn.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--f-display);font-stretch:105%;font-size:17px;padding:12.5px 22px;border-radius:10px}
 @media (hover:hover) and (pointer:fine){.btn.btn-line:hover{border-color:var(--sun);color:var(--ink)}}
 @media (max-width:900px){
@@ -403,5 +405,5 @@ a.btn{text-decoration:none;display:inline-block}
 /* Handy quer und andere niedrige Fenster: Video und Knopfleiste passen zusammen in die Höhe */
 @media (max-height:560px) and (orientation:landscape){.vid-dlg{margin:auto;max-height:100vh;max-height:100dvh;max-width:min(94vw,calc((100vh - 84px)*16/9));max-width:min(94vw,calc((100dvh - 84px)*16/9))}.vid-player{max-height:calc(100dvh - 84px)}.vid-foot{padding:10px 14px}.vid-foot .btn.btn-sun{padding:10px 20px;font-size:16px}.vid-x{top:6px;right:6px}}
 /* Hero zwischen 561 und 900 px (z. B. Handy quer): Knopf nicht auf ganze Breite ziehen, Video-Knopf steht daneben */
-@media (min-width:561px) and (max-width:900px){.hero-cta .btn{flex:0 0 auto}}
+@media (max-width:560px){.hero-cta .btn{flex:1 1 100%;max-width:none}}
 @media (prefers-reduced-motion:reduce){.vid-dlg[open]{animation:none}.vid-open:active{transform:none}}
