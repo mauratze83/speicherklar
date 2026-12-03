@@ -334,12 +334,16 @@ a.btn{text-decoration:none;display:inline-block}
 .how .code-note{margin-top:16px}
 .usp-band{padding:6px 0 26px}
 .usp-card{border-block:1px solid var(--line);padding:20px 0}
-.usp-band h2{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 12px}
-.usp{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(3,1fr);gap:8px 24px}
-.usp li{padding-left:18px;position:relative;font-size:.97rem;line-height:1.45}
-.usp li::before{content:"";position:absolute;left:0;top:.5em;width:8px;height:8px;border-radius:50%;background:var(--sun)}
-.usp-why{margin:12px 0 0;font-size:.92rem;color:var(--muted)}
-@media (max-width:720px){.usp{grid-template-columns:1fr}.usp-card{padding:16px 0}}
+.usp-band h2{font-family:var(--f-display);font-weight:700;font-size:1.25rem;letter-spacing:-.01em;margin:0 0 14px}
+.usp{list-style:none;padding:20px 12px;margin:0;display:grid;grid-template-columns:repeat(4,1fr);gap:22px 16px;background:var(--surface);border:1px solid var(--line);border-radius:14px}
+.usp li{display:flex;flex-direction:column;align-items:center;text-align:center;gap:4px;line-height:1.4}
+.usp-ic{color:var(--sun-ink);margin-bottom:4px}
+.usp li b{font-family:var(--f-display);font-stretch:105%;font-size:1.08rem}
+.usp li span{font-size:.92rem;color:var(--muted)}
+.usp li a{color:var(--sun-ink)}
+.usp-why{margin:14px 0 0;font-size:.92rem;color:var(--muted)}
+@media (max-width:900px){.usp{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:720px){.usp-card{padding:16px 0}.usp{padding:18px 8px}}
 
 /* Neuester Artikel als breite Karte */
 .rlist li.feat{flex:2 1 520px}

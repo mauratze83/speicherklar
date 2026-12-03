@@ -164,7 +164,7 @@ def build():
     sys.path.insert(0, str(S))
     import articles as A
 
-    body = (S / "body.html").read_text()
+    body = (S / "body.html").read_text().replace("<!--VORTEILE-->", (S / "vorteile.html").read_text().split("-->", 1)[1].replace("{P}", ""))
     pro = (S / "pro-body.html").read_text()
     cfg = (S / "pro-config.js").read_text()
     cv = lambda k: re.search(k + r'\s*:\s*"?([^",\s/]*)"?', cfg).group(1).strip()

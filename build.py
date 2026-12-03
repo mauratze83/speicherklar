@@ -64,7 +64,11 @@ head = f"""<!doctype html>
 </head>
 <body>
 """
-html = head + prerender((S / "body.html").read_text()).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
+def vorteile(prefix):
+    """Vorteile-Kacheln aus src/vorteile.html (Startseite und Speicherklar Pro)."""
+    return "\n".join(l for l in (S / "vorteile.html").read_text().splitlines() if not l.startswith("<!--")).replace("{P}", prefix)
+
+html = head + prerender((S / "body.html").read_text().replace("<!--VORTEILE-->", vorteile(""))).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
 _cfg = (S / "pro-config.js").read_text()
 _cv = lambda k: re.search(k + r'\s*:\s*"?([^",\n]*)"?', _cfg).group(1)
 PRO_VALUES = {"{{PRO_PUBLIC}}": _cv("publicFrom"), "{{PRO_INTRO}}": _cv("introUntil"), "{{PRO_PRICE}}": _cv("price"), "{{PRO_REGULAR}}": _cv("regularPrice")}
@@ -135,7 +139,7 @@ pro_head = f"""<!doctype html>
 </head>
 <body>
 """
-pro_html = pro_head + (S / "pro-body.html").read_text().replace("<!--VIDEO-->", video_trigger("pro")).replace("<!--BEWERTUNGEN-->", BEW_HTML).replace("<!--BEW-KURZ-->", BEW_KURZ).replace("<!--HEADER-->", header("../", "pro")).replace("<!--FOOTER-->", footer("../")) + \
+pro_html = pro_head + (S / "pro-body.html").read_text().replace("<!--VORTEILE-->", vorteile("../")).replace("<!--VIDEO-->", video_trigger("pro")).replace("<!--BEWERTUNGEN-->", BEW_HTML).replace("<!--BEW-KURZ-->", BEW_KURZ).replace("<!--HEADER-->", header("../", "pro")).replace("<!--FOOTER-->", footer("../")) + \
     "\n<script>\n" + "\n".join([js("sim.js"), plz2_js, js("draw.js"), js("markt.js"), (S / "pro-config.js").read_text(), js("pro.js"), (S / "felder.js").read_text(), (S / "pro-ui.js").read_text()]) + "</script>\n</body>\n</html>\n"
 (S.parent / "pro").mkdir(exist_ok=True)
 (S.parent / "pro" / "index.html").write_text(pro_html)
