@@ -211,10 +211,15 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .lohnt-row b.pos{color:var(--pos)}
 .vergleich{padding-block:8px 36px}
 .vergleich h2{margin:0 0 6px}
-.vgl{width:100%;border-collapse:collapse;font-size:15px;min-width:0}
-.vgl th,.vgl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
-.vgl thead th{font-family:var(--f-display);font-stretch:105%;font-size:16px}
-.vgl thead th:last-child,.vgl td:last-child{background:var(--sun-soft)}
-.vgl tbody th{font-weight:600;color:var(--muted)}
+.vgl{width:100%;border-collapse:collapse;font-size:16px;min-width:0}
+.vgl th,.vgl td{text-align:left;vertical-align:middle;padding:12px 10px;border-bottom:1px solid var(--line)}
+.vgl thead th{font-family:var(--f-body);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.vgl thead th small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.vgl tbody th{font-family:var(--f-body);font-weight:400;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.vgl th:not(:first-child),.vgl td{text-align:center;width:22%}
+.vgl td.y{color:var(--pos)} .vgl td.y svg{display:inline-block;vertical-align:middle}
+.vgl td.n{color:var(--muted)}
+.vgl tr.preis th,.vgl tr.preis td{font-weight:700;border-bottom:0}
+.vgl tr.preis small{font-weight:400;color:var(--muted)}
 .vgl-cta{margin:18px 0 0}
-@media (max-width:560px){.vgl{font-size:13.5px}.vgl th,.vgl td{padding:8px 6px;hyphens:auto}.vgl thead th{font-size:12px;hyphens:manual}.vgl tbody th{width:28%}}
+@media (max-width:560px){.vgl,.vgl tbody th,.vgl thead th{font-size:14.5px}.vgl th,.vgl td{padding:10px 6px}.vgl th:not(:first-child),.vgl td{width:24%}}
