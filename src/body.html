@@ -95,16 +95,16 @@
   <div class="wrap tool" id="rechner">
     <form class="panel" id="inputs" autocomplete="off">
       <h2>Deine geplante Anlage</h2>
-      <p class="sub">Beispielwerte für ein Einfamilienhaus. Schieb sie auf deine Zahlen.</p>
+      <p class="sub">Vier Angaben reichen, sie sind markiert. Alles andere kannst du so lassen.</p>
 
       <fieldset>
         <legend>Standort &amp; Dach</legend>
-        <div class="field"><div class="row"><label for="plz">Postleitzahl</label><output for="plz" id="o-plz"></output></div>
-          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="44135" class="in txt" aria-describedby="o-plz">
+        <div class="field need" id="n-plz"><div class="row"><label for="plz">Postleitzahl <span class="req">Pflicht</span></label><output for="plz" id="o-plz"></output></div>
+          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="" placeholder="z. B. 50667" class="in txt" aria-describedby="o-plz" aria-required="true">
         </div>
-        <div class="field"><span class="flabel" id="l-aspect">Ausrichtung</span>
+        <div class="field need" id="n-aspect"><span class="flabel" id="l-aspect">Ausrichtung <span class="req">Pflicht</span></span>
           <div class="seg" role="group" aria-labelledby="l-aspect" id="aspect">
-            <button type="button" data-v="0" aria-pressed="true">Süd</button>
+            <button type="button" data-v="0" aria-pressed="false">Süd</button>
             <button type="button" data-v="-45" aria-pressed="false">Südost</button>
             <button type="button" data-v="45" aria-pressed="false">Südwest</button>
             <button type="button" data-v="ow" aria-pressed="false">Ost-West</button>
@@ -115,14 +115,15 @@
         <div class="field nr"><div class="row"><label for="tilt">Dachneigung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="tilt" data-min="0" data-max="90" data-w="4" aria-label="Dachneigung in Grad" autocomplete="off"> <span class="u">°</span></span></div>
           <input type="range" id="tilt" min="0" max="60" step="5" value="35">
           <span class="hint">Flachdach mit Aufständerung: etwa 10–15°.</span></div>
-        <div class="field nr"><div class="row"><label for="pv">PV-Leistung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="pv" data-min="1" data-max="50" data-dec="1" data-w="4" aria-label="PV-Leistung in kWp" autocomplete="off"> <span class="u">kWp</span></span></div>
-          <input type="range" id="pv" min="2" max="20" step="0.5" value="9"></div>
+        <div class="field nr need leer" id="n-pv"><div class="row"><label for="pv">PV-Leistung <span class="req">Pflicht</span></label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="pv" data-min="1" data-max="50" data-dec="1" data-w="4" data-leer aria-label="PV-Leistung in kWp" aria-required="true" autocomplete="off"> <span class="u">kWp</span></span></div>
+          <input type="range" id="pv" min="2" max="20" step="0.5" value="9" aria-label="PV-Leistung in kWp, Regler">
+          <span class="hint">Steht im Angebot oder in deiner Planung. Tipp die Zahl ein oder schieb den Regler.</span></div>
       </fieldset>
 
       <fieldset>
         <legend>Verbrauch</legend>
-        <div class="field nr"><div class="row"><label for="cons">Haushaltsstrom pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="cons" data-min="500" data-max="30000" data-w="6" aria-label="Haushaltsstrom pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
-          <input type="range" id="cons" min="1500" max="25000" step="100" value="4500">
+        <div class="field nr need leer" id="n-cons"><div class="row"><label for="cons">Haushaltsstrom pro Jahr <span class="req">Pflicht</span></label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="cons" data-min="500" data-max="30000" data-w="6" data-leer aria-label="Haushaltsstrom pro Jahr in kWh" aria-required="true" autocomplete="off"> <span class="u">kWh</span></span></div>
+          <input type="range" id="cons" min="1500" max="25000" step="100" value="4500" aria-label="Haushaltsstrom pro Jahr in kWh, Regler">
           <span class="hint">Alles außer E-Auto und Heizungs-Wärmepumpe, also auch Klimaanlage oder Pool. Steht auf deiner Jahresabrechnung.</span></div>
         <div class="field nr"><div class="row"><label for="hp">Wärmepumpe pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="hp" data-min="0" data-max="30000" data-w="6" aria-label="Wärmepumpe pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <input type="range" id="hp" min="0" max="12000" step="100" value="0">
@@ -136,8 +137,9 @@
           </div></div>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="f-bat" hidden>
         <legend>Speicher</legend>
+        <p class="hint bat-note">Startet bei der Größe, bei der am meisten übrig bleibt. Schieb sie, um andere Größen zu vergleichen.</p>
         <div class="field big nr"><div class="row"><label for="bat">Speichergröße (nutzbar)</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="bat" data-min="1" data-max="15" data-w="4" aria-label="Speichergröße nutzbar in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <div class="stepper">
             <button type="button" class="stepbtn" id="bat-minus" aria-label="Speicher 1 kWh kleiner">−</button>
@@ -170,6 +172,22 @@
 
     <div class="panel result" id="ergebnis">
       <p class="sr-only" id="sr-status" role="status"></p>
+      <div class="leer-box" id="leer">
+        <div class="leer-cap">Dein Ergebnis</div>
+        <h3 id="leer-h">Noch 4 Angaben, dann rechne ich.</h3>
+        <ul class="leer-list" id="leer-list">
+          <li data-k="plz">Postleitzahl</li>
+          <li data-k="aspect">Ausrichtung</li>
+          <li data-k="pv">PV-Leistung</li>
+          <li data-k="cons">Haushaltsstrom pro Jahr</li>
+        </ul>
+        <div class="leer-ghost" aria-hidden="true"><i style="height:22%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:90%"></i><i style="height:84%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:30%"></i></div>
+        <p class="leer-txt">Hier siehst du dann, ob sich ein Speicher für dein Haus lohnt, welche Größe am meisten bringt und nach wie vielen Jahren er bezahlt ist.</p>
+        <p class="leer-bsp"><!--BEISPIEL--></p>
+        <button type="button" class="btn leer-btn" id="beispiel" data-plz="44135" data-aspect="0" data-pv="9" data-cons="4500">Mit Beispielhaus ausfüllen</button>
+      </div>
+      <div class="res-body" id="res-body" hidden>
+      <p class="res-tag" id="res-tag" hidden>Beispielhaus, nicht dein Haus. Trag deine Werte ein, dann rechne ich für dich.</p>
       <div>
         <p class="verdict" id="verdict">Rechne…</p>
         <p class="yield" id="yield"></p>
@@ -219,6 +237,7 @@
       <div class="procta">
         <p><b>Du hast schon ein Angebot?</b> Prüf, ob Speicher, PV-Größe und Preis passen. Deine Werte von hier werden übernommen.</p>
         <a class="btn btn-on" id="to-pro" href="pro/">Angebot prüfen</a>
+      </div>
       </div>
     </div>
   </div>

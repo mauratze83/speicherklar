@@ -687,10 +687,14 @@ function sichern(){S.set('klara.verlauf',V);S.set('klara.zeit',Date.now())}
 var STILL=30*60000,abgelaufen=false;function ablauf(){var z=S.get('klara.zeit')||0;if(V.length&&Date.now()-z>STILL){V=[];abgelaufen=true;S.set('klara.verlauf',V);return true}return false}ablauf();
 function werte(){if(ort!=='start')return null;var g=function(i){var e=document.getElementById(i);return e?e.textContent.trim():''};
  var p=function(i){var e=document.querySelector('#'+i+' [aria-pressed="true"]');return e?e.textContent.trim():''};
- var plz=(document.getElementById('plz')||{}).value||'';
- return{region:plz.replace(/\D/g,'').slice(0,1),ausrichtung:p('aspect'),neigung:g('o-tilt'),pv:g('o-pv'),verbrauch:g('o-cons'),waermepumpe:g('o-hp'),eauto:g('o-ev'),laden:+((document.getElementById('ev')||{}).value||0)>0?p('evtime'):'',
-  speicher:g('o-bat'),speicherpreis:g('o-bprice'),lebensdauer:g('o-life'),strompreis:g('o-price'),eeg:p('eeg'),einspeisung:g('o-feed'),
-  urteil:g('verdict'),ersparnis:g('k-save'),amortisation:g('k-pay'),kosten:g('k-cost'),bilanz:g('k-net')+' '+g('k-netd'),autarkie:g('b-aut'),beste:g('sweepsum')}}
+ // Zahlen aus den tippbaren Feldern (felder.js); leere Pflichtfelder bleiben leer und gehen nicht mit
+ var n=function(i,u){var e=document.querySelector('.nr-in[data-for="'+i+'"]');return e&&e.value.trim()?e.value.trim()+' '+u:''};
+ var plz=(document.getElementById('plz')||{}).value||'',rb=document.getElementById('res-body'),fertig=!rb||!rb.hidden;
+ var w={region:plz.replace(/\D/g,'').slice(0,1),ausrichtung:p('aspect'),neigung:n('tilt','°'),pv:n('pv','kWp'),verbrauch:n('cons','kWh'),waermepumpe:n('hp','kWh'),eauto:n('ev','kWh'),laden:+((document.getElementById('ev')||{}).value||0)>0?p('evtime'):'',
+  speicherpreis:n('bprice','€/kWh'),lebensdauer:n('life','Jahre'),strompreis:n('price','ct/kWh'),eeg:p('eeg'),einspeisung:n('feed','ct/kWh')};
+ // Ergebnis nur, wenn der Rechner wirklich gerechnet hat (sonst steht dort das vorgerechnete Beispiel für Crawler)
+ if(fertig){w.speicher=n('bat','kWh');w.urteil=g('verdict');w.ersparnis=g('k-save');w.amortisation=g('k-pay');w.kosten=g('k-cost');w.bilanz=g('k-net')+' '+g('k-netd');w.autarkie=g('b-aut');w.beste=g('sweepsum')}
+ return w}
 function nb(h){var n=0;for(var i=0;i<h.length;i++){if(h[i]===0){n+=8;continue}n+=Math.clz32(h[i])-24;break}return n}
 async function loesen(a,bits){var e=new TextEncoder();for(var s=0;s<4e6;s+=256){var ps=[];for(var n=s;n<s+256;n++)ps.push(crypto.subtle.digest('SHA-256',e.encode(a+':'+n)));
  var hs=await Promise.all(ps);for(var j=0;j<hs.length;j++)if(nb(new Uint8Array(hs[j]))>=bits)return String(s+j)}throw new Error('pow')}

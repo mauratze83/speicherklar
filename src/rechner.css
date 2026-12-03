@@ -1,0 +1,29 @@
+/* Nur Startseite: Rechner startet ohne Beispielwerte (seit 03.12.2026). Eingebunden von build.py nur in index.html. */
+.req{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun-ink);background:var(--sun-soft);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.field.need.ok .req{display:none}
+#plz{width:14ch}
+#f-bat[hidden]{display:none}
+.field.need.offen #plz,.field.need.offen .nr-in{border-color:var(--sun)}
+.field.need.offen .seg button{border-color:var(--sun)}
+.field.leer input[type=range]{opacity:.4}
+.field.leer input[type=range]:focus-visible,.field.leer input[type=range]:active{opacity:1}
+.bat-note{margin:-4px 0 0}
+
+.leer-box{border:1px dashed var(--line);border-radius:10px;padding:20px;display:grid;gap:14px;align-content:start}
+.leer-cap{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-ink)}
+.leer-box h3{font-family:var(--f-display);font-stretch:100%;font-weight:700;font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin:-6px 0 0;text-wrap:balance}
+.leer-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.leer-list li{position:relative;padding-left:30px;font-size:16px;line-height:22px}
+.leer-list li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border:2px solid var(--muted);border-radius:50%;box-sizing:content-box}
+.leer-list li.ok{color:var(--muted)}
+.leer-list li.ok::before{content:"✓";background:var(--sun);border-color:var(--sun);color:var(--btn-ink);font-size:12px;font-weight:700;line-height:16px;text-align:center}
+.leer-ghost{display:flex;align-items:flex-end;gap:6px;height:90px;padding-top:4px;border-bottom:1px solid var(--line)}
+.leer-ghost i{flex:1;background:var(--track);border-radius:3px 3px 0 0}
+.leer-txt{margin:0;color:var(--muted);font-size:15px}
+.leer-bsp{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.leer-bsp b{color:var(--ink)}
+.leer-btn{opacity:1;cursor:pointer;justify-self:start;min-height:44px;background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:15px}
+.leer-btn:hover{border-color:var(--ink)}
+.res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.res-body[hidden],.leer-box[hidden]{display:none}
+.res-tag{margin:0;background:var(--sun-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}

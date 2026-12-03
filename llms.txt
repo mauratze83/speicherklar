@@ -4,7 +4,7 @@
 
 Betrieben von Manuel Maurer, Krefeld. Speicherklar verdient nichts an verkauften Speichern und hat keine Partner-Installateure. Die Seite finanziert sich nur über Speicherklar Pro.
 
-Ergebnis des Rechners mit den Startwerten. Beispiel: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei 6 kWh nutzbarer Speicherkapazität: +2.899 € nach 15 Jahren, bezahlt nach 7,6 Jahren. Größere Speicher sparen pro Jahr etwas mehr, kosten aber mehr, als sie zusätzlich sparen.
+Ergebnis des Rechners für das Beispielhaus (der Rechner selbst startet leer und rechnet mit den eigenen Werten). Beispiel: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei 6 kWh nutzbarer Speicherkapazität: +2.899 € nach 15 Jahren, bezahlt nach 7,6 Jahren. Größere Speicher sparen pro Jahr etwas mehr, kosten aber mehr, als sie zusätzlich sparen.
 
 Nicht im Modell: Wärmepumpen-Lastprofil (nur in Speicherklar Pro), Notstrom, Verschattung, Alterung des Speichers, dynamische Stromtarife.
 

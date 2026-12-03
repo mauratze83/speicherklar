@@ -74,12 +74,14 @@ def felder(body, units):
     out = []
     for block in re.split(r'<div class="field', body)[1:]:
         block = block.split("</div></div>")[0] if "stepper" not in block else block
+        need = ' class="req"' in block  # Pflichtfeld im kostenlosen Rechner (seit 03.12.2026)
+        block = re.sub(r'\s*<span class="req">[^<]*</span>', "", block)
         lab = re.search(r'<label for="([^"]+)">(.*?)</label>', block, re.S)
         flab = re.search(r'class="flabel"[^>]*>(.*?)</span>', block, re.S)
         name = strip_tags(lab.group(2)) if lab else (strip_tags(flab.group(1)) if flab else None)
         if not name: continue
         fid = lab.group(1) if lab else ""
-        line = f"- {name}"
+        line = f"- {name}" + (" (Pflichtangabe, startet leer)" if need else "")
         inp = re.search(r'<input[^>]*id="' + re.escape(fid) + r'"[^>]*>', block) if fid else None
         if inp:
             a = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', inp.group(0)))
@@ -90,7 +92,7 @@ def felder(body, units):
                 m = re.search(r'<span>([^<]+)</span>', block[inp.end():inp.end() + 80])
                 u = m.group(1) if m else ""
             if a.get("type") == "range":
-                line += f" (Regler {a.get('min')} bis {a.get('max')} {u}, Startwert {a.get('value')} {u}"
+                line += f" (Regler {a.get('min')} bis {a.get('max')} {u}" + ("" if need else f", Startwert {a.get('value')} {u}")
                 nb = re.search(r'class="in nr-in"[^>]*data-min="([^"]*)" data-max="([^"]*)"', block)
                 line += (f"; die Zahl daneben lässt sich auch eintippen, {nb.group(1)} bis {nb.group(2)} {u})" if nb else ")")
             elif a.get("type") == "number":
@@ -108,6 +110,8 @@ def felder(body, units):
 
 # Was die Ergebniswerte bedeuten (die Werte selbst rechnet ui.js im Browser, im HTML stehen nur Platzhalter)
 ERGEBNIS = """# Was der Rechner anzeigt (rechts bzw. unter den Eingaben, Abschnitt #ergebnis)
+- Start ohne Beispielwerte (seit 03.12.2026): Beim Aufruf sind Postleitzahl, Ausrichtung, PV-Leistung und Haushaltsstrom leer. Bis alle vier da sind, zeigt der Ergebnisbereich „Noch x Angaben, dann rechne ich.“ mit einer Liste der fehlenden Angaben. Neigung, Wärmepumpe, E-Auto und die Annahmen haben Startwerte. Der Knopf „Mit Beispielhaus ausfüllen“ füllt die vier Angaben mit einem Beispielhaus (Ruhrgebiet, Süd, 9 kWp, 4.500 kWh); das Ergebnis ist dann als Beispielhaus gekennzeichnet.
+- Speichergröße: erscheint erst mit dem Ergebnis und steht zuerst auf der Größe, bei der am meisten übrig bleibt. Wer sie verschiebt, vergleicht andere Größen; danach bleibt sie, wo man sie hingeschoben hat.
 - Urteil oben: ein Satz, ob sich der gewählte Speicher bei deinen Werten rechnet.
 - Zusätzlich selbst genutzt durch den Speicher (Zählerrolle): Solarstrom in kWh pro Jahr, den du dank Speicher selbst nutzt statt einzuspeisen.
 - Ersparnis pro Jahr: was der Speicher pro Jahr gegenüber derselben Anlage ohne Speicher spart (weniger Netzstrom gekauft minus entgangene Einspeisevergütung).

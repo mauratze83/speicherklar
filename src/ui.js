@@ -3,7 +3,11 @@
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
   var nf2=new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   var $=function(id){return document.getElementById(id);};
-  var state={aspect:"0",evTime:"eve",eeg:"now",region:"4"};
+  var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
+  // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
+  // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
+  var batAuto=true,example=false;
+  var NEED={plz:"Postleitzahl",aspect:"Ausrichtung",pv:"PV-Leistung",cons:"Haushaltsstrom"};
   var ASPECT_NAME={"0":"Süd","-45":"Südost","45":"Südwest","ow":"Ost-West","-90":"Ost","90":"West"};
 
   function seg(id,key,after){
@@ -27,7 +31,7 @@
   function roofs(){
     var kwp=V("pv"),tilt=V("tilt");
     if(state.aspect==="ow")return [{kwp:kwp/2,tilt:tilt,aspect:-90},{kwp:kwp/2,tilt:tilt,aspect:90}];
-    return [{kwp:kwp,tilt:tilt,aspect:+state.aspect}];
+    return [{kwp:kwp,tilt:tilt,aspect:+(state.aspect||0)}];
   }
 
   // Werte über FELDER (src/felder.js): getippte Zahl, sonst der Regler
@@ -39,8 +43,9 @@
   }
 
   function outputs(p,plzOk){
-    $("o-plz").textContent=plzOk?REGIONS[p.region].n:"5-stellige PLZ eingeben";
-    $("o-plz").className=plzOk?"":"warn";
+    var plzIn=$("plz").value.replace(/\D/g,"");
+    $("o-plz").textContent=plzOk?REGIONS[p.region].n:plzIn?"5-stellige PLZ eingeben":"";
+    $("o-plz").className=plzOk||!plzIn?"":"warn";
     $("assume-sum").textContent=FELDER.assumeText(p.price,p.feed,p.life);
     $("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   }
@@ -162,10 +167,35 @@
     clearTimeout(srTimer);srTimer=setTimeout(function(){$("sr-status").textContent=t;},800);
   }
 
+  // Welche der vier Pflichtangaben fehlen noch? Zahlenfelder zählen erst, wenn jemand sie gesetzt hat (data-v).
+  function filled(id){var b=document.querySelector('.nr-in[data-for="'+id+'"]');return !!(b&&b.hasAttribute("data-v"));}
+  function missing(plzOk){
+    var ok={plz:plzOk,aspect:state.aspect!==null,pv:filled("pv"),cons:filled("cons")};
+    Object.keys(ok).forEach(function(k){var f=$("n-"+k);f.classList.toggle("ok",ok[k]);f.classList.toggle("offen",!ok[k]);if(k==="pv"||k==="cons")f.classList.toggle("leer",!ok[k]);});
+    Array.prototype.forEach.call(document.querySelectorAll("#leer-list li"),function(li){li.classList.toggle("ok",!!ok[li.getAttribute("data-k")]);});
+    return Object.keys(ok).filter(function(k){return !ok[k];});
+  }
+  function showEmpty(miss){
+    var n=miss.length,t=n===1?"Noch 1 Angabe, dann rechne ich.":"Noch "+n+" Angaben, dann rechne ich.";
+    $("leer-h").textContent=t;$("leer").hidden=false;$("res-body").hidden=true;$("f-bat").hidden=true;
+    $("rbar").href="#inputs";$("rbar").querySelector(".rbar-cap").textContent="Rechner";
+    $("rbar-main").textContent=n===1?"Noch 1 Angabe":"Noch "+n+" Angaben";
+    $("rbar-sub").textContent=miss.map(function(k){return NEED[k];}).join(", ");
+    $("to-pro").href="pro/";
+    announce(t);
+  }
+
   function render(){
-    var plzOk=regionFromPlz();
+    var plzOk=regionFromPlz(),miss=missing(plzOk);
     var p=read();outputs(p,plzOk);
-    var res=evaluate(p),c=res.chosen,b=res.base;
+    if(miss.length){showEmpty(miss);return;}
+    $("leer").hidden=true;$("res-body").hidden=false;$("f-bat").hidden=false;$("res-tag").hidden=!example;
+    $("rbar").href="#ergebnis";$("rbar").querySelector(".rbar-cap").textContent=example?"Beispielhaus":"Dein Ergebnis";
+    var res=evaluate(p);
+    // Solange niemand die Speichergröße verschoben hat, zeigt der Rechner die Größe, bei der am meisten übrig bleibt
+    if(batAuto&&res.best.net>0&&res.best.cap!==p.bat){FELDER.set("bat",res.best.cap);p.bat=res.best.cap;res.chosen=res.sweep[p.bat-1];}
+    if(!example)markResult();
+    var c=res.chosen,b=res.base;
     $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+V("tilt")+"°)."
       +(b.curt>20?" Durch die 50-%-Grenze gehen ohne Speicher etwa "+nf0.format(b.curt)+" kWh verloren.":"");
     wheels(c.extraSelf);
@@ -212,11 +242,25 @@
   function track(n){try{if(window.umami)window.umami.track(n);}catch(e){}}
   $("to-pro").addEventListener("click",function(){track("rechner-zu-pro");});
   var used=false;function markUsed(){if(!used){used=true;track("rechner-genutzt");}}
+  // Einmal je Seitenaufruf: alle vier Angaben selbst eingetragen, das Ergebnis steht (ohne Werte)
+  var resulted=false;function markResult(){if(!resulted){resulted=true;track("rechner-ergebnis");}}
+  // Beispielhaus: füllt die vier Pflichtangaben mit den Werten am Knopf (gleich wie Hausgrafik und build.py)
+  $("beispiel").addEventListener("click",function(){
+    var d=this.dataset;example=true;batAuto=true;
+    $("plz").value=d.plz;FELDER.set("pv",+d.pv);FELDER.set("cons",+d.cons);state.aspect=d.aspect;
+    Array.prototype.forEach.call(document.querySelectorAll("#aspect button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===d.aspect));});
+    track("rechner-beispiel");render();
+    if(window.matchMedia&&window.matchMedia("(max-width:860px)").matches)$("ergebnis").scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});
+  });
+  // Eigene Eingaben beenden das Beispielhaus; wer die Speichergröße selbst verschiebt, behält sie
+  function own(e){if(!e.isTrusted)return;example=false;var t=e.target;if(t.id==="bat"||t.getAttribute("data-for")==="bat")batAuto=false;}
+  $("inputs").addEventListener("input",own,true);
+  Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",function(e){if(e.isTrusted)example=false;},true);});
   $("inputs").addEventListener("change",markUsed);
   Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",markUsed);});
 
   // Tasten − und + neben dem Regler für die Speichergröße
-  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
+  function stepBat(d){batAuto=false;example=false;var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
     el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}
   $("bat-minus").addEventListener("click",function(){stepBat(-1);});
   $("bat-plus").addEventListener("click",function(){stepBat(1);});
@@ -237,24 +281,19 @@
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
-  // Erste Rechnung erst, wenn der Rechner in die Nähe des Bildschirms kommt. Die Startwerte (Kennzahlen,
-  // Urteil, beste Größe) stehen schon vorgerechnet im HTML (build.py, prerender), so blockiert die
-  // Jahressimulation beim Laden nicht den Browser. Eingaben rechnen wie bisher sofort.
-  (function(){
-    var done=false;function first(){if(done)return;done=true;render();}
-    $("inputs").addEventListener("input",function(){done=true;},true);
-    if(typeof SCENE0==="undefined"||SCENE0.key!==JSON.stringify(read())+"|"+$("plz").value||!("IntersectionObserver" in window)){first();return;}
-    try{var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){fio.disconnect();first();}},{rootMargin:"300px 0px 300px 0px"});fio.observe($("rechner"));}
-    catch(e){first();}
-  })();
+  // Beim Laden fehlen die Pflichtangaben, render() zeigt nur den Leerzustand und rechnet nichts.
+  // Hat der Browser Eingaben wiederhergestellt, rechnet es gleich mit diesen.
+  render();
 
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
     // Beispielhaus = Startwerte des Rechners plus Heizungs-Wärmepumpe (SCENE_HP kWh im Jahr, gleich in scripts/prerender.js)
-    var SCENE_HP=3500,p0=read(),IDX={jul:6,nov:10},data;p0.hp=SCENE_HP;
+    // Werte des Beispielhauses stehen am Knopf #beispiel (PLZ, Süd, kWp, Haushaltsstrom), der Rest sind die Startwerte der Regler
+    var SCENE_HP=3500,ex=$("beispiel").dataset,p0=read(),IDX={jul:6,nov:10},data;
+    p0.region=ex.plz[0];p0.roofs=[{kwp:+ex.pv,tilt:V("tilt"),aspect:+ex.aspect}];p0.cons=+ex.cons;p0.hp=SCENE_HP;p0.bat=+$("bat").getAttribute("value");
     // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
-    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
+    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+ex.plz)data=SCENE0.data;
     else{
       var pr=profiles(p0),days=daySeries(pr.gen,pr.load,p0.bat,pr.fc,undefined),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
       var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};

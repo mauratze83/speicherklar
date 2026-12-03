@@ -19,20 +19,25 @@ HOME_LD = '<script type="application/ld+json">' + json.dumps({"@context": "https
      "offers": {"@type": "Offer", "price": "0", "priceCurrency": "EUR"}, "publisher": {"@id": SITE + "#org"}}]}, ensure_ascii=False) + '</script>'
 import subprocess, re as _re0
 def prerender(body):
-    """Ergebnis des Standard-Beispiels fest ins HTML schreiben (für Crawler ohne JavaScript).
-    Startwerte kommen aus body.html und ui.js, gerechnet wird mit src/sim.js (scripts/prerender.js)."""
+    """Ergebnis des Beispielhauses fest ins HTML schreiben (für Crawler ohne JavaScript und llms.txt).
+    Seit 03.12.2026 startet der Rechner leer: PLZ, kWp und Haushaltsstrom des Beispielhauses stehen am Knopf
+    #beispiel in body.html (Süd), alle übrigen Werte sind die Startwerte der Regler. Gerechnet wird mit src/sim.js."""
     val = lambda i: float(_re0.search(rf'id="{i}"[^>]*value="([^"]+)"', body).group(1))
-    d = {k: val(k) for k in ("pv", "tilt", "cons", "ev", "hp", "bat", "bprice", "life", "price", "feed")}
+    bsp = lambda k: _re0.search(rf'id="beispiel"[^>]*data-{k}="([^"]+)"', body).group(1)
+    d = {k: val(k) for k in ("tilt", "ev", "hp", "bat", "bprice", "life", "price", "feed")}
+    d["pv"], d["cons"] = float(bsp("pv")), float(bsp("cons"))
+    assert bsp("aspect") == "0", "prerender rechnet nur Süd"
     d = {k: int(v) if v == int(v) else v for k, v in d.items()}
-    d["plz"] = _re0.search(r'id="plz"[^>]*value="([^"]+)"', body).group(1)
-    d["region"] = _re0.search(r'region:"(\d)"', (S / "ui.js").read_text()).group(1)
+    d["plz"] = bsp("plz")
+    d["region"] = d["plz"][0]
     r = json.loads(subprocess.run(["node", str(S.parent / "scripts/prerender.js"), json.dumps(d)], check=True, capture_output=True, text=True).stdout)
     global PRERENDER; PRERENDER = r
     rep = {'id="verdict">Rechne…<': f'id="verdict">{r["verdict"]}<',
            'id="k-save">–<': f'id="k-save">{r["save"]}<', 'id="k-pay">–<': f'id="k-pay">{r["pay"]}<',
            'id="k-cost">–<': f'id="k-cost">{r["cost"]}<', 'id="k-netd">–<': f'id="k-netd">{r["netd"]}<',
            'id="k-net">–<': f'id="k-net" style="color:var(--{"pos" if r["netPos"] else "neg"})">{r["net"]}<',
-           '<!--SWEEPSUM-->': f'{r["example"]} {r["sweep"]}'}
+           '<!--SWEEPSUM-->': f'{r["example"]} {r["sweep"]}',
+           '<!--BEISPIEL-->': f'Zum Vergleich das Beispielhaus: {r["example"].removeprefix("Beispiel: ")} {r["sweep"]}'}
     for a, b in rep.items():
         assert a in body, f"prerender: {a} fehlt in body.html"
         body = body.replace(a, b)
@@ -55,7 +60,7 @@ head = f"""<!doctype html>
 {head_meta("img/og/start.png", "Speicherklar: Lohnt sich dein Stromspeicher? Verkäufer rechnen mit Juli, ich rechne auch mit November.")}
 {analytics()}
 <style>
-{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}</style>
+{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}{(S / "rechner.css").read_text()}</style>
 </head>
 <body>
 """
@@ -173,7 +178,7 @@ llms = f"""# Speicherklar
 
 Betrieben von Manuel Maurer, Krefeld. Speicherklar verdient nichts an verkauften Speichern und hat keine Partner-Installateure. Die Seite finanziert sich nur über Speicherklar Pro.
 
-Ergebnis des Rechners mit den Startwerten. {PRERENDER["example"]} Am meisten bleibt bei {_b["cap"]} kWh nutzbarer Speicherkapazität: +{_nf(_b["net"])} € {PRERENDER["netd"]}, bezahlt nach {str(_b["payback"]).replace(".", ",")} Jahren. Größere Speicher sparen pro Jahr etwas mehr, kosten aber mehr, als sie zusätzlich sparen.
+Ergebnis des Rechners für das Beispielhaus (der Rechner selbst startet leer und rechnet mit den eigenen Werten). {PRERENDER["example"]} Am meisten bleibt bei {_b["cap"]} kWh nutzbarer Speicherkapazität: +{_nf(_b["net"])} € {PRERENDER["netd"]}, bezahlt nach {str(_b["payback"]).replace(".", ",")} Jahren. Größere Speicher sparen pro Jahr etwas mehr, kosten aber mehr, als sie zusätzlich sparen.
 
 Nicht im Modell: Wärmepumpen-Lastprofil (nur in Speicherklar Pro), Notstrom, Verschattung, Alterung des Speichers, dynamische Stromtarife.
 

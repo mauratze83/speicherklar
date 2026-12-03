@@ -36,13 +36,16 @@ var FELDER = (function () {
   function init(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll(".nr-in"), function (b) {
       var r = document.getElementById(b.getAttribute("data-for"));
-      if (r && !b.hasAttribute("data-v")) show(b, +r.value);
+      // data-leer: Feld bleibt leer, bis jemand etwas eingibt (Pflichtfelder im Rechner)
+      if (r && !b.hasAttribute("data-v") && !b.hasAttribute("data-leer")) show(b, +r.value);
     });
   }
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t.type === "range") { var b = box(t.id); if (b) { b.setAttribute("data-v", +t.value); b.value = fmt(b, +t.value); } return; }
     if (!t.classList || !t.classList.contains("nr-in")) return;
+    // Pflichtfeld wieder geleert: gilt wieder als nicht ausgefüllt
+    if (t.hasAttribute("data-leer") && t.value.trim() === "") { t.removeAttribute("data-v"); t.classList.remove("bad"); return; }
     var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
     t.classList.toggle("bad", t.value.trim() !== "" && !(v >= lim[0] && v <= lim[1]));
     if (v >= lim[0] && v <= lim[1]) { t.setAttribute("data-v", v); if (r) syncRange(r, v); }
@@ -50,6 +53,7 @@ var FELDER = (function () {
   // Beim Verlassen: auf die Grenzen setzen, deutsch formatieren; Ungültiges zurück auf den letzten Wert
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t.classList || !t.classList.contains("nr-in")) return;
+    if (t.hasAttribute("data-leer") && !t.hasAttribute("data-v") && t.value.trim() === "") { t.classList.remove("bad"); return; }
     var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
     if (isNaN(v)) v = t.hasAttribute("data-v") ? +t.getAttribute("data-v") : r ? +r.value : lim[0];
     v = Math.min(lim[1], Math.max(lim[0], v));

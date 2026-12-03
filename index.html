@@ -455,6 +455,35 @@ fieldset details.more{display:grid;gap:16px;margin:0}
 .haus-sum .hs-v{margin:0;font-size:15px}
 .haus-sum .hs-next{margin:0;font-size:14px;color:var(--sun-ink);font-weight:600}
 fieldset>.hint{font-size:13px;color:var(--muted)}
+/* Nur Startseite: Rechner startet ohne Beispielwerte (seit 03.12.2026). Eingebunden von build.py nur in index.html. */
+.req{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun-ink);background:var(--sun-soft);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
+.field.need.ok .req{display:none}
+#plz{width:14ch}
+#f-bat[hidden]{display:none}
+.field.need.offen #plz,.field.need.offen .nr-in{border-color:var(--sun)}
+.field.need.offen .seg button{border-color:var(--sun)}
+.field.leer input[type=range]{opacity:.4}
+.field.leer input[type=range]:focus-visible,.field.leer input[type=range]:active{opacity:1}
+.bat-note{margin:-4px 0 0}
+
+.leer-box{border:1px dashed var(--line);border-radius:10px;padding:20px;display:grid;gap:14px;align-content:start}
+.leer-cap{font-family:var(--f-mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--sun-ink)}
+.leer-box h3{font-family:var(--f-display);font-stretch:100%;font-weight:700;font-size:clamp(21px,2.6vw,27px);line-height:1.2;margin:-6px 0 0;text-wrap:balance}
+.leer-list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.leer-list li{position:relative;padding-left:30px;font-size:16px;line-height:22px}
+.leer-list li::before{content:"";position:absolute;left:0;top:1px;width:16px;height:16px;border:2px solid var(--muted);border-radius:50%;box-sizing:content-box}
+.leer-list li.ok{color:var(--muted)}
+.leer-list li.ok::before{content:"✓";background:var(--sun);border-color:var(--sun);color:var(--btn-ink);font-size:12px;font-weight:700;line-height:16px;text-align:center}
+.leer-ghost{display:flex;align-items:flex-end;gap:6px;height:90px;padding-top:4px;border-bottom:1px solid var(--line)}
+.leer-ghost i{flex:1;background:var(--track);border-radius:3px 3px 0 0}
+.leer-txt{margin:0;color:var(--muted);font-size:15px}
+.leer-bsp{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
+.leer-bsp b{color:var(--ink)}
+.leer-btn{opacity:1;cursor:pointer;justify-self:start;min-height:44px;background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:15px}
+.leer-btn:hover{border-color:var(--ink)}
+.res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
+.res-body[hidden],.leer-box[hidden]{display:none}
+.res-tag{margin:0;background:var(--sun-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
 </style>
 </head>
 <body>
@@ -571,16 +600,16 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
   <div class="wrap tool" id="rechner">
     <form class="panel" id="inputs" autocomplete="off">
       <h2>Deine geplante Anlage</h2>
-      <p class="sub">Beispielwerte für ein Einfamilienhaus. Schieb sie auf deine Zahlen.</p>
+      <p class="sub">Vier Angaben reichen, sie sind markiert. Alles andere kannst du so lassen.</p>
 
       <fieldset>
         <legend>Standort &amp; Dach</legend>
-        <div class="field"><div class="row"><label for="plz">Postleitzahl</label><output for="plz" id="o-plz"></output></div>
-          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="44135" class="in txt" aria-describedby="o-plz">
+        <div class="field need" id="n-plz"><div class="row"><label for="plz">Postleitzahl <span class="req">Pflicht</span></label><output for="plz" id="o-plz"></output></div>
+          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="" placeholder="z. B. 50667" class="in txt" aria-describedby="o-plz" aria-required="true">
         </div>
-        <div class="field"><span class="flabel" id="l-aspect">Ausrichtung</span>
+        <div class="field need" id="n-aspect"><span class="flabel" id="l-aspect">Ausrichtung <span class="req">Pflicht</span></span>
           <div class="seg" role="group" aria-labelledby="l-aspect" id="aspect">
-            <button type="button" data-v="0" aria-pressed="true">Süd</button>
+            <button type="button" data-v="0" aria-pressed="false">Süd</button>
             <button type="button" data-v="-45" aria-pressed="false">Südost</button>
             <button type="button" data-v="45" aria-pressed="false">Südwest</button>
             <button type="button" data-v="ow" aria-pressed="false">Ost-West</button>
@@ -591,14 +620,15 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         <div class="field nr"><div class="row"><label for="tilt">Dachneigung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="tilt" data-min="0" data-max="90" data-w="4" aria-label="Dachneigung in Grad" autocomplete="off"> <span class="u">°</span></span></div>
           <input type="range" id="tilt" min="0" max="60" step="5" value="35">
           <span class="hint">Flachdach mit Aufständerung: etwa 10–15°.</span></div>
-        <div class="field nr"><div class="row"><label for="pv">PV-Leistung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="pv" data-min="1" data-max="50" data-dec="1" data-w="4" aria-label="PV-Leistung in kWp" autocomplete="off"> <span class="u">kWp</span></span></div>
-          <input type="range" id="pv" min="2" max="20" step="0.5" value="9"></div>
+        <div class="field nr need leer" id="n-pv"><div class="row"><label for="pv">PV-Leistung <span class="req">Pflicht</span></label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="pv" data-min="1" data-max="50" data-dec="1" data-w="4" data-leer aria-label="PV-Leistung in kWp" aria-required="true" autocomplete="off"> <span class="u">kWp</span></span></div>
+          <input type="range" id="pv" min="2" max="20" step="0.5" value="9" aria-label="PV-Leistung in kWp, Regler">
+          <span class="hint">Steht im Angebot oder in deiner Planung. Tipp die Zahl ein oder schieb den Regler.</span></div>
       </fieldset>
 
       <fieldset>
         <legend>Verbrauch</legend>
-        <div class="field nr"><div class="row"><label for="cons">Haushaltsstrom pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="cons" data-min="500" data-max="30000" data-w="6" aria-label="Haushaltsstrom pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
-          <input type="range" id="cons" min="1500" max="25000" step="100" value="4500">
+        <div class="field nr need leer" id="n-cons"><div class="row"><label for="cons">Haushaltsstrom pro Jahr <span class="req">Pflicht</span></label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="cons" data-min="500" data-max="30000" data-w="6" data-leer aria-label="Haushaltsstrom pro Jahr in kWh" aria-required="true" autocomplete="off"> <span class="u">kWh</span></span></div>
+          <input type="range" id="cons" min="1500" max="25000" step="100" value="4500" aria-label="Haushaltsstrom pro Jahr in kWh, Regler">
           <span class="hint">Alles außer E-Auto und Heizungs-Wärmepumpe, also auch Klimaanlage oder Pool. Steht auf deiner Jahresabrechnung.</span></div>
         <div class="field nr"><div class="row"><label for="hp">Wärmepumpe pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="hp" data-min="0" data-max="30000" data-w="6" aria-label="Wärmepumpe pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <input type="range" id="hp" min="0" max="12000" step="100" value="0">
@@ -612,8 +642,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           </div></div>
       </fieldset>
 
-      <fieldset>
+      <fieldset id="f-bat" hidden>
         <legend>Speicher</legend>
+        <p class="hint bat-note">Startet bei der Größe, bei der am meisten übrig bleibt. Schieb sie, um andere Größen zu vergleichen.</p>
         <div class="field big nr"><div class="row"><label for="bat">Speichergröße (nutzbar)</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="bat" data-min="1" data-max="15" data-w="4" aria-label="Speichergröße nutzbar in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <div class="stepper">
             <button type="button" class="stepbtn" id="bat-minus" aria-label="Speicher 1 kWh kleiner">−</button>
@@ -646,6 +677,22 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
     <div class="panel result" id="ergebnis">
       <p class="sr-only" id="sr-status" role="status"></p>
+      <div class="leer-box" id="leer">
+        <div class="leer-cap">Dein Ergebnis</div>
+        <h3 id="leer-h">Noch 4 Angaben, dann rechne ich.</h3>
+        <ul class="leer-list" id="leer-list">
+          <li data-k="plz">Postleitzahl</li>
+          <li data-k="aspect">Ausrichtung</li>
+          <li data-k="pv">PV-Leistung</li>
+          <li data-k="cons">Haushaltsstrom pro Jahr</li>
+        </ul>
+        <div class="leer-ghost" aria-hidden="true"><i style="height:22%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:90%"></i><i style="height:84%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:30%"></i></div>
+        <p class="leer-txt">Hier siehst du dann, ob sich ein Speicher für dein Haus lohnt, welche Größe am meisten bringt und nach wie vielen Jahren er bezahlt ist.</p>
+        <p class="leer-bsp">Zum Vergleich das Beispielhaus: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +2.899&nbsp;€ nach 15 Jahren, bezahlt nach 7,6 Jahren.</p>
+        <button type="button" class="btn leer-btn" id="beispiel" data-plz="44135" data-aspect="0" data-pv="9" data-cons="4500">Mit Beispielhaus ausfüllen</button>
+      </div>
+      <div class="res-body" id="res-body" hidden>
+      <p class="res-tag" id="res-tag" hidden>Beispielhaus, nicht dein Haus. Trag deine Werte ein, dann rechne ich für dich.</p>
       <div>
         <p class="verdict" id="verdict">Mit 8 kWh <span class="ok">rechnet sich der Speicher nach etwa 9,0 Jahren.</span> Am meisten bleibt bei 6 kWh übrig.</p>
         <p class="yield" id="yield"></p>
@@ -695,6 +742,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <div class="procta">
         <p><b>Du hast schon ein Angebot?</b> Prüf, ob Speicher, PV-Größe und Preis passen. Deine Werte von hier werden übernommen.</p>
         <a class="btn btn-on" id="to-pro" href="pro/">Angebot prüfen</a>
+      </div>
       </div>
     </div>
   </div>
@@ -881,10 +929,14 @@ function sichern(){S.set('klara.verlauf',V);S.set('klara.zeit',Date.now())}
 var STILL=30*60000,abgelaufen=false;function ablauf(){var z=S.get('klara.zeit')||0;if(V.length&&Date.now()-z>STILL){V=[];abgelaufen=true;S.set('klara.verlauf',V);return true}return false}ablauf();
 function werte(){if(ort!=='start')return null;var g=function(i){var e=document.getElementById(i);return e?e.textContent.trim():''};
  var p=function(i){var e=document.querySelector('#'+i+' [aria-pressed="true"]');return e?e.textContent.trim():''};
- var plz=(document.getElementById('plz')||{}).value||'';
- return{region:plz.replace(/\D/g,'').slice(0,1),ausrichtung:p('aspect'),neigung:g('o-tilt'),pv:g('o-pv'),verbrauch:g('o-cons'),waermepumpe:g('o-hp'),eauto:g('o-ev'),laden:+((document.getElementById('ev')||{}).value||0)>0?p('evtime'):'',
-  speicher:g('o-bat'),speicherpreis:g('o-bprice'),lebensdauer:g('o-life'),strompreis:g('o-price'),eeg:p('eeg'),einspeisung:g('o-feed'),
-  urteil:g('verdict'),ersparnis:g('k-save'),amortisation:g('k-pay'),kosten:g('k-cost'),bilanz:g('k-net')+' '+g('k-netd'),autarkie:g('b-aut'),beste:g('sweepsum')}}
+ // Zahlen aus den tippbaren Feldern (felder.js); leere Pflichtfelder bleiben leer und gehen nicht mit
+ var n=function(i,u){var e=document.querySelector('.nr-in[data-for="'+i+'"]');return e&&e.value.trim()?e.value.trim()+' '+u:''};
+ var plz=(document.getElementById('plz')||{}).value||'',rb=document.getElementById('res-body'),fertig=!rb||!rb.hidden;
+ var w={region:plz.replace(/\D/g,'').slice(0,1),ausrichtung:p('aspect'),neigung:n('tilt','°'),pv:n('pv','kWp'),verbrauch:n('cons','kWh'),waermepumpe:n('hp','kWh'),eauto:n('ev','kWh'),laden:+((document.getElementById('ev')||{}).value||0)>0?p('evtime'):'',
+  speicherpreis:n('bprice','€/kWh'),lebensdauer:n('life','Jahre'),strompreis:n('price','ct/kWh'),eeg:p('eeg'),einspeisung:n('feed','ct/kWh')};
+ // Ergebnis nur, wenn der Rechner wirklich gerechnet hat (sonst steht dort das vorgerechnete Beispiel für Crawler)
+ if(fertig){w.speicher=n('bat','kWh');w.urteil=g('verdict');w.ersparnis=g('k-save');w.amortisation=g('k-pay');w.kosten=g('k-cost');w.bilanz=g('k-net')+' '+g('k-netd');w.autarkie=g('b-aut');w.beste=g('sweepsum')}
+ return w}
 function nb(h){var n=0;for(var i=0;i<h.length;i++){if(h[i]===0){n+=8;continue}n+=Math.clz32(h[i])-24;break}return n}
 async function loesen(a,bits){var e=new TextEncoder();for(var s=0;s<4e6;s+=256){var ps=[];for(var n=s;n<s+256;n++)ps.push(crypto.subtle.digest('SHA-256',e.encode(a+':'+n)));
  var hs=await Promise.all(ps);for(var j=0;j<hs.length;j++)if(nb(new Uint8Array(hs[j]))>=bits)return String(s+j)}throw new Error('pow')}
@@ -1315,13 +1367,16 @@ var FELDER = (function () {
   function init(root) {
     Array.prototype.forEach.call((root || document).querySelectorAll(".nr-in"), function (b) {
       var r = document.getElementById(b.getAttribute("data-for"));
-      if (r && !b.hasAttribute("data-v")) show(b, +r.value);
+      // data-leer: Feld bleibt leer, bis jemand etwas eingibt (Pflichtfelder im Rechner)
+      if (r && !b.hasAttribute("data-v") && !b.hasAttribute("data-leer")) show(b, +r.value);
     });
   }
   document.addEventListener("input", function (e) {
     var t = e.target;
     if (t.type === "range") { var b = box(t.id); if (b) { b.setAttribute("data-v", +t.value); b.value = fmt(b, +t.value); } return; }
     if (!t.classList || !t.classList.contains("nr-in")) return;
+    // Pflichtfeld wieder geleert: gilt wieder als nicht ausgefüllt
+    if (t.hasAttribute("data-leer") && t.value.trim() === "") { t.removeAttribute("data-v"); t.classList.remove("bad"); return; }
     var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
     t.classList.toggle("bad", t.value.trim() !== "" && !(v >= lim[0] && v <= lim[1]));
     if (v >= lim[0] && v <= lim[1]) { t.setAttribute("data-v", v); if (r) syncRange(r, v); }
@@ -1329,6 +1384,7 @@ var FELDER = (function () {
   // Beim Verlassen: auf die Grenzen setzen, deutsch formatieren; Ungültiges zurück auf den letzten Wert
   document.addEventListener("change", function (e) {
     var t = e.target; if (!t.classList || !t.classList.contains("nr-in")) return;
+    if (t.hasAttribute("data-leer") && !t.hasAttribute("data-v") && t.value.trim() === "") { t.classList.remove("bad"); return; }
     var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
     if (isNaN(v)) v = t.hasAttribute("data-v") ? +t.getAttribute("data-v") : r ? +r.value : lim[0];
     v = Math.min(lim[1], Math.max(lim[0], v));
@@ -1362,7 +1418,11 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
   var nf2=new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   var $=function(id){return document.getElementById(id);};
-  var state={aspect:"0",evTime:"eve",eeg:"now",region:"4"};
+  var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
+  // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
+  // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
+  var batAuto=true,example=false;
+  var NEED={plz:"Postleitzahl",aspect:"Ausrichtung",pv:"PV-Leistung",cons:"Haushaltsstrom"};
   var ASPECT_NAME={"0":"Süd","-45":"Südost","45":"Südwest","ow":"Ost-West","-90":"Ost","90":"West"};
 
   function seg(id,key,after){
@@ -1386,7 +1446,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   function roofs(){
     var kwp=V("pv"),tilt=V("tilt");
     if(state.aspect==="ow")return [{kwp:kwp/2,tilt:tilt,aspect:-90},{kwp:kwp/2,tilt:tilt,aspect:90}];
-    return [{kwp:kwp,tilt:tilt,aspect:+state.aspect}];
+    return [{kwp:kwp,tilt:tilt,aspect:+(state.aspect||0)}];
   }
 
   // Werte über FELDER (src/felder.js): getippte Zahl, sonst der Regler
@@ -1398,8 +1458,9 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   }
 
   function outputs(p,plzOk){
-    $("o-plz").textContent=plzOk?REGIONS[p.region].n:"5-stellige PLZ eingeben";
-    $("o-plz").className=plzOk?"":"warn";
+    var plzIn=$("plz").value.replace(/\D/g,"");
+    $("o-plz").textContent=plzOk?REGIONS[p.region].n:plzIn?"5-stellige PLZ eingeben":"";
+    $("o-plz").className=plzOk||!plzIn?"":"warn";
     $("assume-sum").textContent=FELDER.assumeText(p.price,p.feed,p.life);
     $("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   }
@@ -1521,10 +1582,35 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     clearTimeout(srTimer);srTimer=setTimeout(function(){$("sr-status").textContent=t;},800);
   }
 
+  // Welche der vier Pflichtangaben fehlen noch? Zahlenfelder zählen erst, wenn jemand sie gesetzt hat (data-v).
+  function filled(id){var b=document.querySelector('.nr-in[data-for="'+id+'"]');return !!(b&&b.hasAttribute("data-v"));}
+  function missing(plzOk){
+    var ok={plz:plzOk,aspect:state.aspect!==null,pv:filled("pv"),cons:filled("cons")};
+    Object.keys(ok).forEach(function(k){var f=$("n-"+k);f.classList.toggle("ok",ok[k]);f.classList.toggle("offen",!ok[k]);if(k==="pv"||k==="cons")f.classList.toggle("leer",!ok[k]);});
+    Array.prototype.forEach.call(document.querySelectorAll("#leer-list li"),function(li){li.classList.toggle("ok",!!ok[li.getAttribute("data-k")]);});
+    return Object.keys(ok).filter(function(k){return !ok[k];});
+  }
+  function showEmpty(miss){
+    var n=miss.length,t=n===1?"Noch 1 Angabe, dann rechne ich.":"Noch "+n+" Angaben, dann rechne ich.";
+    $("leer-h").textContent=t;$("leer").hidden=false;$("res-body").hidden=true;$("f-bat").hidden=true;
+    $("rbar").href="#inputs";$("rbar").querySelector(".rbar-cap").textContent="Rechner";
+    $("rbar-main").textContent=n===1?"Noch 1 Angabe":"Noch "+n+" Angaben";
+    $("rbar-sub").textContent=miss.map(function(k){return NEED[k];}).join(", ");
+    $("to-pro").href="pro/";
+    announce(t);
+  }
+
   function render(){
-    var plzOk=regionFromPlz();
+    var plzOk=regionFromPlz(),miss=missing(plzOk);
     var p=read();outputs(p,plzOk);
-    var res=evaluate(p),c=res.chosen,b=res.base;
+    if(miss.length){showEmpty(miss);return;}
+    $("leer").hidden=true;$("res-body").hidden=false;$("f-bat").hidden=false;$("res-tag").hidden=!example;
+    $("rbar").href="#ergebnis";$("rbar").querySelector(".rbar-cap").textContent=example?"Beispielhaus":"Dein Ergebnis";
+    var res=evaluate(p);
+    // Solange niemand die Speichergröße verschoben hat, zeigt der Rechner die Größe, bei der am meisten übrig bleibt
+    if(batAuto&&res.best.net>0&&res.best.cap!==p.bat){FELDER.set("bat",res.best.cap);p.bat=res.best.cap;res.chosen=res.sweep[p.bat-1];}
+    if(!example)markResult();
+    var c=res.chosen,b=res.base;
     $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+V("tilt")+"°)."
       +(b.curt>20?" Durch die 50-%-Grenze gehen ohne Speicher etwa "+nf0.format(b.curt)+" kWh verloren.":"");
     wheels(c.extraSelf);
@@ -1571,11 +1657,25 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   function track(n){try{if(window.umami)window.umami.track(n);}catch(e){}}
   $("to-pro").addEventListener("click",function(){track("rechner-zu-pro");});
   var used=false;function markUsed(){if(!used){used=true;track("rechner-genutzt");}}
+  // Einmal je Seitenaufruf: alle vier Angaben selbst eingetragen, das Ergebnis steht (ohne Werte)
+  var resulted=false;function markResult(){if(!resulted){resulted=true;track("rechner-ergebnis");}}
+  // Beispielhaus: füllt die vier Pflichtangaben mit den Werten am Knopf (gleich wie Hausgrafik und build.py)
+  $("beispiel").addEventListener("click",function(){
+    var d=this.dataset;example=true;batAuto=true;
+    $("plz").value=d.plz;FELDER.set("pv",+d.pv);FELDER.set("cons",+d.cons);state.aspect=d.aspect;
+    Array.prototype.forEach.call(document.querySelectorAll("#aspect button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===d.aspect));});
+    track("rechner-beispiel");render();
+    if(window.matchMedia&&window.matchMedia("(max-width:860px)").matches)$("ergebnis").scrollIntoView({behavior:REDUCE?"auto":"smooth",block:"start"});
+  });
+  // Eigene Eingaben beenden das Beispielhaus; wer die Speichergröße selbst verschiebt, behält sie
+  function own(e){if(!e.isTrusted)return;example=false;var t=e.target;if(t.id==="bat"||t.getAttribute("data-for")==="bat")batAuto=false;}
+  $("inputs").addEventListener("input",own,true);
+  Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",function(e){if(e.isTrusted)example=false;},true);});
   $("inputs").addEventListener("change",markUsed);
   Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",markUsed);});
 
   // Tasten − und + neben dem Regler für die Speichergröße
-  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
+  function stepBat(d){batAuto=false;example=false;var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
     el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}
   $("bat-minus").addEventListener("click",function(){stepBat(-1);});
   $("bat-plus").addEventListener("click",function(){stepBat(1);});
@@ -1596,24 +1696,19 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
-  // Erste Rechnung erst, wenn der Rechner in die Nähe des Bildschirms kommt. Die Startwerte (Kennzahlen,
-  // Urteil, beste Größe) stehen schon vorgerechnet im HTML (build.py, prerender), so blockiert die
-  // Jahressimulation beim Laden nicht den Browser. Eingaben rechnen wie bisher sofort.
-  (function(){
-    var done=false;function first(){if(done)return;done=true;render();}
-    $("inputs").addEventListener("input",function(){done=true;},true);
-    if(typeof SCENE0==="undefined"||SCENE0.key!==JSON.stringify(read())+"|"+$("plz").value||!("IntersectionObserver" in window)){first();return;}
-    try{var fio=new IntersectionObserver(function(es){if(es[0].isIntersecting){fio.disconnect();first();}},{rootMargin:"300px 0px 300px 0px"});fio.observe($("rechner"));}
-    catch(e){first();}
-  })();
+  // Beim Laden fehlen die Pflichtangaben, render() zeigt nur den Leerzustand und rechnet nichts.
+  // Hat der Browser Eingaben wiederhergestellt, rechnet es gleich mit diesen.
+  render();
 
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
     var fig=$("scene");if(!fig)return;
     // Beispielhaus = Startwerte des Rechners plus Heizungs-Wärmepumpe (SCENE_HP kWh im Jahr, gleich in scripts/prerender.js)
-    var SCENE_HP=3500,p0=read(),IDX={jul:6,nov:10},data;p0.hp=SCENE_HP;
+    // Werte des Beispielhauses stehen am Knopf #beispiel (PLZ, Süd, kWp, Haushaltsstrom), der Rest sind die Startwerte der Regler
+    var SCENE_HP=3500,ex=$("beispiel").dataset,p0=read(),IDX={jul:6,nov:10},data;
+    p0.region=ex.plz[0];p0.roofs=[{kwp:+ex.pv,tilt:V("tilt"),aspect:+ex.aspect}];p0.cons=+ex.cons;p0.hp=SCENE_HP;p0.bat=+$("bat").getAttribute("value");
     // Mit den Startwerten kommen die Zahlen vorgerechnet aus build.py (SCENE0), sonst rechnet die Seite selbst
-    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+$("plz").value)data=SCENE0.data;
+    if(typeof SCENE0!=="undefined"&&SCENE0.key===JSON.stringify(p0)+"|"+ex.plz)data=SCENE0.data;
     else{
       var pr=profiles(p0),days=daySeries(pr.gen,pr.load,p0.bat,pr.fc,undefined),sum=function(a){var s=0;for(var i=0;i<24;i++)s+=a[i];return s;};
       var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};
