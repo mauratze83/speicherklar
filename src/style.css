@@ -47,6 +47,8 @@ nav a{color:var(--muted);text-decoration:none}
 nav a:hover{color:var(--ink)}
 nav a[aria-current]{color:var(--ink);font-weight:600}
 nav a.soc{display:inline-flex;align-items:center;gap:8px}
+nav a.nav-pro{background:var(--sun);color:var(--btn-ink);font-weight:700;border-radius:8px;padding:4px 12px;margin-block:-4px;white-space:nowrap}
+nav a.nav-pro:hover,nav a.nav-pro[aria-current]{color:var(--btn-ink)}
 nav a.soc .soc-t{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .soc-i{flex:none;vertical-align:-3px}
 a.soc-f{white-space:nowrap;text-decoration:none}
@@ -63,6 +65,7 @@ a.soc-f .soc-i{width:15px;height:15px;margin-right:5px}
   header.top.js.open nav{display:flex}
   header.top.js nav a{display:block;padding:12px 2px;border-bottom:1px solid var(--line)}
   header.top.js nav a:last-child{border-bottom:0}
+  header.top.js nav a.nav-pro{margin-top:12px;padding:12px 14px;text-align:center;border-bottom:0}
   header.top.js nav a.soc{display:flex}
   header.top.js nav a.soc .soc-t{position:static;width:auto;height:auto;clip:auto}
 }
@@ -258,6 +261,8 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .hero-grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);grid-template-areas:"head scene" "body scene";column-gap:28px;align-items:center}
 .hero-head{grid-area:head;align-self:end}.hero-body{grid-area:body;align-self:start;display:flex;flex-direction:column}.hero-grid .scene{grid-area:scene}
 .hero-cta{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+.btn.btn-line{background:transparent;color:var(--ink);border:1.5px solid var(--ink);font-family:var(--f-display);font-stretch:105%;font-size:17px;padding:12.5px 22px;border-radius:10px}
+@media (hover:hover) and (pointer:fine){.btn.btn-line:hover{border-color:var(--sun);color:var(--ink)}}
 @media (max-width:900px){
   .hero{padding-block:24px 18px}
   .hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"head" "scene" "body";row-gap:6px}

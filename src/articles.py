@@ -458,6 +458,7 @@ ARTICLES = [
 },
 {
 "slug": "pv-angebot-pruefen",
+"cta": "pro",
 "kennzahl": {"v": "6 statt 10 kWh", "t": "Speichergröße, die im Beispiel am meisten bringt"},
 "bars": {"title": "Bilanz nach 15 Jahren je Speichergröße", "caption": "Angebot: 10 kWh für 6.500 €. Am meisten bleibt bei 6 kWh übrig.",
          "rows": [["4 kWh", 858], ["5 kWh", 1105], ["6 kWh", 1219], ["7 kWh", 1180], ["8 kWh", 1056], ["10 kWh", 553, "Angebot"]], "best": "6 kWh", "mark": "10 kWh"},
@@ -613,6 +614,7 @@ ARTICLES = [
 },
 {
 "slug": "stromspeicher-preis-pro-kwh",
+"cta": "pro",
 "kennzahl": {"v": "rund 700 €", "t": "je kWh: ab da bringt ein 10-kWh-Speicher im Beispiel nach 15 Jahren nichts mehr"},
 "related": ["pv-angebot-pruefen", "stromspeicher-groesse-berechnen", "stromspeicher-lohnt-sich-2027"],
 "chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße und Speicherpreis", "caption": "9 kWp Süd, 35°, 4.500 kWh, Strom 33 ct/kWh, Einspeisung 7,7 ct, 15 Jahre. Der Punkt markiert die wirtschaftlichste Größe.",

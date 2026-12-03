@@ -60,13 +60,13 @@ def header(prefix="./", active=None):
         return f'<a href="{href}"{cur}>{label}</a>'
     nav = "".join([
         item(f"{prefix}#rechner", "Rechner", "rechner"),
-        item(f"{prefix}pro/", "Speicherklar Pro", "pro"),
         item(f"{prefix}so-gehts/", "So geht's", "sogehts"),
         item(f"{prefix}ratgeber/", "Ratgeber", "ratgeber"),
-        item(f"{prefix}#annahmen", "Annahmen"),
         item(f"{prefix}ueber-mich.html", "Über mich", "ueber"),
         social(IG, "Instagram", ICON_IG),
         social(FB, "Facebook", ICON_FB),
+        # Speicherklar Pro als hervorgehobener Knopf ganz rechts (seit 03.12.2026, Conversion-Audit)
+        item(f"{prefix}pro/", "Speicherklar Pro", "pro").replace("<a ", '<a class="nav-pro" data-umami-event="nav-zu-pro" ', 1),
     ])
     return f"""<header class="top">
   <div class="wrap">
@@ -327,7 +327,7 @@ def footer(prefix="./"):
     <span>Speicherklar ist eine Schätzung, keine Anlagen- oder Finanzberatung. Für eine Kaufentscheidung hol dir Angebote von Fachbetrieben.</span>
     <span>Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Der Rechenweg ist <a href="{prefix}methodik.html">offen</a>.</span>
     <span>Sonnendaten: PVGIS © Europäische Union, 2001–2026.</span>
-    <span><a class="soc-f" href="{IG}" target="_blank" rel="noopener">{ICON_IG}<span>Instagram @speicherklar</span></a> · <a class="soc-f" href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span>Facebook</span></a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a></span>
+    <span><a class="soc-f" href="{IG}" target="_blank" rel="noopener">{ICON_IG}<span>Instagram @speicherklar</span></a> · <a class="soc-f" href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span>Facebook</span></a> · <a href="{prefix}#annahmen">Annahmen</a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a></span>
   </div>
 </footer>"""
 

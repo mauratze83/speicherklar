@@ -202,3 +202,19 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .gap-open{border-style:solid;border-color:var(--sun)}
 .gap-open p{margin:0;font-size:14.5px}
 .gap-na{margin:0 0 10px;font-size:14px;color:var(--muted)}
+
+/* Beispiel im Kaufkasten und Vergleich Rechner/Ampel/Bericht (seit 03.12.2026) */
+.lohnt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
+.lohnt h4{margin:0 0 2px;font-size:15px}
+.lohnt-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;align-items:baseline}
+.lohnt-row b{font-family:var(--f-mono,inherit);white-space:nowrap}
+.lohnt-row b.pos{color:var(--pos)}
+.vergleich{padding-block:8px 36px}
+.vergleich h2{margin:0 0 6px}
+.vgl{width:100%;border-collapse:collapse;font-size:15px;min-width:0}
+.vgl th,.vgl td{text-align:left;vertical-align:top;padding:9px 10px;border-bottom:1px solid var(--line)}
+.vgl thead th{font-family:var(--f-display);font-stretch:105%;font-size:16px}
+.vgl thead th:last-child,.vgl td:last-child{background:var(--sun-soft)}
+.vgl tbody th{font-weight:600;color:var(--muted)}
+.vgl-cta{margin:18px 0 0}
+@media (max-width:560px){.vgl{font-size:13.5px}.vgl th,.vgl td{padding:8px 6px;hyphens:auto}.vgl thead th{font-size:12px;hyphens:manual}.vgl tbody th{width:28%}}

@@ -347,6 +347,7 @@
     var intro = C.introUntil && today() <= C.introUntil;
     var price = intro ? C.price : C.regularPrice;
     $("b-price").innerHTML = price + " € <small>einmalig</small>";
+    [].forEach.call(document.querySelectorAll(".js-price"), function (el) { el.textContent = price + " €"; });
     var note = [];
     if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
     var btn = $("b-btn");
