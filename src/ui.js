@@ -25,33 +25,24 @@
   }
 
   function roofs(){
-    var kwp=+$("pv").value,tilt=+$("tilt").value;
+    var kwp=V("pv"),tilt=V("tilt");
     if(state.aspect==="ow")return [{kwp:kwp/2,tilt:tilt,aspect:-90},{kwp:kwp/2,tilt:tilt,aspect:90}];
     return [{kwp:kwp,tilt:tilt,aspect:+state.aspect}];
   }
 
+  // Werte über FELDER (src/felder.js): getippte Zahl, sonst der Regler
+  var V=function(id){return FELDER.val(id);};
   function read(){
-    return {region:state.region,roofs:roofs(),cons:+$("cons").value,ev:+$("ev").value,hp:+$("hp").value,evTime:state.evTime,
-      bat:+$("bat").value,bprice:+$("bprice").value,life:+$("life").value,price:+$("price").value,
-      feed:+$("feed").value,feedLimit:state.eeg==="reform"?0.5:0};
+    return {region:state.region,roofs:roofs(),cons:V("cons"),ev:V("ev"),hp:V("hp"),evTime:state.evTime,
+      bat:V("bat"),bprice:V("bprice"),life:V("life"),price:V("price"),
+      feed:V("feed"),feedLimit:state.eeg==="reform"?0.5:0};
   }
 
   function outputs(p,plzOk){
     $("o-plz").textContent=plzOk?REGIONS[p.region].n:"5-stellige PLZ eingeben";
     $("o-plz").className=plzOk?"":"warn";
-    $("o-tilt").textContent=$("tilt").value+"°";
-    $("o-pv").textContent=nf1.format(+$("pv").value)+" kWp";
-    $("o-cons").textContent=nf0.format(p.cons)+" kWh";
-    $("o-ev").textContent=p.ev?nf0.format(p.ev)+" kWh":"kein E-Auto";
-    $("o-hp").textContent=p.hp?nf0.format(p.hp)+" kWh":"keine";
-    $("o-bat").textContent=p.bat+" kWh";
-    $("o-bprice").textContent=nf0.format(p.bprice)+" €/kWh";
-    $("o-life").textContent=p.life+" Jahre";
-    $("o-price").textContent=nf2.format(p.price)+" ct/kWh";
-    $("o-feed").textContent=nf2.format(p.feed)+" ct/kWh";
-    $("h-eeg").textContent=state.eeg==="reform"
-      ?"Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die Vergütung für kleine Anlagen zu behalten. Beschlossen ist noch nichts, die Höhe ist offen (Stand 30.11.2026)."
-      :"Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp.";
+    $("assume-sum").textContent=FELDER.assumeText(p.price,p.feed,p.life);
+    $("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   }
 
   // Zählerrollen: einmal aufbauen, danach nur die Ziffernstreifen verschieben
@@ -175,7 +166,7 @@
     var plzOk=regionFromPlz();
     var p=read();outputs(p,plzOk);
     var res=evaluate(p),c=res.chosen,b=res.base;
-    $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+$("tilt").value+"°)."
+    $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+V("tilt")+"°)."
       +(b.curt>20?" Durch die 50-%-Grenze gehen ohne Speicher etwa "+nf0.format(b.curt)+" kWh verloren.":"");
     wheels(c.extraSelf);
     $("meterfoot").textContent=p.feed>0
@@ -205,7 +196,7 @@
     dayState.days=daySeries(res.gen,res.load,p.bat,res.fc);drawDay();
     announce($("verdict").textContent+" Ersparnis "+euro(c.save)+" pro Jahr, Bilanz "+$("k-net").textContent+" nach "+p.life+" Jahren.");
     // Übergabe an den Angebots-Check im Hash (wird nicht an einen Server gesendet)
-    var q={plz:$("plz").value.replace(/\D/g,""),kwp:$("pv").value,aspect:state.aspect,tilt:$("tilt").value,cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
+    var q={plz:$("plz").value.replace(/\D/g,""),kwp:V("pv"),aspect:state.aspect,tilt:V("tilt"),cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
     $("to-pro").href="pro/#"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
   }
 
@@ -213,8 +204,8 @@
   seg("evtime","evTime");
   Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(btn){btn.addEventListener("click",function(){dayState.month=+btn.getAttribute("data-v");Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(x){x.setAttribute("aria-pressed",String(x===btn));});drawDay();});});
   seg("eeg","eeg",function(){
-    if(state.eeg==="reform"){state.prevFeed=$("feed").value;$("feed").value=0;}
-    else $("feed").value=state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7;
+    if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",0);}
+    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7);
   });
 
   // Zählung ohne Cookies (Umami), nur wenn das Skript geladen ist; keine Eingabewerte
@@ -225,7 +216,7 @@
   Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",markUsed);});
 
   // Tasten − und + neben dem Regler für die Speichergröße
-  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,+el.value+d));if(v===+el.value)return;el.value=v;
+  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
     el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}
   $("bat-minus").addEventListener("click",function(){stepBat(-1);});
   $("bat-plus").addEventListener("click",function(){stepBat(1);});
@@ -241,6 +232,8 @@
     }catch(e){}
   })();
 
+  FELDER.init($("inputs"));
+  $("assume-sum").textContent=FELDER.assumeText(V("price"),V("feed"),V("life"));$("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});

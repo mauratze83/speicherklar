@@ -84,11 +84,15 @@ def felder(body, units):
         if inp:
             a = dict(re.findall(r'(\w[\w-]*)="([^"]*)"', inp.group(0)))
             u = units.get(fid) or ""
+            mu = re.search(r'<span class="u">([^<]+)</span>', block)
+            if not u and mu: u = mu.group(1)
             if not u:
                 m = re.search(r'<span>([^<]+)</span>', block[inp.end():inp.end() + 80])
                 u = m.group(1) if m else ""
             if a.get("type") == "range":
-                line += f" (Regler {a.get('min')} bis {a.get('max')} {u}, Startwert {a.get('value')} {u})"
+                line += f" (Regler {a.get('min')} bis {a.get('max')} {u}, Startwert {a.get('value')} {u}"
+                nb = re.search(r'class="in nr-in"[^>]*data-min="([^"]*)" data-max="([^"]*)"', block)
+                line += (f"; die Zahl daneben lässt sich auch eintippen, {nb.group(1)} bis {nb.group(2)} {u})" if nb else ")")
             elif a.get("type") == "number":
                 line += f" (Zahl in {u}" + (f", {a.get('min')} bis {a.get('max')}" if a.get("min") else "") + ")"
             elif fid in ("plz", "f-plz"):
@@ -126,7 +130,7 @@ NACH_KAUF = """# Nach dem Kauf: Lizenzschlüssel, Freischalten, Geräte, Laufzei
 - Den Bericht als PDF speichern: Knopf „Als PDF speichern“ im fertigen Bericht.
 - Für alles, was Manuel selbst erledigen muss (Gerät freigeben, verlängern, Zahlungsproblem, Schlüssel kommt trotz „Schlüssel vergessen?“ nicht an): Mail an kontakt@speicherklar.de, am besten von der Kaufadresse."""
 
-DACH_PRO = "- Dachfläche(n): je Fläche Leistung in kWp, Ausrichtung, Neigung und optional „Höchstens“ (so viel kWp passen maximal aufs Dach). Mit „+ Dachfläche hinzufügen“ trägst du weitere Flächen ein, z. B. Ost und West getrennt.\n- Verbrauch nach Monaten (optional): statt Jahreswert zwölf Monatswerte, z. B. aus dem Zählerportal."
+DACH_PRO = "- Dachfläche(n): je Fläche PV-Leistung in kWp laut Angebot, optional „Höchstens“ (so viel kWp passen maximal aufs Dach), Ausrichtung (Knöpfe Süd, Südost, Südwest, Ost, West, Nordost, Nordwest, Nord) und Dachneigung (Regler mit Zahl wie im Rechner). Mit „+ Dachfläche hinzufügen“ trägst du weitere Flächen ein, z. B. Ost und West getrennt.\n- Verbrauch nach Monaten (optional): statt Jahreswert zwölf Monatswerte, z. B. aus dem Zählerportal.\n- Aufbau: Schritt 1 „Dein Angebot“ (Speicher und Preise), Schritt 2 „Dein Haus“ (PLZ, Dach, Verbrauch, eingeklappt „Annahmen anpassen“). Die Felder für Haus, Verbrauch und Annahmen sehen aus wie im kostenlosen Rechner (gleiche Namen, Regler mit Zahl zum Eintippen). Wer aus dem Rechner kommt oder schon einmal geprüft hat, sieht PLZ, Verbrauch und Annahmen als eine Zeile („Übernommen aus dem Rechner“) und trägt nur noch die PV-Leistung aus dem Angebot ein; „Haus und Annahmen ändern“ klappt die Felder auf. Speichergröße und PV-Leistung übernimmt Speicherklar Pro nie aus dem Rechner, die stehen im Angebot."
 
 
 def politik():
@@ -187,7 +191,7 @@ Preise nie als Streichpreis nennen, sondern „{cv('price')} € bis {de(cv('int
     kontakt = (S / "kontakt.html").read_text()
     teile.append(NACH_KAUF.format(tage=cv('accessDays'), start=de(cv('publicFrom')), site=SITE) + "\n\nTexte auf der Pro-Seite:\n" + txt(kb) + "\n\nKontaktseite (" + SITE + "kontakt.html):\n" + txt(kontakt))
     teile.append(f"# Eingabefelder in Speicherklar Pro ({SITE}pro/)\n" + felder(pro.split('id="teaser"')[0], {}).replace(
-        "Speicherklar Pro die ersten zwei). Hinweis auf der Seite: „Höchstens“", "Speicherklar Pro die ersten zwei)\n" + DACH_PRO + " Hinweis auf der Seite: „Höchstens“"))
+        "Speicherklar Pro die ersten zwei). Hinweis auf der Seite: „PV-Leistung“", "Speicherklar Pro die ersten zwei)\n" + DACH_PRO + " Hinweis auf der Seite: „PV-Leistung“"))
     teile.append(f"# Methodik ({SITE}methodik.html)\n" + txt((S / "methodik.html").read_text()))
 
     sg = (S / "so-gehts.html").read_text()

@@ -427,6 +427,34 @@ a.btn{text-decoration:none;display:inline-block}
 /* Hero zwischen 561 und 900 px (z. B. Handy quer): Knopf nicht auf ganze Breite ziehen, Video-Knopf steht daneben */
 @media (min-width:561px) and (max-width:900px){.hero-cta .btn{flex:0 0 auto}}
 @media (prefers-reduced-motion:reduce){.vid-dlg[open]{animation:none}.vid-open:active{transform:none}}
+/* Eingabefelder, die der kostenlose Rechner und Speicherklar Pro teilen (seit 03.12.2026, siehe src/felder.js) */
+.in{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.in:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.in.txt{width:9ch;font-family:var(--f-mono)}
+.unitin{display:flex;align-items:center;gap:8px}
+.unitin .in{font-family:var(--f-mono);max-width:14ch}
+.unitin span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.field label small{font-weight:400;color:var(--muted)}
+.linkbtn{font:inherit;font-size:14.5px;background:none;border:0;padding:4px 0;color:var(--sun-ink);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+/* Regler mit Zahl zum Eintippen: Zahl rechts neben der Beschriftung */
+.nrbox{display:inline-flex;align-items:center;gap:6px;flex:none}
+.nrbox .in{width:auto;max-width:none;padding:4px 8px;font-family:var(--f-mono);font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.nrbox .in[data-w="4"]{width:7ch} .nrbox .in[data-w="6"]{width:9ch}
+.nrbox .u{font-family:var(--f-mono);font-size:14px;color:var(--muted);white-space:nowrap}
+.nrbox .in.bad{border-color:var(--neg)}
+.field.big .nrbox .in{font-weight:700;color:var(--sun-ink);font-size:17px}
+/* Annahmen eingeklappt */
+details.more{margin:0 0 16px}
+details.more>summary{cursor:pointer;font-size:14.5px;color:var(--sun-ink);padding:4px 0;margin-bottom:6px}
+details.more>summary small{color:var(--muted);font-size:13px}
+details.more[open]>summary{margin-bottom:14px}
+fieldset details.more{display:grid;gap:16px;margin:0}
+/* Speicherklar Pro: übernommene Hausdaten als Zusammenfassung */
+.haus-sum{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 18px;background:var(--bg);display:grid;gap:4px}
+.haus-sum .hs-k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.haus-sum .hs-v{margin:0;font-size:15px}
+.haus-sum .hs-next{margin:0;font-size:14px;color:var(--sun-ink);font-weight:600}
+fieldset>.hint{font-size:13px;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -548,7 +576,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <fieldset>
         <legend>Standort &amp; Dach</legend>
         <div class="field"><div class="row"><label for="plz">Postleitzahl</label><output for="plz" id="o-plz"></output></div>
-          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="44135" class="txt" aria-describedby="o-plz">
+          <input type="text" id="plz" inputmode="numeric" maxlength="5" value="44135" class="in txt" aria-describedby="o-plz">
         </div>
         <div class="field"><span class="flabel" id="l-aspect">Ausrichtung</span>
           <div class="seg" role="group" aria-labelledby="l-aspect" id="aspect">
@@ -560,24 +588,24 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
             <button type="button" data-v="90" aria-pressed="false">West</button>
           </div>
           <span class="hint" id="h-aspect">Ost-West heißt: halbe Leistung auf jeder Dachseite. <a href="ratgeber/ost-west-dach-speicher.html" style="color:var(--sun-ink)">Was das für den Speicher bedeutet</a></span></div>
-        <div class="field"><div class="row"><label for="tilt">Dachneigung</label><output for="tilt" id="o-tilt"></output></div>
+        <div class="field nr"><div class="row"><label for="tilt">Dachneigung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="tilt" data-min="0" data-max="90" data-w="4" aria-label="Dachneigung in Grad" autocomplete="off"> <span class="u">°</span></span></div>
           <input type="range" id="tilt" min="0" max="60" step="5" value="35">
           <span class="hint">Flachdach mit Aufständerung: etwa 10–15°.</span></div>
-        <div class="field"><div class="row"><label for="pv">PV-Leistung</label><output for="pv" id="o-pv"></output></div>
+        <div class="field nr"><div class="row"><label for="pv">PV-Leistung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="pv" data-min="1" data-max="50" data-dec="1" data-w="4" aria-label="PV-Leistung in kWp" autocomplete="off"> <span class="u">kWp</span></span></div>
           <input type="range" id="pv" min="2" max="20" step="0.5" value="9"></div>
       </fieldset>
 
       <fieldset>
         <legend>Verbrauch</legend>
-        <div class="field"><div class="row"><label for="cons">Stromverbrauch pro Jahr</label><output for="cons" id="o-cons"></output></div>
+        <div class="field nr"><div class="row"><label for="cons">Haushaltsstrom pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="cons" data-min="500" data-max="30000" data-w="6" aria-label="Haushaltsstrom pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <input type="range" id="cons" min="1500" max="25000" step="100" value="4500">
           <span class="hint">Alles außer E-Auto und Heizungs-Wärmepumpe, also auch Klimaanlage oder Pool. Steht auf deiner Jahresabrechnung.</span></div>
-        <div class="field"><div class="row"><label for="hp">Wärmepumpe pro Jahr</label><output for="hp" id="o-hp"></output></div>
+        <div class="field nr"><div class="row"><label for="hp">Wärmepumpe pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="hp" data-min="0" data-max="30000" data-w="6" aria-label="Wärmepumpe pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <input type="range" id="hp" min="0" max="12000" step="100" value="0">
-          <span class="hint">Strom der Heizungs-Wärmepumpe, wenn sie einen eigenen Zähler hat oder geplant ist. Sie läuft vor allem im Winter und gleichmäßig über den Tag.</span></div>
-        <div class="field"><div class="row"><label for="ev">E-Auto pro Jahr</label><output for="ev" id="o-ev"></output></div>
+          <span class="hint">Strom der Heizungs-Wärmepumpe, wenn sie einen eigenen Zähler hat oder geplant ist. Sie läuft vor allem im Winter und gleichmäßig über den Tag. Ohne Wärmepumpe bleibt der Wert auf 0.</span></div>
+        <div class="field nr"><div class="row"><label for="ev">E-Auto pro Jahr</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="ev" data-min="0" data-max="20000" data-w="6" aria-label="E-Auto pro Jahr in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <input type="range" id="ev" min="0" max="5000" step="100" value="0">
-          <span class="hint">Faustwert: 15.000 km im Jahr sind rund 2.500 kWh.</span>
+          <span class="hint">Faustwert: 15.000 km im Jahr sind rund 2.500 kWh. Ohne E-Auto bleibt der Wert auf 0.</span>
           <div class="seg" role="group" aria-label="Wann lädt das Auto meistens?" id="evtime">
             <button type="button" data-v="day" aria-pressed="false">lädt meist tagsüber</button>
             <button type="button" data-v="eve" aria-pressed="true">lädt meist abends</button>
@@ -586,22 +614,21 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
       <fieldset>
         <legend>Speicher</legend>
-        <div class="field big"><div class="row"><label for="bat">Speichergröße (nutzbar)</label><output for="bat" id="o-bat"></output></div>
+        <div class="field big nr"><div class="row"><label for="bat">Speichergröße (nutzbar)</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="bat" data-min="1" data-max="15" data-w="4" aria-label="Speichergröße nutzbar in kWh" autocomplete="off"> <span class="u">kWh</span></span></div>
           <div class="stepper">
             <button type="button" class="stepbtn" id="bat-minus" aria-label="Speicher 1 kWh kleiner">−</button>
             <input type="range" id="bat" min="1" max="15" step="1" value="8">
             <button type="button" class="stepbtn" id="bat-plus" aria-label="Speicher 1 kWh größer">+</button>
           </div></div>
-        <div class="field"><div class="row"><label for="bprice">Preis inkl. Einbau</label><output for="bprice" id="o-bprice"></output></div>
+        <div class="field nr"><div class="row"><label for="bprice">Preis inkl. Einbau</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="bprice" data-min="100" data-max="2000" data-w="6" aria-label="Speicherpreis inklusive Einbau in Euro je kWh" autocomplete="off"> <span class="u">€/kWh</span></span></div>
           <input type="range" id="bprice" min="250" max="1000" step="25" value="500">
           <span class="hint">Marktspanne laut Verbraucherzentrale: 300–700 €/kWh. Mit der PV-Anlage zusammen gekauft eher günstiger.</span></div>
-        <div class="field"><div class="row"><label for="life">Lebensdauer</label><output for="life" id="o-life"></output></div>
-          <input type="range" id="life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
 
+      <details class="more" id="assume"><summary>Annahmen anpassen <small id="assume-sum"></small></summary>
       <fieldset>
         <legend>Preise &amp; Regeln</legend>
-        <div class="field"><div class="row"><label for="price">Dein Strompreis</label><output for="price" id="o-price"></output></div>
+        <div class="field nr"><div class="row"><label for="price">Dein Strompreis</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="price" data-min="10" data-max="80" data-dec="2" data-w="6" aria-label="Dein Strompreis in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
           <input type="range" id="price" min="20" max="45" step="0.5" value="33"></div>
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
@@ -609,9 +636,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
             <button type="button" data-v="reform" aria-pressed="false">EEG-Reform 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
-        <div class="field"><div class="row"><label for="feed">Einspeisevergütung</label><output for="feed" id="o-feed"></output></div>
+        <div class="field nr"><div class="row"><label for="feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
           <input type="range" id="feed" min="0" max="12.5" step="0.1" value="7.7"></div>
+        <div class="field nr"><div class="row"><label for="life">Lebensdauer des Speichers</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="life" data-min="8" data-max="25" data-w="4" aria-label="Lebensdauer des Speichers in Jahren" autocomplete="off"> <span class="u">Jahre</span></span></div>
+          <input type="range" id="life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
+      </details>
     </form>
 
     <div class="panel result" id="ergebnis">
@@ -1247,6 +1277,85 @@ var DRAW = (function () {
 })();
 
 
+/* Eingabefelder, die der kostenlose Rechner und Speicherklar Pro teilen (seit 03.12.2026):
+   Regler mit Zahl zum Eintippen, Kurzfassung der Annahmen, Hinweis zu den Einspeiseregeln.
+   Markup je Feld: <input type="range" id="X"> plus <input class="in nr-in" data-for="X" data-min data-max data-dec>.
+   Der Regler hat einen bequemen Bereich, die Zahl darf darüber hinausgehen (data-min/data-max).
+   Gelesen wird immer über FELDER.val("X"): die getippte Zahl, sonst der Regler. */
+var FELDER = (function () {
+  var NF = {};
+  function nf(d) { return NF[d] || (NF[d] = new Intl.NumberFormat("de-DE", { maximumFractionDigits: d })); }
+  function box(id) { return document.querySelector('.nr-in[data-for="' + id + '"]'); }
+  function dec(b) { return +(b.getAttribute("data-dec") || 0); }
+  function fmt(b, v) { return nf(dec(b)).format(v); }
+  // Deutsch eintippen: „4.500“, „33,5“, „7.7“ (Punkt als Komma, wenn das Feld Nachkommastellen hat)
+  function parse(b, s) {
+    s = String(s).trim().replace(/\s/g, "");
+    if (s === "") return NaN;
+    if (s.indexOf(",") >= 0) s = s.replace(/\./g, "").replace(",", ".");
+    else if (!dec(b) || /^\d{1,3}(\.\d{3})+$/.test(s)) s = s.replace(/\./g, "");
+    return /^-?\d*\.?\d+$/.test(s) ? +s : NaN;
+  }
+  function bounds(b) { return [+b.getAttribute("data-min"), +b.getAttribute("data-max")]; }
+  function syncRange(r, v) { r.value = Math.min(+r.max, Math.max(+r.min, v)); }
+  function show(b, v) { b.setAttribute("data-v", v); if (document.activeElement !== b) b.value = fmt(b, v); }
+
+  function val(id) {
+    var r = document.getElementById(id), b = box(id);
+    if (b && b.hasAttribute("data-v")) return +b.getAttribute("data-v");
+    return r ? +r.value : NaN;
+  }
+  function set(id, v) {
+    var r = document.getElementById(id), b = box(id);
+    v = +v; if (!isFinite(v)) return;
+    if (r) syncRange(r, v);
+    if (b) { b.setAttribute("data-v", v); b.value = fmt(b, v); }
+  }
+  // Alle Paare einmal mit dem Wert des Reglers füllen (auch später erzeugte, z. B. Dachflächen)
+  function init(root) {
+    Array.prototype.forEach.call((root || document).querySelectorAll(".nr-in"), function (b) {
+      var r = document.getElementById(b.getAttribute("data-for"));
+      if (r && !b.hasAttribute("data-v")) show(b, +r.value);
+    });
+  }
+  document.addEventListener("input", function (e) {
+    var t = e.target;
+    if (t.type === "range") { var b = box(t.id); if (b) { b.setAttribute("data-v", +t.value); b.value = fmt(b, +t.value); } return; }
+    if (!t.classList || !t.classList.contains("nr-in")) return;
+    var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
+    t.classList.toggle("bad", t.value.trim() !== "" && !(v >= lim[0] && v <= lim[1]));
+    if (v >= lim[0] && v <= lim[1]) { t.setAttribute("data-v", v); if (r) syncRange(r, v); }
+  }, true);
+  // Beim Verlassen: auf die Grenzen setzen, deutsch formatieren; Ungültiges zurück auf den letzten Wert
+  document.addEventListener("change", function (e) {
+    var t = e.target; if (!t.classList || !t.classList.contains("nr-in")) return;
+    var v = parse(t, t.value), lim = bounds(t), r = document.getElementById(t.getAttribute("data-for"));
+    if (isNaN(v)) v = t.hasAttribute("data-v") ? +t.getAttribute("data-v") : r ? +r.value : lim[0];
+    v = Math.min(lim[1], Math.max(lim[0], v));
+    var changed = +t.getAttribute("data-v") !== v;
+    t.classList.remove("bad"); t.setAttribute("data-v", v); t.value = fmt(t, v); if (r) syncRange(r, v);
+    if (changed) t.dispatchEvent(new Event("input", { bubbles: true }));
+  }, true);
+  // Enter in der Zahl übernimmt den Wert, statt das Formular abzuschicken
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Enter" && e.target.classList && e.target.classList.contains("nr-in")) { e.preventDefault(); e.target.blur(); }
+  }, true);
+  document.addEventListener("focusout", function (e) {
+    var t = e.target; if (t.classList && t.classList.contains("nr-in") && t.hasAttribute("data-v")) t.value = fmt(t, +t.getAttribute("data-v"));
+  }, true);
+
+  // „(33 ct Strom, 7,7 ct Einspeisung, 15 Jahre)“ hinter „Annahmen anpassen“
+  function assumeText(price, feed, life) {
+    var f = nf(2);
+    return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
+  }
+  var EEG_HINT = {
+    reform: "Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die Vergütung für kleine Anlagen zu behalten. Beschlossen ist noch nichts, die Höhe ist offen (Stand 30.11.2026).",
+    now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp."
+  };
+  return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
+})();
+
 var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":3500,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7.7,\"feedLimit\":0}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 11.581187623369225, "imp": 0.06494657654573051, "direct": 6.264978741353902, "charge": 6.306435784710903, "dis": 5.551725706672765, "exp": 22.48231925876214, "hp": 1.691856530566206}, "nov": {"gen": 12.876956126196774, "load": 26.769989887241266, "imp": 16.94042070148369, "direct": 5.78792863274871, "charge": 5.1355045282266385, "dis": 4.540374433711185, "exp": 1.8522568459237618, "hp": 13.403263403263406}}};
 (function(){
   var nf0=new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
@@ -1275,33 +1384,24 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   }
 
   function roofs(){
-    var kwp=+$("pv").value,tilt=+$("tilt").value;
+    var kwp=V("pv"),tilt=V("tilt");
     if(state.aspect==="ow")return [{kwp:kwp/2,tilt:tilt,aspect:-90},{kwp:kwp/2,tilt:tilt,aspect:90}];
     return [{kwp:kwp,tilt:tilt,aspect:+state.aspect}];
   }
 
+  // Werte über FELDER (src/felder.js): getippte Zahl, sonst der Regler
+  var V=function(id){return FELDER.val(id);};
   function read(){
-    return {region:state.region,roofs:roofs(),cons:+$("cons").value,ev:+$("ev").value,hp:+$("hp").value,evTime:state.evTime,
-      bat:+$("bat").value,bprice:+$("bprice").value,life:+$("life").value,price:+$("price").value,
-      feed:+$("feed").value,feedLimit:state.eeg==="reform"?0.5:0};
+    return {region:state.region,roofs:roofs(),cons:V("cons"),ev:V("ev"),hp:V("hp"),evTime:state.evTime,
+      bat:V("bat"),bprice:V("bprice"),life:V("life"),price:V("price"),
+      feed:V("feed"),feedLimit:state.eeg==="reform"?0.5:0};
   }
 
   function outputs(p,plzOk){
     $("o-plz").textContent=plzOk?REGIONS[p.region].n:"5-stellige PLZ eingeben";
     $("o-plz").className=plzOk?"":"warn";
-    $("o-tilt").textContent=$("tilt").value+"°";
-    $("o-pv").textContent=nf1.format(+$("pv").value)+" kWp";
-    $("o-cons").textContent=nf0.format(p.cons)+" kWh";
-    $("o-ev").textContent=p.ev?nf0.format(p.ev)+" kWh":"kein E-Auto";
-    $("o-hp").textContent=p.hp?nf0.format(p.hp)+" kWh":"keine";
-    $("o-bat").textContent=p.bat+" kWh";
-    $("o-bprice").textContent=nf0.format(p.bprice)+" €/kWh";
-    $("o-life").textContent=p.life+" Jahre";
-    $("o-price").textContent=nf2.format(p.price)+" ct/kWh";
-    $("o-feed").textContent=nf2.format(p.feed)+" ct/kWh";
-    $("h-eeg").textContent=state.eeg==="reform"
-      ?"Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die Vergütung für kleine Anlagen zu behalten. Beschlossen ist noch nichts, die Höhe ist offen (Stand 30.11.2026)."
-      :"Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp.";
+    $("assume-sum").textContent=FELDER.assumeText(p.price,p.feed,p.life);
+    $("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   }
 
   // Zählerrollen: einmal aufbauen, danach nur die Ziffernstreifen verschieben
@@ -1425,7 +1525,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     var plzOk=regionFromPlz();
     var p=read();outputs(p,plzOk);
     var res=evaluate(p),c=res.chosen,b=res.base;
-    $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+$("tilt").value+"°)."
+    $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+V("tilt")+"°)."
       +(b.curt>20?" Durch die 50-%-Grenze gehen ohne Speicher etwa "+nf0.format(b.curt)+" kWh verloren.":"");
     wheels(c.extraSelf);
     $("meterfoot").textContent=p.feed>0
@@ -1455,7 +1555,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     dayState.days=daySeries(res.gen,res.load,p.bat,res.fc);drawDay();
     announce($("verdict").textContent+" Ersparnis "+euro(c.save)+" pro Jahr, Bilanz "+$("k-net").textContent+" nach "+p.life+" Jahren.");
     // Übergabe an den Angebots-Check im Hash (wird nicht an einen Server gesendet)
-    var q={plz:$("plz").value.replace(/\D/g,""),kwp:$("pv").value,aspect:state.aspect,tilt:$("tilt").value,cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
+    var q={plz:$("plz").value.replace(/\D/g,""),kwp:V("pv"),aspect:state.aspect,tilt:V("tilt"),cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
     $("to-pro").href="pro/#"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
   }
 
@@ -1463,8 +1563,8 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   seg("evtime","evTime");
   Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(btn){btn.addEventListener("click",function(){dayState.month=+btn.getAttribute("data-v");Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(x){x.setAttribute("aria-pressed",String(x===btn));});drawDay();});});
   seg("eeg","eeg",function(){
-    if(state.eeg==="reform"){state.prevFeed=$("feed").value;$("feed").value=0;}
-    else $("feed").value=state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7;
+    if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",0);}
+    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7);
   });
 
   // Zählung ohne Cookies (Umami), nur wenn das Skript geladen ist; keine Eingabewerte
@@ -1475,7 +1575,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   Array.prototype.forEach.call(document.querySelectorAll("#inputs .seg button"),function(b){b.addEventListener("click",markUsed);});
 
   // Tasten − und + neben dem Regler für die Speichergröße
-  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,+el.value+d));if(v===+el.value)return;el.value=v;
+  function stepBat(d){var el=$("bat"),v=Math.max(+el.min,Math.min(+el.max,Math.round(V("bat"))+d));if(v===V("bat"))return;el.value=v;
     el.dispatchEvent(new Event("input",{bubbles:true}));el.dispatchEvent(new Event("change",{bubbles:true}));}
   $("bat-minus").addEventListener("click",function(){stepBat(-1);});
   $("bat-plus").addEventListener("click",function(){stepBat(1);});
@@ -1491,6 +1591,8 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     }catch(e){}
   })();
 
+  FELDER.init($("inputs"));
+  $("assume-sum").textContent=FELDER.assumeText(V("price"),V("feed"),V("life"));$("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});

@@ -35,30 +35,42 @@
   }
 
   // ---------- Dachflächen ----------
+  // Gleiche Bausteine wie im kostenlosen Rechner (src/felder.js): Ausrichtung als Knöpfe, Neigung als Regler mit Zahl.
+  // PV-Leistung und „Höchstens“ bleiben reine Zahlenfelder, sie stehen im Angebot bzw. kommen vom Dach.
   function drawRoofs() {
     var html = state.roofs.map(function (r, i) {
-      var opts = ASPECTS.map(function (a) { return '<option value="' + a[0] + '"' + (String(r.aspect) === a[0] ? " selected" : "") + ">" + a[1] + "</option>"; }).join("");
+      var segs = ASPECTS.map(function (a) { return '<button type="button" data-aspect="' + a[0] + '" aria-pressed="' + (String(r.aspect) === a[0]) + '">' + a[1] + "</button>"; }).join("");
+      var tid = "roof-tilt-" + i, tilt = r.tilt === "" || r.tilt == null ? 35 : +r.tilt;
       return '<div class="roof" data-i="' + i + '"><div class="roofhead"><span class="flabel">Dachfläche ' + (i + 1) + "</span>" +
         (state.roofs.length > 1 ? '<button type="button" class="linkbtn rm" data-rm="' + i + '" aria-label="Dachfläche ' + (i + 1) + ' entfernen">entfernen</button>' : "") + "</div>" +
         '<div class="roofgrid">' +
-        '<label>Leistung<span class="unitin"><input class="in" type="number" min="0.5" max="50" step="0.01" inputmode="decimal" data-k="kwp" value="' + (r.kwp > 0 ? r.kwp : "") + '"><span>kWp</span></span></label>' +
-        "<label>Ausrichtung<select class=\"in\" data-k=\"aspect\">" + opts + "</select></label>" +
-        '<label>Neigung<span class="unitin"><input class="in" type="number" min="0" max="90" step="1" inputmode="numeric" data-k="tilt" value="' + r.tilt + '"><span>°</span></span></label>' +
+        '<label>PV-Leistung<span class="unitin"><input class="in" type="number" min="0.5" max="50" step="0.01" inputmode="decimal" data-k="kwp" value="' + (r.kwp > 0 ? r.kwp : "") + '"><span>kWp</span></span></label>' +
         '<label>Höchstens<span class="unitin"><input class="in" type="number" min="0" max="60" step="0.01" inputmode="decimal" data-k="max" placeholder="optional" value="' + (r.max > 0 ? r.max : "") + '"><span>kWp</span></span></label>' +
+        '<div class="field wide2"><span class="flabel" id="l-asp-' + i + '">Ausrichtung</span><div class="seg" role="group" aria-labelledby="l-asp-' + i + '">' + segs + "</div></div>" +
+        '<div class="field nr wide2"><div class="row"><label for="' + tid + '">Dachneigung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="' + tid + '" data-min="0" data-max="90" data-w="4" aria-label="Dachneigung in Grad" autocomplete="off"> <span class="u">°</span></span></div>' +
+        '<input type="range" id="' + tid + '" data-k="tilt" min="0" max="60" step="5" value="' + Math.min(60, tilt) + '"></div>' +
         "</div></div>";
     }).join("");
     $("roofs").innerHTML = html;
+    state.roofs.forEach(function (r, i) { FELDER.set("roof-tilt-" + i, r.tilt === "" || r.tilt == null ? 35 : +r.tilt); });
   }
   $("roofs").addEventListener("input", function (e) {
-    var k = e.target.getAttribute("data-k"); if (!k) return;
-    var i = +e.target.closest(".roof").getAttribute("data-i");
-    state.roofs[i][k] = k === "aspect" ? +e.target.value : +String(e.target.value).replace(",", ".");
+    var el = e.target.classList.contains("nr-in") ? $(e.target.getAttribute("data-for")) : e.target;
+    var k = el && el.getAttribute("data-k"); if (!k) return;
+    var i = +el.closest(".roof").getAttribute("data-i");
+    state.roofs[i][k] = k === "tilt" ? FELDER.val(el.id) : +String(el.value).replace(",", ".");
   });
   $("roofs").addEventListener("click", function (e) {
-    var i = e.target.getAttribute("data-rm"); if (i === null) return;
-    state.roofs.splice(+i, 1); drawRoofs();
+    var b = e.target.closest("[data-aspect]");
+    if (b) {
+      var i = +b.closest(".roof").getAttribute("data-i"); state.roofs[i].aspect = +b.getAttribute("data-aspect");
+      Array.prototype.forEach.call(b.parentNode.querySelectorAll("button"), function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      return;
+    }
+    var rm = e.target.getAttribute("data-rm"); if (rm === null) return;
+    state.roofs.splice(+rm, 1); drawRoofs();
   });
-  $("add-roof").addEventListener("click", function () { state.roofs.push({ kwp: "", aspect: 0, tilt: 30 }); drawRoofs(); });
+  $("add-roof").addEventListener("click", function () { state.roofs.push({ kwp: "", aspect: 0, tilt: 35 }); drawRoofs(); });
 
   // ---------- Monatswerte ----------
   function drawMonths() {
@@ -76,7 +88,7 @@
     var m = e.target.getAttribute("data-m"); if (m === null) return;
     state.monthly[+m] = e.target.value;
     var s = state.monthly.reduce(function (a, b) { return a + (+b || 0); }, 0);
-    if (s > 0) $("f-cons").value = Math.round(s);
+    if (s > 0) FELDER.set("f-cons", Math.round(s));
   });
 
   // Sonnendaten: zweistelliges PLZ-Gebiet (PLZ2, aus PVGIS), sonst die Großregion aus dem kostenlosen Rechner
@@ -113,8 +125,8 @@
 
   seg("capkind", "capKind"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
-    if (state.eeg === "reform") { state.prevFeed = $("f-feed").value; $("f-feed").value = 0; }
-    else $("f-feed").value = state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7;
+    if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 0); }
+    else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
     assumeSum();
   });
 
@@ -126,8 +138,8 @@
       model: $("f-model").value.trim().slice(0, 60), cap: num("f-cap"), capKind: state.capKind, pow: num("f-pow"),
       total: num("f-total"), store: num("f-store"), plz: $("f-plz").value.trim(), region: regionOf($("f-plz").value),
       roofs: state.roofs.map(function (r) { return { kwp: +r.kwp || 0, aspect: +r.aspect, tilt: +r.tilt || 0, max: +r.max > +r.kwp ? +r.max : 0 }; }),
-      cons: num("f-cons"), monthly: monthly, ev: num("f-ev"), evTime: state.evTime, hp: num("f-hp"),
-      price: num("f-price"), eeg: state.eeg, feed: num("f-feed"), feedLimit: state.eeg === "reform" ? 0.5 : 0, life: num("f-life") || 15
+      cons: FELDER.val("f-cons"), monthly: monthly, ev: FELDER.val("f-ev"), evTime: state.evTime, hp: FELDER.val("f-hp"),
+      price: FELDER.val("f-price"), eeg: state.eeg, feed: FELDER.val("f-feed"), feedLimit: state.eeg === "reform" ? 0.5 : 0, life: FELDER.val("f-life") || 15
     };
   }
   function validate(o) {
@@ -142,8 +154,8 @@
   function fill(o) {
     $("f-model").value = o.model || ""; $("f-cap").value = o.cap || ""; $("f-pow").value = o.pow || "";
     $("f-total").value = o.total || ""; $("f-store").value = o.store || ""; $("f-plz").value = o.plz || "";
-    $("f-cons").value = o.cons || ""; $("f-ev").value = o.ev || ""; $("f-hp").value = o.hp || "";
-    $("f-price").value = o.price || ""; $("f-feed").value = o.feed != null ? o.feed : 7.7; $("f-life").value = o.life || 15;
+    FELDER.set("f-cons", o.cons || 4500); FELDER.set("f-ev", o.ev || 0); FELDER.set("f-hp", o.hp || 0);
+    FELDER.set("f-price", o.price || 33); FELDER.set("f-feed", o.feed != null && o.feed !== "" ? o.feed : 7.7); FELDER.set("f-life", o.life || 15);
     setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
     state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
@@ -159,7 +171,7 @@
     var tilt = +q.tilt || 35;
     var roofs = q.aspect === "ow" ? [{ kwp: "", aspect: -90, tilt: tilt }, { kwp: "", aspect: 90, tilt: tilt }] : [{ kwp: "", aspect: +q.aspect || 0, tilt: tilt }];
     history.replaceState(null, "", location.pathname + location.search);
-    return { plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",
+    return { fromRechner: true, plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",
       price: +q.price || 33, eeg: q.eeg === "reform" ? "reform" : "now", feed: q.feed != null ? +q.feed : 7.7, life: +q.life || 15 };
   }
 
@@ -238,6 +250,7 @@
     $("formerr").textContent = err ? err[1] : ""; $("formerr1").textContent = "";
     if (err) {
       var el = $(err[0]);
+      if (el && el.closest && el.closest(".haus") && !$("haus-sum").hidden) hausMode(false);
       if (el && step1Has(el)) { $("formerr").textContent = ""; $("formerr1").textContent = err[1]; showStep(1); }
       if (el && el.focus) el.focus(); return;
     }
@@ -261,7 +274,8 @@
   function step1Has(el) { return $("step-1").contains(el); }
   function showStep(n, focusId) {
     $("step-1").hidden = n !== 1; $("step-2").hidden = n !== 2;
-    var f = focusId ? $(focusId) : n === 1 ? $("f-cap") : $("f-plz");
+    var firstRoof = document.querySelector('#roofs [data-k="kwp"]');
+    var f = focusId ? $(focusId) : n === 1 ? $("f-cap") : !$("haus-sum").hidden && firstRoof ? firstRoof : $("f-plz");
     $("offer").scrollIntoView({ behavior: SCROLL, block: "start" });
     if (f && f.focus) f.focus({ preventScroll: true });
   }
@@ -282,11 +296,29 @@
     $("offer").addEventListener("focusin", function () { if (done) return; done = true; track("pro-formular-start"); });
   })();
   function assumeSum() {
-    var p = $("f-price").value, f = $("f-feed").value, l = $("f-life").value;
-    var de = function (v) { return String(v).replace(".", ","); };
-    $("assume-sum").textContent = "(" + de(p || "?") + " ct Strom, " + de(f || "0") + " ct Einspeisung, " + (l || "15") + " Jahre)";
+    $("assume-sum").textContent = FELDER.assumeText(FELDER.val("f-price"), FELDER.val("f-feed"), FELDER.val("f-life"));
+    $("h-eeg").textContent = FELDER.EEG_HINT[state.eeg];
+    if (!$("haus-sum").hidden) hausSum();
   }
-  ["f-price", "f-feed", "f-life"].forEach(function (id) { $(id).addEventListener("input", assumeSum); });
+  $("assume").addEventListener("input", assumeSum);
+
+  // ---------- Haus als Zusammenfassung (seit 03.12.2026) ----------
+  // Wer aus dem Rechner kommt oder schon einmal geprüft hat, sieht PLZ, Verbrauch und Annahmen nur als eine Zeile
+  // und trägt in Schritt 2 nur noch die PV-Leistung aus dem Angebot ein. „Ändern“ klappt die Felder wieder auf.
+  function hausSum() {
+    var o = read(), r = o.region;
+    var parts = ["PLZ " + esc(o.plz) + (r ? " (" + esc(r.n.split(",")[0]) + ")" : ""), nf0.format(o.cons) + " kWh Haushalt" + (o.monthly ? " nach Monaten" : ""),
+      o.hp ? nf0.format(o.hp) + " kWh Wärmepumpe" : "keine Wärmepumpe", o.ev ? nf0.format(o.ev) + " kWh E-Auto, lädt meist " + (o.evTime === "day" ? "tagsüber" : "abends") : "kein E-Auto"];
+    $("haus-sum-v").innerHTML = parts.join(" · ") + '<br><small>' + esc(FELDER.assumeText(o.price, o.feed, o.life).slice(1, -1)) + (o.eeg === "reform" ? ", EEG-Reform 2027" : "") + "</small>";
+    $("haus-sum-next").hidden = !state.roofs.some(function (x) { return !(+x.kwp > 0); });
+  }
+  function hausMode(on, label) {
+    $("haus-sum").hidden = !on;
+    Array.prototype.forEach.call(document.querySelectorAll("#step-2 .haus"), function (el) { el.hidden = on; });
+    if (on) { $("haus-sum-k").textContent = label; hausSum(); }
+  }
+  $("haus-edit").addEventListener("click", function () { hausMode(false); $("f-plz").focus(); });
+  $("roofs").addEventListener("input", function () { if (!$("haus-sum").hidden) $("haus-sum-next").hidden = !state.roofs.some(function (x) { return !(+x.kwp > 0); }); });
 
   // Ergebnisspalte neben dem Formular mitlaufen lassen: passt sie in den Bildschirm, bleibt sie oben stehen,
   // sonst scrollt sie bis zu ihrem unteren Ende mit und bleibt dann stehen
@@ -699,7 +731,11 @@
 
   // ---------- Start ----------
   var start = fromHash() || load(KEY_IN) || { roofs: [{ kwp: "", aspect: 0, tilt: 35 }], cons: 4500, price: 33, feed: 7.7, life: 15 };
-  fill(start); assumeSum();
+  fill(start); FELDER.init($("offer")); assumeSum();
+  if (start.region !== undefined || start.fromRechner || start.cap) {
+    var known = regionOf(start.plz) && +start.cons >= 500;
+    if (known) hausMode(true, start.fromRechner ? "Übernommen aus dem Rechner" : "Aus deiner letzten Eingabe");
+  }
   // Wer schon einmal geprüft hat, landet mit seinen Werten gleich in Schritt 2
   if (start.cap) { $("step-1").hidden = true; $("step-2").hidden = false; }
   setupBuy();

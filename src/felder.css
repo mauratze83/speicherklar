@@ -1,0 +1,28 @@
+/* Eingabefelder, die der kostenlose Rechner und Speicherklar Pro teilen (seit 03.12.2026, siehe src/felder.js) */
+.in{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+.in:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
+.in.txt{width:9ch;font-family:var(--f-mono)}
+.unitin{display:flex;align-items:center;gap:8px}
+.unitin .in{font-family:var(--f-mono);max-width:14ch}
+.unitin span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
+.field label small{font-weight:400;color:var(--muted)}
+.linkbtn{font:inherit;font-size:14.5px;background:none;border:0;padding:4px 0;color:var(--sun-ink);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;justify-self:start}
+/* Regler mit Zahl zum Eintippen: Zahl rechts neben der Beschriftung */
+.nrbox{display:inline-flex;align-items:center;gap:6px;flex:none}
+.nrbox .in{width:auto;max-width:none;padding:4px 8px;font-family:var(--f-mono);font-size:16px;text-align:right;font-variant-numeric:tabular-nums}
+.nrbox .in[data-w="4"]{width:7ch} .nrbox .in[data-w="6"]{width:9ch}
+.nrbox .u{font-family:var(--f-mono);font-size:14px;color:var(--muted);white-space:nowrap}
+.nrbox .in.bad{border-color:var(--neg)}
+.field.big .nrbox .in{font-weight:700;color:var(--sun-ink);font-size:17px}
+/* Annahmen eingeklappt */
+details.more{margin:0 0 16px}
+details.more>summary{cursor:pointer;font-size:14.5px;color:var(--sun-ink);padding:4px 0;margin-bottom:6px}
+details.more>summary small{color:var(--muted);font-size:13px}
+details.more[open]>summary{margin-bottom:14px}
+fieldset details.more{display:grid;gap:16px;margin:0}
+/* Speicherklar Pro: übernommene Hausdaten als Zusammenfassung */
+.haus-sum{border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 18px;background:var(--bg);display:grid;gap:4px}
+.haus-sum .hs-k{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);margin:0}
+.haus-sum .hs-v{margin:0;font-size:15px}
+.haus-sum .hs-next{margin:0;font-size:14px;color:var(--sun-ink);font-weight:600}
+fieldset>.hint{font-size:13px;color:var(--muted)}

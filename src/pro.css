@@ -2,20 +2,14 @@
 [hidden]{display:none!important}
 .unlocked .locked{display:none}
 .pro-tool{align-items:start}
-.in{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
-.in:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
-.in.txt{width:9ch;font-family:var(--f-mono)}
-.unitin{display:flex;align-items:center;gap:8px}
-.unitin .in{font-family:var(--f-mono);max-width:14ch}
-.unitin span{font-family:var(--f-mono);font-size:14px;color:var(--muted)}
-.field label small{font-weight:400;color:var(--muted)}
-.linkbtn{font:inherit;font-size:14.5px;background:none;border:0;padding:4px 0;color:var(--sun-ink);cursor:pointer;text-align:left;text-decoration:underline;text-underline-offset:3px;justify-self:start}
 .roofs{display:grid;gap:12px}
 .roof{border:1px solid var(--line);border-radius:8px;padding:12px}
 .roofhead{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:8px}
 .roofgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
 .roofgrid label{display:grid;gap:4px;font-size:13.5px;color:var(--muted)}
 .roofgrid .unitin .in{max-width:none}
+.roofgrid .wide2{grid-column:1/-1}
+.roofgrid .seg button{font-size:13.5px;padding:5px 10px}
 .months{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:6px}
 @media (max-width:520px){.months{grid-template-columns:repeat(4,minmax(0,1fr))}}
 .months label{display:grid;gap:2px;font-size:12.5px;color:var(--muted)}
@@ -204,11 +198,6 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .step[hidden]{display:none}
 .stepnr{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);margin:0 0 14px}
 .step-hint{display:block;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
-details.more{margin:0 0 16px}
-details.more>summary{cursor:pointer;font-size:14.5px;color:var(--sun-ink);padding:4px 0;margin-bottom:6px}
-details.more>summary small{color:var(--muted);font-size:13px}
-details.more[open]>summary{margin-bottom:14px}
-fieldset details.more{display:grid;gap:16px;margin:0}
 .linkbtn.back{display:block;margin:12px auto 0;text-align:center}
 .gap-open{border-style:solid;border-color:var(--sun)}
 .gap-open p{margin:0;font-size:14.5px}
