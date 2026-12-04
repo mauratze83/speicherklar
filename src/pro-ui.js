@@ -583,6 +583,7 @@
     if (r.years) h += '<p class="fine">Gerechnet Stunde für Stunde mit Sonne, Wolken und Lufttemperatur im ' + o.region.area + " und gegengeprüft mit allen zehn echten Wetterjahren " + r.years[0].year + "–" + r.years[r.years.length - 1].year + " (Abschnitt 6).</p>";
     h += '<div class="amps">' + amps(t, o) + "</div>";
     var cols = same || r.verdict === "nolohn" ? [["Angebot · " + kwh(r.cap), off]] : [["Angebot · " + kwh(r.cap), off], ["Empfehlung · " + kwh(rec.cap), rec]];
+    var autPct = function (a) { return a > 0.99 ? "über 99 %" : Math.round(a * 100) + " %"; };
     var row = function (label, f, note) { return "<tr><td>" + label + (note ? " <small>" + note + "</small>" : "") + "</td>" + cols.map(function (c) { return '<td class="num">' + f(c[1]) + "</td>"; }).join("") + "</tr>"; };
     h += '<div class="tablewrap"><table class="rtab"><thead><tr><th><span class="sr-only">Kennzahl</span></th>' + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>" +
       row("Preis Speicher", function (x) { return euro(x.cost) + (x === off && !r.storeEst ? "" : "*"); }) +
@@ -590,8 +591,11 @@
       row("Ersparnis pro Jahr", function (x) { return euro(x.save); }) +
       row("Amortisation", function (x) { return isFinite(x.payback) ? nf1.format(x.payback) + " Jahre" : "nie"; }) +
       row("Bilanz nach " + life + " Jahren", function (x) { return '<b class="' + (x.net >= 0 ? "pos" : "neg") + '">' + signed(x.net) + "</b>"; }) +
-      row("Autarkie", function (x) { return Math.round(r.base.autarky * 100) + " % → " + Math.round(x.r.autarky * 100) + " %"; }, "ohne → mit Speicher") +
+      row("Autarkie", function (x) { return autPct(r.base.autarky) + " → " + autPct(x.r.autarky); }, "ohne → mit Speicher") +
       "</tbody></table></div>";
+    // Über 99 % zeigt der Bericht nicht als 100 %: Schnee, Reserve und Alterung fehlen im Modell (seit 04.12.2026)
+    if (cols.some(function (c) { return c[1].r.autarky > 0.99; }))
+      h += '<p class="fine">Über 99 % gilt für die Rechnung. Schnee auf den Modulen, eine Reserve, die der Speicher nicht abgibt, und die Alterung des Akkus sind darin nicht enthalten. Im echten Haus bleibt deshalb meist etwas Netzbezug, vor allem in schneereichen Wintern.</p>';
     h += '<p class="fine">* geschätzt: ' + (r.storeEst ? "Speicherpreis aus der Marktspanne, weil das Angebot ihn nicht einzeln nennt. " : "") +
       "Für andere Größen zählt " + Math.round(PRO.FIX * 100) + " % des Speicherpreises als fester Anteil (Wechselrichter, Montage), der Rest wächst mit der Kapazität.</p></section>";
 
