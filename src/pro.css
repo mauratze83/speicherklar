@@ -95,9 +95,15 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
   .report-wrap .wrap{padding:0;max-width:none}
   .report{border:0;padding:0;max-width:none}
   .rsec{break-inside:auto}
+  /* Jeder Abschnitt ab Nummer 2 beginnt auf einer neuen Seite; Abschnitt 1 bleibt unter dem Kopf */
+  .rsec~.rsec{break-before:page;border-top:0;margin-top:0;padding-top:0}
   .rsec h2,.rsec h3.rsub{break-after:avoid}
   .rsec h2,.amp,tr,.cpanel,.rchart,.qs li,.chartwrap,.cpanels,.tablewrap,.amps{break-inside:avoid}
-  .rchart{min-width:0}
+  .rchart{min-width:0;max-height:62mm}
+  /* kompaktere Tabellen, damit ein Abschnitt meist auf seine Seite passt */
+  .rtab{font-size:9.5pt}
+  .rtab th,.rtab td{padding-top:4px;padding-bottom:4px}
+  .rsec .note,.rsec small{break-before:avoid}
   .chartwrap,.tablewrap{overflow:visible}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
