@@ -88,7 +88,8 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
   :root,:root[data-theme]{--bg:#fff;--surface:#fff;--ink:#15212B;--muted:#4A5862;--line:#C5CDD4;--sun:#E39A0B;--sun-ink:#8A5A00;--sun-soft:#FBEFD6;--pos:#2E7D5B;--pos-ink:#276B4E;--neg:#B4412F;--track:#E3E8EC;--c-charge:#9FD3B8;--c-exp:#F6D99A;--c-imp:#AEB9C2;color-scheme:light}
   @page{size:A4;margin:16mm 14mm}
   body{font-size:11pt;background:#fff}
-  header.top,footer,.pro-hero,.pro-tool,.rtools,.bw-form,.bw{display:none!important}
+  /* Im Druck nur der Bericht: alles in main außer #report-wrap weg, auch Teile, die später dazukommen */
+  header.top,footer,main#top>:not(#report-wrap),.rtools,.bw-form,.bw,#kl-root,.vid-dlg{display:none!important}
   .report-wrap{border:0;padding:0}
   .report-wrap .wrap{padding:0;max-width:none}
   .report{border:0;padding:0;max-width:none}
