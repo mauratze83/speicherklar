@@ -54,6 +54,7 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 /* Bericht */
 .report-wrap{padding-block:10px 40px;border-top:1px solid var(--line)} .report-wrap:focus{outline:none}
 .rtools{display:flex;gap:16px;align-items:center;flex-wrap:wrap;padding-block:18px}
+.rtools .pdf-hint{flex:1 1 100%;margin:0;font-size:14px;color:var(--muted);max-width:68ch}
 .report{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:clamp(18px,4vw,40px);max-width:860px}
 .rhead h1{font-size:clamp(26px,4vw,38px);max-width:none;margin:8px 0 6px}
 .rmeta{color:var(--muted);margin:0;font-size:15px}
