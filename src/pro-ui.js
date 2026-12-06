@@ -195,8 +195,9 @@
     s += amp(v[0], "Speichergröße", v[1]);
     var pz = PVSIZE[t.pvSize]; s += amp(pz[0], "Größe der PV-Anlage", pz[1], pz[3]);
     var invNa = "Der Wechselrichter steckt im Speicherpreis. Frag nach dem Preis derselben Anlage ohne Speicher.";
-    s += t.storeRate ? amp(RATE[t.storeRate][0], "Speicherpreis je kWh", RATE[t.storeRate][1]) : amp("na", "Speicherpreis je kWh", "nicht prüfbar", t.storeInv ? invNa : "Dafür fehlt der Preis des Speichers allein.");
-    s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1]) : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", t.storeInv ? invNa : o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
+    var invEst = t.invDed ? "Geschätzt: " + nf0.format(t.invDed) + " € für den Wechselrichter abgezogen." : "";
+    s += t.storeRate ? amp(RATE[t.storeRate][0], "Speicherpreis je kWh", RATE[t.storeRate][1], invEst) : amp("na", "Speicherpreis je kWh", "nicht prüfbar", t.storeInv ? invNa : "Dafür fehlt der Preis des Speichers allein.");
+    s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1], t.invDed ? "Geschätzt: mit " + nf0.format(t.invDed) + " € für den Wechselrichter." : "") : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", t.storeInv ? invNa : o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
     return s;
   }
   // Farben der vier Punkte fürs Zählen (nur Farben, keine Werte aus dem Angebot)
@@ -591,7 +592,7 @@
     var autPct = function (a) { return a > 0.99 ? "über 99 %" : Math.round(a * 100) + " %"; };
     var row = function (label, f, note) { return "<tr><td>" + label + (note ? " <small>" + note + "</small>" : "") + "</td>" + cols.map(function (c) { return '<td class="num">' + f(c[1]) + "</td>"; }).join("") + "</tr>"; };
     h += '<div class="tablewrap"><table class="rtab"><thead><tr><th><span class="sr-only">Kennzahl</span></th>' + cols.map(function (c) { return "<th>" + c[0] + "</th>"; }).join("") + "</tr></thead><tbody>" +
-      row("Preis Speicher", function (x) { return euro(x.cost) + (x === off && !r.storeEst ? "" : "*"); }) +
+      row("Preis Speicher", function (x) { return euro(x.cost) + (x === off && !r.storeEst && !r.invDed ? "" : "*"); }) +
       row("Zusätzlich selbst genutzt", function (x) { return nf0.format(x.extra) + " kWh/Jahr"; }) +
       row("Ersparnis pro Jahr", function (x) { return euro(x.save); }) +
       row("Amortisation", function (x) { return isFinite(x.payback) ? nf1.format(x.payback) + " Jahre" : "nie"; }) +
@@ -601,8 +602,9 @@
     // Über 99 % zeigt der Bericht nicht als 100 %: Schnee, Reserve und Alterung fehlen im Modell (seit 04.12.2026)
     if (cols.some(function (c) { return c[1].r.autarky > 0.99; }))
       h += '<p class="fine">Über 99 % gilt für die Rechnung. Schnee auf den Modulen, eine Reserve, die der Speicher nicht abgibt, und die Alterung des Akkus sind darin nicht enthalten. Im echten Haus bleibt deshalb meist etwas Netzbezug, vor allem in schneereichen Wintern.</p>';
-    if (r.storeInv) h += '<p class="fine">Im Speicherpreis steckt laut deiner Angabe der Wechselrichter. Der Bericht zählt den ganzen Betrag als Speicherkosten. Weil du einen Wechselrichter auch ohne Speicher bräuchtest, schneidet der Speicher hier etwas schlechter ab als in Wirklichkeit, und die Empfehlung fällt eher klein aus. Mit dem Preis der Anlage ohne Speicher wird die Rechnung genau.</p>';
-    h += '<p class="fine">* geschätzt: ' + (r.storeEst ? "Speicherpreis aus der Marktspanne, weil das Angebot ihn nicht einzeln nennt. " : "") +
+    if (r.invDed) h += '<p class="fine">Im Speicherpreis steckt laut deiner Angabe der Wechselrichter. Den bräuchtest du auch ohne Speicher. Der Bericht zieht dafür geschätzte ' + euro(r.invDed) + " ab (Mitte der Spanne " + nf0.format(MARKT.WECHSELRICHTER.lo) + "–" + nf0.format(MARKT.WECHSELRICHTER.hi) + " € für einen normalen Wechselrichter) und rechnet den Speicher mit " + euro(r.store) + '. Mit dem Preis der Anlage ohne Speicher wird die Rechnung genau.</p>';
+    else if (r.storeInv) h += '<p class="fine">Im Speicherpreis steckt laut deiner Angabe der Wechselrichter. Der Bericht zählt den ganzen Betrag als Speicherkosten. Weil du einen Wechselrichter auch ohne Speicher bräuchtest, schneidet der Speicher hier etwas schlechter ab als in Wirklichkeit, und die Empfehlung fällt eher klein aus. Mit dem Preis der Anlage ohne Speicher wird die Rechnung genau.</p>';
+    h += '<p class="fine">* geschätzt: ' + (r.storeEst ? "Speicherpreis aus der Marktspanne, weil das Angebot ihn nicht einzeln nennt. " : r.invDed ? "Speicherpreis ohne den geschätzten Wechselrichter (siehe oben). " : "") +
       "Für andere Größen zählt " + Math.round(PRO.FIX * 100) + " % des Speicherpreises als fester Anteil (Wechselrichter, Montage), der Rest wächst mit der Kapazität.</p></section>";
 
     // 2 Größe
@@ -648,9 +650,10 @@
     // 4 Preise
     h += '<section class="rsec"><h2><span>5</span>Preis-Check</h2>';
     if (r.storeEst) h += "<p>Das Angebot nennt den Speicher nicht einzeln. Der Bericht rechnet mit geschätzten <b>" + euro(r.store) + "</b> (" + euro(r.store / r.cap) + " je kWh, Mitte der Marktspanne). Frag nach dem Preis ohne Speicher, dann wird der Check genau.</p>";
+    else if (r.invDed) h += "<p>Speicher ohne Wechselrichter: <b>" + euro(r.storePerKwh) + " je kWh</b> nutzbar, geschätzt mit " + euro(r.invDed) + " für den Wechselrichter, die von deinem Betrag abgezogen sind. Üblich sind " + nf0.format(r.storeBand.lo) + "–" + nf0.format(r.storeBand.hi) + " € je kWh inklusive Einbau" + (r.cap < MARKT.SPEICHER.kleinBis ? ", bei kleinen Speichern etwas mehr" : "") + ". Einordnung: <b>" + RATE[r.storeRate][1] + "</b>. Liegt der echte Wechselrichter-Preis 500 € höher oder niedriger, verschiebt sich der Wert um rund " + euro(500 / r.cap) + " je kWh.</p>";
     else if (r.storeInv) h += "<p>Speicher mit Wechselrichter: <b>" + euro(r.storePerKwh) + " je kWh</b> nutzbar. Die übliche Spanne von " + nf0.format(r.storeBand.lo) + "–" + nf0.format(r.storeBand.hi) + " € je kWh gilt für den Aufpreis gegenüber der Anlage ohne Speicher. Weil der Wechselrichter in deinem Betrag steckt, lässt sich der Preis damit nicht vergleichen. Dasselbe gilt für den Preis der PV-Anlage: Ohne Wechselrichter wirkt sie günstiger, als sie ist.</p>";
     else h += "<p>Speicher: <b>" + euro(r.storePerKwh) + " je kWh</b> nutzbar. Üblich sind " + nf0.format(r.storeBand.lo) + "–" + nf0.format(r.storeBand.hi) + " € je kWh inklusive Einbau" + (r.cap < MARKT.SPEICHER.kleinBis ? ", bei kleinen Speichern etwas mehr" : "") + ". Einordnung: <b>" + RATE[r.storeRate][1] + "</b>.</p>";
-    if (r.pvRate) h += "<p>PV-Anlage ohne Speicher: <b>" + euro(r.pv) + "</b>, also <b>" + euro(r.pvPerKwp) + " je kWp</b>. Für " + nf1.format(r.kwp) + " kWp sind " + nf0.format(r.pvBand.lo) + "–" + nf0.format(r.pvBand.hi) + " € je kWp üblich. Einordnung: <b>" + RATE[r.pvRate][1] + "</b>." + (r.storeEst ? " Weil der Speicherpreis geschätzt ist, ist auch dieser Wert nur ein Anhaltspunkt." : "") + "</p>";
+    if (r.pvRate) h += "<p>PV-Anlage ohne Speicher: <b>" + euro(r.pv) + "</b>, also <b>" + euro(r.pvPerKwp) + " je kWp</b>. Für " + nf1.format(r.kwp) + " kWp sind " + nf0.format(r.pvBand.lo) + "–" + nf0.format(r.pvBand.hi) + " € je kWp üblich. Einordnung: <b>" + RATE[r.pvRate][1] + "</b>." + (r.storeEst ? " Weil der Speicherpreis geschätzt ist, ist auch dieser Wert nur ein Anhaltspunkt." : r.invDed ? " Darin steckt der geschätzte Wechselrichter mit " + euro(r.invDed) + "." : "") + "</p>";
     else if (!r.storeInv) h += "<p>Für den Preis der PV-Anlage fehlt der Gesamtpreis im Angebot.</p>";
     h += '<p class="fine">Marktspannen Stand ' + MARKT.STAND + ": " + MARKT.QUELLEN.join("; ") + ". Teurer kann berechtigt sein, etwa bei schwieriger Montage, neuem Zählerschrank oder Notstrom. Dann sollte das im Angebot stehen.</p></section>";
 

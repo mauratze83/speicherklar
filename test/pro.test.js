@@ -48,9 +48,12 @@ console.log("Wetter PLZ 47: verdict",rw.verdict,"best",rw.best.cap,"Jahre",rw.ye
 var r0=P.check(Object.assign({},base,{region:A}));assert(r0.years===null&&!r0.weather,"Fallback ohne Wetter");
 console.log("Wetter OK");
 // Wechselrichter im Speicherpreis (seit 06.12.2026): Preise nicht einordnen, Rechnung unverändert, Frage an den Installateur
-var ri=P.check(Object.assign({},base,{inv:"ja"})),rn=P.check(Object.assign({},base,{inv:"nein"}));
-assert(ri.storeInv&&ri.storeRate===null&&ri.pvRate===null,"WR im Speicherpreis: Preise offen");
-assert(Math.abs(ri.offer.net-rn.offer.net)<1e-9&&ri.rec.cap===rn.rec.cap,"WR im Speicherpreis: Rechnung gleich");
+// Wechselrichter mit 1.500 € (markt.js) abgezogen: Speicher wie ein Angebot mit 1.500 € weniger, PV-Preis um 1.500 € höher
+var ri=P.check(Object.assign({},base,{inv:"ja"})),rn=P.check(Object.assign({},base,{inv:"nein"})),rd=P.check(Object.assign({},base,{store:base.store-1500}));
+assert(ri.storeInv&&ri.invDed===1500&&ri.store===base.store-1500&&ri.storeRate&&ri.pvRate,"WR abgezogen, Preise eingeordnet");
+assert(Math.abs(ri.offer.net-rd.offer.net)<1e-9&&ri.rec.cap===rd.rec.cap&&ri.pv===rn.pv+1500,"WR abgezogen: Rechnung wie ohne WR, PV mit WR");
+var rk=P.check(Object.assign({},base,{inv:"ja",store:2000}));assert(rk.storeInv&&!rk.invDed&&rk.storeRate===null&&rk.pvRate===null,"zu kleiner Speicherpreis: nichts abziehen, Preise offen");
+console.log("Eltern-Angebot:",(function(){var x=P.check(Object.assign({},base,{region:A,cap:9.7,total:26905,store:6820,inv:"ja",roofs:[{kwp:13.92,tilt:35,aspect:0}],pow:5}));return Math.round(x.storePerKwh)+" €/kWh "+x.storeRate+", PV "+Math.round(x.pvPerKwp)+" €/kWp "+x.pvRate;})());
 assert(ri.questions.some(function(q){return /normalen Wechselrichter/.test(q[0]);}),"WR-Frage fehlt");
 assert(!rn.storeInv&&rn.storeRate,"ohne WR: Preis eingeordnet");
 var ru=P.check(Object.assign({},base,{inv:"unklar"}));assert(ru.storeRate&&ru.questions.some(function(q){return /Steckt im Speicherpreis/.test(q[0]);}),"unklar: Frage fehlt");
