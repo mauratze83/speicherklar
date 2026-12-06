@@ -256,9 +256,12 @@
   })();
   // Ergebnis als Link speichern: die Werte stehen nur im Hash der Adresse, nichts geht an einen Server
   function savedUrl(){return location.origin+location.pathname+"#"+saved;}
-  function saveMsg(t){$("save-msg").textContent=t;}
+  // Rückmeldung gut sichtbar: Knopf zeigt „Link kopiert ✓“, darunter ein Kasten mit dem Hinweis
+  var saveLabel=$("save-link").textContent,saveTimer=null;
+  function saveMsg(t){var m=$("save-msg");m.textContent=t;m.className="ok";
+    var bt=$("save-link");bt.textContent="Link kopiert ✓";if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(function(){bt.textContent=saveLabel;},4000);}
   // Ohne Zwischenablage: Link zum Markieren anzeigen (nicht in die Adresszeile, sonst sähe Umami die Werte)
-  function showUrl(url){var m=$("save-msg");m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
+  function showUrl(url){var m=$("save-msg");m.className="ok";m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
   $("save-link").addEventListener("click",function(){
     if(!saved)return;var url=savedUrl();track("rechner-link");
     var coarse=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;

@@ -361,6 +361,8 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .procta .procta-later{flex:1 1 100%;font-size:14px;color:var(--muted)}
 .procta .procta-later .linkbtn{font-size:14px;padding:0}
 #save-msg{color:var(--ink)}
+#save-msg.ok{display:block;margin-top:8px;padding:10px 12px;border-radius:8px;background:var(--surface);border:1px solid var(--pos);font-size:15px}
+#save-msg.ok:empty{display:none}
 a.btn{text-decoration:none;display:inline-block}
 .btn.btn-sun{background:var(--sun);color:var(--btn-ink);font-family:var(--f-display);font-stretch:105%;font-size:17px;padding:14px 26px;border-radius:10px}
 .hero-pro{margin:12px 0 0;max-width:60ch;font-size:16px;color:var(--ink)}
@@ -1687,9 +1689,12 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   })();
   // Ergebnis als Link speichern: die Werte stehen nur im Hash der Adresse, nichts geht an einen Server
   function savedUrl(){return location.origin+location.pathname+"#"+saved;}
-  function saveMsg(t){$("save-msg").textContent=t;}
+  // Rückmeldung gut sichtbar: Knopf zeigt „Link kopiert ✓“, darunter ein Kasten mit dem Hinweis
+  var saveLabel=$("save-link").textContent,saveTimer=null;
+  function saveMsg(t){var m=$("save-msg");m.textContent=t;m.className="ok";
+    var bt=$("save-link");bt.textContent="Link kopiert ✓";if(saveTimer)clearTimeout(saveTimer);saveTimer=setTimeout(function(){bt.textContent=saveLabel;},4000);}
   // Ohne Zwischenablage: Link zum Markieren anzeigen (nicht in die Adresszeile, sonst sähe Umami die Werte)
-  function showUrl(url){var m=$("save-msg");m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
+  function showUrl(url){var m=$("save-msg");m.className="ok";m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
   $("save-link").addEventListener("click",function(){
     if(!saved)return;var url=savedUrl();track("rechner-link");
     var coarse=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
