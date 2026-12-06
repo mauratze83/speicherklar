@@ -6,7 +6,7 @@
   var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
   // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
   // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
-  var batAuto=true,example=false;
+  var batAuto=true,example=false,saved="";
   var NEED={plz:"Postleitzahl",aspect:"Ausrichtung",pv:"PV-Leistung",cons:"Haushaltsstrom"};
   var ASPECT_NAME={"0":"Süd","-45":"Südost","45":"Südwest","ow":"Ost-West","-90":"Ost","90":"West"};
 
@@ -228,6 +228,12 @@
     // Übergabe an den Angebots-Check im Hash (wird nicht an einen Server gesendet)
     var q={plz:$("plz").value.replace(/\D/g,""),kwp:V("pv"),aspect:state.aspect,tilt:V("tilt"),cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
     $("to-pro").href="pro/#"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
+    q.bprice=p.bprice;saved=Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
+    // Kasten zu Speicherklar Pro direkt unter den Kennzahlen, mit der besten Größe für dieses Haus
+    var pt=" Prüf es kostenlos, als Ampel: grün, gelb oder rot. Der Bericht zeigt dann die beste Kombination aus PV-Anlage und Speicher. PLZ, Dach und Verbrauch von hier werden übernommen.";
+    if(example){$("procta-h").textContent="Du hast schon ein Angebot?";$("procta-txt").textContent=pt.slice(1);}
+    else if(res.best.net>0){$("procta-h").textContent="Für dein Haus bleibt bei "+res.best.cap+"\u00a0kWh am meisten übrig.";$("procta-txt").textContent="Steht in deinem Angebot eine andere Größe?"+pt;}
+    else{$("procta-h").textContent="Bei deinen Werten rechnet sich keine Speichergröße.";$("procta-txt").textContent="Steht trotzdem ein Speicher in deinem Angebot?"+pt;}
   }
 
   seg("aspect","aspect");
@@ -239,8 +245,27 @@
   });
 
   // Zählung ohne Cookies (Umami), nur wenn das Skript geladen ist; keine Eingabewerte
-  function track(n){try{if(window.umami)window.umami.track(n);}catch(e){}}
+  // Ereignisse vor dem Laden von Umami (z. B. beim Öffnen eines gespeicherten Links) warten bis zum load-Ereignis
+  var tq=null;
+  function track(n){try{if(window.umami)window.umami.track(n);else if(document.readyState!=="complete"){if(!tq){tq=[];window.addEventListener("load",function(){var q=tq;tq=null;q.forEach(function(x){try{if(window.umami)window.umami.track(x);}catch(e){}});});}tq.push(n);}}catch(e){}}
   $("to-pro").addEventListener("click",function(){track("rechner-zu-pro");});
+  // Wird der Kasten zu Speicherklar Pro überhaupt gesehen? Einmal je Seitenaufruf, nicht beim Beispielhaus (ohne Werte)
+  (function(){
+    var box=$("procta"),seen=false;if(!box||!("IntersectionObserver" in window))return;
+    try{var io=new IntersectionObserver(function(es){if(!seen&&!example&&es[0].isIntersecting){seen=true;track("rechner-pro-gesehen");io.disconnect();}},{threshold:0.6});io.observe(box);}catch(e){}
+  })();
+  // Ergebnis als Link speichern: die Werte stehen nur im Hash der Adresse, nichts geht an einen Server
+  function savedUrl(){return location.origin+location.pathname+"#"+saved;}
+  function saveMsg(t){$("save-msg").textContent=t;}
+  // Ohne Zwischenablage: Link zum Markieren anzeigen (nicht in die Adresszeile, sonst sähe Umami die Werte)
+  function showUrl(url){var m=$("save-msg");m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
+  $("save-link").addEventListener("click",function(){
+    if(!saved)return;var url=savedUrl();track("rechner-link");
+    var coarse=window.matchMedia&&window.matchMedia("(pointer:coarse)").matches;
+    if(coarse&&navigator.share){navigator.share({title:"Mein Ergebnis im Speicher-Rechner",url:url}).catch(function(){});return;}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){saveMsg("Link kopiert. Leg ihn dir als Lesezeichen ab oder schick ihn dir selbst.");},function(){showUrl(url);});}
+    else showUrl(url);
+  });
   var used=false;function markUsed(){if(!used){used=true;track("rechner-genutzt");}}
   // Einmal je Seitenaufruf: alle vier Angaben selbst eingetragen, das Ergebnis steht (ohne Werte)
   var resulted=false;function markResult(){if(!resulted){resulted=true;track("rechner-ergebnis");}}
@@ -281,9 +306,28 @@
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
+  // Gespeicherter Link (#plz=…&kwp=…&aspect=…&cons=…): Werte aus dem Hash übernehmen und gleich rechnen
+  var fromLink=(function(){
+    var h=location.hash.slice(1);if(h.indexOf("plz=")<0||h.indexOf("cons=")<0||h.indexOf("kwp=")<0)return false;
+    var q={};h.split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
+    if(!/^\d{5}$/.test(q.plz||"")||!document.querySelector('#aspect button[data-v="'+String(q.aspect).replace(/[^\w-]/g,"")+'"]'))return false;
+    var num=function(k){var v=parseFloat(q[k]);return isFinite(v)?v:null;};
+    $("plz").value=q.plz;state.aspect=q.aspect;
+    Array.prototype.forEach.call(document.querySelectorAll("#aspect button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===q.aspect));});
+    [["pv","kwp"],["tilt","tilt"],["cons","cons"],["ev","ev"],["hp","hp"],["price","price"],["feed","feed"],["life","life"],["bprice","bprice"],["bat","bat"]].forEach(function(m){var v=num(m[1]);if(v!==null&&$(m[0]))FELDER.set(m[0],v);});
+    if(num("bat")!==null)batAuto=false;
+    [["evtime","evTime","evt"],["eeg","eeg","eeg"]].forEach(function(m){var v=q[m[2]];if(!v)return;var hit=false;
+      Array.prototype.forEach.call(document.querySelectorAll("#"+m[0]+" button"),function(b){var on=b.getAttribute("data-v")===v;if(on)hit=true;b.setAttribute("aria-pressed",String(on));});
+      if(hit)state[m[1]]=v;});
+    $("assume-sum").textContent=FELDER.assumeText(V("price"),V("feed"),V("life"));$("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
+    // Werte aus der Adresse nehmen, bevor Umami die Seite zählt (Umami lädt danach, mit defer)
+    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
+    return true;
+  })();
   // Beim Laden fehlen die Pflichtangaben, render() zeigt nur den Leerzustand und rechnet nichts.
-  // Hat der Browser Eingaben wiederhergestellt, rechnet es gleich mit diesen.
+  // Hat der Browser Eingaben wiederhergestellt oder kommt jemand über einen gespeicherten Link, rechnet es gleich mit diesen.
   render();
+  if(fromLink){track("rechner-link-auf");setTimeout(function(){$("ergebnis").scrollIntoView({block:"start"});},0);}
 
   // ---------- Hausgrafik im Seitenkopf ----------
   (function(){
