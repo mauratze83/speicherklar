@@ -639,7 +639,7 @@
       h += "<tr" + (x.isOffer ? ' class="hl-off"' : x === pv.best ? ' class="hl-rec"' : "") + "><td>" + kwp(x.K) + tag + '</td><td class="num">' + nf0.format(Math.round(x.gen / 10) * 10) + ' kWh</td><td class="num ' + (x.pvNet >= 0 ? "pos" : "neg") + '">' + signed(x.pvNet) + '</td><td class="num">' + (x.bestCap ? x.bestCap + " kWh" : "keiner") + '</td><td class="num"><b class="' + (x.total >= 0 ? "pos" : "neg") + '">' + signed(x.total) + "</b></td></tr>";
     });
     h += "</tbody></table></div>";
-    h += '<p class="fine">' + (r.pvPriceEst ? "PV-Preis geschätzt, weil das Angebot den Speicher nicht einzeln nennt oder der Gesamtpreis fehlt. " : "") + "Preis für andere Größen: " + Math.round(PRO.FIX_PV * 100) + " % des PV-Preises fest (Gerüst, Zählerschrank, Anmeldung), der Rest je kWp. Vergütung nach EEG für Inbetriebnahme bis 31.01.2027: 7,70 ct bis 10 kWp, 6,66 ct für den Teil bis 40 kWp, anteilig gemittelt.</p></section>";
+    h += '<p class="fine">' + (r.pvPriceEst ? "PV-Preis geschätzt, weil das Angebot den Speicher nicht einzeln nennt oder der Gesamtpreis fehlt. " : "") + "Preis für andere Größen: " + Math.round(PRO.FIX_PV * 100) + " % des PV-Preises fest (Gerüst, Zählerschrank, Anmeldung), der Rest je kWp. Vergütung nach EEG für Inbetriebnahme bis 31.12.2026: 7,70 ct bis 10 kWp, 6,66 ct für den Teil bis 40 kWp, anteilig gemittelt. Für Anlagen ab 01.01.2027 ist die Vergütung noch nicht beschlossen (Stand 24.11.2026).</p></section>";
 
     // 4 Jahreszeiten
     h += '<section class="rsec"><h2><span>4</span>November gegen Juli</h2>';
