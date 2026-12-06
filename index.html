@@ -729,7 +729,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <div class="procta" id="procta">
         <p><b id="procta-h">Du hast schon ein Angebot?</b> <span id="procta-txt">Prüf es kostenlos, als Ampel: grün, gelb oder rot. Der Bericht zeigt dann die beste Kombination aus PV-Anlage und Speicher. PLZ, Dach und Verbrauch von hier werden übernommen.</span></p>
         <a class="btn btn-on" id="to-pro" href="pro/">Angebot prüfen</a>
-        <p class="procta-later">Noch kein Angebot? <button type="button" class="linkbtn" id="save-link">Ergebnis als Link speichern</button> Kommt das Angebot, öffnest du den Link und prüfst es dagegen. <span id="save-msg" role="status"></span></p>
+        <p class="procta-later">Noch kein Angebot? <button type="button" class="linkbtn" id="save-link">Ergebnis als Link speichern</button> Kommt das Angebot, öffnest du den Link und prüfst es dagegen. Deine Eingaben bleiben außerdem auf diesem Gerät gespeichert. <button type="button" class="linkbtn" id="forget" hidden>Eingaben löschen</button> <span id="save-msg" role="status"></span></p>
       </div>
 
       <div class="bars">
@@ -1439,7 +1439,11 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
   // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
   // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
-  var batAuto=true,example=false,saved="";
+  var batAuto=true,example=false,saved="",quiet=false;
+  // Letzte eigene Eingaben bleiben im Browser (Local Storage, nur auf diesem Gerät), wie bei Speicherklar Pro
+  var STORE_KEY="speicherklar-rechner";
+  function storeGet(){try{return localStorage.getItem(STORE_KEY)||"";}catch(e){return "";}}
+  function storeSet(v){try{if(v)localStorage.setItem(STORE_KEY,v);else localStorage.removeItem(STORE_KEY);}catch(e){}}
   var NEED={plz:"Postleitzahl",aspect:"Ausrichtung",pv:"PV-Leistung",cons:"Haushaltsstrom"};
   var ASPECT_NAME={"0":"Süd","-45":"Südost","45":"Südwest","ow":"Ost-West","-90":"Ost","90":"West"};
 
@@ -1627,7 +1631,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     var res=evaluate(p);
     // Solange niemand die Speichergröße verschoben hat, zeigt der Rechner die Größe, bei der am meisten übrig bleibt
     if(batAuto&&res.best.net>0&&res.best.cap!==p.bat){FELDER.set("bat",res.best.cap);p.bat=res.best.cap;res.chosen=res.sweep[p.bat-1];}
-    if(!example)markResult();
+    if(!example&&!quiet)markResult();
     var c=res.chosen,b=res.base;
     $("yield").textContent="Deine Anlage erzeugt rund "+nf0.format(Math.round(b.gen/10)*10)+" kWh im Jahr ("+nf0.format(b.gen/res.kwp)+" kWh je kWp, "+ASPECT_NAME[state.aspect]+", "+V("tilt")+"°)."
       +(b.curt>20?" Durch die 50-%-Grenze gehen ohne Speicher etwa "+nf0.format(b.curt)+" kWh verloren.":"");
@@ -1662,6 +1666,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     var q={plz:$("plz").value.replace(/\D/g,""),kwp:V("pv"),aspect:state.aspect,tilt:V("tilt"),cons:p.cons,ev:p.ev,hp:p.hp,evt:p.evTime,bat:p.bat,price:p.price,eeg:state.eeg,feed:p.feed,life:p.life};
     $("to-pro").href="pro/#"+Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
     q.bprice=p.bprice;saved=Object.keys(q).map(function(k){return k+"="+encodeURIComponent(q[k]);}).join("&");
+    if(!example){storeSet(saved);$("forget").hidden=false;}
     // Kasten zu Speicherklar Pro direkt unter den Kennzahlen, mit der besten Größe für dieses Haus
     var pt=" Prüf es kostenlos, als Ampel: grün, gelb oder rot. Der Bericht zeigt dann die beste Kombination aus PV-Anlage und Speicher. PLZ, Dach und Verbrauch von hier werden übernommen.";
     if(example){$("procta-h").textContent="Du hast schon ein Angebot?";$("procta-txt").textContent=pt.slice(1);}
@@ -1702,6 +1707,8 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(url).then(function(){saveMsg("Link kopiert. Leg ihn dir als Lesezeichen ab oder schick ihn dir selbst.");},function(){showUrl(url);});}
     else showUrl(url);
   });
+  // Eingaben auf diesem Gerät löschen: Speicher leeren und den Rechner leer neu laden (ohne Formular-Wiederherstellung)
+  $("forget").addEventListener("click",function(){storeSet("");track("rechner-loeschen");location.replace(location.pathname+location.search);});
   var used=false;function markUsed(){if(!used){used=true;track("rechner-genutzt");}}
   // Einmal je Seitenaufruf: alle vier Angaben selbst eingetragen, das Ergebnis steht (ohne Werte)
   var resulted=false;function markResult(){if(!resulted){resulted=true;track("rechner-ergebnis");}}
@@ -1742,9 +1749,9 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   var pending=null;
   $("inputs").addEventListener("input",function(){if(pending)cancelAnimationFrame(pending);pending=requestAnimationFrame(render);});
   $("inputs").addEventListener("submit",function(e){e.preventDefault();});
-  // Gespeicherter Link (#plz=…&kwp=…&aspect=…&cons=…): Werte aus dem Hash übernehmen und gleich rechnen
-  var fromLink=(function(){
-    var h=location.hash.slice(1);if(h.indexOf("plz=")<0||h.indexOf("cons=")<0||h.indexOf("kwp=")<0)return false;
+  // Werte aus einem gespeicherten Link oder aus dem Browser übernehmen (gleiche Schlüssel)
+  function applyQ(h){
+    if(!h||h.indexOf("plz=")<0||h.indexOf("cons=")<0||h.indexOf("kwp=")<0)return false;
     var q={};h.split("&").forEach(function(kv){var i=kv.indexOf("=");if(i>0)q[kv.slice(0,i)]=decodeURIComponent(kv.slice(i+1));});
     if(!/^\d{5}$/.test(q.plz||"")||!document.querySelector('#aspect button[data-v="'+String(q.aspect).replace(/[^\w-]/g,"")+'"]'))return false;
     var num=function(k){var v=parseFloat(q[k]);return isFinite(v)?v:null;};
@@ -1756,13 +1763,16 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
       Array.prototype.forEach.call(document.querySelectorAll("#"+m[0]+" button"),function(b){var on=b.getAttribute("data-v")===v;if(on)hit=true;b.setAttribute("aria-pressed",String(on));});
       if(hit)state[m[1]]=v;});
     $("assume-sum").textContent=FELDER.assumeText(V("price"),V("feed"),V("life"));$("h-eeg").textContent=FELDER.EEG_HINT[state.eeg];
-    // Werte aus der Adresse nehmen, bevor Umami die Seite zählt (Umami lädt danach, mit defer)
-    try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}
     return true;
-  })();
+  }
+  var fromLink=applyQ(location.hash.slice(1));
+  // Werte aus der Adresse nehmen, bevor Umami die Seite zählt (Umami lädt danach, mit defer)
+  if(fromLink){try{history.replaceState(null,"",location.pathname+location.search);}catch(e){}}
+  // Sonst die letzten eigenen Eingaben aus dem Browser; still nachgerechnet, nicht als rechner-ergebnis gezählt
+  var restored=!fromLink&&applyQ(storeGet());
   // Beim Laden fehlen die Pflichtangaben, render() zeigt nur den Leerzustand und rechnet nichts.
   // Hat der Browser Eingaben wiederhergestellt oder kommt jemand über einen gespeicherten Link, rechnet es gleich mit diesen.
-  render();
+  quiet=restored;render();quiet=false;
   if(fromLink){track("rechner-link-auf");setTimeout(function(){$("ergebnis").scrollIntoView({block:"start"});},0);}
 
   // ---------- Hausgrafik im Seitenkopf ----------
