@@ -47,3 +47,12 @@ console.log("Wetter PLZ 47: verdict",rw.verdict,"best",rw.best.cap,"Jahre",rw.ye
 // ohne Wetterdatei bleibt alles wie vorher (kostenloser Rechner und Fallback in Pro)
 var r0=P.check(Object.assign({},base,{region:A}));assert(r0.years===null&&!r0.weather,"Fallback ohne Wetter");
 console.log("Wetter OK");
+// Wechselrichter im Speicherpreis (seit 06.12.2026): Preise nicht einordnen, Rechnung unverändert, Frage an den Installateur
+var ri=P.check(Object.assign({},base,{inv:"ja"})),rn=P.check(Object.assign({},base,{inv:"nein"}));
+assert(ri.storeInv&&ri.storeRate===null&&ri.pvRate===null,"WR im Speicherpreis: Preise offen");
+assert(Math.abs(ri.offer.net-rn.offer.net)<1e-9&&ri.rec.cap===rn.rec.cap,"WR im Speicherpreis: Rechnung gleich");
+assert(ri.questions.some(function(q){return /normalen Wechselrichter/.test(q[0]);}),"WR-Frage fehlt");
+assert(!rn.storeInv&&rn.storeRate,"ohne WR: Preis eingeordnet");
+var ru=P.check(Object.assign({},base,{inv:"unklar"}));assert(ru.storeRate&&ru.questions.some(function(q){return /Steckt im Speicherpreis/.test(q[0]);}),"unklar: Frage fehlt");
+var re=P.check(Object.assign({},base,{inv:"ja",store:0}));assert(!re.storeInv&&re.storeEst,"ohne Speicherpreis zählt die WR-Angabe nicht");
+console.log("WR OK");

@@ -123,7 +123,7 @@
     $("o-plz").className = r || empty ? "" : "warn";
   });
 
-  seg("capkind", "capKind"); seg("evtime", "evTime");
+  seg("capkind", "capKind"); seg("invkind", "inv"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
     if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 0); }
     else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
@@ -136,7 +136,7 @@
     if (state.monthly) { var m = state.monthly.map(function (v) { return +v || 0; }); if (m.every(function (v) { return v > 0; })) monthly = m; }
     return {
       model: $("f-model").value.trim().slice(0, 60), cap: num("f-cap"), capKind: state.capKind, pow: num("f-pow"),
-      total: num("f-total"), store: num("f-store"), plz: $("f-plz").value.trim(), region: regionOf($("f-plz").value),
+      total: num("f-total"), store: num("f-store"), inv: state.inv || "nein", plz: $("f-plz").value.trim(), region: regionOf($("f-plz").value),
       roofs: state.roofs.map(function (r) { return { kwp: +r.kwp || 0, aspect: +r.aspect, tilt: +r.tilt || 0, max: +r.max > +r.kwp ? +r.max : 0 }; }),
       cons: FELDER.val("f-cons"), monthly: monthly, ev: FELDER.val("f-ev"), evTime: state.evTime, hp: FELDER.val("f-hp"),
       price: FELDER.val("f-price"), eeg: state.eeg, feed: FELDER.val("f-feed"), feedLimit: state.eeg === "reform" ? 0.5 : 0, life: FELDER.val("f-life") || 15
@@ -156,7 +156,7 @@
     $("f-total").value = o.total || ""; $("f-store").value = o.store || ""; $("f-plz").value = o.plz || "";
     FELDER.set("f-cons", o.cons || 4500); FELDER.set("f-ev", o.ev || 0); FELDER.set("f-hp", o.hp || 0);
     FELDER.set("f-price", o.price || 33); FELDER.set("f-feed", o.feed != null && o.feed !== "" ? o.feed : 7.7); FELDER.set("f-life", o.life || 15);
-    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
+    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
     state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
     if (o.monthly) { state.monthly = o.monthly.slice(); $("months").hidden = false; $("tog-month").setAttribute("aria-expanded", "true"); $("tog-month").textContent = "Nur Jahreswert verwenden"; drawMonths(); }
@@ -194,8 +194,9 @@
     var v = VERDICT[t.verdict], s = "";
     s += amp(v[0], "Speichergröße", v[1]);
     var pz = PVSIZE[t.pvSize]; s += amp(pz[0], "Größe der PV-Anlage", pz[1], pz[3]);
-    s += t.storeRate ? amp(RATE[t.storeRate][0], "Speicherpreis je kWh", RATE[t.storeRate][1]) : amp("na", "Speicherpreis je kWh", "nicht prüfbar", "Dafür fehlt der Preis des Speichers allein.");
-    s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1]) : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
+    var invNa = "Der Wechselrichter steckt im Speicherpreis. Frag nach dem Preis derselben Anlage ohne Speicher.";
+    s += t.storeRate ? amp(RATE[t.storeRate][0], "Speicherpreis je kWh", RATE[t.storeRate][1]) : amp("na", "Speicherpreis je kWh", "nicht prüfbar", t.storeInv ? invNa : "Dafür fehlt der Preis des Speichers allein.");
+    s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1]) : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", t.storeInv ? invNa : o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
     return s;
   }
   // Farben der vier Punkte fürs Zählen (nur Farben, keine Werte aus dem Angebot)
@@ -210,6 +211,10 @@
     var d = ampelData(t), life = o.life || 15;
     var open = (d.speicherpreis === "offen") + (d.pvpreis === "offen");
     var priceLink = '<a href="#f-total" class="to-price">Preise eintragen</a>';
+    // Wechselrichter im Speicherpreis (seit 06.12.2026): Preise sind offen, weil eine Angabe fehlt, die nur der Installateur hat
+    var invText = "Ob die Preise passen, kann ich nicht sagen, weil der Wechselrichter im Speicherpreis steckt. Einen Wechselrichter bräuchtest du auch ohne Speicher. Frag deinen Installateur, was dieselbe Anlage ohne Speicher kostet, und trag das als Aufpreis ein.";
+    if (d.ampel === "unvollstaendig" && t.storeInv)
+      return '<div class="gap gap-open"><h3>Preise noch offen.</h3><p>Bei der Größe sehe ich nichts, wo du genauer hinschauen müsstest. ' + invText + "</p></div>";
     if (d.ampel === "unvollstaendig")
       return '<div class="gap gap-open"><h3>Noch unvollständig.</h3><p>Bei der Größe sehe ich nichts, wo du genauer hinschauen müsstest. ' +
         (open === 2 ? "Ob der Preis passt, kann ich ohne Preise nicht sagen." : "Ein Preispunkt ist noch offen.") +
@@ -219,7 +224,7 @@
     var blk = function (n) { return '<span class="blk" aria-hidden="true">' + new Array(n + 1).join("0") + '</span> <span class="sr-only">im Bericht</span>'; };
     var row = function (k, v, off) { return "<li><span class=\"gk\">" + k + "</span> <span class=\"gv\">" + v + (off ? ' <small>statt ' + off + "</small>" : "") + "</span></li>"; };
     var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
-      (open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
+      (open && t.storeInv ? '<p class="gap-na">' + invText + "</p>" : open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
     s += row("Unterschied zu deinem Angebot in " + life + " Jahren", blk(3) + " €");
     s += row("Beste Kombination für dein Dach", blk(2) + " kWp + " + (t.verdict === "nolohn" ? blk(2) : blk(1) + " kWh"), kwp(r.kwp) + " + " + kwh(r.cap));
     s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="#buy" id="t-gap-buy">Bericht ansehen</a></p></div>';
@@ -596,6 +601,7 @@
     // Über 99 % zeigt der Bericht nicht als 100 %: Schnee, Reserve und Alterung fehlen im Modell (seit 04.12.2026)
     if (cols.some(function (c) { return c[1].r.autarky > 0.99; }))
       h += '<p class="fine">Über 99 % gilt für die Rechnung. Schnee auf den Modulen, eine Reserve, die der Speicher nicht abgibt, und die Alterung des Akkus sind darin nicht enthalten. Im echten Haus bleibt deshalb meist etwas Netzbezug, vor allem in schneereichen Wintern.</p>';
+    if (r.storeInv) h += '<p class="fine">Im Speicherpreis steckt laut deiner Angabe der Wechselrichter. Der Bericht zählt den ganzen Betrag als Speicherkosten. Weil du einen Wechselrichter auch ohne Speicher bräuchtest, schneidet der Speicher hier etwas schlechter ab als in Wirklichkeit, und die Empfehlung fällt eher klein aus. Mit dem Preis der Anlage ohne Speicher wird die Rechnung genau.</p>';
     h += '<p class="fine">* geschätzt: ' + (r.storeEst ? "Speicherpreis aus der Marktspanne, weil das Angebot ihn nicht einzeln nennt. " : "") +
       "Für andere Größen zählt " + Math.round(PRO.FIX * 100) + " % des Speicherpreises als fester Anteil (Wechselrichter, Montage), der Rest wächst mit der Kapazität.</p></section>";
 
@@ -642,9 +648,10 @@
     // 4 Preise
     h += '<section class="rsec"><h2><span>5</span>Preis-Check</h2>';
     if (r.storeEst) h += "<p>Das Angebot nennt den Speicher nicht einzeln. Der Bericht rechnet mit geschätzten <b>" + euro(r.store) + "</b> (" + euro(r.store / r.cap) + " je kWh, Mitte der Marktspanne). Frag nach dem Preis ohne Speicher, dann wird der Check genau.</p>";
+    else if (r.storeInv) h += "<p>Speicher mit Wechselrichter: <b>" + euro(r.storePerKwh) + " je kWh</b> nutzbar. Die übliche Spanne von " + nf0.format(r.storeBand.lo) + "–" + nf0.format(r.storeBand.hi) + " € je kWh gilt für den Aufpreis gegenüber der Anlage ohne Speicher. Weil der Wechselrichter in deinem Betrag steckt, lässt sich der Preis damit nicht vergleichen. Dasselbe gilt für den Preis der PV-Anlage: Ohne Wechselrichter wirkt sie günstiger, als sie ist.</p>";
     else h += "<p>Speicher: <b>" + euro(r.storePerKwh) + " je kWh</b> nutzbar. Üblich sind " + nf0.format(r.storeBand.lo) + "–" + nf0.format(r.storeBand.hi) + " € je kWh inklusive Einbau" + (r.cap < MARKT.SPEICHER.kleinBis ? ", bei kleinen Speichern etwas mehr" : "") + ". Einordnung: <b>" + RATE[r.storeRate][1] + "</b>.</p>";
     if (r.pvRate) h += "<p>PV-Anlage ohne Speicher: <b>" + euro(r.pv) + "</b>, also <b>" + euro(r.pvPerKwp) + " je kWp</b>. Für " + nf1.format(r.kwp) + " kWp sind " + nf0.format(r.pvBand.lo) + "–" + nf0.format(r.pvBand.hi) + " € je kWp üblich. Einordnung: <b>" + RATE[r.pvRate][1] + "</b>." + (r.storeEst ? " Weil der Speicherpreis geschätzt ist, ist auch dieser Wert nur ein Anhaltspunkt." : "") + "</p>";
-    else h += "<p>Für den Preis der PV-Anlage fehlt der Gesamtpreis im Angebot.</p>";
+    else if (!r.storeInv) h += "<p>Für den Preis der PV-Anlage fehlt der Gesamtpreis im Angebot.</p>";
     h += '<p class="fine">Marktspannen Stand ' + MARKT.STAND + ": " + MARKT.QUELLEN.join("; ") + ". Teurer kann berechtigt sein, etwa bei schwieriger Montage, neuem Zählerschrank oder Notstrom. Dann sollte das im Angebot stehen.</p></section>";
 
     // 5 Szenarien

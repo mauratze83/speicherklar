@@ -168,6 +168,8 @@ var PRO = (function () {
     if (pv.verdict === "offen") q.push(["Passen mehr Module aufs Dach, und was kostet jedes zusätzliche kWp?", "Jedes weitere kWp bringt nach dieser Rechnung mehr, als es kostet. Wie viel Platz das Dach hat, stand nicht in deinen Angaben."]);
     if (r.pvAlt && Math.abs(r.pvAlt.best.K - pv.best.K) >= 2) q.push(["Wann geht die Anlage ans Netz, und welche Einspeiseregeln gelten dann?", "Mit " + (o.eeg === "reform" ? "der geplanten EEG-Reform" : "der heutigen Vergütung") + " passt " + kw(pv.best.K) + ", mit " + (o.eeg === "reform" ? "der heutigen Vergütung" : "der geplanten EEG-Reform") + " " + kw(r.pvAlt.best.K) + ". Der Termin der Inbetriebnahme entscheidet mit über die richtige Größe."]);
     if (r.storeEst) q.push(["Was kostet dieselbe Anlage ohne Speicher?", "Erst damit lässt sich der Speicher allein bewerten. Viele Angebote nennen nur den Gesamtpreis."]);
+    if (r.storeInv) q.push(["Was kostet dieselbe Anlage ohne Speicher, mit einem normalen Wechselrichter?", "Im Speicherpreis steckt der Wechselrichter, den du auch ohne Speicher bräuchtest. Erst mit dem Preis ohne Speicher lassen sich Speicher und PV-Anlage einzeln bewerten."]);
+    if (!r.storeEst && o.inv === "unklar") q.push(["Steckt im Speicherpreis der Wechselrichter?", "Bei Hybrid-Wechselrichtern oder einem „Hauskraftwerk“ ist das oft so. Dann ist der echte Aufpreis für den Speicher kleiner als die Position im Angebot."]);
     if (o.capKind !== "nutzbar") q.push(["Wie viel Kapazität ist nutzbar, nicht nur brutto?", "Der Bericht rechnet mit " + r.capText + ". Nutzbar ist meist 90–100 % der Bruttoangabe."]);
     if (r.verdict === "gross") q.push(["Gibt es dasselbe System mit " + r.rec.cap + " kWh, und was kostet es dann?", "Nach dieser Rechnung bringt " + r.rec.cap + " kWh fast denselben Nutzen. Frag nach dem genauen Preisunterschied."]);
     if (r.verdict === "gross" || r.verdict === "klein") q.push(["Ist der Speicher modular, und was kostet später ein weiteres Modul?", "Dann kannst du klein anfangen und nachrüsten, wenn sich dein Verbrauch ändert, etwa durch E-Auto oder Wärmepumpe."]);
@@ -192,11 +194,14 @@ var PRO = (function () {
     var kwp = o.roofs.reduce(function (s, r) { return s + r.kwp; }, 0);
     var band = perKwhBand(cap), perKwh = sp.v / cap;
     var pv = o.total > 0 ? o.total - sp.v : 0, pb = pvBand(kwp);
+    // Wechselrichter im Speicherpreis (Hybrid, „Hauskraftwerk“): Die Marktspannen gelten für den Aufpreis des Speichers
+    // und für PV mit Wechselrichter, beide Preise lassen sich dann nicht einordnen. Gerechnet wird mit dem vollen Betrag.
+    var inv = !sp.est && o.inv === "ja";
     var res = {
       cap: cap, capText: (Math.round(cap * 10) / 10).toLocaleString("de-DE") + " kWh nutzbar", kwp: kwp,
       gen: en.runs[0].r.gen, load: en.runs[0].r.load, base: en.runs[0].r,
-      store: sp.v, storeEst: sp.est, storePerKwh: perKwh, storeBand: band, storeRate: sp.est ? null : rate(perKwh, band.lo, band.hi),
-      pv: pv, pvPerKwp: pv > 0 ? pv / kwp : 0, pvBand: pb, pvRate: pv > 0 && kwp > 0 ? rate(pv / kwp, pb.lo, pb.hi) : null,
+      store: sp.v, storeEst: sp.est, storeInv: inv, storePerKwh: perKwh, storeBand: band, storeRate: sp.est || inv ? null : rate(perKwh, band.lo, band.hi),
+      pv: pv, pvPerKwp: pv > 0 ? pv / kwp : 0, pvBand: pb, pvRate: pv > 0 && kwp > 0 && !inv ? rate(pv / kwp, pb.lo, pb.hi) : null,
       rows: ec.rows, best: ec.best, offer: ec.offer, rec: ec.rec, tol: ec.tol, verdict: ec.verdict
     };
     // Grenznutzen: was jede weitere kWh im Jahr noch bringt
@@ -218,7 +223,7 @@ var PRO = (function () {
   }
 
   // Kostenlose Vorschau: nur die Einordnung, keine Zahlen
-  function teaser(r) { return { verdict: r.verdict, pvSize: r.pvSize.verdict, storeRate: r.storeRate, pvRate: r.pvRate, storeEst: r.storeEst }; }
+  function teaser(r) { return { verdict: r.verdict, pvSize: r.pvSize.verdict, storeRate: r.storeRate, pvRate: r.pvRate, storeEst: r.storeEst, storeInv: r.storeInv }; }
 
   return { check: check, teaser: teaser, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
 })();

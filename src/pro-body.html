@@ -69,7 +69,14 @@
           <span class="hint">Brutto, ohne Wallbox und andere Extras.</span></div>
         <div class="field"><label for="f-store">Davon Speicher <small>(Aufpreis gegenüber der Anlage ohne Speicher)</small></label>
           <div class="unitin"><input class="in" type="number" id="f-store" min="0" max="100000" step="1" inputmode="numeric"><span>€</span></div>
-          <span class="hint">Steht oft als eigene Position im Angebot. Fehlt sie, schätzt der Bericht mit Marktpreisen.</span></div>
+          <span class="hint">Steht oft als eigene Position im Angebot. Fehlt sie, schätzt der Bericht mit Marktpreisen. Optimierer und Montage der Module gehören nicht dazu.</span></div>
+        <div class="field"><span class="lbl" id="l-inv">Steckt der Wechselrichter in diesem Betrag?</span>
+          <div class="seg" role="group" aria-labelledby="l-inv" id="invkind">
+            <button type="button" data-v="nein" aria-pressed="true">nein</button>
+            <button type="button" data-v="ja" aria-pressed="false">ja, mit drin</button>
+            <button type="button" data-v="unklar" aria-pressed="false">weiß nicht</button>
+          </div>
+          <span class="hint">Oft bei „Hauskraftwerk“ oder Hybrid-Wechselrichter: ein Gerät für PV-Anlage und Speicher. Einen Wechselrichter bräuchtest du auch ohne Speicher, der echte Aufpreis ist dann kleiner.</span></div>
       </fieldset>
         <p class="hint step-hint">Ohne Preise prüft die Ampel nur, ob die Größen passen.</p>
         <p class="formerr" id="formerr1" role="alert"></p>
