@@ -305,14 +305,16 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
   .hero h1{margin-bottom:10px}
   .hero .lede{font-size:17.5px}
 }
-.scene{margin:0;display:grid;gap:10px;animation:sk-rise 420ms var(--ease-out) 160ms both}
+/* Ohne Einblenden: das Juli-Foto ist am Handy das größte Element (LCP) und soll sofort zählen */
+.scene{margin:0;display:grid;gap:10px}
 .scene-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .scene-cap{font-size:13px;color:var(--muted)}
 /* Bühne: zwei Fotos (Juli/November) mit animierten Leitungen darüber; Koordinaten der Leitungen in Bildpunkten der 1280×720-Fotos */
 .scene .stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B1015;box-shadow:0 14px 34px rgba(0,0,0,.28)}
 .scene .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1100ms var(--ease-in-out)}
 .scene[data-season="jul"] .ph-nov,.scene[data-season="nov"] .ph-jul{opacity:0}
-.scene .stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .stage>svg{position:absolute;inset:0;width:100%;height:100%;will-change:transform}
+/* Leuchtspuren (mit Weichzeichner) liegen in einem eigenen SVG, damit die laufenden Punkte sie nicht bei jedem Bild neu zeichnen */
 .scene .glow,.scene .line,.scene .dots{fill:none;stroke-linecap:round;transition:opacity 600ms ease}
 .scene .glow{opacity:.38;filter:url(#sc-blur);transition:stroke-width 900ms var(--ease-out),opacity 600ms ease}
 .scene .line{stroke-width:2.2;opacity:.9}
@@ -320,7 +322,7 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .scene .f-direct,.scene .f-exp{stroke:#F2B33D} .scene .f-charge,.scene .f-dis{stroke:#5CC596}
 .scene .f-imp{stroke:#9ECBF0} .scene .f-hp{stroke:#E5735E} .scene .dots{stroke:#fff}
 .scene .flow-off{opacity:0!important}
-.scene .rain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(200,220,240,.13) 14px 15px,transparent 15px 34px);background-size:200px 200px;opacity:0;transition:opacity 900ms ease}
+.scene .rain{position:absolute;top:-200px;right:-40px;bottom:0;left:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(200,220,240,.13) 14px 15px,transparent 15px 34px);background-size:200px 200px;opacity:0;transition:opacity 900ms ease;will-change:transform}
 .scene[data-season="nov"] .rain{opacity:1}
 .scene .sunglow{position:absolute;left:13%;top:11%;width:18%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(255,240,190,.55),rgba(255,240,190,0) 65%);transition:opacity 900ms ease}
 .scene[data-season="nov"] .sunglow{opacity:0}
@@ -330,7 +332,7 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
   .scene .sunglow{animation:sk-sonne 3.2s ease-in-out infinite}
 }
 @keyframes sk-flow{to{stroke-dashoffset:-26.1}}
-@keyframes sk-regen{to{background-position:-40px 200px}}
+@keyframes sk-regen{to{transform:translate(-40px,200px)}}
 @keyframes sk-sonne{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.7}}
 .scene .chip{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;background:rgba(10,15,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#E6ECF1;font-family:var(--f-mono);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
 .scene .chip .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
@@ -547,17 +549,31 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         </div>
         <div class="stage" role="img" aria-labelledby="scene-desc">
           <span class="sr-only" id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz, im Juli bei Sonne, im November bei Regen. Die Linienstärke zeigt, wie viel Strom fließt.</span>
-          <img class="ph ph-jul" src="img/haus-juli-1280.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
-          <img class="ph ph-nov" src="img/haus-november-1280.webp" srcset="img/haus-november-640.webp 640w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <img class="ph ph-jul" src="img/haus-juli-960.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-960.webp 960w, img/haus-juli-1280.webp 1280w" fetchpriority="high" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="">
+          <img class="ph ph-nov" data-srcset="img/haus-november-640.webp 640w, img/haus-november-960.webp 960w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
           <span class="sunglow" aria-hidden="true"></span><span class="rain" aria-hidden="true"></span>
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="glows">
             <defs><filter id="sc-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/><path class="line f-direct" d="M470 318C520 380 560 420 600 455"/><path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
-            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/><path class="line f-charge" d="M563 250C700 250 860 330 922 446"/><path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
-            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/><path class="line f-dis" d="M892 522C870 524 850 524 830 522"/><path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
-            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
-            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
-            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/><path class="line f-hp" d="M300 535C285 535 262 528 246 518"/><path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
+            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/>
+          </svg>
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="flows">
+            <path class="line f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="line f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="line f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="line f-hp" d="M300 535C285 535 262 528 246 518"/>
+            <path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
           </svg>
           <span class="chips" aria-hidden="true">
             <span class="chip c-gen" title="Dach"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span class="sr-only">Dach</span> <b id="sc-c-gen">–</b></span>
@@ -1771,7 +1787,10 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     var width=function(v){return v<0.2?0:Math.min(30,4+v*1.1);};
     var onScreen=true;
     if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);}).observe(fig);}catch(e){}
+    // November-Foto erst laden, wenn die Grafik startet (spart beim ersten Laden rund 30 KB)
+    function loadNov(){var im=fig.querySelector(".ph-nov");if(im&&im.getAttribute("data-srcset")){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset");}}
     function show(season){
+      if(season==="nov")loadNov();
       var v=data[season];fig.setAttribute("data-season",season);
       flows.forEach(function(k){var w=width(v[k]),g=$("f-"+k);if(g)g.style.strokeWidth=w.toFixed(1)+"px";
         Array.prototype.forEach.call(fig.querySelectorAll(".f-"+k),function(el){el.classList.toggle("flow-off",!w);});});
@@ -1790,7 +1809,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
     fig.classList.add("no-trans");show("jul");void fig.offsetWidth;fig.classList.remove("no-trans");
     if(REDUCE){show("nov");return;}
     // Einblenden und Wechsel in den November erst, wenn die Grafik im Bild ist (auf dem Handy liegt sie unter dem Text)
-    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov");},1600);}
+    function start(){fig.classList.remove("wait");loadNov();setTimeout(function(){if(!touched)show("nov");},1600);}
     if("IntersectionObserver" in window){
       try{
         fig.classList.add("wait");

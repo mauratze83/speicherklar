@@ -23,17 +23,31 @@
         </div>
         <div class="stage" role="img" aria-labelledby="scene-desc">
           <span class="sr-only" id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz, im Juli bei Sonne, im November bei Regen. Die Linienstärke zeigt, wie viel Strom fließt.</span>
-          <img class="ph ph-jul" src="img/haus-juli-1280.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
-          <img class="ph ph-nov" src="img/haus-november-1280.webp" srcset="img/haus-november-640.webp 640w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <img class="ph ph-jul" src="img/haus-juli-960.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-960.webp 960w, img/haus-juli-1280.webp 1280w" fetchpriority="high" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="">
+          <img class="ph ph-nov" data-srcset="img/haus-november-640.webp 640w, img/haus-november-960.webp 960w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
           <span class="sunglow" aria-hidden="true"></span><span class="rain" aria-hidden="true"></span>
-          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="glows">
             <defs><filter id="sc-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
-            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/><path class="line f-direct" d="M470 318C520 380 560 420 600 455"/><path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
-            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/><path class="line f-charge" d="M563 250C700 250 860 330 922 446"/><path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
-            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/><path class="line f-dis" d="M892 522C870 524 850 524 830 522"/><path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
-            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
-            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
-            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/><path class="line f-hp" d="M300 535C285 535 262 528 246 518"/><path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
+            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/>
+          </svg>
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="flows">
+            <path class="line f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="line f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="line f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="line f-hp" d="M300 535C285 535 262 528 246 518"/>
+            <path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
           </svg>
           <span class="chips" aria-hidden="true">
             <span class="chip c-gen" title="Dach"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span class="sr-only">Dach</span> <b id="sc-c-gen">–</b></span>

@@ -361,7 +361,10 @@
     var width=function(v){return v<0.2?0:Math.min(30,4+v*1.1);};
     var onScreen=true;
     if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);}).observe(fig);}catch(e){}
+    // November-Foto erst laden, wenn die Grafik startet (spart beim ersten Laden rund 30 KB)
+    function loadNov(){var im=fig.querySelector(".ph-nov");if(im&&im.getAttribute("data-srcset")){im.srcset=im.getAttribute("data-srcset");im.removeAttribute("data-srcset");}}
     function show(season){
+      if(season==="nov")loadNov();
       var v=data[season];fig.setAttribute("data-season",season);
       flows.forEach(function(k){var w=width(v[k]),g=$("f-"+k);if(g)g.style.strokeWidth=w.toFixed(1)+"px";
         Array.prototype.forEach.call(fig.querySelectorAll(".f-"+k),function(el){el.classList.toggle("flow-off",!w);});});
@@ -380,7 +383,7 @@
     fig.classList.add("no-trans");show("jul");void fig.offsetWidth;fig.classList.remove("no-trans");
     if(REDUCE){show("nov");return;}
     // Einblenden und Wechsel in den November erst, wenn die Grafik im Bild ist (auf dem Handy liegt sie unter dem Text)
-    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov");},1600);}
+    function start(){fig.classList.remove("wait");loadNov();setTimeout(function(){if(!touched)show("nov");},1600);}
     if("IntersectionObserver" in window){
       try{
         fig.classList.add("wait");
