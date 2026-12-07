@@ -4,7 +4,7 @@ export const WISSEN = "# Speicherklar in Kürze\nSpeicherklar (speicherklar.de) 
 export const POLITIK = [
  {
   "thema": "Einspeisevergütung heute (EEG 2023)",
-  "stand": "2026-11-30",
+  "stand": "2026-12-07",
   "status": "geltendes Recht",
   "quelle": "Bundesnetzagentur, https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html",
   "pruefenBis": "2026-12-31",
@@ -12,15 +12,15 @@ export const POLITIK = [
  },
  {
   "thema": "EEG-Reform 2027 (Entwurf)",
-  "stand": "2026-11-30",
-  "status": "Einigung der Koalitionsfraktionen am 30.11.2026, nicht beschlossen (Gesetzestext, Bundestag 2./3. Lesung, Bundesrat und EU-Beihilfegenehmigung stehen aus)",
-  "quelle": "Bundeswirtschaftsministerium, Pressemitteilung 29.07.2026, https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/07/20260729-eeg-novelle-und-netzanschlusspaket.html; Einigung laut t-online, 30.11.2026 (https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101553574/netzpaket-und-eeg-novelle-einspeiseverguetung-bleibt-doch-mit-einem-haken.html), Stuttgarter Zeitung, 30.11.2026 (https://www.stuttgarter-zeitung.de/wirtschaft/sicherheit-fuer-solar-besitzer-koalition-einigt-sich-bei-eeg-novelle-und-netzpaket-79801286.html) und cleanthinking, 30.11.2026 (https://www.cleanthinking.de/eeg-novelle-netzpaket-einigung)",
-  "pruefenBis": "2026-12-07",
-  "text": "Das Bundeskabinett hatte am 29.07.2026 einen Entwurf beschlossen: Neue Anlagen unter 25 kW sollten ab 2027 nach einer Übergangszahlung keine feste Einspeisevergütung mehr bekommen und höchstens 50 % ihrer Leistung einspeisen dürfen. Am 30.11.2026 hat eine Sprecherin der SPD-Fraktion mitgeteilt, dass sich Union und SPD bei EEG-Novelle und Netzpaket geeinigt haben: Die feste Einspeisevergütung für kleine Solaranlagen soll nicht abgeschafft werden. Laut t-online gilt das nur noch für fünf Jahre, danach kommen kleine Anlagen in die geförderte Direktvermarktung. Zur Größengrenze gibt es unterschiedliche Angaben: Mitte November war von 25 kW die Rede, laut cleanthinking nennt ein Schreiben der Abgeordneten Müller (CDU) und Zorn (SPD) neue Dachanlagen auf Einfamilienhäusern bis 20 kW. Wie hoch die Vergütung ab 2027 wäre, nennt keiner der Berichte, ein Gesetzestext liegt nicht vor. Beschlossen ist noch nichts: Bundestag und Bundesrat müssen zustimmen, und die EU muss die Förderung beihilferechtlich genehmigen; der Bundesverband Erneuerbare Energie hält ein Inkrafttreten zum 01.01.2027 noch für möglich. Anlagen, die bis 31.12.2026 in Betrieb gehen, betrifft die Reform nicht. Der Schalter „EEG-Reform 2027“ im Rechner zeigt weiter den Kabinettsentwurf (keine Vergütung, höchstens 50 % Einspeisung), also nicht den Stand der Einigung."
+  "stand": "2026-12-07",
+  "status": "in Verhandlung; Einigung der Koalitionsfraktionen vom 30.11.2026, Abstimmung im Bundestag in der Sitzungswoche 09.–11.12.2026 laut Unionsfraktion abgesagt, neuer Termin offen; nicht beschlossen (Bundestag 2./3. Lesung, Bundesrat und EU-Beihilfegenehmigung stehen aus)",
+  "quelle": "Bundeswirtschaftsministerium, Pressemitteilung 29.07.2026, https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/07/20260729-eeg-novelle-und-netzanschlusspaket.html; Einigung laut t-online, 30.11.2026 (https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101553574/netzpaket-und-eeg-novelle-einspeiseverguetung-bleibt-doch-mit-einem-haken.html), Stuttgarter Zeitung, 30.11.2026 (https://www.stuttgarter-zeitung.de/wirtschaft/sicherheit-fuer-solar-besitzer-koalition-einigt-sich-bei-eeg-novelle-und-netzpaket-79801286.html) und cleanthinking, 30.11.2026 (https://www.cleanthinking.de/eeg-novelle-netzpaket-einigung); Verschiebung laut T&E Magazin, 05.12.2026 (https://temagazin.de/regenerative-energien/eeg-novelle-netzpaket-verzoegerung), Solarserver, 04.12.2026 (https://www.solarserver.de/2026/12/04/einigung-beim-eeg-2027-vertagt/) und topagrar, 04.12.2026 (https://www.topagrar.com/energie/news/eeg-novelle-steht-auf-der-kippe-biogasbranche-kampft-um-kompromiss-20031908.html)",
+  "pruefenBis": "2026-12-14",
+  "text": "Das Bundeskabinett hatte am 29.07.2026 einen Entwurf beschlossen: Neue Anlagen unter 25 kW sollten ab 2027 nach einer Übergangszahlung keine feste Einspeisevergütung mehr bekommen und höchstens 50 % ihrer Leistung einspeisen dürfen. Am 30.11.2026 hat eine Sprecherin der SPD-Fraktion mitgeteilt, dass sich Union und SPD bei EEG-Novelle und Netzpaket geeinigt haben: Die feste Einspeisevergütung für kleine Solaranlagen soll nicht abgeschafft werden. Laut t-online gilt das nur noch für fünf Jahre, danach kommen kleine Anlagen in die geförderte Direktvermarktung. Zur Größengrenze gibt es unterschiedliche Angaben: Mitte November war von 25 kW die Rede, laut cleanthinking nennt ein Schreiben der Abgeordneten Müller (CDU) und Zorn (SPD) neue Dachanlagen auf Einfamilienhäusern bis 20 kW. Wie hoch die Vergütung ab 2027 wäre, nennt keiner der Berichte, ein Gesetzestext liegt nicht vor. Beschlossen ist noch nichts: Bundestag und Bundesrat müssen zustimmen, und die EU muss die Förderung beihilferechtlich genehmigen. Die für 09.–11.12.2026 geplante Abstimmung im Bundestag fällt laut Unionsfraktion aus, weil es in der Union weiteren Abstimmungsbedarf gibt und das Bundeswirtschaftsministerium vor Mehrkosten des Kompromisses warnt; ein neuer Termin steht nicht fest (Stand 05.12.2026). Die EU-Beihilfegenehmigung für das EEG 2023 läuft am 31.12.2026 aus; laut Fachpresse kann deshalb ab Januar 2027 eine Lücke bei neuen Förderansprüchen entstehen, eine befristete Verlängerung der Genehmigung wäre auf Antrag Deutschlands möglich, ist aber offen. Anlagen, die bis 31.12.2026 in Betrieb gehen, betrifft die Reform nicht. Der Schalter „EEG-Reform 2027“ im Rechner zeigt weiter den Kabinettsentwurf (keine Vergütung, höchstens 50 % Einspeisung), also nicht den Stand der Einigung."
  },
  {
   "thema": "Solarspitzengesetz",
-  "stand": "2026-11-23",
+  "stand": "2026-12-07",
   "status": "geltendes Recht (seit 25.02.2025)",
   "quelle": "Verbraucherzentrale Hamburg, „Solarspitzen und Fördergelder: Neue Regeln für Photovoltaikanlagen“, https://www.vzhh.de/themen/bauen-immobilien-energie/erneuerbare-energien/solarspitzen-foerdergelder-neue-regeln-fuer-photovoltaikanlagen",
   "pruefenBis": "2027-02-28",
@@ -28,7 +28,7 @@ export const POLITIK = [
  },
  {
   "thema": "Umsatzsteuer: Nullsteuersatz",
-  "stand": "2026-11-30",
+  "stand": "2026-12-07",
   "status": "geltendes Recht (seit 01.01.2023)",
   "quelle": "§ 12 Abs. 3 Umsatzsteuergesetz, https://www.gesetze-im-internet.de/ustg_1980/__12.html",
   "pruefenBis": "2027-05-30",
@@ -36,7 +36,7 @@ export const POLITIK = [
  },
  {
   "thema": "Einkommensteuer: Steuerbefreiung kleiner Anlagen",
-  "stand": "2026-11-30",
+  "stand": "2026-12-07",
   "status": "geltendes Recht",
   "quelle": "§ 3 Nr. 72 Einkommensteuergesetz, https://www.gesetze-im-internet.de/estg/__3.html",
   "pruefenBis": "2027-05-30",
@@ -44,15 +44,15 @@ export const POLITIK = [
  },
  {
   "thema": "Stromsteuer",
-  "stand": "2026-11-30",
-  "status": "beschlossen vom Bundestag am 27.11.2026 (Haushaltsbegleitgesetz 2027), befristet auf 2027; Bundesrat und Verkündung stehen noch aus; Fortsetzung ab 2028 geplant, nicht beschlossen",
-  "quelle": "Bundesregierung, 27.11.2026, https://www.bundesregierung.de/breg-de/aktuelles/stromsteuer-spritpreisdeckel-2461514; Deutscher Bundestag (hib), 27.11.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1238868; zusammengefasst im Artikel https://speicherklar.de/ratgeber/stromsteuer-stromspeicher.html",
-  "pruefenBis": "2026-12-07",
-  "text": "Die Stromsteuer beträgt bis Ende 2026 2,05 ct je kWh, dazu kommt Umsatzsteuer. Der Bundestag hat am 27.11.2026 mit dem Haushaltsbegleitgesetz 2027 beschlossen, sie für alle Verbraucher aufs EU-Minimum von 0,1 ct je kWh zu senken, gültig vom 1. Januar bis 31. Dezember 2027. Der Bundesrat muss sich noch damit befassen; einen Termin dafür nennen die Quellen nicht (Stand 30.11.2026). Eine Fortsetzung über 2027 hinaus ist angestrebt, muss aber im Haushalt 2028 finanziert werden und ist nicht beschlossen. Gibt der Versorger die Senkung voll weiter, wird Strom rund 2,32 ct je kWh billiger. Für die Planung eines Speichers ändert sich laut Speicherklar-Artikel wenig: Die beste Größe bleibt gleich, mit der Senkung für 2027 bezahlt sich der Speicher im Beispiel nach 7,7 statt 7,6 Jahren."
+  "stand": "2026-12-07",
+  "status": "beschlossen vom Bundestag am 27.11.2026 (Haushaltsbegleitgesetz 2027), befristet auf 2027; abschließende Befassung des Bundesrats am 18.12.2026, Verkündung steht noch aus; Fortsetzung ab 2028 geplant, nicht beschlossen",
+  "quelle": "Bundesregierung, 27.11.2026, https://www.bundesregierung.de/breg-de/aktuelles/stromsteuer-spritpreisdeckel-2461514; Deutscher Bundestag (hib), 27.11.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1238868; Zoll, Fachmeldung 03.12.2026, https://www.zoll.de/SharedDocs/Fachmeldungen/Aktuelle-Einzelmeldungen/2026/steuern_stromsteuer_senkung_1.html; zusammengefasst im Artikel https://speicherklar.de/ratgeber/stromsteuer-stromspeicher.html",
+  "pruefenBis": "2026-12-18",
+  "text": "Die Stromsteuer beträgt bis Ende 2026 2,05 ct je kWh, dazu kommt Umsatzsteuer. Der Bundestag hat am 27.11.2026 mit dem Haushaltsbegleitgesetz 2027 beschlossen, sie für alle Verbraucher aufs EU-Minimum von 0,1 ct je kWh zu senken, gültig vom 1. Januar bis 31. Dezember 2027. Laut Zoll befasst sich der Bundesrat am 18.12.2026 abschließend damit, danach soll die Senkung voraussichtlich zum 1. Januar 2027 in Kraft treten (Stand 03.12.2026). Eine Fortsetzung über 2027 hinaus ist angestrebt, muss aber im Haushalt 2028 finanziert werden und ist nicht beschlossen. Gibt der Versorger die Senkung voll weiter, wird Strom rund 2,32 ct je kWh billiger. Für die Planung eines Speichers ändert sich laut Speicherklar-Artikel wenig: Die beste Größe bleibt gleich, mit der Senkung für 2027 bezahlt sich der Speicher im Beispiel nach 7,7 statt 7,6 Jahren."
  },
  {
   "thema": "KfW-Kredit",
-  "stand": "2026-11-30",
+  "stand": "2026-12-07",
   "status": "geltendes Programm",
   "quelle": "KfW, Programm 270 „Erneuerbare Energien – Standard“, https://www.kfw.de/270",
   "pruefenBis": "2027-03-31",
