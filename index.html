@@ -308,47 +308,50 @@ svg .ax{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
 .scene{margin:0;display:grid;gap:10px;animation:sk-rise 420ms var(--ease-out) 160ms both}
 .scene-top{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
 .scene-cap{font-size:13px;color:var(--muted)}
-.scene svg{display:block;width:100%;height:auto;overflow:visible}
-.scene .sky{fill:var(--sky)}
-.scene .ground{stroke:var(--line);stroke-width:2}
-.scene .sun{transition:transform 900ms var(--ease-in-out)}
-.scene .sun-core{fill:var(--sun)} .scene .sun-glow{fill:var(--sun);opacity:.18;transition:opacity 900ms var(--ease-in-out)}
-.scene[data-season="nov"] .sun-glow{opacity:.06}
-.scene .cloud{fill:var(--cloud);opacity:0;transition:opacity 700ms var(--ease-out),transform 900ms var(--ease-out)}
-.scene .cloud:nth-child(1){transform:translateX(-14px)} .scene .cloud:nth-child(2){transform:translateX(10px)} .scene .cloud:nth-child(3){transform:translateX(16px)}
-.scene[data-season="nov"] .cloud{opacity:.95;transform:none}
-.scene .wall{fill:var(--house);stroke:var(--ink);stroke-width:2}
-.scene .roof{fill:var(--house);stroke:var(--ink);stroke-width:2;stroke-linejoin:round}
-.scene .panel{fill:var(--meter)} .scene .panel-line{stroke:var(--sun);stroke-width:1.2}
-.scene .window{fill:var(--sky);stroke:var(--ink);stroke-width:1.5} .scene .door{fill:none;stroke:var(--ink);stroke-width:1.5}
-.scene .bat{fill:var(--house);stroke:var(--ink);stroke-width:2} .scene .bat-cap{fill:var(--ink)} .scene .bolt{fill:var(--pos)}
-.scene .pylon path{fill:none;stroke:var(--muted);stroke-width:2;stroke-linecap:round}
-.scene .slabel2{font-family:var(--f-mono);font-size:11px;fill:var(--muted)}
-.scene .flow{fill:none;stroke-linecap:round;transition:stroke-width 700ms var(--ease-out),opacity 500ms ease}
-.scene .f-direct{stroke:var(--sun)} .scene .f-exp{stroke:var(--c-exp)} .scene .f-charge{stroke:var(--c-charge)}
-.scene .f-dis{stroke:var(--pos)} .scene .f-imp{stroke:var(--c-imp)}
-.scene .f-hp{stroke:var(--neg)}
-.scene .hp-box{fill:var(--house);stroke:var(--ink);stroke-width:2} .scene .fan-ring{fill:none;stroke:var(--ink);stroke-width:1.5}
-.scene .fan-blade{stroke:var(--ink);stroke-width:2;stroke-linecap:round} .scene .hp-grille{stroke:var(--muted);stroke-width:1.5}
-.scene .fan{transform-box:fill-box;transform-origin:center;animation:sk-fan 1.4s linear infinite;animation-play-state:paused}
-.scene[data-season="nov"] .fan{animation-play-state:running}
-.scene .hpval{fill:var(--ink);font-weight:700}
-.scene .rain{opacity:0;transition:opacity 700ms var(--ease-out)} .scene[data-season="nov"] .rain{opacity:1}
-.scene .drop{stroke:var(--muted);stroke-width:2.2;stroke-linecap:round;animation:sk-rain 1.1s linear infinite}
-.scene .drop:nth-child(3n+2){animation-delay:-.4s} .scene .drop:nth-child(3n){animation-delay:-.75s}
-@keyframes sk-fan{to{transform:rotate(360deg)}}
-@keyframes sk-rain{0%{transform:translateY(-4px);opacity:0}25%{opacity:1}100%{transform:translateY(16px);opacity:0}}
-.scene .flow.dots{stroke:var(--surface);stroke-dasharray:1 14;stroke-width:3;opacity:.9;transition:none}
+/* Bühne: zwei Fotos (Juli/November) mit animierten Leitungen darüber; Koordinaten der Leitungen in Bildpunkten der 1280×720-Fotos */
+.scene .stage{position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;background:#0B1015;box-shadow:0 14px 34px rgba(0,0,0,.28)}
+.scene .ph{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity 1100ms var(--ease-in-out)}
+.scene[data-season="jul"] .ph-nov,.scene[data-season="nov"] .ph-jul{opacity:0}
+.scene .stage>svg{position:absolute;inset:0;width:100%;height:100%}
+.scene .glow,.scene .line,.scene .dots{fill:none;stroke-linecap:round;transition:opacity 600ms ease}
+.scene .glow{opacity:.38;filter:url(#sc-blur);transition:stroke-width 900ms var(--ease-out),opacity 600ms ease}
+.scene .line{stroke-width:2.2;opacity:.9}
+.scene .dots{stroke:#fff;stroke-width:5;stroke-dasharray:.1 26;opacity:.95}
+.scene .f-direct,.scene .f-exp{stroke:#F2B33D} .scene .f-charge,.scene .f-dis{stroke:#5CC596}
+.scene .f-imp{stroke:#9ECBF0} .scene .f-hp{stroke:#E5735E} .scene .dots{stroke:#fff}
+.scene .flow-off{opacity:0!important}
+.scene .rain{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(105deg,transparent 0 14px,rgba(200,220,240,.13) 14px 15px,transparent 15px 34px);background-size:200px 200px;opacity:0;transition:opacity 900ms ease}
+.scene[data-season="nov"] .rain{opacity:1}
+.scene .sunglow{position:absolute;left:13%;top:11%;width:18%;aspect-ratio:1;border-radius:50%;transform:translate(-50%,-50%);pointer-events:none;background:radial-gradient(circle,rgba(255,240,190,.55),rgba(255,240,190,0) 65%);transition:opacity 900ms ease}
+.scene[data-season="nov"] .sunglow{opacity:0}
+@media (prefers-reduced-motion:no-preference){
+  .scene .dots{animation:sk-flow 1.3s linear infinite}
+  .scene .rain{animation:sk-regen .6s linear infinite}
+  .scene .sunglow{animation:sk-sonne 3.2s ease-in-out infinite}
+}
+@keyframes sk-flow{to{stroke-dashoffset:-26.1}}
+@keyframes sk-regen{to{background-position:-40px 200px}}
+@keyframes sk-sonne{50%{transform:translate(-50%,-50%) scale(1.15);opacity:.7}}
+.scene .chip{position:absolute;transform:translate(-50%,-50%);display:flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:999px;background:rgba(10,15,20,.62);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.14);color:#E6ECF1;font-family:var(--f-mono);font-size:12.5px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.scene .chip .ic{width:15px;height:15px;fill:none;stroke:currentColor;stroke-width:1.4;stroke-linecap:round;stroke-linejoin:round}
+.scene .chip b{font-weight:600}
+.scene .chip i{font-style:normal}
+.scene .c-gen{left:35%;top:22%;color:#F2B33D} .scene .c-net{left:86%;top:13%;color:#9ECBF0}
+.scene .c-hp{left:15%;top:90%;color:#F0937F} .scene .c-load{left:50%;top:90%} .scene .c-dis{left:73%;top:90%;color:#5CC596}
+.scene .chip b,.scene .chip i{color:#F3F6F8}
+@media (max-width:480px){.scene .chip{font-size:11px;padding:3px 7px 3px 5px;gap:3px}.scene .chip .ic{width:13px;height:13px}.scene .stage{border-radius:14px}}
 .scene-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 @media (max-width:440px){.scene-stats{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.scene-stats div{border-top:2px solid var(--ink);padding-top:6px;display:grid}
+.scene-stats div{border-top:3px solid var(--ink);padding-top:6px;display:grid}
+.scene-stats .s-gen{border-color:var(--sun)} .scene-stats .s-imp{border-color:#6E9CC4} .scene-stats .s-exp{border-color:var(--pos)}
 .scene-stats .k{font-size:13px;color:var(--muted)}
 .scene-stats b{font-family:var(--f-display);font-weight:800;font-stretch:90%;font-size:26px;line-height:1.1;font-variant-numeric:tabular-nums}
 .scene figcaption{font-size:12.5px;color:var(--muted)}
+.scene .sc-share{display:block;color:var(--ink);font-size:14px;margin-bottom:2px} .scene .sc-share b{font-weight:700}
 .scene.no-trans,.scene.no-trans *{transition:none!important}
 .scene.wait{animation-play-state:paused}
-.scene.off .fan,.scene.off .drop{animation-play-state:paused!important}
-@media (prefers-reduced-motion:reduce){.scene{animation:none}.scene .sun,.scene .cloud,.scene .flow,.scene .rain{transition:opacity 200ms ease}.scene .fan,.scene .drop{animation:none}}
+.scene.off .dots,.scene.off .rain,.scene.off .sunglow{animation-play-state:paused!important}
+@media (prefers-reduced-motion:reduce){.scene{animation:none}.scene .ph,.scene .glow,.scene .line,.scene .dots{transition:opacity 200ms ease}}
 
 /* Kernzahl auf Ratgeber-Karten */
 .rlist .kz{font-style:normal;display:grid;gap:2px;padding-bottom:8px;margin-bottom:2px;border-bottom:1px solid var(--line)}
@@ -542,61 +545,35 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           </div>
           <span class="scene-cap">Ein Durchschnittstag im Beispielhaus</span>
         </div>
-        <svg viewBox="0 0 480 320" role="img" aria-labelledby="scene-desc">
-          <desc id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz. Im November regnet es. Die Linienstärke zeigt, wie viel Strom fließt.</desc>
-          <rect class="sky" x="0" y="0" width="480" height="290" rx="14"/>
-          <g class="sun"><circle r="34" class="sun-glow"/><circle r="20" class="sun-core"/></g>
-          <g class="clouds">
-            <path class="cloud" d="M48 92a18 18 0 0 1 34-8a14 14 0 0 1 24 10a12 12 0 0 1-2 24H50a14 14 0 0 1-2-26z"/>
-            <path class="cloud" d="M150 64a14 14 0 0 1 27-6a11 11 0 0 1 19 8a10 10 0 0 1-2 19h-42a11 11 0 0 1-2-21z"/>
-            <path class="cloud" d="M300 70a12 12 0 0 1 23-5a9 9 0 0 1 16 7a8 8 0 0 1-2 16h-35a9 9 0 0 1-2-18z"/>
-          </g>
-          <g class="rain" aria-hidden="true">
-            <path class="drop" d="M60 126l-4 12"/><path class="drop" d="M74 128l-4 12"/><path class="drop" d="M88 126l-4 12"/><path class="drop" d="M100 129l-4 12"/>
-            <path class="drop" d="M158 92l-4 12"/><path class="drop" d="M171 94l-4 12"/><path class="drop" d="M184 92l-4 12"/>
-            <path class="drop" d="M306 94l-4 12"/><path class="drop" d="M318 96l-4 12"/><path class="drop" d="M330 94l-4 12"/>
-          </g>
-          <line class="ground" x1="0" y1="290" x2="480" y2="290"/>
-          <g class="flows">
-            <path class="flow f-exp" id="f-exp" d="M228 142C290 98 360 104 404 134"/>
-            <path class="flow f-charge" id="f-charge" d="M262 170C292 176 306 192 312 230C314 236 318 240 320 246"/>
-            <path class="flow f-dis" id="f-dis" d="M318 266L292 266"/>
-            <path class="flow f-imp" id="f-imp" d="M408 290C392 308 322 308 292 284"/>
-          </g>
-          <g class="house">
-            <rect x="150" y="200" width="140" height="90" class="wall"/>
-            <path d="M135 200L220 135L305 200Z" class="roof"/>
-            <path d="M146.2 191.5L198.7 151.4L206.6 158.4L154.4 199Z" class="panel"/>
-            <path d="M159.3 181.5L167.5 188.6M172.4 171.5L180.6 178.6M185.6 161.4L193.8 168.5" class="panel-line"/>
-            <rect x="170" y="222" width="30" height="24" rx="2" class="window"/>
-            <rect x="240" y="246" width="26" height="44" rx="2" class="door"/>
-          </g>
-          <path class="flow f-hp" id="f-hp" d="M196 266C178 266 160 272 142 274"/>
-          <g class="heatpump">
-            <rect x="104" y="258" width="38" height="32" rx="3" class="hp-box"/>
-            <g class="fan"><circle cx="119" cy="274" r="10" class="fan-ring"/><path d="M119 274l0-8M119 274l7 4M119 274l-7 4" class="fan-blade"/></g>
-            <path d="M133 264v20M137 264v20" class="hp-grille"/>
-          </g>
-          <path class="flow f-direct" id="f-direct" d="M184 180C190 196 196 206 208 216"/>
-          <g class="battery">
-            <rect x="320" y="236" width="26" height="54" rx="4" class="bat"/>
-            <rect x="327" y="231" width="12" height="5" rx="1.5" class="bat-cap"/>
-            <path d="M335 248l-6 13h6l-3 12 9-16h-6l3-9z" class="bolt"/>
-          </g>
-          <g class="pylon">
-            <path d="M410 134L396 290M410 134L424 290M398 168H422M394 200H426M401 236H419M398 168L424 290M422 168L396 290" />
-          </g>
-          <text class="slabel2" x="333" y="226" text-anchor="middle">Speicher</text>
-          <text class="slabel2" x="410" y="124" text-anchor="middle">Netz</text>
-          <text class="slabel2" x="123" y="306" text-anchor="middle">Wärmepumpe <tspan id="sc-hp" class="hpval">–</tspan></text>
-        </svg>
-        <div class="scene-stats">
-          <div><span class="k">Vom Dach</span><b id="sc-gen">–</b></div>
-          <div><span class="k">Haus braucht</span><b id="sc-load">–</b></div>
-          <div><span class="k">Aus dem Netz</span><b id="sc-imp">–</b></div>
-          <div><span class="k">Ins Netz</span><b id="sc-exp">–</b></div>
+        <div class="stage" role="img" aria-labelledby="scene-desc">
+          <span class="sr-only" id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz, im Juli bei Sonne, im November bei Regen. Die Linienstärke zeigt, wie viel Strom fließt.</span>
+          <img class="ph ph-jul" src="img/haus-juli-1280.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <img class="ph ph-nov" src="img/haus-november-1280.webp" srcset="img/haus-november-640.webp 640w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <span class="sunglow" aria-hidden="true"></span><span class="rain" aria-hidden="true"></span>
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><filter id="sc-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/><path class="line f-direct" d="M470 318C520 380 560 420 600 455"/><path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/><path class="line f-charge" d="M563 250C700 250 860 330 922 446"/><path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/><path class="line f-dis" d="M892 522C870 524 850 524 830 522"/><path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/><path class="line f-hp" d="M300 535C285 535 262 528 246 518"/><path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
+          </svg>
+          <span class="chips" aria-hidden="true">
+            <span class="chip c-gen" title="Dach"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span class="sr-only">Dach</span> <b id="sc-c-gen">–</b></span>
+            <span class="chip c-net" title="Netz"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 5 14.5M8 1.5l3 13M4.5 5h7M3.5 8.5h9M6 14.5h4"/></svg><i id="sc-c-dir"></i><span class="sr-only">Netz</span> <b id="sc-c-net">–</b></span>
+            <span class="chip c-hp" title="Wärmepumpe"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="7" cy="8" r="3.2"/><path d="M7 8V4.8M7 8l2.8 1.6M7 8 4.2 9.6M12 5v6"/></svg><span class="sr-only">Wärmepumpe</span> <b id="sc-hp">–</b></span>
+            <span class="chip c-load" title="Haus"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.5v7h9v-7M6.5 13.5v-4h3v4"/></svg><span class="sr-only">Haus</span> <b id="sc-c-load">–</b></span>
+            <span class="chip c-dis" title="aus dem Speicher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="2.5" width="8" height="12" rx="1.5"/><path d="M6.5 1.5h3M8.6 5.5 6.6 8.8h2.8l-2 3.2"/></svg><span class="sr-only">aus dem Speicher</span> <b id="sc-c-dis">–</b></span>
+          </span>
         </div>
-        <figcaption id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</figcaption>
+        <div class="scene-stats">
+          <div class="s-gen"><span class="k">Vom Dach</span> <b id="sc-gen">–</b></div>
+          <div class="s-load"><span class="k">Haus braucht</span> <b id="sc-load">–</b></div>
+          <div class="s-imp"><span class="k">Aus dem Netz</span> <b id="sc-imp">–</b></div>
+          <div class="s-exp"><span class="k">Ins Netz</span> <b id="sc-exp">–</b></div>
+        </div>
+        <figcaption><span class="sc-share">Aus eigener Sonne: <b id="sc-share">–</b></span> <span id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</span></figcaption>
       </figure>
     </div>
   </section>
@@ -1789,38 +1766,31 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
       var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};
       data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp),hp:hpDay(IDX[k])};});
     }
-    var SUN={jul:[150,58],nov:[62,226]};
-    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp",hp:"f-hp"};
-    var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};
-    // Punkte laufen dauerhaft die Leitungen entlang; außerhalb des Bildschirms pausieren sie (auch Lüfter und Regen, Klasse "off")
-    var dots=[],anims=[],onScreen=true;
-    function runDots(){
-      if(REDUCE||!fig.animate)return;
-      anims.forEach(function(a){a.cancel();});dots.forEach(function(el){el.remove();});dots=[];anims=[];
-      Object.keys(flows).forEach(function(k){
-        var base=$(flows[k]);if(!base||parseFloat(base.style.strokeWidth)<1)return;
-        var d=base.cloneNode();d.removeAttribute("id");d.setAttribute("class","flow dots");d.removeAttribute("style");d.removeAttribute("stroke-width");base.parentNode.appendChild(d);dots.push(d);
-        var an=d.animate([{strokeDashoffset:30},{strokeDashoffset:0}],{duration:1100,iterations:Infinity,easing:"linear"});
-        if(!onScreen)an.pause();anims.push(an);
-      });
-    }
-    if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);anims.forEach(function(a){onScreen?a.play():a.pause();});}).observe(fig);}catch(e){}
-    function show(season,animate){
+    // Leitungen über den Fotos: Stärke folgt den kWh am Tag, fast leere Wege verschwinden; Punkte laufen per CSS (sk-flow)
+    var flows=["direct","charge","dis","imp","exp","hp"];
+    var width=function(v){return v<0.2?0:Math.min(30,4+v*1.1);};
+    var onScreen=true;
+    if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);}).observe(fig);}catch(e){}
+    function show(season){
       var v=data[season];fig.setAttribute("data-season",season);
-      sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
-      Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
+      flows.forEach(function(k){var w=width(v[k]),g=$("f-"+k);if(g)g.style.strokeWidth=w.toFixed(1)+"px";
+        Array.prototype.forEach.call(fig.querySelectorAll(".f-"+k),function(el){el.classList.toggle("flow-off",!w);});});
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);
+      $("sc-share").textContent=Math.round(100*(v.load-v.imp)/v.load)+" %";
+      // Symbole im Bild: Dach, Netz (Pfeil ↓ = Bezug, ↑ = Einspeisung, je nachdem was überwiegt), Wärmepumpe, Haus, Speicher
+      var bez=v.imp>=v.exp,net=$("sc-c-net").parentNode;
+      $("sc-c-gen").textContent=nf1.format(v.gen);$("sc-c-load").textContent=nf1.format(v.load);$("sc-c-dis").textContent=nf1.format(v.dis);$("sc-hp").textContent=nf1.format(v.hp);
+      $("sc-c-net").textContent=nf1.format(bez?v.imp:v.exp);$("sc-c-dir").textContent=bez?"↓":"↑";net.title=bez?"Aus dem Netz":"Ins Netz";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
-      if(animate)setTimeout(runDots,450);
     }
     $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+p0.roofs[0].tilt+"°, "+nf0.format(p0.cons)+" kWh Haushalt und "+nf0.format(p0.hp)+" kWh Wärmepumpe im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
     var touched=false;
-    Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"),true);});});
+    Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"));});});
     // Startbild Juli; einmal nach dem Laden wechselt die Szene in den November, die Kernaussage der Seite
-    fig.classList.add("no-trans");show("jul",false);void fig.offsetWidth;fig.classList.remove("no-trans");
-    if(REDUCE){show("nov",false);return;}
+    fig.classList.add("no-trans");show("jul");void fig.offsetWidth;fig.classList.remove("no-trans");
+    if(REDUCE){show("nov");return;}
     // Einblenden und Wechsel in den November erst, wenn die Grafik im Bild ist (auf dem Handy liegt sie unter dem Text)
-    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov",true);},1600);}
+    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov");},1600);}
     if("IntersectionObserver" in window){
       try{
         fig.classList.add("wait");

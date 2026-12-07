@@ -21,61 +21,35 @@
           </div>
           <span class="scene-cap">Ein Durchschnittstag im Beispielhaus</span>
         </div>
-        <svg viewBox="0 0 480 320" role="img" aria-labelledby="scene-desc">
-          <desc id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz. Im November regnet es. Die Linienstärke zeigt, wie viel Strom fließt.</desc>
-          <rect class="sky" x="0" y="0" width="480" height="290" rx="14"/>
-          <g class="sun"><circle r="34" class="sun-glow"/><circle r="20" class="sun-core"/></g>
-          <g class="clouds">
-            <path class="cloud" d="M48 92a18 18 0 0 1 34-8a14 14 0 0 1 24 10a12 12 0 0 1-2 24H50a14 14 0 0 1-2-26z"/>
-            <path class="cloud" d="M150 64a14 14 0 0 1 27-6a11 11 0 0 1 19 8a10 10 0 0 1-2 19h-42a11 11 0 0 1-2-21z"/>
-            <path class="cloud" d="M300 70a12 12 0 0 1 23-5a9 9 0 0 1 16 7a8 8 0 0 1-2 16h-35a9 9 0 0 1-2-18z"/>
-          </g>
-          <g class="rain" aria-hidden="true">
-            <path class="drop" d="M60 126l-4 12"/><path class="drop" d="M74 128l-4 12"/><path class="drop" d="M88 126l-4 12"/><path class="drop" d="M100 129l-4 12"/>
-            <path class="drop" d="M158 92l-4 12"/><path class="drop" d="M171 94l-4 12"/><path class="drop" d="M184 92l-4 12"/>
-            <path class="drop" d="M306 94l-4 12"/><path class="drop" d="M318 96l-4 12"/><path class="drop" d="M330 94l-4 12"/>
-          </g>
-          <line class="ground" x1="0" y1="290" x2="480" y2="290"/>
-          <g class="flows">
-            <path class="flow f-exp" id="f-exp" d="M228 142C290 98 360 104 404 134"/>
-            <path class="flow f-charge" id="f-charge" d="M262 170C292 176 306 192 312 230C314 236 318 240 320 246"/>
-            <path class="flow f-dis" id="f-dis" d="M318 266L292 266"/>
-            <path class="flow f-imp" id="f-imp" d="M408 290C392 308 322 308 292 284"/>
-          </g>
-          <g class="house">
-            <rect x="150" y="200" width="140" height="90" class="wall"/>
-            <path d="M135 200L220 135L305 200Z" class="roof"/>
-            <path d="M146.2 191.5L198.7 151.4L206.6 158.4L154.4 199Z" class="panel"/>
-            <path d="M159.3 181.5L167.5 188.6M172.4 171.5L180.6 178.6M185.6 161.4L193.8 168.5" class="panel-line"/>
-            <rect x="170" y="222" width="30" height="24" rx="2" class="window"/>
-            <rect x="240" y="246" width="26" height="44" rx="2" class="door"/>
-          </g>
-          <path class="flow f-hp" id="f-hp" d="M196 266C178 266 160 272 142 274"/>
-          <g class="heatpump">
-            <rect x="104" y="258" width="38" height="32" rx="3" class="hp-box"/>
-            <g class="fan"><circle cx="119" cy="274" r="10" class="fan-ring"/><path d="M119 274l0-8M119 274l7 4M119 274l-7 4" class="fan-blade"/></g>
-            <path d="M133 264v20M137 264v20" class="hp-grille"/>
-          </g>
-          <path class="flow f-direct" id="f-direct" d="M184 180C190 196 196 206 208 216"/>
-          <g class="battery">
-            <rect x="320" y="236" width="26" height="54" rx="4" class="bat"/>
-            <rect x="327" y="231" width="12" height="5" rx="1.5" class="bat-cap"/>
-            <path d="M335 248l-6 13h6l-3 12 9-16h-6l3-9z" class="bolt"/>
-          </g>
-          <g class="pylon">
-            <path d="M410 134L396 290M410 134L424 290M398 168H422M394 200H426M401 236H419M398 168L424 290M422 168L396 290" />
-          </g>
-          <text class="slabel2" x="333" y="226" text-anchor="middle">Speicher</text>
-          <text class="slabel2" x="410" y="124" text-anchor="middle">Netz</text>
-          <text class="slabel2" x="123" y="306" text-anchor="middle">Wärmepumpe <tspan id="sc-hp" class="hpval">–</tspan></text>
-        </svg>
-        <div class="scene-stats">
-          <div><span class="k">Vom Dach</span><b id="sc-gen">–</b></div>
-          <div><span class="k">Haus braucht</span><b id="sc-load">–</b></div>
-          <div><span class="k">Aus dem Netz</span><b id="sc-imp">–</b></div>
-          <div><span class="k">Ins Netz</span><b id="sc-exp">–</b></div>
+        <div class="stage" role="img" aria-labelledby="scene-desc">
+          <span class="sr-only" id="scene-desc">Haus mit Solardach, Wärmepumpe, Speicher und Stromnetz, im Juli bei Sonne, im November bei Regen. Die Linienstärke zeigt, wie viel Strom fließt.</span>
+          <img class="ph ph-jul" src="img/haus-juli-1280.webp" srcset="img/haus-juli-640.webp 640w, img/haus-juli-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <img class="ph ph-nov" src="img/haus-november-1280.webp" srcset="img/haus-november-640.webp 640w, img/haus-november-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="" decoding="async">
+          <span class="sunglow" aria-hidden="true"></span><span class="rain" aria-hidden="true"></span>
+          <svg viewBox="0 0 1280 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+            <defs><filter id="sc-blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="6"/></filter></defs>
+            <path class="glow f-direct" id="f-direct" d="M470 318C520 380 560 420 600 455"/><path class="line f-direct" d="M470 318C520 380 560 420 600 455"/><path class="dots f-direct" d="M470 318C520 380 560 420 600 455"/>
+            <path class="glow f-charge" id="f-charge" d="M563 250C700 250 860 330 922 446"/><path class="line f-charge" d="M563 250C700 250 860 330 922 446"/><path class="dots f-charge" d="M563 250C700 250 860 330 922 446"/>
+            <path class="glow f-dis" id="f-dis" d="M892 522C870 524 850 524 830 522"/><path class="line f-dis" d="M892 522C870 524 850 524 830 522"/><path class="dots f-dis" d="M892 522C870 524 850 524 830 522"/>
+            <path class="glow f-imp" id="f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="line f-imp" d="M1150 410C1060 370 900 370 838 445"/><path class="dots f-imp" d="M1150 410C1060 370 900 370 838 445"/>
+            <path class="glow f-exp" id="f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="line f-exp" d="M601 224C760 120 1020 140 1152 234"/><path class="dots f-exp" d="M601 224C760 120 1020 140 1152 234"/>
+            <path class="glow f-hp" id="f-hp" d="M300 535C285 535 262 528 246 518"/><path class="line f-hp" d="M300 535C285 535 262 528 246 518"/><path class="dots f-hp" d="M300 535C285 535 262 528 246 518"/>
+          </svg>
+          <span class="chips" aria-hidden="true">
+            <span class="chip c-gen" title="Dach"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="3"/><path d="M8 1.5v1.6M8 12.9v1.6M1.5 8h1.6M12.9 8h1.6M3.4 3.4l1.1 1.1M11.5 11.5l1.1 1.1M3.4 12.6l1.1-1.1M11.5 4.5l1.1-1.1"/></svg><span class="sr-only">Dach</span> <b id="sc-c-gen">–</b></span>
+            <span class="chip c-net" title="Netz"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5 5 14.5M8 1.5l3 13M4.5 5h7M3.5 8.5h9M6 14.5h4"/></svg><i id="sc-c-dir"></i><span class="sr-only">Netz</span> <b id="sc-c-net">–</b></span>
+            <span class="chip c-hp" title="Wärmepumpe"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="1.5" y="2.5" width="13" height="11" rx="1.5"/><circle cx="7" cy="8" r="3.2"/><path d="M7 8V4.8M7 8l2.8 1.6M7 8 4.2 9.6M12 5v6"/></svg><span class="sr-only">Wärmepumpe</span> <b id="sc-hp">–</b></span>
+            <span class="chip c-load" title="Haus"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><path d="M2 7.5 8 2.5l6 5M3.5 6.5v7h9v-7M6.5 13.5v-4h3v4"/></svg><span class="sr-only">Haus</span> <b id="sc-c-load">–</b></span>
+            <span class="chip c-dis" title="aus dem Speicher"><svg class="ic" viewBox="0 0 16 16" aria-hidden="true"><rect x="4" y="2.5" width="8" height="12" rx="1.5"/><path d="M6.5 1.5h3M8.6 5.5 6.6 8.8h2.8l-2 3.2"/></svg><span class="sr-only">aus dem Speicher</span> <b id="sc-c-dis">–</b></span>
+          </span>
         </div>
-        <figcaption id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</figcaption>
+        <div class="scene-stats">
+          <div class="s-gen"><span class="k">Vom Dach</span> <b id="sc-gen">–</b></div>
+          <div class="s-load"><span class="k">Haus braucht</span> <b id="sc-load">–</b></div>
+          <div class="s-imp"><span class="k">Aus dem Netz</span> <b id="sc-imp">–</b></div>
+          <div class="s-exp"><span class="k">Ins Netz</span> <b id="sc-exp">–</b></div>
+        </div>
+        <figcaption><span class="sc-share">Aus eigener Sonne: <b id="sc-share">–</b></span> <span id="sc-note">kWh pro Tag. Beispiel: 9 kWp Süd, 35°, 4.500 kWh Haushalt und 3.500 kWh Wärmepumpe im Jahr, 8 kWh Speicher, Ruhrgebiet.</span></figcaption>
       </figure>
     </div>
   </section>

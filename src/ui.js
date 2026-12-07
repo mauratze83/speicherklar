@@ -356,38 +356,31 @@
       var MD=[31,28,31,30,31,30,31,31,30,31,30,31],hpDay=function(m){var h0=0,s=0;for(var i=0;i<m;i++)h0+=MD[i]*24;for(var j=h0;j<h0+MD[m]*24;j++)s+=pr.load.steady[j];return s/MD[m];};
       data={};Object.keys(IDX).forEach(function(k){var m=days[IDX[k]];data[k]={gen:sum(m.gen),load:sum(m.load),imp:sum(m.imp),direct:sum(m.direct),charge:sum(m.charge),dis:sum(m.discharge),exp:sum(m.exp),hp:hpDay(IDX[k])};});
     }
-    var SUN={jul:[150,58],nov:[62,226]};
-    var sunEl=fig.querySelector(".sun"),flows={direct:"f-direct",charge:"f-charge",dis:"f-dis",imp:"f-imp",exp:"f-exp",hp:"f-hp"};
-    var width=function(v){return v<0.05?0:Math.min(16,1.5+v*0.45);};
-    // Punkte laufen dauerhaft die Leitungen entlang; außerhalb des Bildschirms pausieren sie (auch Lüfter und Regen, Klasse "off")
-    var dots=[],anims=[],onScreen=true;
-    function runDots(){
-      if(REDUCE||!fig.animate)return;
-      anims.forEach(function(a){a.cancel();});dots.forEach(function(el){el.remove();});dots=[];anims=[];
-      Object.keys(flows).forEach(function(k){
-        var base=$(flows[k]);if(!base||parseFloat(base.style.strokeWidth)<1)return;
-        var d=base.cloneNode();d.removeAttribute("id");d.setAttribute("class","flow dots");d.removeAttribute("style");d.removeAttribute("stroke-width");base.parentNode.appendChild(d);dots.push(d);
-        var an=d.animate([{strokeDashoffset:30},{strokeDashoffset:0}],{duration:1100,iterations:Infinity,easing:"linear"});
-        if(!onScreen)an.pause();anims.push(an);
-      });
-    }
-    if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);anims.forEach(function(a){onScreen?a.play():a.pause();});}).observe(fig);}catch(e){}
-    function show(season,animate){
+    // Leitungen über den Fotos: Stärke folgt den kWh am Tag, fast leere Wege verschwinden; Punkte laufen per CSS (sk-flow)
+    var flows=["direct","charge","dis","imp","exp","hp"];
+    var width=function(v){return v<0.2?0:Math.min(30,4+v*1.1);};
+    var onScreen=true;
+    if("IntersectionObserver" in window)try{new IntersectionObserver(function(es){onScreen=es[0].isIntersecting;fig.classList.toggle("off",!onScreen);}).observe(fig);}catch(e){}
+    function show(season){
       var v=data[season];fig.setAttribute("data-season",season);
-      sunEl.style.transform="translate("+SUN[season][0]+"px,"+SUN[season][1]+"px)";
-      Object.keys(flows).forEach(function(k){var el=$(flows[k]),w=width(v[k]);el.style.strokeWidth=w.toFixed(1)+"px";el.style.opacity=w?1:0;});
-      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);$("sc-hp").textContent=nf1.format(v.hp)+" kWh";
+      flows.forEach(function(k){var w=width(v[k]),g=$("f-"+k);if(g)g.style.strokeWidth=w.toFixed(1)+"px";
+        Array.prototype.forEach.call(fig.querySelectorAll(".f-"+k),function(el){el.classList.toggle("flow-off",!w);});});
+      $("sc-gen").textContent=nf1.format(v.gen);$("sc-load").textContent=nf1.format(v.load);$("sc-imp").textContent=nf1.format(v.imp);$("sc-exp").textContent=nf1.format(v.exp);
+      $("sc-share").textContent=Math.round(100*(v.load-v.imp)/v.load)+" %";
+      // Symbole im Bild: Dach, Netz (Pfeil ↓ = Bezug, ↑ = Einspeisung, je nachdem was überwiegt), Wärmepumpe, Haus, Speicher
+      var bez=v.imp>=v.exp,net=$("sc-c-net").parentNode;
+      $("sc-c-gen").textContent=nf1.format(v.gen);$("sc-c-load").textContent=nf1.format(v.load);$("sc-c-dis").textContent=nf1.format(v.dis);$("sc-hp").textContent=nf1.format(v.hp);
+      $("sc-c-net").textContent=nf1.format(bez?v.imp:v.exp);$("sc-c-dir").textContent=bez?"↓":"↑";net.title=bez?"Aus dem Netz":"Ins Netz";
       Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-v")===season));});
-      if(animate)setTimeout(runDots,450);
     }
     $("sc-note").textContent="kWh pro Tag. Beispiel: "+nf1.format(p0.roofs.reduce(function(s,r){return s+r.kwp;},0))+" kWp Süd, "+p0.roofs[0].tilt+"°, "+nf0.format(p0.cons)+" kWh Haushalt und "+nf0.format(p0.hp)+" kWh Wärmepumpe im Jahr, "+p0.bat+" kWh Speicher, "+REGIONS[p0.region].n.split(",")[0]+".";
     var touched=false;
-    Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"),true);});});
+    Array.prototype.forEach.call(document.querySelectorAll("#season button"),function(b){b.addEventListener("click",function(){touched=true;show(b.getAttribute("data-v"));});});
     // Startbild Juli; einmal nach dem Laden wechselt die Szene in den November, die Kernaussage der Seite
-    fig.classList.add("no-trans");show("jul",false);void fig.offsetWidth;fig.classList.remove("no-trans");
-    if(REDUCE){show("nov",false);return;}
+    fig.classList.add("no-trans");show("jul");void fig.offsetWidth;fig.classList.remove("no-trans");
+    if(REDUCE){show("nov");return;}
     // Einblenden und Wechsel in den November erst, wenn die Grafik im Bild ist (auf dem Handy liegt sie unter dem Text)
-    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov",true);},1600);}
+    function start(){fig.classList.remove("wait");setTimeout(function(){if(!touched)show("nov");},1600);}
     if("IntersectionObserver" in window){
       try{
         fig.classList.add("wait");
