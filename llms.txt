@@ -31,6 +31,7 @@ Nicht im Modell: Wärmepumpen-Lastprofil (nur in Speicherklar Pro), Notstrom, Ve
 - [Wie groß soll meine PV-Anlage sein?](https://speicherklar.de/ratgeber/pv-anlage-groesse.html): Mit heutiger Einspeisevergütung lohnt sich meist ein volles Dach: im Beispiel 14,5 statt 9 kWp. Nach dem EEG-Entwurf wären es 4,5 bis 5,5 kWp.
 - [Stromspeicher mit E-Auto: Welche Größe passt?](https://speicherklar.de/ratgeber/speicher-e-auto.html): Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.
 - [Einspeisevergütung 2027: Was die Einigung für deinen Stromspeicher heißt](https://speicherklar.de/ratgeber/einspeiseverguetung-2027.html): Die Einspeisevergütung soll bleiben, die Höhe ab 2027 ist offen (Stand 30.11.2026). Selbst bei 0 ct bleibt die beste Speichergröße im Beispiel bei 6 bis 7 kWh.
+- [Welche Speichergröße bei 3.000 kWh Verbrauch?](https://speicherklar.de/ratgeber/speichergroesse-3000-kwh.html): Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +1.858 € nach 15 Jahren. 10 kWh bringen nur +129 €. Mit Ost-West und Single.
 
 ## Optional
 

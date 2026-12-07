@@ -345,7 +345,7 @@ ARTICLES = [
 
 <h2>Und bei anderem Verbrauch?</h2>
 <ul>
-<li><b>3.000 kWh:</b> beste Größe 4 kWh</li>
+<li><b>3.000 kWh:</b> beste Größe 4 kWh (mehr unter <a href="speichergroesse-3000-kwh.html">Speichergröße bei 3.000 kWh</a>)</li>
 <li><b>4.500 kWh:</b> beste Größe 6 kWh</li>
 <li><b>6.000 kWh:</b> beste Größe 8 kWh</li>
 </ul>
@@ -588,7 +588,7 @@ ARTICLES = [
 <tr><td>5.000 kWh</td><td class="num">7 kWh</td><td class="num">+3.281 €<br>bezahlt nach 7,7 J.</td><td class="num">36 → 75 %</td></tr>
 <tr><td>6.000 kWh</td><td class="num">8 kWh</td><td class="num">+3.902 €<br>bezahlt nach 7,6 J.</td><td class="num">34 → 71 %</td></tr>
 </tbody></table></div>
-<p>Ein 10-kWh-Speicher nach der kWp-Regel bringt bei 4.500 kWh nach 15 Jahren +2.158 €, also rund 810 € weniger als 6 kWh. Bei 3.000 kWh bleiben mit 10 kWh nur noch +177 €.</p>
+<p>Ein 10-kWh-Speicher nach der kWp-Regel bringt bei 4.500 kWh nach 15 Jahren +2.158 €, also rund 810 € weniger als 6 kWh. Bei 3.000 kWh bleiben mit 10 kWh nur noch +177 €. Wie es bei kleinem Verbrauch mit Ost-West oder anderem Speicherpreis aussieht, steht unter <a href="speichergroesse-3000-kwh.html">Speichergröße bei 3.000 kWh</a>.</p>
 
 <h2>Warum die Anlagengröße kaum zählt</h2>
 <p>Ein Speicher lohnt sich nur mit dem Strom, den du abends und nachts verbrauchst. Der hängt an deinem Haushalt, nicht am Dach. Im Sommer liefert schon eine mittelgroße Anlage mehr, als das Haus abends und nachts braucht. Eine größere Anlage füllt den Speicher nur früher am Tag, und im Winter reicht der Strom vom Dach trotzdem nicht. Bei 4.500 kWh Verbrauch ist die beste Größe deshalb mit 9 kWp und mit 12 kWp dieselbe: 6 kWh.</p>
@@ -962,6 +962,76 @@ ARTICLES = [
  ("Wird die Einspeisevergütung 2027 abgeschafft?", "Nach der Einigung von Union und SPD vom 30.11.2026 nicht. Die feste Vergütung für kleine Anlagen soll bleiben, laut Berichten aber nur noch fünf Jahre. Wie hoch sie ab 2027 ist, steht noch nicht fest, und Bundestag, Bundesrat und EU müssen noch zustimmen (Stand 30.11.2026)."),
  ("Welche Einspeisevergütung gilt, wenn meine Anlage 2026 in Betrieb geht?", "Bei Inbetriebnahme vom 01.08. bis 31.12.2026 gibt es bei Überschusseinspeisung 7,70 ct je kWh für den Anteil bis 10 kWp und 6,66 ct darüber, 20 Jahre lang (Bundesnetzagentur)."),
  ("Brauche ich ohne Einspeisevergütung einen größeren Stromspeicher?", "Kaum. Im Beispiel mit 9 kWp und 4.500 kWh steigt die beste Größe von 6 auf 7 kWh, und 6 kWh liegen auch bei 0 ct nur 66 € dahinter. Der Speicher rechnet sich aber schneller: nach 5,9 statt 7,6 Jahren."),
+],
+},
+{
+"slug": "speichergroesse-3000-kwh",
+"kennzahl": {"v": "4 kWh", "t": "rechnen sich bei 3.000 kWh im Jahr und Süddach am besten"},
+"related": ["speichergroesse-4500-kwh", "stromspeicher-groesse-berechnen", "ost-west-dach-speicher"],
+"chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße bei 3.000 kWh Verbrauch", "caption": "9 kWp, 35°, Ruhrgebiet, Speicher 500 €/kWh, Strom 33 ct/kWh, Einspeisung 7,7 ct, 15 Jahre. Ost-West: je 4,5 kWp nach Osten und Westen. Der Punkt markiert die wirtschaftlichste Größe.",
+  "series": [{"label": "3.000 kWh, Süd", "p": {"cons": 3000}}, {"label": "3.000 kWh, Ost-West", "p": {"cons": 3000, "roofs": [{"kwp": 4.5, "tilt": 35, "aspect": -90}, {"kwp": 4.5, "tilt": 35, "aspect": 90}]}}, {"label": "zum Vergleich 4.500 kWh, Süd", "p": {}}]},
+"title": "Welche Speichergröße bei 3.000 kWh Verbrauch?",
+"seo_title": "Stromspeicher bei 3.000 kWh: 4 kWh reichen",
+"h1": "Welche Speichergröße bei 3.000 kWh Verbrauch?",
+"desc": "Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +1.858 € nach 15 Jahren. 10 kWh bringen nur +129 €. Mit Ost-West und Single.",
+"date": "2026-12-07",
+"lead": "Bei 3.000 kWh im Jahr rechnet sich im Beispiel ein Stromspeicher mit 4 kWh nutzbarer Kapazität am besten. 3 und 5 kWh liegen knapp dahinter. Ab 8 kWh bleibt vom Speicher nach 15 Jahren nur noch wenig übrig.",
+"body": """
+<p>3.000 kWh im Jahr verbraucht zum Beispiel ein Paar ohne Wärmepumpe und ohne E-Auto, oder ein Single in einem älteren Haus mit vielen Geräten. Gerechnet hab ich mit meinem Standard-Haus, nur mit kleinerem Verbrauch: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, Speicher 500 € je kWh inklusive Einbau, Strompreis 33 ct, Einspeisevergütung 7,70 ct, 15 Jahre Nutzung.</p>
+
+<h2>Die beste Größe bei 3.000 kWh</h2>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Speicher</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th><th>Autarkie</th></tr></thead>
+<tbody>
+<tr><td>ohne</td><td class="num">0 €</td><td class="num">–</td><td class="num">39 %</td></tr>
+<tr><td>2 kWh</td><td class="num">+1.180 €</td><td class="num">6,9 J.</td><td class="num">62 %</td></tr>
+<tr><td>3 kWh</td><td class="num">+1.687 €</td><td class="num">7,1 J.</td><td class="num">71 %</td></tr>
+<tr class="hl"><td>4 kWh</td><td class="num">+1.858 €</td><td class="num">7,8 J.</td><td class="num">77 %</td></tr>
+<tr><td>5 kWh</td><td class="num">+1.818 €</td><td class="num">8,7 J.</td><td class="num">82 %</td></tr>
+<tr><td>6 kWh</td><td class="num">+1.616 €</td><td class="num">9,7 J.</td><td class="num">84 %</td></tr>
+<tr><td>8 kWh</td><td class="num">+928 €</td><td class="num">12,2 J.</td><td class="num">87 %</td></tr>
+<tr><td>10 kWh</td><td class="num">+129 €</td><td class="num">14,6 J.</td><td class="num">89 %</td></tr>
+</tbody></table></div>
+<p>Die ersten 3 bis 4 kWh bringen am meisten. Sie reichen, um den Abend und einen Teil der Nacht zu überbrücken. Jede kWh darüber kostet wieder 500 €, füllt sich aber nur noch an guten Sommertagen ganz. Ein 10-kWh-Speicher hebt die Autarkie von 77 auf 89 %, lässt dir nach 15 Jahren aber 1.729 € weniger übrig als 4 kWh. Er braucht fast die ganze Lebensdauer, bis er bezahlt ist.</p>
+<p>Zum Vergleich: Bei 4.500 kWh ist im selben Haus 6 kWh die beste Größe (+2.899 €, mehr dazu unter <a href="speichergroesse-4500-kwh.html">Speichergröße bei 4.500 kWh</a>). Bei 2.500 kWh bleibt es bei 4 kWh (+1.481 €), bei 3.500 kWh sind es 5 kWh (+2.217 €). Die Faustregel 1 kWh Speicher je 1.000 kWh Verbrauch trifft das gut.</p>
+
+<h2>Größeres Dach, gleicher Speicher</h2>
+<p>Auch bei kleinem Verbrauch passt oft eine große PV-Anlage aufs Dach. Am Speicher ändert das fast nichts:</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>PV-Anlage</th><th>Beste Größe</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th></tr></thead>
+<tbody>
+<tr><td>6 kWp Süd</td><td class="num">4 kWh</td><td class="num">+1.711 €</td><td class="num">8,1 J.</td></tr>
+<tr class="hl"><td>9 kWp Süd</td><td class="num">4 kWh</td><td class="num">+1.858 €</td><td class="num">7,8 J.</td></tr>
+<tr><td>12 kWp Süd</td><td class="num">5 kWh</td><td class="num">+1.907 €</td><td class="num">8,5 J.</td></tr>
+<tr><td>6 kWp Ost-West</td><td class="num">3 kWh</td><td class="num">+1.291 €</td><td class="num">8,1 J.</td></tr>
+<tr><td>9 kWp Ost-West</td><td class="num">4 kWh</td><td class="num">+1.496 €</td><td class="num">8,6 J.</td></tr>
+</tbody></table></div>
+<p>Bei 12 kWp liegen 4 und 5 kWh nur 6 € auseinander. Der Engpass ist der Verbrauch am Abend und in der Nacht. Mehr Module machen im Sommer noch mehr Überschuss, den ein kleiner Haushalt abends nicht verbraucht. Im Winter hilft auch ein großer Speicher wenig: An einem Durchschnittstag im Dezember erzeugt die 9-kWp-Anlage 7,8 kWh, das Haus braucht 9,7 kWh, und der 4-kWh-Speicher wird nur zu gut der Hälfte voll. An einem Durchschnittstag im Juni wird er voll.</p>
+<p>Bei Ost-West ist die beste Größe eher 3 bis 4 kWh. Die Anlage liefert morgens und am späten Nachmittag Strom, also dann, wenn ohnehin verbraucht wird. Bei 9 kWp Ost-West liegen 3 kWh (+1.484 €) und 4 kWh (+1.496 €) fast gleichauf. Mehr dazu unter <a href="ost-west-dach-speicher.html">Ost-West-Dach: Braucht es einen Speicher?</a> Auch weiter im Norden bleibt es klein: Ein Paar in Schleswig-Holstein mit 8 kWp Ost-West und 3.000 kWh kommt auf 3 kWh, +1.262 €, bezahlt nach 8,1 Jahren.</p>
+
+<h2>Was die Größe noch verschiebt</h2>
+<ul>
+<li><b>Der Speicherpreis.</b> Bei 400 € je kWh lohnen sich 5 kWh (+2.318 €), bei 600 € bleiben es 4 kWh (+1.458 €), bei 700 € sind es 3 kWh (+1.087 €, bezahlt nach 9,9 Jahren). Rechne deshalb mit dem Preis aus deinem Angebot. Was üblich ist, steht unter <a href="stromspeicher-preis-pro-kwh.html">Was darf ein Stromspeicher pro kWh kosten?</a></li>
+<li><b>Die Einspeisevergütung.</b> Bekäme die Anlage gar keine Vergütung mehr, wären 5 kWh am besten (+3.748 €, bezahlt nach 6,0 Jahren). Das ist eine Annahme zum Durchrechnen. Stand 07.12.2026 gelten 7,70 ct je kWh für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026; für Anlagen ab 01.01.2027 gibt es noch keine beschlossene Regelung (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Mehr unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</li>
+<li><b>Tagsüber zu Hause.</b> Der Rechner nutzt für den Haushalt ein typisches Lastprofil mit Spitzen am Morgen und am Abend. Bist du tagsüber viel zu Hause, etwa im Homeoffice oder in Rente, verbrauchst du mehr Solarstrom direkt. Dann bleibt für den Abend weniger übrig, und eher das untere Ende (3 kWh) passt. Wie viel genau, bildet das Modell nicht ab.</li>
+<li><b>Ein E-Auto oder eine Wärmepumpe kommt dazu.</b> Dann bist du keine 3.000 kWh mehr. Trag den Strom dafür im Rechner in die eigenen Felder ein. Wie stark ein E-Auto die Größe verschiebt, steht unter <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>.</li>
+</ul>
+
+<h2>Wann ein Speicher bei 3.000 kWh eher nicht passt</h2>
+<ul>
+<li><b>Der Speicher ist sehr teuer.</b> Bei 1.000 € je kWh bleiben im Beispiel mit 3 kWh nach 15 Jahren nur +187 €, bei 1.200 € je kWh rechnet sich keine Größe mehr.</li>
+<li><b>Das Angebot hat 8 kWh oder mehr.</b> Bei 3.000 kWh holt ein 10-kWh-Speicher seine Kosten im Beispiel gerade so in 15 Jahren rein. Frag nach, warum die Größe so gewählt ist. Gute Gründe sind ein E-Auto oder eine Wärmepumpe, die bald kommen.</li>
+<li><b>Du erwartest Unabhängigkeit im Winter.</b> Im Dezember fehlt Solarstrom, kein Speicher kann ihn herzaubern.</li>
+</ul>
+<p>Was das Modell nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife. Der Strompreis bleibt 15 Jahre bei 33 ct. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
+
+<h2>Du hast schon ein Angebot?</h2>
+<p>Dein Speicher soll zu deinem Haus passen, auch wenn der Verbrauch klein ist. Ich verdiene nichts daran, ob du 3, 4 oder 10 kWh kaufst. Trag im <a href="../#rechner">Rechner</a> deinen Verbrauch, dein Dach und deinen Speicherpreis ein, dann siehst du die beste Größe für dein Haus. Liegt ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot. Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen. Passt dein Angebot, sage ich dir das auch.</p>
+""",
+"faq": [
+ ("Wie groß sollte ein Stromspeicher bei 3.000 kWh im Jahr sein?", "Im Beispiel mit 9 kWp Süd, 500 € je kWh Speicherpreis, 33 ct Strompreis und 7,70 ct Einspeisevergütung rechnen sich 4 kWh am besten: +1.858 € nach 15 Jahren, bezahlt nach 7,8 Jahren. 3 und 5 kWh liegen knapp dahinter."),
+ ("Lohnt sich ein Speicher bei kleinem Verbrauch überhaupt?", "Im Beispiel ja, wenn er klein bleibt. Schon 2 kWh bringen nach 15 Jahren +1.180 €. Ein 10-kWh-Speicher bringt bei 3.000 kWh nur noch +129 €, bei Speicherpreisen ab rund 1.200 € je kWh rechnet sich keine Größe mehr."),
+ ("Brauche ich bei 3.000 kWh und Ost-West-Dach einen kleineren Speicher?", "Etwas kleiner. Mit 9 kWp Ost-West liegen 3 und 4 kWh fast gleichauf (+1.484 € und +1.496 €), mit 6 kWp Ost-West sind 3 kWh am besten (+1.291 €)."),
 ],
 },
 ]
