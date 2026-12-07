@@ -2024,7 +2024,8 @@ var FELDER = (function () {
   function fromHash() {
     var h = location.hash.slice(1); if (!/plz=|kwp=/.test(h)) return null;
     var q = {}; h.split("&").forEach(function (kv) { var p = kv.split("="); q[p[0]] = decodeURIComponent(p[1] || ""); });
-    var tilt = +q.tilt || 35;
+    // 0° (Flachdach) ist gültig; nur fehlende oder ungültige Werte fallen auf 35° zurück (Fehler bis 07.12.2026: 0 wurde 35)
+    var tilt = /^\d+(\.\d+)?$/.test(q.tilt) && +q.tilt <= 90 ? +q.tilt : 35;
     var roofs = q.aspect === "ow" ? [{ kwp: "", aspect: -90, tilt: tilt }, { kwp: "", aspect: 90, tilt: tilt }] : [{ kwp: "", aspect: +q.aspect || 0, tilt: tilt }];
     history.replaceState(null, "", location.pathname + location.search);
     return { fromRechner: true, plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",

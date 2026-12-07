@@ -43,6 +43,7 @@ Details zu Aufbau, Lizenzen, KV und Freischlüsseln stehen im `README.md`. Diese
 
 ```bash
 node test/pro.test.js                 # Pro-Rechnung + Abgleich mit dem kostenlosen Rechner, muss ohne Fehler laufen
+node test/fromhash.test.js            # Übergabe Rechner → Pro (Dachneigung aus dem Hash, 0° bleibt 0°), muss ohne Fehler laufen
 node test/klara.test.mjs              # Klara-Worker ohne echte API (Prompt, Schutz, Budget, Stream), muss ohne Fehler laufen
 node test/bewertungen.test.mjs        # Bewertungen im Bezahl-Worker (Käufer-Prüfung, Eingaben, Freigabe, Neubau), muss ohne Fehler laufen
 ANTHROPIC_API_KEY=… node test/klara-eval.mjs   # Klara gegen die echte API mit test/klara-faelle.json (kostet Cent, Antworten lesen)
