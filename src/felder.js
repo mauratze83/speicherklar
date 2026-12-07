@@ -75,7 +75,7 @@ var FELDER = (function () {
     return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
   }
   var EEG_HINT = {
-    reform: "Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die Vergütung für kleine Anlagen zu behalten. Beschlossen ist noch nichts, die Höhe ist offen (Stand 30.11.2026).",
+    reform: "Kabinettsentwurf: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. Überholt: Union und SPD haben sich am 30.11.2026 geeinigt, die feste Vergütung für Dachanlagen bis 20 kW zu behalten, für Anlagen der nächsten fünf Jahre. Beschlossen ist noch nichts, die Höhe ist offen (Stand 07.12.2026).",
     now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp."
   };
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
