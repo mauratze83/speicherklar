@@ -1,0 +1,48 @@
+{
+ "name": "reel10-rechner-8-angebot-12",
+ "audio": "reels/vo/reel10-rechner-8-angebot-12.mp3",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Der Rechner sagt [[8 kWh,|acht Kilowattstunden,]] dein Angebot [[12.|zwölf.]] Und jetzt?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot mit Wärmepumpe</div><h1>Rechner: 8&nbsp;kWh.<br>Angebot: 12.<br><em>Und jetzt?</em></h1></div>"
+  },
+  {
+   "text": "Passt das zu deinem Haus?",
+   "html": "<div class=\"tag\">Bevor du unterschreibst</div><h2>Passt das Angebot <em>zu deinem Haus?</em></h2><p>Zu groß, zu klein oder genau richtig.</p>"
+  },
+  {
+   "text": "Ich rechne mit deinem Angebot, das ganze Jahr, ohne Provision.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Mit deinem Angebotspreis. <em>Auch im November.</em></h2><p>Keine Provision, keine Partner-Installateure.</p>"
+  },
+  {
+   "text": "Haus in München, mit Wärmepumpe.",
+   "html": "<div class=\"tag\">Das Beispiel</div><h2>Haus in München</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">10 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Haushalt</div><div class=\"v\">4.500 kWh</div><div class=\"k\" style=\"margin-top:22px\">Wärmepumpe</div><div class=\"v\">3.500 kWh</div><div class=\"d\">Angebot: 12 kWh Speicher</div></div>"
+  },
+  {
+   "text": "[[12|Zwölf]] für [[6.000 €?|sechstausend Euro?]] Passt. Das sag ich dir auch.",
+   "html": "<div class=\"tag\">Angebot A · 500 € je kWh</div><h2>12&nbsp;kWh für 6.000&nbsp;€: <em>passt.</em></h2><div class=\"amp\"><div><i class=\"g\"></i><span>Speichergröße<small>Größe passt</small></span></div></div><p class=\"muted\">Nach 15 Jahren +2.908 €. Kleiner bringt hier nicht mehr.</p>"
+  },
+  {
+   "text": "Für [[8.400 €|achttausendvierhundert]] wären [[6|sechs]] besser, [[2.940 €|zweitausendneunhundertvierzig Euro]] günstiger.",
+   "html": "<div class=\"tag\">Angebot B · 700 € je kWh</div>{{wheels:2940}}<h2>Euro weniger <em>mit 6 statt 12&nbsp;kWh.</em></h2><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div></div><p class=\"muted\">Und nach 15 Jahren 242 € mehr übrig.</p>"
+  },
+  {
+   "text": "Erste Einschätzung kostenlos, als Ampel: grün, gelb oder rot.",
+   "html": "<div class=\"tag\">Speicherklar Pro · Angebot B</div><h2>Erste Einschätzung. <em>Kostenlos.</em></h2><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div><div><i class=\"y\"></i><span>Größe der PV-Anlage<small>größer könnte sich lohnen</small></span></div><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>üblich</small></span></div><div><i class=\"g\"></i><span>Preis der PV-Anlage je kWp<small>üblich</small></span></div></div>"
+  },
+  {
+   "text": "Der Bericht zeigt die beste Kombination aus PV-Anlage und Speicher, für [[49 €.|neunundvierzig Euro.]]",
+   "html": "<div class=\"tag\">Der Bericht</div><h2>Welche PV-Anlage und welcher Speicher <em>zusammenpassen.</em></h2><div class=\"pair\"><div class=\"card\"><div class=\"k\">Prüfung</div><div class=\"v\">49 €</div><div class=\"d\">bis 31.01.2027</div></div><div class=\"card best\"><div class=\"k\">Angebot B</div><div class=\"v\">−2.940 €</div><div class=\"d\">6 statt 12 kWh</div></div></div>"
+  },
+  {
+   "dark": true,
+   "text": "Bis [[31. Januar,|einunddreißigsten Januar,]] danach [[89.|neunundachtzig.]] Speicherklar Pro, Link in der Bio.",
+   "html": "<div class=\"tag\">Ab sofort für alle</div><h1 style=\"font-size:108px\">Speicherklar Pro</h1><div class=\"price\">49 €</div><p>bis 31.01.2027, danach 89 €. Einmalig, kein Abo.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel, Angebote erfunden: PLZ 80, 10 kWp Süd 30°, Haushalt 4.500 + Wärmepumpe 3.500 kWh, 12 kWh für 6.000 € (A) bzw. 8.400 € (B), Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre, andere Größen mit 30 % Fixanteil. Rechner: Haus Oberbayern, 500 €/kWh. Speicherklar Pro, 07.12.2026.</p>"
+  }
+ ]
+}

@@ -1,0 +1,44 @@
+{
+ "name": "reel12-erst-rechnen",
+ "audio": "reels/vo/reel12-erst-rechnen.mp3",
+ "tempo": 0.95,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Erst selbst rechnen, dann Angebot einholen.",
+   "html": "<div class=\"hook\"><div class=\"tag\">PV-Anlage mit Speicher planen</div><h1>Erst rechnen.<br><em>Dann Angebot einholen.</em></h1></div>"
+  },
+  {
+   "text": "Du planst eine PV-Anlage und rufst als Erstes drei Installateure an?",
+   "html": "<div class=\"tag\">Kennst du das?</div><h2>Drei Anrufe, <em>drei Angebote.</em></h2><p>Und dann liegen drei Vorschläge auf dem Tisch.</p>"
+  },
+  {
+   "text": "Dann vergleichst du Angebote, aber nicht mit deinem Haus.",
+   "html": "<div class=\"tag\">Das Problem</div><h2>Du vergleichst Angebote. <em>Nicht dein Haus.</em></h2><p>Welches passt zu deinem Verbrauch? Das steht in keinem davon.</p>"
+  },
+  {
+   "text": "Mein Rechner zeigt dir vorher, was zu deinem Haus passt, auch im November.",
+   "html": "<div class=\"tag\">Vorher rechnen</div><h2>Was zu deinem Haus passt. <em>Auch im November.</em></h2><p>Speicher und PV-Anlage, für deinen Verbrauch und dein Dach.</p>"
+  },
+  {
+   "text": "Ohne Anmeldung, ohne Provision, an dreißig gemessenen Häusern geprüft.",
+   "html": "<div class=\"tag\">Warum du dem trauen kannst</div><ul class=\"sum\" style=\"gap:34px\"><li><b>1</b><span style=\"font-size:54px\">Ergebnis ohne Anmeldung</span></li><li><b>2</b><span style=\"font-size:54px\">Keine Provision, keine Partner-Installateure</span></li><li><b>3</b><span style=\"font-size:54px\">An 30 gemessenen Häusern geprüft</span></li></ul>"
+  },
+  {
+   "text": "Mit deiner Zahl gehst du ins Gespräch.",
+   "html": "<div class=\"tag\">Dann das Angebot</div><h2>Mit deiner Zahl <em>ins Gespräch.</em></h2><p>Du weißt, welche Größe zu deinem Verbrauch passt, bevor jemand dir eine vorschlägt.</p>"
+  },
+  {
+   "text": "Passt das Angebot, weißt du's. Weicht es ab, fragst du nach dem Grund.",
+   "html": "<div class=\"tag\">Beide Richtungen</div><div class=\"card best\"><div class=\"k\">Angebot passt</div><div class=\"v\" style=\"font-size:80px\">Gut so.</div><div class=\"d\">Du unterschreibst entspannt.</div></div><div class=\"card\"><div class=\"k\">Angebot weicht ab</div><div class=\"v\" style=\"font-size:80px\">Nachfragen.</div><div class=\"d\">Größer oder kleiner? Warum?</div></div>"
+  },
+  {
+   "dark": true,
+   "text": "Erst rechnen, kostenlos auf [[speicherklar.de.|speicherklar punkt de.]] Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Erst rechnen. <em>Dann fragen.</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Kostenloser Stromspeicher-Rechner auf speicherklar.de: Region, Dach und Verbrauch eingeben, Ergebnis sofort. Geprüft an 30 gemessenen Einfamilienhäusern (WPuQ/ISFH) und an meiner eigenen Anlage.</p>"
+  }
+ ]
+}

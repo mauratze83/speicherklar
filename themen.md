@@ -22,7 +22,12 @@ Erledigt:
 - 2026-11-30 reel7-e-auto-7-kwh: Reel B „E-Auto lädt tagsüber? 7 kWh reichen.“ zum Artikel speicher-e-auto (abends 10 kWh, tagsüber 7 kWh, rund 3.360 € weniger in 15 J.), Titel Dunkel, geplant 03.12.2026 18:00 (wochen/2026-11-30)
 - 2026-11-30 reel8-rechner-geprueft: Reel C „Mein Rechner lag 959 kWh daneben.“ (1.860 gemessen / 2.819 vorher / 1.735 heute; 30 Häuser 76 / 77 %), Titel Bernstein, geplant 05.12.2026 10:00; dazu Anzeigen-Fassung reel8-rechner-geprueft-anzeige (wochen/2026-11-30)
 
-Nächste freie Post-Nummer: post13. Nächste freie Reel-Nummer: reel9.
+- 2026-12-07 post13-kwp-regel: „1 kWh je kWp? Lieber nicht.“ neu gerechnet (10 kWp, 3.000 kWh: Regel kostet 1.707 €; Tabelle 3.000/4.500/6.000 kWh → 4/6/8 kWh), Titel Bernstein, geplant 11.12.2026 10:00 (wochen/2026-12-07)
+- 2026-12-07 reel10-rechner-8-angebot-12: Reel A Speicherklar Pro „Rechner: 8 kWh. Angebot: 12. Und jetzt?“ (PLZ 80, 12 kWh für 6.000 € passt, für 8.400 € 6 kWh besser, −2.940 €), Titel Dunkel, geplant 08.12.2026 18:00 (wochen/2026-12-07)
+- 2026-12-07 reel11-3000-kwh-4-kwh: Reel B „3.000 kWh im Jahr? 4 kWh Speicher reichen.“ zum Artikel speichergroesse-3000-kwh (+1.858 €, 10 kWh 1.729 € weniger), Titel Hell, geplant 10.12.2026 18:00 (wochen/2026-12-07)
+- 2026-12-07 reel12-erst-rechnen: Reel C „Erst rechnen. Dann Angebot einholen.“ (wenig Zahlen), Titel Dunkel, geplant 12.12.2026 10:00 (wochen/2026-12-07)
+
+Nächste freie Post-Nummer: post14. Nächste freie Reel-Nummer: reel13.
 
 Offen (oben zuerst; jede Woche zwei, eins davon passend zum neuen Ratgeber-Artikel):
 - EEG-Update: Koalition will feste Vergütung bis 25 kW behalten (Reuters 14.11.2026, noch nicht beschlossen); erst nach Bundestagsbeschluss, korrigiert post3

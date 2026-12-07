@@ -1,0 +1,40 @@
+{
+ "name": "reel11-3000-kwh-4-kwh",
+ "audio": "reels/vo/reel11-3000-kwh-4-kwh.mp3",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "hell",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[3.000 kWh|Dreitausend Kilowattstunden]] im Jahr? Dann reichen dir [[4 kWh|vier Kilowattstunden]] Speicher.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Speichergröße bei kleinem Verbrauch</div><h1>3.000&nbsp;kWh im Jahr?<br><em>4&nbsp;kWh Speicher reichen.</em></h1></div>"
+  },
+  {
+   "text": "Mit zehn statt vier bleiben nach fünfzehn Jahren [[1.729 €|tausendsiebenhundertneunundzwanzig Euro]] weniger übrig.",
+   "html": "<div class=\"tag\">Was zu viel Speicher kostet</div>{{wheels:1729}}<h2>Euro weniger <em>mit 10 statt 4&nbsp;kWh.</em></h2><p class=\"muted\">Nach 15 Jahren. Gleiches Haus, gleiches Dach.</p>"
+  },
+  {
+   "text": "Ich rechne jedes Haus ein ganzes Jahr durch, auch den November.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Ein ganzes Jahr. <em>Auch der November.</em></h2><p>In 5-Minuten-Schritten. An 30 gemessenen Häusern geprüft.</p>"
+  },
+  {
+   "text": "Das Beispiel: ein Paar im Ruhrgebiet, [[9 kWp|neun Kilowatt Peak]] auf dem Süddach.",
+   "html": "<div class=\"tag\">Das Beispiel</div><h2>Ein Paar im Ruhrgebiet</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">3.000 kWh</div><div class=\"d\">Speicher 500 € je kWh</div></div>"
+  },
+  {
+   "text": "Mit [[4 kWh|vier Kilowattstunden]] stehen nach fünfzehn Jahren [[1.858 €|tausendachthundertachtundfünfzig Euro]] im Plus.",
+   "html": "<div class=\"tag\">Nach 15 Jahren</div><div class=\"pair\"><div class=\"card best\"><div class=\"k\">4 kWh</div><div class=\"v\">+1.858 €</div><div class=\"d\">bezahlt nach 7,8 Jahren</div></div><div class=\"card\"><div class=\"k\">10 kWh</div><div class=\"v\">+129 €</div><div class=\"d\">kostet 3.000 € mehr</div></div></div><p>Autarkie mit 4 kWh: 77 %. Ohne Speicher: 39 %.</p>"
+  },
+  {
+   "text": "Die fünfte Kilowattstunde spart nur noch [[31 €|einunddreißig Euro]] im Jahr.",
+   "html": "<div class=\"tag\">Warum?</div><h2>Die 5.&nbsp;kWh spart nur noch <em>31&nbsp;€ im Jahr.</em></h2><p>Und kostet 500 €. Ein Paar braucht abends einfach wenig Strom.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Wie viel passt zu deinem Verbrauch? Kostenloser Rechner, ohne Anmeldung, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Wie viel passt <em>zu deinem Verbrauch?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 3.000 kWh im Jahr, Speicher 500 €/kWh, Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre, ohne Zinsen und Alterung. Kostenloser Rechner (sim.js), 07.12.2026.</p>"
+  }
+ ]
+}

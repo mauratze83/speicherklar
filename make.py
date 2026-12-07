@@ -448,7 +448,7 @@ console.log(JSON.stringify({t:t,rec:r.rec.cap,offerNet:r.offer.net,recNet:r.rec.
  pvRec:r.pvSize.rec.K,pvRecCap:r.pvSize.rec.bestCap,pvPlus:r.pvSize.rec.total-r.pvSize.offer.total,altK:r.pvAlt.best.K,nq:r.questions.length}));
 """
 B = json.loads(subprocess.run(["node", "-e", _js12 % _price, str(SITE)], capture_output=True, text=True, check=True).stdout)
-assert B["t"] == {"verdict": "gross", "pvSize": "mehr", "storeRate": "ueblich", "pvRate": "ueblich", "storeEst": False}, B["t"]
+assert {k: B["t"][k] for k in ("verdict", "pvSize", "storeRate", "pvRate", "storeEst")} == {"verdict": "gross", "pvSize": "mehr", "storeRate": "ueblich", "pvRate": "ueblich", "storeEst": False}, B["t"]
 assert B["rec"] == 5 and B["pvRec"] == 14.5 and B["pvRecCap"] == 7, "Zahlen haben sich verschoben, Post 12 umschreiben"
 BW = round(B["offerCost"] - B["recCost"]); BP = round(B["recNet"]) - round(B["offerNet"])
 def ampel(rows):
@@ -467,6 +467,42 @@ posts["post12-bericht"] = [
   frame('<h2>Das brauchst du aus deinem Angebot</h2>' + summary(["Größe der PV-Anlage in kWp", "Größe des Speichers in kWh", "Gesamtpreis und Preis des Speichers", "deine PLZ und deinen Stromverbrauch"]) + '<p><b>Und wenn dein Angebot passt, sage ich dir das auch.</b></p>', 6, T, tp),
   frame('<h2>Kurz gesagt</h2>' + summary(["Die erste Einschätzung ist kostenlos: vier Punkte, grün, gelb oder&nbsp;rot.", "Der Bericht sagt, welche PV-Anlage und welcher Speicher zusammenpassen.", f"Im Beispiel: {B['rec']} statt 10&nbsp;kWh, {fmt(BW)}&nbsp;€ weniger.", f"Dazu {B['nq']} Fragen an deinen Installateur."]), 7, T, tp),
   frame(f'<h1>Prüf dein Angebot, <em>bevor du unterschreibst.</em></h1><p>Erste Einschätzung kostenlos. Der Bericht mit Speicherklar Pro: 49 € bis 31.01.2027, danach 89 €, einmalig. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Musterangebot (erfunden): PLZ 47051, 9 kWp Süd 35°, Platz für 15 kWp, 4.500 kWh/Jahr, 10 kWh Speicher für 6.500 € (19.000 € gesamt), Strom {pr} ct, Einspeisung 7,70 ct, Speicher 15 Jahre, PV-Anlage 20 Jahre. Preis anderer Speichergrößen geschätzt (30 % Fixkosten). Stundenwetter PVGIS/ERA5, Rechnung Speicherklar Pro, Stand 30.11.2026.</p>', 8, T, tp, dark=True),
+]
+
+# ---------- Post 13: 1 kWh je kWp? Lieber nicht. (8 Slides), 10-kWp-Tabelle, frisch mit sim.js 07.12.2026, Titel: Bernstein ----------
+_js13 = r"""
+const S=require(process.argv[1]);
+const b={region:"4",ev:0,hp:0,evTime:"eve",bat:6,bprice:500,life:15,price:%s,feed:7.7,feedLimit:0};
+const out={};
+for(const cons of [3000,4500,6000]){const r=S.evaluate({...b,cons,roofs:[{kwp:10,tilt:35,aspect:0}]});
+ const at=c=>r.sweep[c-1];const f=Math.round(cons/1000);
+ out[cons]={best:r.best.cap,bestNet:Math.round(r.best.net),pb:r.best.payback,rule:Math.round(at(10).net),f:f,fNet:Math.round(at(f).net)};}
+console.log(JSON.stringify(out));
+"""
+K = json.loads(subprocess.run(["node", "-e", _js13 % _price, str(SITE / "src/sim.js")], capture_output=True, text=True, check=True).stdout)
+assert [K[k]["best"] for k in ("3000", "4500", "6000")] == [4, 6, 8], "Zahlen haben sich verschoben, Post 13 umschreiben"
+K3, K45, K6 = K["3000"], K["4500"], K["6000"]
+LOSS = K3["bestNet"] - K3["rule"]
+FMAX = max(K[k]["bestNet"] - K[k]["fNet"] for k in K)
+def table13():
+    th = 'style="text-align:right;font-family:JetBrains Mono;font-size:26px;color:var(--muted);font-weight:500;padding:0 0 10px"'
+    td = 'style="text-align:right;font-family:Archivo;font-weight:800;font-stretch:90%"'
+    rows = "".join(f'<tr style="border-top:1px solid var(--line)"><td style="padding:16px 0">{fmt(int(k))} kWh</td><td {td}>{K[k]["best"]} kWh</td><td {td}>+{fmt(K[k]["bestNet"])} €</td></tr>' for k in ("3000", "4500", "6000"))
+    return f'<div class="card" style="padding:28px 36px"><table style="width:100%;border-collapse:collapse;font-size:40px"><tr><td style="font-family:JetBrains Mono;font-size:26px;color:var(--muted);padding:0 0 10px">VERBRAUCH</td><td {th}>SPEICHER</td><td {th}>PLUS 15 J.</td></tr>{rows}</table></div>'
+T = 8; tp = "Speichergröße"
+posts["post13-kwp-regel"] = [
+  frame(f'<h1>1 kWh je kWp? <em>Lieber nicht.</em></h1><div class="card" style="padding:28px 36px"><div class="k">10 kWp, 3.000 kWh Verbrauch, nach 15 Jahren</div><div class="v" style="font-size:88px">−{fmt(LOSS)} €</div><div class="d">mit 10 statt {K3["best"]} kWh Speicher</div></div><p class="promise">Welche Faustformel für deinen Speicher besser passt. Hab’s durchgerechnet.</p>', 1, T, tp, amber=True),
+  frame(f'<h2>Dein Speicher soll zu deinem Haus passen</h2>{wheels(LOSS)}<p>Euro weniger in 15 Jahren, wenn ein Paar mit 3.000&nbsp;kWh nach der kWp-Regel kauft: 10&nbsp;kWh statt {K3["best"]}&nbsp;kWh.</p>', 2, T, tp),
+  frame('<h2>So rechne ich</h2>' + summary(["Ein ganzes Jahr in 5-Minuten-Schritten, auch der November.", "Jede Größe von 1 bis 15 kWh durchgerechnet.", "An 30 gemessenen Häusern geprüft. Keine Provision."]), 3, T, tp),
+  frame('<h2>Der Abend zählt, nicht das Dach</h2><p>Der Speicher spart nur mit Strom, den du abends und nachts brauchst. Die kWp-Regel sagt bei 10&nbsp;kWp immer 10&nbsp;kWh. Egal, ob ihr 3.000 oder 6.000&nbsp;kWh verbraucht.</p>', 4, T, tp),
+  frame('<h2>Regel gegen beste Größe</h2><p class="muted" style="font-size:32px">10 kWp Süd. Bilanz nach 15 Jahren</p>'
+        + hbars([(f"3.000 kWh: beste Größe {K3['best']} kWh", K3["bestNet"], "#E39A0B", True), ("3.000 kWh: Regel 10 kWh", K3["rule"], "#B9C3CB", False),
+                 (f"4.500 kWh: beste Größe {K45['best']} kWh", K45["bestNet"], "#E39A0B", True), ("4.500 kWh: Regel 10 kWh", K45["rule"], "#B9C3CB", False),
+                 (f"6.000 kWh: beste Größe {K6['best']} kWh", K6["bestNet"], "#E39A0B", True), ("6.000 kWh: Regel 10 kWh", K6["rule"], "#B9C3CB", False)], 0, 4000)
+        + '<p>Je kleiner der Verbrauch, desto teurer die Regel.</p>', 5, T, tp),
+  frame(f'<h2>Zum Speichern: 10&nbsp;kWp Süd</h2>{table13()}<p>Faustformel: rund 1&nbsp;kWh je 1.000&nbsp;kWh Verbrauch. Liegt hier höchstens {FMAX}&nbsp;€ neben der besten Größe.</p>', 6, T, tp),
+  frame('<h2>Kurz gesagt</h2>' + summary(["Rechne mit deinem Verbrauch, nicht mit kWp.", "Rund 1&nbsp;kWh je 1.000&nbsp;kWh passt meist.", f"Bei 3.000&nbsp;kWh und 10&nbsp;kWp kostet die kWp-Regel {fmt(LOSS)}&nbsp;€.", "E-Auto lädt abends? Eher größer. Ost-West? Eher kleiner."]), 7, T, tp),
+  frame(f'<h1>Wie viel kWh <em>für deinen Verbrauch?</em></h1><p>Der Rechner probiert 1 bis 15 kWh durch. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Beispiel: Ruhrgebiet, 10 kWp Süd, 35°, 3.000 / 4.500 / 6.000 kWh im Jahr, Speicher 500 €/kWh, Strom {pr} ct, Einspeisung 7,70 ct, 15 Jahre, ohne Zinsen und Alterung. Faustformel gerundet (3 / 5 / 6 kWh). Sonnendaten PVGIS (EU-Kommission), eigene Simulation, 07.12.2026.</p>', 8, T, tp, dark=True),
 ]
 
 PROFILE = f"""<div style="width:1080px;height:1080px;background:#15212B;display:flex;align-items:center;justify-content:center">
