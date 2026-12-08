@@ -7,7 +7,7 @@
          total (€ Gesamtpreis, 0 = unbekannt), store (€ Aufpreis Speicher, 0 = unbekannt), model (Text) }
    roofs[i].max (optional): so viel kWp passen höchstens auf diese Dachfläche – Grundlage für die Empfehlung der PV-Größe. */
 var PRO = (function () {
-  var S = typeof require !== "undefined" ? require("./sim.js") : { profiles: profiles, runBattery: runBattery, daySeries: daySeries, REGIONS: REGIONS };
+  var S = typeof require !== "undefined" ? require("./sim.js") : { profiles: profiles, runBattery: runBattery, daySeries: daySeries, REGIONS: REGIONS, loadProfile: loadProfile, stepLoad: stepLoad };
   var M = typeof require !== "undefined" ? require("./markt.js") : MARKT;
 
   var FIX = 0.3;        // Anteil des Speicherpreises, der nicht mit der Größe sinkt (Wechselrichter, Montage, Anschluss)
@@ -224,9 +224,110 @@ var PRO = (function () {
     return res;
   }
 
+
+  // ---------- Dynamischer Stromtarif und Modul 3 (seit 08.12.2026) ----------
+  // Rechnet dasselbe Angebot mit Börsenpreisen eines echten Jahres (spot: 8.760 Stundenwerte in €/MWh, Ortszeit) und auf Wunsch
+  // mit zeitvariablem Netzentgelt nach § 14a EnWG Modul 3 (netz: Schlüssel aus MARKT.MODUL3). Das mittlere Preisniveau bleibt
+  // gleich: Ein Haushalt ohne PV mit Standardprofil zahlt im Mittel genau o.price. Neue Anlagen bekommen bei negativen
+  // Börsenpreisen keine Vergütung (Solarspitzengesetz, Inbetriebnahme ab 25.02.2025).
+  // Drei Steuerungen: "regel" = Speicher wie in der Hauptrechnung (Überschuss laden, Bedarf decken), nur anders bepreist;
+  // "klug" = Laden und Entladen nach Preis, nur mit Sonnenstrom; "netz" = zusätzlich billig aus dem Netz laden.
+  // "klug" und "netz" sind eine Optimierung über das ganze Jahr mit voller Kenntnis von Preisen, Sonne und Verbrauch, also eine
+  // Obergrenze. Sie läuft in Stundenwerten; ihr Mehrwert gegenüber "regel" in Stundenwerten kommt auf das 5-Minuten-Ergebnis.
+  var ETA = Math.sqrt(0.88), DYNCAPS = [0, 2, 4, 6, 8, 10, 12, 15];
+  function m3Price(N, h, m) {
+    if (N.q && N.q.indexOf(m) < 0) return N.st;
+    if (h >= N.nt[1] && h < N.nt[2]) return N.nt[0];
+    if (h >= N.ht[1] && h < N.ht[2]) return N.ht[0];
+    return N.st;
+  }
+  function dynTariff(o, spot, netz, feedc) {
+    var N = netz ? M.MODUL3[netz] : null, l0 = S.loadProfile(o.cons, 0, "eve", o.monthly, 0);
+    var buy = new Float64Array(8760), feed = new Float64Array(8760), mon = new Uint8Array(8760), w = 0, ss = 0, k = 0;
+    var MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    for (var m = 0; m < 12; m++) for (var d = 0; d < MD[m] * 24; d++) mon[k++] = m;
+    for (var i = 0; i < 8760; i++) { w += l0[i]; ss += l0[i] * spot[i]; }
+    var avg = ss / w, neg = 0;
+    for (var j = 0; j < 8760; j++) {
+      buy[j] = o.price + 1.19 * (spot[j] - avg) / 10 + (N ? 1.19 * (m3Price(N, j % 24, mon[j]) - N.st) : 0);
+      feed[j] = spot[j] < 0 ? 0 : feedc; if (spot[j] < 0) neg++;
+    }
+    return { buy: buy, feed: feed, spotAvg: avg, neg: neg };
+  }
+  function costRule(gen, load, cap, pw, fc, T, fine) {
+    var st = fine ? 12 : 1, soc = 0, pmax = (pw || Math.min(cap * 0.5, 5)) / st, stby = cap > 0 ? 0.025 / st : 0, fq = (fc || Infinity) / st, cost = 0;
+    for (var i = 0, n = 8760 * st; i < n; i++) {
+      var h = fine ? (i / 12) | 0 : i, g = gen[h] / st, l = fine ? S.stepLoad(load, h, i) : load[h], s = g - l - stby;
+      if (s >= 0) { var c = cap > 0 ? Math.min(s, pmax, (cap - soc) / ETA) : 0; soc += c * ETA; cost -= Math.min(s - c, fq) * T.feed[h] / 100; }
+      else { var need = -s, dis = cap > 0 ? Math.min(need, pmax, soc * ETA) : 0; soc -= dis / ETA; cost += (need - dis) * T.buy[h] / 100; }
+    }
+    return cost;
+  }
+  function costOpt(gen, load, cap, pw, fc, T, allowGrid) {
+    var dq = 0.2, N = Math.round(cap / dq) + 1, pmax = pw || Math.min(cap * 0.5, 5), stby = 0.025, V = new Float64Array(8761 * N);
+    function vAt(base, x) { var f = x / dq, i = Math.floor(f); if (i >= N - 1) return V[base + N - 1]; if (i < 0) i = 0; var w = f - i; return V[base + i] * (1 - w) + V[base + i + 1] * w; }
+    function best(h, soc, base) {
+      var net = load[h] + stby - gen[h], sur = Math.max(0, -net), def = Math.max(0, net), pb = T.buy[h] / 100, pf = T.feed[h] / 100;
+      var cMax = Math.min(pmax, (cap - soc) / ETA), dMax = Math.min(def, pmax, soc * ETA), bv = Infinity, ba = 0, gc = 0;
+      function tryA(a) {
+        if (a >= 0) { if (a > cMax + 1e-12 || (!allowGrid && a > sur + 1e-12)) return; } else if (-a > dMax + 1e-12) return;
+        var g = net + a, s2 = a >= 0 ? soc + a * ETA : soc + a / ETA;
+        if (g < -fc) g = -fc; // Einspeisegrenze: Rest wird abgeregelt
+        var v = (g > 0 ? g * pb : g * pf) + vAt(base, Math.max(0, Math.min(cap, s2)));
+        if (v < bv - 1e-12) { bv = v; ba = a; }
+      }
+      tryA(0); if (sur > 0) tryA(Math.min(sur, cMax)); if (dMax > 0) tryA(-dMax);
+      var st = dq / ETA, a;
+      for (a = st; a < dMax - 1e-9; a += dq * ETA) tryA(-a);
+      var top = allowGrid ? cMax : Math.min(sur, cMax);
+      for (a = st; a < top - 1e-9; a += st) tryA(a);
+      if (allowGrid) tryA(cMax);
+      return [bv, ba, Math.max(0, ba - sur)];
+    }
+    for (var h = 8759; h >= 0; h--) { var b = (h + 1) * N, me = h * N; for (var s = 0; s < N; s++) V[me + s] = best(h, s * dq, b)[0]; }
+    var soc = 0, cost = 0, grid = 0;
+    for (var t = 0; t < 8760; t++) {
+      var r = best(t, soc, (t + 1) * N), g = load[t] + stby - gen[t] + r[1];
+      if (g < -fc) g = -fc;
+      cost += g > 0 ? g * T.buy[t] / 100 : g * T.feed[t] / 100; grid += r[2];
+      soc = Math.max(0, Math.min(cap, r[1] >= 0 ? soc + r[1] * ETA : soc + r[1] / ETA));
+    }
+    return { cost: cost, gridCharge: grid };
+  }
+  // Vorbereitung: Profile und Tarif; danach je Speichergröße dynStep (einzeln, damit der Browser zwischendurch zeichnen kann)
+  function dynPrepare(o, r, spot, netz) {
+    var W = o.region && o.region.weather;
+    if (W && !o.region.wx) { o = clone(o); o.region = Object.assign({}, o.region, { wx: W.wx(W.main) }); }
+    var pr = S.profiles(o), feedc = tariff(o, kwpOf(o.roofs)), T = dynTariff(o, spot, netz, feedc);
+    var caps = DYNCAPS.slice(); if (caps.indexOf(r.cap) < 0) caps.push(r.cap); caps.sort(function (a, b) { return a - b; });
+    var TF = { buy: new Float64Array(8760).fill(o.price), feed: new Float64Array(8760).fill(feedc) };
+    return { o: o, r: r, pr: pr, T: T, TF: TF, netz: netz || null, caps: caps, rows: [] };
+  }
+  function dynStep(D, cap) {
+    var o = D.o, r = D.r, pr = D.pr, T = D.T, pw = cap > 0 ? power(o, cap, r.cap) : 0;
+    if (cap <= 0) { var c0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, true), h0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, false); D.c0 = c0; D.h0 = h0; D.f0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, D.TF, true); D.rows.push({ cap: 0, regel: 0, klug: 0, netz: 0, gc: 0, cost: 0 }); return; }
+    var fine = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, true), hr = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, false);
+    var k = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, false), n = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, true);
+    var regel = D.c0 - fine, add = function (c) { return regel + Math.max(0, hr - c); };
+    D.rows.push({ cap: cap, regel: regel, klug: add(k.cost), netz: add(n.cost), gc: n.gridCharge, cost: costFor(cap, r.cap, r.store) });
+  }
+  function dynFinish(D) {
+    var life = D.o.life, fixRow = function (c) { return D.r.rows.filter(function (x) { return Math.abs(x.cap - c) < 1e-9; })[0]; };
+    D.rows.forEach(function (x) { var f = fixRow(x.cap); x.fest = f ? f.save : 0; });
+    var pick = function (k) {
+      var b = D.rows.reduce(function (a, x) { return x[k] * life - x.cost > a[k] * life - a.cost + 1e-6 ? x : a; });
+      return { cap: b.cap, save: b[k], net: b[k] * life - b.cost };
+    };
+    var off = D.rows.filter(function (x) { return Math.abs(x.cap - D.r.cap) < 1e-9; })[0];
+    var steuVE = D.o.hp > 0 || D.o.ev > 0 || (D.o.pow || 0) >= 4.2;
+    return { netz: D.netz, rows: D.rows, offer: off, best: { fest: pick("fest"), regel: pick("regel"), klug: pick("klug"), netz: pick("netz") },
+      noBat: { fest: D.f0, dyn: D.c0 }, spotAvg: D.T.spotAvg, neg: D.T.neg, steuVE: steuVE, life: life };
+  }
+  function dynamic(o, r, spot, netz) { var D = dynPrepare(o, r, spot, netz); D.caps.forEach(function (c) { dynStep(D, c); }); return dynFinish(D); }
+
   // Kostenlose Vorschau: nur die Einordnung, keine Zahlen
   function teaser(r) { return { verdict: r.verdict, pvSize: r.pvSize.verdict, storeRate: r.storeRate, pvRate: r.pvRate, storeEst: r.storeEst, storeInv: r.storeInv, invDed: r.invDed }; }
 
-  return { check: check, teaser: teaser, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
+  return { check: check, teaser: teaser, dynamic: dynamic, dynPrepare: dynPrepare, dynStep: dynStep, dynFinish: dynFinish, DYNCAPS: DYNCAPS, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
 })();
 if (typeof module !== "undefined") module.exports = PRO;

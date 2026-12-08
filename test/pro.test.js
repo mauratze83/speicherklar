@@ -59,3 +59,17 @@ assert(!rn.storeInv&&rn.storeRate,"ohne WR: Preis eingeordnet");
 var ru=P.check(Object.assign({},base,{inv:"unklar"}));assert(ru.storeRate&&ru.questions.some(function(q){return /Steckt im Speicherpreis/.test(q[0]);}),"unklar: Frage fehlt");
 var re=P.check(Object.assign({},base,{inv:"ja",store:0}));assert(!re.storeInv&&re.storeEst,"ohne Speicherpreis zählt die WR-Angabe nicht");
 console.log("WR OK");
+// Dynamischer Tarif und Modul 3 (seit 08.12.2026): mit festem Preis = Hauptrechnung, Steuerungen der Größe nach geordnet
+(function(){
+  var b=fs.readFileSync(__dirname+"/../preise/2025.bin"),spot=new Float64Array(8760);for(var i=0;i<8760;i++)spot[i]=b.readInt16LE(2*i);
+  var mean=spot.reduce(function(a,c){return a+c;},0)/8760;assert(Math.abs(mean-89.3)<0.1,"Börsenpreise 2025 Mittel "+mean);
+  var flat=new Float64Array(8760).fill(50),o=Object.assign({},base,{region:A,hp:3500}),r=P.check(o),t=Date.now();
+  var f=P.dynamic(o,r,flat,null);
+  f.rows.forEach(function(x){if(x.cap)assert(Math.abs(x.regel-x.fest)<0.5&&Math.abs(x.klug-x.fest)<1&&Math.abs(x.netz-x.fest)<1,"fester Börsenpreis = Hauptrechnung bei "+x.cap+" kWh: "+x.regel+"/"+x.klug+"/"+x.netz+" vs "+x.fest);});
+  var d=P.dynamic(o,r,spot,"westnetz");
+  d.rows.forEach(function(x){assert(x.klug>=x.regel-1&&x.netz>=x.klug-1,"klug ≥ Regel, Netzladung ≥ klug bei "+x.cap);});
+  assert(d.steuVE&&d.neg>300,"Modul 3 mit Wärmepumpe, negative Stunden");
+  var x8=d.rows.filter(function(x){return x.cap===8;})[0];
+  console.log("Dyn 8 kWh (Region 4, WP 3.500, Westnetz): fest",Math.round(x8.fest),"Regel",Math.round(x8.regel),"klug",Math.round(x8.klug),"Netz",Math.round(x8.netz),"€/J, Netzladung",Math.round(x8.gc),"kWh,",(Date.now()-t)+"ms");
+  console.log("Dyn OK");
+})();

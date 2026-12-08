@@ -1,0 +1,26 @@
+# Holt die Börsenstrompreise eines Jahres von SMARD (scripts/smard_preise.py) und schreibt preise/<Jahr>.bin zurück.
+# Von Hand unter Actions → Börsenpreise → Run workflow, z. B. im Januar für das abgelaufene Jahr.
+# Ein neues Jahr wirkt erst, wenn PREIS_JAHR in src/pro-ui.js umgestellt ist.
+name: Börsenpreise
+on:
+  workflow_dispatch:
+    inputs:
+      jahr: {description: "Jahr", required: true, default: "2025"}
+permissions:
+  contents: write
+jobs:
+  holen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: python3 scripts/smard_preise.py "${{ inputs.jahr }}"
+      - name: Ergebnis committen
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add preise/
+          git diff --cached --quiet || git commit -m "Börsenstrompreise ${{ inputs.jahr }} von SMARD aktualisiert"
+          git pull --rebase origin "${GITHUB_REF_NAME}" && git push
