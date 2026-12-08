@@ -72,6 +72,12 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .rtab tr.hl-off td{background:var(--sun-soft)} .rtab tr.hl-rec td{background:color-mix(in srgb,var(--pos) 12%,transparent)} .rtab tr.hl-base td{font-weight:600}
 .rtab tr.hl-off .pos,.rtab tr.hl-rec .pos{color:var(--pos-ink)} /* dunkleres Grün auf getönter Zeile, Kontrast ≥ 4,5:1 */
 .mtab{max-width:620px}
+/* Abschnitt 7 Dynamischer Tarif (seit 08.12.2026) */
+.dynctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px}
+.dynctl label{font-weight:600}
+.dynctl select{width:auto;min-width:180px}
+.dynctl .fine{flex-basis:100%}
+#dynsec .rtab th{white-space:normal;vertical-align:bottom}
 .fine{font-size:13px;color:var(--muted)}
 .rchart{display:block;width:100%;height:auto;min-width:420px}
 .rchart .tolband{fill:var(--track);opacity:.8}
@@ -105,6 +111,9 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
   .rtab th,.rtab td{padding-top:4px;padding-bottom:4px}
   .rsec .note,.rsec small{break-before:avoid}
   .chartwrap,.tablewrap{overflow:visible}
+  /* Abschnitt 7: Auswahl des Netzbetreibers nicht drucken (steht in der Fußnote), damit er auf eine Seite passt */
+  .dynctl{display:none!important}
+  #dynsec p{margin:0 0 7px;font-size:10pt;line-height:1.4} #dynsec p.fine{font-size:8.5pt}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .rchart .sline.alt{stroke-dasharray:6 5;opacity:.85}

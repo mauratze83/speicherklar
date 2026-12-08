@@ -14,6 +14,15 @@ var MARKT = {
   SPEICHER: { lo: 350, hi: 700, kleinBis: 6, kleinAufschlag: 100, mitte: 525 },
   // Normaler PV-Wechselrichter (ohne Speicher), €. Wird abgezogen, wenn das Angebot ihn im Speicherpreis nennt
   // (Hybrid-Wechselrichter, „Hauskraftwerk“), seit 06.12.2026. Quelle: 42watt, Kosten für den Austausch.
-  WECHSELRICHTER: { lo: 1000, hi: 2000, mitte: 1500 }
+  WECHSELRICHTER: { lo: 1000, hi: 2000, mitte: 1500 },
+  // Zeitvariables Netzentgelt nach § 14a EnWG Modul 3 (seit 08.12.2026), netto ct/kWh, Preisblätter 2026 laut 14a-atlas.de.
+  // st = Standardtarif (normaler Arbeitspreis), nt/ht = Niedrig-/Hochlasttarif mit Uhrzeiten [von, bis), q = Monate 0–11, in denen
+  // die Stufen gelten (sonst Standardtarif). Jedes Jahr mit den neuen Preisblättern (bis 15.10. für das Folgejahr) prüfen.
+  MODUL3_STAND: "Preisblätter 2026",
+  MODUL3: {
+    westnetz: { name: "Westnetz", st: 9.53, nt: [0.95, 0, 7], ht: [15.65, 15, 20], q: null },
+    netzebw: { name: "Netze BW", st: 7.57, nt: [3.03, 10, 14], ht: [11.06, 17, 22], q: null },
+    bayernwerk: { name: "Bayernwerk Netz", st: 4.72, nt: [0.47, 10, 15], ht: [9.03, 17, 22], q: [3, 4, 5, 6, 7, 8] }
+  }
 };
 if (typeof module !== "undefined") module.exports = MARKT;

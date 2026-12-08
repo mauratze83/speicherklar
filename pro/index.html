@@ -568,6 +568,12 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .rtab tr.hl-off td{background:var(--sun-soft)} .rtab tr.hl-rec td{background:color-mix(in srgb,var(--pos) 12%,transparent)} .rtab tr.hl-base td{font-weight:600}
 .rtab tr.hl-off .pos,.rtab tr.hl-rec .pos{color:var(--pos-ink)} /* dunkleres Grün auf getönter Zeile, Kontrast ≥ 4,5:1 */
 .mtab{max-width:620px}
+/* Abschnitt 7 Dynamischer Tarif (seit 08.12.2026) */
+.dynctl{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;margin:0 0 14px}
+.dynctl label{font-weight:600}
+.dynctl select{width:auto;min-width:180px}
+.dynctl .fine{flex-basis:100%}
+#dynsec .rtab th{white-space:normal;vertical-align:bottom}
 .fine{font-size:13px;color:var(--muted)}
 .rchart{display:block;width:100%;height:auto;min-width:420px}
 .rchart .tolband{fill:var(--track);opacity:.8}
@@ -601,6 +607,9 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
   .rtab th,.rtab td{padding-top:4px;padding-bottom:4px}
   .rsec .note,.rsec small{break-before:avoid}
   .chartwrap,.tablewrap{overflow:visible}
+  /* Abschnitt 7: Auswahl des Netzbetreibers nicht drucken (steht in der Fußnote), damit er auf eine Seite passt */
+  .dynctl{display:none!important}
+  #dynsec p{margin:0 0 7px;font-size:10pt;line-height:1.4} #dynsec p.fine{font-size:8.5pt}
   *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 }
 .rchart .sline.alt{stroke-dasharray:6 5;opacity:.85}
@@ -1523,7 +1532,16 @@ var MARKT = {
   SPEICHER: { lo: 350, hi: 700, kleinBis: 6, kleinAufschlag: 100, mitte: 525 },
   // Normaler PV-Wechselrichter (ohne Speicher), €. Wird abgezogen, wenn das Angebot ihn im Speicherpreis nennt
   // (Hybrid-Wechselrichter, „Hauskraftwerk“), seit 06.12.2026. Quelle: 42watt, Kosten für den Austausch.
-  WECHSELRICHTER: { lo: 1000, hi: 2000, mitte: 1500 }
+  WECHSELRICHTER: { lo: 1000, hi: 2000, mitte: 1500 },
+  // Zeitvariables Netzentgelt nach § 14a EnWG Modul 3 (seit 08.12.2026), netto ct/kWh, Preisblätter 2026 laut 14a-atlas.de.
+  // st = Standardtarif (normaler Arbeitspreis), nt/ht = Niedrig-/Hochlasttarif mit Uhrzeiten [von, bis), q = Monate 0–11, in denen
+  // die Stufen gelten (sonst Standardtarif). Jedes Jahr mit den neuen Preisblättern (bis 15.10. für das Folgejahr) prüfen.
+  MODUL3_STAND: "Preisblätter 2026",
+  MODUL3: {
+    westnetz: { name: "Westnetz", st: 9.53, nt: [0.95, 0, 7], ht: [15.65, 15, 20], q: null },
+    netzebw: { name: "Netze BW", st: 7.57, nt: [3.03, 10, 14], ht: [11.06, 17, 22], q: null },
+    bayernwerk: { name: "Bayernwerk Netz", st: 4.72, nt: [0.47, 10, 15], ht: [9.03, 17, 22], q: [3, 4, 5, 6, 7, 8] }
+  }
 };
 
 /* Einstellungen für Verkauf und Freischaltung von Speicherklar Pro.
@@ -1547,7 +1565,7 @@ var PRO_CONFIG = {
          total (€ Gesamtpreis, 0 = unbekannt), store (€ Aufpreis Speicher, 0 = unbekannt), model (Text) }
    roofs[i].max (optional): so viel kWp passen höchstens auf diese Dachfläche – Grundlage für die Empfehlung der PV-Größe. */
 var PRO = (function () {
-  var S = typeof require !== "undefined" ? require("./sim.js") : { profiles: profiles, runBattery: runBattery, daySeries: daySeries, REGIONS: REGIONS };
+  var S = typeof require !== "undefined" ? require("./sim.js") : { profiles: profiles, runBattery: runBattery, daySeries: daySeries, REGIONS: REGIONS, loadProfile: loadProfile, stepLoad: stepLoad };
   var M = typeof require !== "undefined" ? require("./markt.js") : MARKT;
 
   var FIX = 0.3;        // Anteil des Speicherpreises, der nicht mit der Größe sinkt (Wechselrichter, Montage, Anschluss)
@@ -1764,10 +1782,111 @@ var PRO = (function () {
     return res;
   }
 
+
+  // ---------- Dynamischer Stromtarif und Modul 3 (seit 08.12.2026) ----------
+  // Rechnet dasselbe Angebot mit Börsenpreisen eines echten Jahres (spot: 8.760 Stundenwerte in €/MWh, Ortszeit) und auf Wunsch
+  // mit zeitvariablem Netzentgelt nach § 14a EnWG Modul 3 (netz: Schlüssel aus MARKT.MODUL3). Das mittlere Preisniveau bleibt
+  // gleich: Ein Haushalt ohne PV mit Standardprofil zahlt im Mittel genau o.price. Neue Anlagen bekommen bei negativen
+  // Börsenpreisen keine Vergütung (Solarspitzengesetz, Inbetriebnahme ab 25.02.2025).
+  // Drei Steuerungen: "regel" = Speicher wie in der Hauptrechnung (Überschuss laden, Bedarf decken), nur anders bepreist;
+  // "klug" = Laden und Entladen nach Preis, nur mit Sonnenstrom; "netz" = zusätzlich billig aus dem Netz laden.
+  // "klug" und "netz" sind eine Optimierung über das ganze Jahr mit voller Kenntnis von Preisen, Sonne und Verbrauch, also eine
+  // Obergrenze. Sie läuft in Stundenwerten; ihr Mehrwert gegenüber "regel" in Stundenwerten kommt auf das 5-Minuten-Ergebnis.
+  var ETA = Math.sqrt(0.88), DYNCAPS = [0, 2, 4, 6, 8, 10, 12, 15];
+  function m3Price(N, h, m) {
+    if (N.q && N.q.indexOf(m) < 0) return N.st;
+    if (h >= N.nt[1] && h < N.nt[2]) return N.nt[0];
+    if (h >= N.ht[1] && h < N.ht[2]) return N.ht[0];
+    return N.st;
+  }
+  function dynTariff(o, spot, netz, feedc) {
+    var N = netz ? M.MODUL3[netz] : null, l0 = S.loadProfile(o.cons, 0, "eve", o.monthly, 0);
+    var buy = new Float64Array(8760), feed = new Float64Array(8760), mon = new Uint8Array(8760), w = 0, ss = 0, k = 0;
+    var MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
+    for (var m = 0; m < 12; m++) for (var d = 0; d < MD[m] * 24; d++) mon[k++] = m;
+    for (var i = 0; i < 8760; i++) { w += l0[i]; ss += l0[i] * spot[i]; }
+    var avg = ss / w, neg = 0;
+    for (var j = 0; j < 8760; j++) {
+      buy[j] = o.price + 1.19 * (spot[j] - avg) / 10 + (N ? 1.19 * (m3Price(N, j % 24, mon[j]) - N.st) : 0);
+      feed[j] = spot[j] < 0 ? 0 : feedc; if (spot[j] < 0) neg++;
+    }
+    return { buy: buy, feed: feed, spotAvg: avg, neg: neg };
+  }
+  function costRule(gen, load, cap, pw, fc, T, fine) {
+    var st = fine ? 12 : 1, soc = 0, pmax = (pw || Math.min(cap * 0.5, 5)) / st, stby = cap > 0 ? 0.025 / st : 0, fq = (fc || Infinity) / st, cost = 0;
+    for (var i = 0, n = 8760 * st; i < n; i++) {
+      var h = fine ? (i / 12) | 0 : i, g = gen[h] / st, l = fine ? S.stepLoad(load, h, i) : load[h], s = g - l - stby;
+      if (s >= 0) { var c = cap > 0 ? Math.min(s, pmax, (cap - soc) / ETA) : 0; soc += c * ETA; cost -= Math.min(s - c, fq) * T.feed[h] / 100; }
+      else { var need = -s, dis = cap > 0 ? Math.min(need, pmax, soc * ETA) : 0; soc -= dis / ETA; cost += (need - dis) * T.buy[h] / 100; }
+    }
+    return cost;
+  }
+  function costOpt(gen, load, cap, pw, fc, T, allowGrid) {
+    var dq = 0.2, N = Math.round(cap / dq) + 1, pmax = pw || Math.min(cap * 0.5, 5), stby = 0.025, V = new Float64Array(8761 * N);
+    function vAt(base, x) { var f = x / dq, i = Math.floor(f); if (i >= N - 1) return V[base + N - 1]; if (i < 0) i = 0; var w = f - i; return V[base + i] * (1 - w) + V[base + i + 1] * w; }
+    function best(h, soc, base) {
+      var net = load[h] + stby - gen[h], sur = Math.max(0, -net), def = Math.max(0, net), pb = T.buy[h] / 100, pf = T.feed[h] / 100;
+      var cMax = Math.min(pmax, (cap - soc) / ETA), dMax = Math.min(def, pmax, soc * ETA), bv = Infinity, ba = 0, gc = 0;
+      function tryA(a) {
+        if (a >= 0) { if (a > cMax + 1e-12 || (!allowGrid && a > sur + 1e-12)) return; } else if (-a > dMax + 1e-12) return;
+        var g = net + a, s2 = a >= 0 ? soc + a * ETA : soc + a / ETA;
+        if (g < -fc) g = -fc; // Einspeisegrenze: Rest wird abgeregelt
+        var v = (g > 0 ? g * pb : g * pf) + vAt(base, Math.max(0, Math.min(cap, s2)));
+        if (v < bv - 1e-12) { bv = v; ba = a; }
+      }
+      tryA(0); if (sur > 0) tryA(Math.min(sur, cMax)); if (dMax > 0) tryA(-dMax);
+      var st = dq / ETA, a;
+      for (a = st; a < dMax - 1e-9; a += dq * ETA) tryA(-a);
+      var top = allowGrid ? cMax : Math.min(sur, cMax);
+      for (a = st; a < top - 1e-9; a += st) tryA(a);
+      if (allowGrid) tryA(cMax);
+      return [bv, ba, Math.max(0, ba - sur)];
+    }
+    for (var h = 8759; h >= 0; h--) { var b = (h + 1) * N, me = h * N; for (var s = 0; s < N; s++) V[me + s] = best(h, s * dq, b)[0]; }
+    var soc = 0, cost = 0, grid = 0;
+    for (var t = 0; t < 8760; t++) {
+      var r = best(t, soc, (t + 1) * N), g = load[t] + stby - gen[t] + r[1];
+      if (g < -fc) g = -fc;
+      cost += g > 0 ? g * T.buy[t] / 100 : g * T.feed[t] / 100; grid += r[2];
+      soc = Math.max(0, Math.min(cap, r[1] >= 0 ? soc + r[1] * ETA : soc + r[1] / ETA));
+    }
+    return { cost: cost, gridCharge: grid };
+  }
+  // Vorbereitung: Profile und Tarif; danach je Speichergröße dynStep (einzeln, damit der Browser zwischendurch zeichnen kann)
+  function dynPrepare(o, r, spot, netz) {
+    var W = o.region && o.region.weather;
+    if (W && !o.region.wx) { o = clone(o); o.region = Object.assign({}, o.region, { wx: W.wx(W.main) }); }
+    var pr = S.profiles(o), feedc = tariff(o, kwpOf(o.roofs)), T = dynTariff(o, spot, netz, feedc);
+    var caps = DYNCAPS.slice(); if (caps.indexOf(r.cap) < 0) caps.push(r.cap); caps.sort(function (a, b) { return a - b; });
+    var TF = { buy: new Float64Array(8760).fill(o.price), feed: new Float64Array(8760).fill(feedc) };
+    return { o: o, r: r, pr: pr, T: T, TF: TF, netz: netz || null, caps: caps, rows: [] };
+  }
+  function dynStep(D, cap) {
+    var o = D.o, r = D.r, pr = D.pr, T = D.T, pw = cap > 0 ? power(o, cap, r.cap) : 0;
+    if (cap <= 0) { var c0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, true), h0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, false); D.c0 = c0; D.h0 = h0; D.f0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, D.TF, true); D.rows.push({ cap: 0, regel: 0, klug: 0, netz: 0, gc: 0, cost: 0 }); return; }
+    var fine = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, true), hr = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, false);
+    var k = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, false), n = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, true);
+    var regel = D.c0 - fine, add = function (c) { return regel + Math.max(0, hr - c); };
+    D.rows.push({ cap: cap, regel: regel, klug: add(k.cost), netz: add(n.cost), gc: n.gridCharge, cost: costFor(cap, r.cap, r.store) });
+  }
+  function dynFinish(D) {
+    var life = D.o.life, fixRow = function (c) { return D.r.rows.filter(function (x) { return Math.abs(x.cap - c) < 1e-9; })[0]; };
+    D.rows.forEach(function (x) { var f = fixRow(x.cap); x.fest = f ? f.save : 0; });
+    var pick = function (k) {
+      var b = D.rows.reduce(function (a, x) { return x[k] * life - x.cost > a[k] * life - a.cost + 1e-6 ? x : a; });
+      return { cap: b.cap, save: b[k], net: b[k] * life - b.cost };
+    };
+    var off = D.rows.filter(function (x) { return Math.abs(x.cap - D.r.cap) < 1e-9; })[0];
+    var steuVE = D.o.hp > 0 || D.o.ev > 0 || (D.o.pow || 0) >= 4.2;
+    return { netz: D.netz, rows: D.rows, offer: off, best: { fest: pick("fest"), regel: pick("regel"), klug: pick("klug"), netz: pick("netz") },
+      noBat: { fest: D.f0, dyn: D.c0 }, spotAvg: D.T.spotAvg, neg: D.T.neg, steuVE: steuVE, life: life };
+  }
+  function dynamic(o, r, spot, netz) { var D = dynPrepare(o, r, spot, netz); D.caps.forEach(function (c) { dynStep(D, c); }); return dynFinish(D); }
+
   // Kostenlose Vorschau: nur die Einordnung, keine Zahlen
   function teaser(r) { return { verdict: r.verdict, pvSize: r.pvSize.verdict, storeRate: r.storeRate, pvRate: r.pvRate, storeEst: r.storeEst, storeInv: r.storeInv, invDed: r.invDed }; }
 
-  return { check: check, teaser: teaser, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
+  return { check: check, teaser: teaser, dynamic: dynamic, dynPrepare: dynPrepare, dynStep: dynStep, dynFinish: dynFinish, DYNCAPS: DYNCAPS, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
 })();
 
 /* Eingabefelder, die der kostenlose Rechner und Speicherklar Pro teilen (seit 03.12.2026):
@@ -2536,13 +2655,21 @@ var FELDER = (function () {
     }
     h += "</section>";
 
-    // 6 Fragen
-    h += '<section class="rsec"><h2><span>7</span>Fragen an deinen Installateur</h2><p>Zum Ausdrucken und Mitnehmen. Die ersten Fragen ergeben sich direkt aus deinem Angebot.</p><ol class="qs">';
+    // 7 Dynamischer Tarif und Modul 3 (seit 08.12.2026): rechnet nach dem Bericht im Hintergrund, Ergebnis in #dynout
+    h += '<section class="rsec" id="dynsec"><h2><span>7</span>Dynamischer Stromtarif und Modul 3</h2>' +
+      "<p>Mit einem dynamischen Tarif kostet Strom jede Stunde etwas anderes, je nach Börsenpreis. Mit Modul 3 nach § 14a EnWG ändert sich zusätzlich das Netzentgelt nach Uhrzeit, wenn du Wärmepumpe, Wallbox oder einen Speicher ab 4,2 kW Ladeleistung aus dem Netz hast und ein Smart Meter bekommst.</p>" +
+      '<div class="dynctl"><label for="dyn-netz">Modul 3 von</label> <select id="dyn-netz" class="in"><option value="">ohne Modul 3</option>' +
+      Object.keys(MARKT.MODUL3).map(function (k) { return '<option value="' + k + '"' + (state.dynNetz === k ? " selected" : "") + ">" + MARKT.MODUL3[k].name + "</option>"; }).join("") +
+      '</select> <span class="fine">Andere Netzbetreiber haben andere Zeitfenster. Sie stehen im Preisblatt deines Netzbetreibers.</span></div>' +
+      '<div id="dynout" aria-live="polite"><p class="fine">Rechne dynamischen Tarif …</p></div></section>';
+
+    // 8 Fragen
+    h += '<section class="rsec"><h2><span>8</span>Fragen an deinen Installateur</h2><p>Zum Ausdrucken und Mitnehmen. Die ersten Fragen ergeben sich direkt aus deinem Angebot.</p><ol class="qs">';
     r.questions.forEach(function (q) { h += "<li><b>" + q[0] + "</b><span>" + q[1] + "</span></li>"; });
     h += "</ol></section>";
 
-    // 7 Annahmen
-    h += '<section class="rsec"><h2><span>8</span>Annahmen und Grenzen</h2><div class="tablewrap"><table class="rtab"><tbody>' +
+    // 9 Annahmen
+    h += '<section class="rsec"><h2><span>9</span>Annahmen und Grenzen</h2><div class="tablewrap"><table class="rtab"><tbody>' +
       "<tr><td>Deine Eingaben</td><td>" + kwh(o.cap) + " " + (o.capKind === "brutto" ? "brutto, gerechnet mit " + Math.round(PRO.BRUTTO * 100) + " % nutzbar" : o.capKind === "unklar" ? "(Art nicht angegeben, gerechnet als nutzbar)" : "nutzbar") +
       (o.pow ? ", " + nf1.format(o.pow) + " kW Leistung" : ", Leistung nicht angegeben (gerechnet: halbe Kapazität pro Stunde, höchstens 5 kW)") +
       "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG-Reform 2027 (keine Vergütung, Einspeisung höchstens 50 %)" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
@@ -2550,13 +2677,68 @@ var FELDER = (function () {
       "<tr><td>Ort</td><td>Mittelpunkt des PLZ-Gebiets aus den Postleitzahlen von GeoNames (geonames.org, CC BY 4.0). Innerhalb eines Gebiets ändert sich die Sonneneinstrahlung im Monatsmittel nur wenig.</td></tr>" +
       "<tr><td>PV-Anlage</td><td>Rechenzeitraum " + PRO.PVLIFE + " Jahre. Wert = selbst genutzter Solarstrom zum Strompreis plus Einspeisung zur Vergütung. Größere Anlagen nutzen die zusätzliche Dachfläche, kleinere verkleinern alle Dachflächen gleichmäßig.</td></tr>" +
       "<tr><td>Andere Größen</td><td>" + Math.round(PRO.FIX * 100) + " % des Speicherpreises als fester Anteil. Ladeleistung wie im Angebot, bei kleineren Größen höchstens halbe Kapazität pro Stunde, mindestens 2,5 kW.</td></tr>" +
-      "<tr><td>Nicht drin</td><td>Verschattung, Alterung des Akkus, steigende Strompreise, Zinsen, dynamische Tarife, Notstrom. Strompreis und Lebensdauer prüft Abschnitt 6.</td></tr>" +
+      "<tr><td>Nicht drin</td><td>Verschattung, Alterung des Akkus, steigende Strompreise, Zinsen, Notstrom. Strompreis und Lebensdauer prüft Abschnitt 6, dynamische Tarife Abschnitt 7.</td></tr>" +
       '</tbody></table></div><p class="fine">Dieser Bericht ist eine Rechnung mit deinen Angaben und keine Anlagen-, Rechts- oder Finanzberatung. Er ersetzt nicht die Planung durch einen Fachbetrieb. Erstellt mit Speicherklar Pro, speicherklar.de.</p>' +
       (state.licEmail ? '<p class="lic">Lizenziert für ' + esc(state.licEmail) + "</p>" : "") + '</section>';
 
     $("report").innerHTML = h;
     $("report-wrap").hidden = false;
+    $("dyn-netz").addEventListener("change", function () { state.dynNetz = this.value; dynRun(); });
+    dynRun();
     reviewSetup();
+  }
+
+  // ---------- Dynamischer Tarif und Modul 3 (seit 08.12.2026) ----------
+  // Börsenpreise eines Jahres (preise/<Jahr>.bin vom eigenen Server, 8.760 Werte Int16 in €/MWh, erzeugt von
+  // scripts/smard_preise.py aus SMARD). Ein neues Jahr: Workflow „Börsenpreise“ laufen lassen, dann PREIS_JAHR umstellen.
+  var PREIS_JAHR = 2025, PRICES = null, dynCache = {};
+  function loadPrices() {
+    if (!PRICES) PRICES = fetch("/preise/" + PREIS_JAHR + ".bin").then(function (res) { if (!res.ok) throw new Error(res.status); return res.arrayBuffer(); })
+      .then(function (buf) { var v = new DataView(buf), a = new Float64Array(8760); for (var i = 0; i < 8760; i++) a[i] = v.getInt16(2 * i, true); return a; })
+      .catch(function () { PRICES = null; return null; });
+    return PRICES;
+  }
+  function dynRun() {
+    var r = state.result, o = state.input, netz = state.dynNetz || "", key = netz, out = $("dynout");
+    if (!out) return;
+    if (dynCache.r !== r) dynCache = { r: r };
+    if (dynCache[key]) { out.innerHTML = dynHtml(dynCache[key], o, r); return; }
+    out.innerHTML = '<p class="fine">Rechne dynamischen Tarif …</p>';
+    loadPrices().then(function (spot) {
+      if (state.result !== r || (state.dynNetz || "") !== netz) return;
+      if (!spot) { out.innerHTML = '<p class="fine">Die Börsenpreise konnten nicht geladen werden. Der übrige Bericht gilt unverändert.</p>'; return; }
+      var D = PRO.dynPrepare(o, r, spot, netz), i = 0;
+      (function step() {
+        if (state.result !== r || (state.dynNetz || "") !== netz) return;
+        if (i < D.caps.length) { PRO.dynStep(D, D.caps[i++]); setTimeout(step, 0); return; }
+        dynCache[key] = PRO.dynFinish(D);
+        if ($("dynout")) $("dynout").innerHTML = dynHtml(dynCache[key], o, r);
+      })();
+    });
+  }
+  function dynHtml(d, o, r) {
+    var b = d.best, off = d.offer, life = d.life, N = d.netz ? MARKT.MODUL3[d.netz] : null, h = "";
+    var ct = function (v) { return nf2.format(v) + " ct"; };
+    var span = b.regel.cap === b.netz.cap ? kwh(b.regel.cap) : kwh(b.regel.cap) + " bis " + kwh(b.netz.cap);
+    h += "<p>Beste Größe mit dynamischem Tarif" + (N ? " und Modul 3 von " + N.name : "") + ": <b>" + span + "</b>" + (b.fest.cap === b.regel.cap && b.fest.cap === b.netz.cap ? ", genau wie mit festem Preis." : " (mit festem Preis " + kwh(b.fest.cap) + ").") +
+      " Dein Angebot mit " + kwh(r.cap) + " spart dann <b>" + euro(off.regel) + " bis " + euro(off.netz) + " im Jahr</b> statt " + euro(off.fest) + " mit festem Preis. Wie viel davon im echten Haus ankommt, hängt von der Steuerung ab.</p>";
+    h += '<div class="tablewrap"><table class="rtab"><thead><tr><th>Größe</th><th>fester Preis</th><th>dynamisch, Speicher ohne Preissteuerung</th><th>klug gesteuert, nur Sonnenstrom</th><th>klug gesteuert, auch Netzstrom (Obergrenze)</th></tr></thead><tbody>';
+    d.rows.forEach(function (x) {
+      if (!x.cap) return;
+      var isOff = Math.abs(x.cap - r.cap) < 1e-9;
+      h += "<tr" + (isOff ? ' class="hl-off"' : "") + "><td>" + kwh(x.cap) + (isOff ? " <small>Angebot</small>" : "") + "</td>" +
+        [x.fest, x.regel, x.klug, x.netz].map(function (v) { return '<td class="num">' + euro(v) + "</td>"; }).join("") + "</tr>";
+    });
+    h += '<tr class="hl-base"><td>beste Größe <small>Bilanz ' + life + " J.</small></td>" + ["fest", "regel", "klug", "netz"].map(function (k) { return '<td class="num">' + kwh(b[k].cap) + ", " + signed(b[k].net) + "</td>"; }).join("") + "</tr>";
+    h += '</tbody></table></div><p class="fine">Ersparnis durch den Speicher pro Jahr.</p>';
+    h += "<p><b>Ohne Speicher</b> kostet dich Strom aus dem Netz abzüglich Einspeisevergütung mit dynamischem Tarif " + euro(d.noBat.dyn) + " im Jahr statt " + euro(d.noBat.fest) + " mit festem Preis" +
+      (d.noBat.dyn > d.noBat.fest + 20 ? ". Ein PV-Haus kauft vor allem abends und im Winter zu, wenn Börsenstrom teuer ist. Ein dynamischer Tarif lohnt sich deshalb erst, wenn Speicher, E-Auto oder Wärmepumpe nach dem Preis gesteuert werden." : ".") + "</p>";
+    h += "<p><b>Steuerung:</b> Ohne Preissteuerung lädt der Speicher Überschuss und deckt Bedarf, wie im übrigen Bericht. Klug gesteuert hält er Strom für teure Stunden zurück und lädt bei negativen Börsenpreisen. Mit Netzstrom lädt er zusätzlich nachts oder mittags billig nach, bei deinem Angebot rund " + nf0.format(Math.round(off.gc / 10) * 10) + " kWh im Jahr. Die beiden rechten Spalten kennen Preise, Sonne und Verbrauch des ganzen Jahres im Voraus. Das schafft kein Gerät, echte Steuerungen liegen dazwischen. Frag deinen Installateur, ob das System nach Börsenpreisen steuern kann. Lädt dein E-Auto selbst in den billigsten Stunden, reicht oft ein kleinerer Speicher.</p>";
+    if (N && !d.steuVE) h += '<p class="fine">Modul 3 bekommt nur, wer eine steuerbare Verbrauchseinrichtung hat. In deinen Angaben steht keine Wärmepumpe und kein E-Auto, und die Leistung des Speichers liegt unter 4,2 kW oder fehlt. Dann gilt für dich die Spalte ohne Modul 3.</p>';
+    h += '<p class="fine">Börsenpreise: Day-Ahead Deutschland/Luxemburg ' + PREIS_JAHR + " (SMARD, Bundesnetzagentur), Stunde für Stunde, " + d.neg + " Stunden mit negativem Preis. Das mittlere Preisniveau bleibt bei deinen " + nf2.format(o.price) + " ct/kWh: Ein Haushalt ohne PV zahlt im Mittel genau so viel wie mit festem Preis. In Stunden mit negativem Börsenpreis bekommen neue Anlagen keine Einspeisevergütung (Solarspitzengesetz). " +
+      (N ? "Modul 3 " + N.name + " (" + MARKT.MODUL3_STAND + ", netto): " + ct(N.nt[0]) + " von " + N.nt[1] + " bis " + N.nt[2] + " Uhr, " + ct(N.ht[0]) + " von " + N.ht[1] + " bis " + N.ht[2] + " Uhr, sonst " + ct(N.st) + (N.q ? ", nur April bis September" : ", ganzjährig") + ". " : "") +
+      "Wetter wie im übrigen Bericht, sonnige und billige Stunden fallen also nicht genau zusammen. Netzstrom im Speicher einer Anlage mit Einspeisevergütung regelt die Festlegung MiSpeL der Bundesnetzagentur, bis 30.09.2027 nur mit Einverständnis von Netz- und Messstellenbetreiber (Stand 01.10.2026).</p>";
+    return h;
   }
 
   // ---------- Bewertung nach dem Bericht (nur gekaufte Schlüssel, eine je Kauf; Worker prüft, Manuel gibt frei) ----------

@@ -79,3 +79,19 @@ Die KfW bietet mit Programm 270 einen Kredit für PV-Anlagen, mit dem auch Batte
 - Prüfen bis: 2027-06-30
 
 Zu Förderprogrammen der Länder, Städte und Stadtwerke hat Speicherklar keinen geprüften Stand, weil sie oft wechseln und schnell ausgeschöpft sind. Klara nennt keine einzelnen Programme, sondern verweist auf die Förderseite des eigenen Bundeslands, der Stadt oder des Stadtwerks und auf die Verbraucherzentrale.
+
+## Zeitvariables Netzentgelt (§ 14a EnWG, Modul 3)
+- Stand: 2026-12-08
+- Status: geltendes Recht (Pflichtangebot der Netzbetreiber seit 01.04.2025)
+- Quelle: BDEW-Anwendungshilfe Modul 3, Version 1.2 vom 17.07.2026, https://www.bdew.de/media/documents/2026-07-17_BDEW-Anwendungshilfe_Modul-3_V1.2.pdf
+- Prüfen bis: 2027-06-30
+
+Modul 3 ist ein Netzentgelt mit Niedrig-, Standard- und Hochlasttarif nach Uhrzeit. Es gibt es nur zusätzlich zu Modul 1 (pauschaler Rabatt) für Haushalte mit steuerbarer Verbrauchseinrichtung (Wärmepumpe, Wallbox, Speicher ab 4,2 kW Netzbezug) und intelligentem Messsystem. Zeitfenster und Preise legt jeder Netzbetreiber in seinem Preisblatt fest; sie gelten in mindestens zwei Quartalen. Ein Haushalt mit Standardprofil soll ohne Verschiebung gleich viel zahlen wie ohne Modul 3.
+
+## Netzstrom im Heimspeicher (MiSpeL)
+- Stand: 2026-12-08
+- Status: Festlegung der Bundesnetzagentur; Pauschaloption wartet auf beihilferechtliche Genehmigung
+- Quelle: Bundesnetzagentur, Hintergrundpapier MiSpeL vom 01.10.2026, https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Aufsicht/MiSpeL/DL/Hintergrundpapier.pdf?__blob=publicationFile&v=3
+- Prüfen bis: 2027-03-31
+
+Die Festlegung MiSpeL regelt, wie ein Speicher Netzstrom laden kann, ohne dass die Einspeisevergütung für den Solarstrom verloren geht. Für PV-Anlagen bis 30 kWp gibt es eine Pauschaloption: Ein Zähler mit Viertelstundenwerten am Hausanschluss genügt, Einspeisung bis 500 kWh je kWp gilt pauschal als förderfähig. Bis 30.09.2027 braucht man für die Optionen das Einverständnis von Netz- und Messstellenbetreiber.

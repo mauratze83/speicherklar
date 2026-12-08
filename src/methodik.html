@@ -83,7 +83,7 @@
 <li>Alterung des Speichers (siehe Vergleich oben)</li>
 <li>Steigende oder fallende Strompreise (siehe <a href="#strompreis">nächster Abschnitt</a>)</li>
 <li>Zinsen</li>
-<li>Dynamische Stromtarife</li>
+<li>Dynamische Stromtarife im kostenlosen Rechner (siehe <a href="#dynamisch">eigener Abschnitt</a>)</li>
 <li>Notstrom und Ersatzstrom</li>
 </ul>
 <p>Speicherklar ist eine Schätzung, keine Anlagenplanung. Für die Kaufentscheidung brauchst du Angebote von Fachbetrieben. Speicherklar hilft dir, sie zu prüfen.</p>
@@ -105,11 +105,35 @@
 <p class="note">Standard-Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh Verbrauch, Speicher 500 €/kWh, Einspeisung 7,70 ct, 15 Jahre. Gerechnet mit <code>src/sim.js</code> am 14.11.2026. Mittlere Spalte: gleichmäßige Änderung pro Jahr ab 33 ct im ersten Jahr, die über 15 Jahre auf diesen Durchschnitt führt.</p>
 <p>Sieben Cent mehr im Schnitt verschieben die beste Größe um eine Stufe. Ein Unterschied bleibt: Steigt der Preis erst nach und nach, ist der Speicher etwas später bezahlt als bei einem von Anfang an höheren Preis, weil die ersten Jahre günstiger sind.</p>
 
+<h2 id="dynamisch">Dynamischer Stromtarif und Modul 3</h2>
+<p>Der kostenlose Rechner bleibt beim festen Strompreis, weil ein dynamischer Tarif die beste Speichergröße kaum verschiebt. Ich habe das mit den echten Börsenpreisen 2025 (Day-Ahead Deutschland/Luxemburg, Stundenwerte von <a href="https://www.smard.de/home/marktdaten" rel="noopener">SMARD</a>) und mit zeitvariablem Netzentgelt nach § 14a EnWG Modul 3 nachgerechnet: vier Haushalte (ohne und mit Wärmepumpe, ohne und mit E-Auto), fünf Tarife, drei Arten der Steuerung. Mit der Steuerung des Rechners blieb die beste Größe in 19 von 20 Fällen gleich.</p>
+<p>Was sich ändert, ist der Wert des Speichers. Wie stark, hängt fast nur an der Steuerung:</p>
+<ul>
+<li><b>Ohne Preissteuerung</b> (Überschuss laden, Bedarf decken, wie im Rechner) wird der Speicher etwas mehr wert, weil er teure Abendstunden ersetzt.</li>
+<li><b>Klug gesteuert</b> hält er Strom für teure Stunden zurück und lädt gezielt bei negativen Börsenpreisen.</li>
+<li><b>Mit Netzladung</b> lädt er zusätzlich billigen Netzstrom, mit Modul 3 vor allem im billigen Zeitfenster des Netzbetreibers.</li>
+</ul>
+<p>Die beiden klug gesteuerten Fälle rechne ich als Optimierung über das ganze Jahr mit voller Kenntnis von Preisen, Sonne und Verbrauch. Das ist eine Obergrenze, die kein Gerät erreicht. Sie läuft in Stundenwerten; ihr Mehrwert gegenüber der einfachen Steuerung in Stundenwerten kommt auf das Ergebnis der 5-Minuten-Rechnung. Mit festem Preis liefert die Optimierung genau das Ergebnis des Rechners. Das mittlere Preisniveau halte ich gleich: Ein Haushalt ohne PV zahlt mit dem dynamischen Tarif im Mittel genau den eingestellten Strompreis. In Stunden mit negativem Börsenpreis gibt es keine Einspeisevergütung (Solarspitzengesetz, Anlagen ab 25.02.2025).</p>
+<div class="tablewrap"><table>
+<thead><tr><th>Beispiel</th><th>Steuerung</th><th>Beste Größe</th><th>Ersparnis pro Jahr</th></tr></thead>
+<tbody>
+<tr><td>4.500 kWh, fester Preis</td><td>wie im Rechner</td><td class="num">6 kWh</td><td class="num">393 €</td></tr>
+<tr><td>4.500 kWh, dynamisch</td><td>ohne Preissteuerung</td><td class="num">6 kWh</td><td class="num">433 €</td></tr>
+<tr><td>4.500 kWh, dynamisch</td><td>klug mit Netzladung</td><td class="num">6 kWh</td><td class="num">480 €</td></tr>
+<tr><td>+ 3.500 kWh Wärmepumpe, fester Preis</td><td>wie im Rechner</td><td class="num">8 kWh</td><td class="num">432 €</td></tr>
+<tr><td>+ Wärmepumpe, dynamisch + Modul 3</td><td>ohne Preissteuerung</td><td class="num">8 kWh</td><td class="num">487 €</td></tr>
+<tr><td>+ Wärmepumpe, dynamisch + Modul 3</td><td>klug mit Netzladung</td><td class="num">8 kWh</td><td class="num">703 €</td></tr>
+</tbody></table></div>
+<p class="note">Ruhrgebiet, 9 kWp Süd, 35°, Speicher 500 €/kWh, mittlerer Strompreis 33 ct/kWh, Einspeisung 7,70 ct, 15 Jahre. Modul 3 von Westnetz 2026 (netto 0,95 ct von 0 bis 7 Uhr, 15,65 ct von 15 bis 20 Uhr, sonst 9,53 ct, laut <a href="https://www.14a-atlas.de/netzbetreiber/westnetz/" rel="noopener">§14a-Atlas</a>). Gerechnet mit <code>src/sim.js</code> am 08.12.2026.</p>
+<p>Ohne gemessenen Lastgang lässt sich der genaue Betrag nur als Spanne angeben. Mehr als der Lastgang zählt, ob sich Verbraucher verschieben lassen: Lädt das E-Auto selbst in den billigsten Stunden, sinkt im Beispiel mit 2.000 kWh E-Auto die beste Größe von 10 auf 6 kWh. Börsenpreise und Wetter stammen aus verschiedenen Jahren (2025 und 2020), sonnige und billige Stunden fallen also nicht genau zusammen. Netzstrom im Speicher einer Anlage mit Einspeisevergütung regelt die Festlegung MiSpeL der Bundesnetzagentur; bis 30.09.2027 nur mit Einverständnis von Netz- und Messstellenbetreiber (Stand 01.10.2026). Speicherklar Pro zeigt diese Rechnung für dein Angebot als eigenen Abschnitt im Bericht, mit Modul 3 von Westnetz, Netze BW oder Bayernwerk Netz. Ausführlich: <a href="ratgeber/dynamischer-stromtarif-speicher.html">Dynamischer Stromtarif mit Speicher</a>.</p>
+
 <h2>Quellen</h2>
 <ul>
 <li><a href="https://joint-research-centre.ec.europa.eu/photovoltaic-geographical-information-system-pvgis_en" target="_blank" rel="noopener">PVGIS</a>, Gemeinsame Forschungsstelle der EU-Kommission: Sonnendaten SARAH3, Monatsmittel 2014–2023 und Stundenwerte 2020; für Speicherklar Pro Stundenwerte 2014–2023 je PLZ-Gebiet mit Lufttemperatur und Wind (ERA5)</li>
 <li><a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" target="_blank" rel="noopener">Bundesnetzagentur</a>: Einspeisevergütung nach EEG</li>
 <li><a href="https://zenodo.org/records/5642902" target="_blank" rel="noopener">WPuQ-Datensatz</a>, Institut für Solarenergieforschung Hameln: Haushalts- und Wärmepumpenstrom von Einfamilienhäusern, 2019–2020, CC BY 4.0</li>
+<li><a href="https://www.smard.de/home/marktdaten" target="_blank" rel="noopener">SMARD</a>, Bundesnetzagentur: Börsenstrompreise Day-Ahead Deutschland/Luxemburg, Stundenwerte 2025 (CC BY 4.0)</li>
+<li><a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Aufsicht/MiSpeL/DL/Hintergrundpapier.pdf?__blob=publicationFile&amp;v=3" target="_blank" rel="noopener">Bundesnetzagentur, Hintergrundpapier MiSpeL</a> (01.10.2026): Netzstrom in Heimspeichern</li>
 <li><a href="https://solar.htw-berlin.de/faq-unabhaengigkeitsrechner/" target="_blank" rel="noopener">HTW Berlin, FAQ zum Unabhängigkeitsrechner</a>: Annahmen der Vergleichsrechnung</li>
 </ul>
 </article>

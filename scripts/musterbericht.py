@@ -39,6 +39,8 @@ def main():
             page.route("**/validate", lambda r: r.fulfill(status=200, content_type="application/json", body='{"ok":true,"email":""}'))
             page.goto(f"http://127.0.0.1:{port}/pro/?vorab=1")
             page.wait_for_selector("#report-wrap:not([hidden]) #report section", timeout=60000)
+            # Abschnitt 7 (dynamischer Tarif) rechnet nach dem übrigen Bericht im Hintergrund
+            page.wait_for_function("document.getElementById('dynout') && !/Rechne/.test(document.getElementById('dynout').textContent)", timeout=120000)
             page.wait_for_timeout(1500)
             page.emulate_media(media="print")
             page.pdf(path=str(OUT), format="A4", print_background=True, prefer_css_page_size=True,

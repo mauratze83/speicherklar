@@ -1,23 +1,27 @@
 {
  "https://speicherklar.de/": {
   "date": "2026-12-08",
-  "hash": "7728fb452f6a"
+  "hash": "b224b66a73ad"
  },
  "https://speicherklar.de/kontakt.html": {
   "date": "2026-12-07",
   "hash": "e08694fed65d"
  },
  "https://speicherklar.de/methodik.html": {
-  "date": "2026-12-07",
-  "hash": "1585d2a2deb9"
+  "date": "2026-12-08",
+  "hash": "daf4e9056140"
  },
  "https://speicherklar.de/pro/": {
   "date": "2026-12-08",
-  "hash": "8612bd8f318b"
+  "hash": "f3ebfe51c16c"
  },
  "https://speicherklar.de/ratgeber/": {
-  "date": "2026-12-07",
-  "hash": "f1b9ea98b403"
+  "date": "2026-12-08",
+  "hash": "a6685beb0d58"
+ },
+ "https://speicherklar.de/ratgeber/dynamischer-stromtarif-speicher.html": {
+  "date": "2026-12-08",
+  "hash": "03001bba5ed4"
  },
  "https://speicherklar.de/ratgeber/einspeiseverguetung-2027.html": {
   "date": "2026-12-07",
@@ -28,16 +32,16 @@
   "hash": "fa95e817836f"
  },
  "https://speicherklar.de/ratgeber/pv-angebot-pruefen.html": {
-  "date": "2026-12-07",
-  "hash": "9490d8aedf80"
+  "date": "2026-12-08",
+  "hash": "b20fc6cab191"
  },
  "https://speicherklar.de/ratgeber/pv-anlage-groesse.html": {
   "date": "2026-12-07",
   "hash": "677da8d047ab"
  },
  "https://speicherklar.de/ratgeber/speicher-e-auto.html": {
-  "date": "2026-12-07",
-  "hash": "01332b571e34"
+  "date": "2026-12-08",
+  "hash": "9968dc56d3f2"
  },
  "https://speicherklar.de/ratgeber/speichergroesse-3000-kwh.html": {
   "date": "2026-12-07",
@@ -48,12 +52,12 @@
   "hash": "79bed08ef1de"
  },
  "https://speicherklar.de/ratgeber/stromspeicher-groesse-berechnen.html": {
-  "date": "2026-12-07",
-  "hash": "d088a9904dd2"
+  "date": "2026-12-08",
+  "hash": "5bf85c001855"
  },
  "https://speicherklar.de/ratgeber/stromspeicher-lohnt-sich-2027.html": {
-  "date": "2026-12-07",
-  "hash": "61150be3dd03"
+  "date": "2026-12-08",
+  "hash": "95eebb3cfa35"
  },
  "https://speicherklar.de/ratgeber/stromspeicher-nachruesten.html": {
   "date": "2026-12-07",
@@ -76,8 +80,8 @@
   "hash": "0111f79b4503"
  },
  "https://speicherklar.de/ratgeber/stromsteuer-stromspeicher.html": {
-  "date": "2026-12-07",
-  "hash": "32b583462b60"
+  "date": "2026-12-08",
+  "hash": "2f8c30b61607"
  },
  "https://speicherklar.de/so-gehts/": {
   "date": "2026-12-07",
