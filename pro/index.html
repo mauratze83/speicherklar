@@ -475,6 +475,22 @@ fieldset details.more{display:grid;gap:16px;margin:0}
 .haus-sum .hs-v{margin:0;font-size:15px}
 .haus-sum .hs-next{margin:0;font-size:14px;color:var(--sun-ink);font-weight:600}
 fieldset>.hint{font-size:13px;color:var(--muted)}
+/* Vergleich Kostenlos / Speicherklar Pro (src/vergleich.html), nur Startseite und /pro/ */
+.vergleich{padding-block:8px 36px}
+.vergleich h2{margin:0 0 6px}
+.vgl{width:100%;border-collapse:collapse;font-size:16px;min-width:0}
+.vgl th,.vgl td{text-align:left;vertical-align:middle;padding:12px 10px;border-bottom:1px solid var(--line)}
+.vgl thead th{font-family:var(--f-body);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.vgl thead th small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
+.vgl tbody th{font-family:var(--f-body);font-weight:400;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
+.vgl th:not(:first-child),.vgl td{text-align:center;width:22%}
+.vgl td.y{color:var(--pos)} .vgl td.y svg{display:inline-block;vertical-align:middle}
+.vgl td.n{color:var(--muted)}
+.vgl tr.preis th,.vgl tr.preis td{font-weight:700;border-bottom:0}
+.vgl tr.preis small{font-weight:400;color:var(--muted)}
+.vgl-cta{margin:18px 0 0}
+@media (max-width:560px){.vgl,.vgl tbody th,.vgl thead th{font-size:14.5px}.vgl th,.vgl td{padding:10px 6px}.vgl th:not(:first-child),.vgl td{width:24%}}
+#pro .vergleich{margin-top:28px;padding-block:0}
 /* Speicherklar Pro: Eingabe, Einordnung, Bericht, Druck */
 [hidden]{display:none!important}
 .unlocked .locked{display:none}
@@ -689,20 +705,6 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .lohnt-row{display:flex;justify-content:space-between;gap:12px;font-size:15px;align-items:baseline}
 .lohnt-row b{font-family:var(--f-mono,inherit);white-space:nowrap}
 .lohnt-row b.pos{color:var(--pos)}
-.vergleich{padding-block:8px 36px}
-.vergleich h2{margin:0 0 6px}
-.vgl{width:100%;border-collapse:collapse;font-size:16px;min-width:0}
-.vgl th,.vgl td{text-align:left;vertical-align:middle;padding:12px 10px;border-bottom:1px solid var(--line)}
-.vgl thead th{font-family:var(--f-body);font-weight:700;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
-.vgl thead th small{display:block;font-weight:400;font-size:13px;color:var(--muted)}
-.vgl tbody th{font-family:var(--f-body);font-weight:400;font-size:16px;text-transform:none;letter-spacing:0;color:var(--ink)}
-.vgl th:not(:first-child),.vgl td{text-align:center;width:22%}
-.vgl td.y{color:var(--pos)} .vgl td.y svg{display:inline-block;vertical-align:middle}
-.vgl td.n{color:var(--muted)}
-.vgl tr.preis th,.vgl tr.preis td{font-weight:700;border-bottom:0}
-.vgl tr.preis small{font-weight:400;color:var(--muted)}
-.vgl-cta{margin:18px 0 0}
-@media (max-width:560px){.vgl,.vgl tbody th,.vgl thead th{font-size:14.5px}.vgl th,.vgl td{padding:10px 6px}.vgl th:not(:first-child),.vgl td{width:24%}}
 .field .lbl{font-weight:600;font-size:15.5px}
 </style>
 </head>
@@ -937,23 +939,23 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
   <section class="wrap vergleich" id="vergleich" aria-labelledby="vergleich-h">
     <h2 id="vergleich-h">Kostenlos und Speicherklar Pro im Vergleich</h2>
-    <p class="sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt.</p>
-    <div class="tablewrap"><table class="vgl">
-      <thead><tr><th scope="col">Was du bekommst</th><th scope="col">Kostenlos <small>Rechner und Ampel</small></th><th scope="col">Speicherklar Pro</th></tr></thead>
-      <tbody>
-        <tr><th scope="row">Wirtschaftlichste Speichergröße für dein Haus</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Amortisation und Bilanz über die Laufzeit</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Erste Einschätzung deines Angebots als Ampel</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">PV-Anlage und Speicher zusammen optimieren</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Wetter deines PLZ-Gebiets Stunde für Stunde, zehn Wetterjahre</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Jede Dachfläche mit eigener Leistung und Neigung</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Was die passende Größe in der Anschaffung spart</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Fragen an deinen Installateur</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Szenarien nebeneinander: EEG-Reform, Strompreis, E-Auto, Wärmepumpe</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr><th scope="row">Bericht als PDF zum Behalten</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-        <tr class="preis"><th scope="row">Preis</th><td>0 €</td><td><span class="js-price">49 €</span> <small>einmalig</small></td></tr>
-      </tbody>
-    </table></div>
+<p class="sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt.</p>
+<div class="tablewrap"><table class="vgl">
+  <thead><tr><th scope="col">Was du bekommst</th><th scope="col">Kostenlos <small>Rechner und Ampel</small></th><th scope="col">Speicherklar Pro</th></tr></thead>
+  <tbody>
+    <tr><th scope="row">Wirtschaftlichste Speichergröße für dein Haus</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Amortisation und Bilanz über die Laufzeit</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Erste Einschätzung deines Angebots als Ampel</th><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">PV-Anlage und Speicher zusammen optimieren</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Wetter deines PLZ-Gebiets Stunde für Stunde, zehn Wetterjahre</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Jede Dachfläche mit eigener Leistung und Neigung</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Was die passende Größe in der Anschaffung spart</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Fragen an deinen Installateur</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Szenarien nebeneinander: EEG-Reform, Strompreis, E-Auto, Wärmepumpe</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Bericht als PDF zum Behalten</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr class="preis"><th scope="row">Preis</th><td>0 €</td><td><span class="js-price">49 €</span> <small>einmalig</small></td></tr>
+  </tbody>
+</table></div>
     <p class="vgl-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot eintragen</a></p>
   </section>
 
@@ -2268,7 +2270,7 @@ var FELDER = (function () {
   function selectKey() { var r = document.createRange(); r.selectNodeContents($("mykey-v")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   function unlock(key, email, until) {
     showUntil(until);
-    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("teaser").classList.add("unlocked");
+    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; $("teaser").classList.add("unlocked");
     showKey(key);
     if (state.result) renderReport();
     else { var m = $("kaufmsg"); m.hidden = false; m.className = "wait-msg ok"; m.textContent = "Speicherklar Pro ist auf diesem Gerät freigeschaltet. Trag dein Angebot ein und klick auf „Angebot prüfen“, dann erscheint der vollständige Bericht."; }

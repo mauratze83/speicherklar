@@ -60,15 +60,19 @@ head = f"""<!doctype html>
 {head_meta("img/og/start.png", "Speicherklar: Lohnt sich dein Stromspeicher? Verkäufer rechnen mit Juli, ich rechne auch mit November.")}
 {analytics()}
 <style>
-{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}{(S / "rechner.css").read_text()}</style>
+{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}{(S / "vergleich.css").read_text()}{(S / "rechner.css").read_text()}</style>
 </head>
 <body>
 """
+def vergleich():
+    """Vergleich Kostenlos / Speicherklar Pro aus src/vergleich.html (Startseite und Speicherklar Pro)."""
+    return "\n".join(l for l in (S / "vergleich.html").read_text().splitlines() if not l.startswith("<!--"))
+
 def vorteile(prefix):
     """Vorteile-Kacheln aus src/vorteile.html (Startseite und Speicherklar Pro)."""
     return "\n".join(l for l in (S / "vorteile.html").read_text().splitlines() if not l.startswith("<!--")).replace("{P}", prefix)
 
-html = head + prerender((S / "body.html").read_text().replace("<!--VORTEILE-->", vorteile(""))).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
+html = head + prerender((S / "body.html").read_text().replace("<!--VORTEILE-->", vorteile("")).replace("<!--VERGLEICH-->", vergleich())).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
 _cfg = (S / "pro-config.js").read_text()
 _cv = lambda k: re.search(k + r'\s*:\s*"?([^",\n]*)"?', _cfg).group(1)
 PRO_VALUES = {"{{PRO_PUBLIC}}": _cv("publicFrom"), "{{PRO_INTRO}}": _cv("introUntil"), "{{PRO_PRICE}}": _cv("price"), "{{PRO_REGULAR}}": _cv("regularPrice")}
@@ -83,7 +87,7 @@ def js(name): return (S / name).read_text().split('if(typeof module!=="undefined
 _plz2 = S / "plz2.json"
 _areas = json.loads(_plz2.read_text())["gebiete"] if _plz2.exists() else {}
 plz2_js = "var PLZ2=" + json.dumps({k: {"n": a["n"], "lat": a["lat"], "lon": a["lon"], "H": a["H"], "Kd": a["Kd"]} for k, a in _areas.items()}, ensure_ascii=False, separators=(",", ":")) + ";"
-pro_css = ((S / "fonts.css").read_text() + (S / "style.css").read_text()).replace("url(fonts/", "url(../fonts/") + (S / "felder.css").read_text() + (S / "pro.css").read_text()
+pro_css = ((S / "fonts.css").read_text() + (S / "style.css").read_text()).replace("url(fonts/", "url(../fonts/") + (S / "felder.css").read_text() + (S / "vergleich.css").read_text() + (S / "pro.css").read_text()
 # Kundenbewertungen auf /pro/: nur freigegebene aus src/bewertungen.json (schreibt der Workflow "Bewertungen").
 # Sichtbar erst ab BEWERTUNGEN_AB Stück; darüber steht immer der Hinweis zur Echtheit (§ 5b Abs. 3 UWG).
 import html as _html, datetime as _dt
@@ -139,7 +143,7 @@ pro_head = f"""<!doctype html>
 </head>
 <body>
 """
-pro_html = pro_head + (S / "pro-body.html").read_text().replace("<!--VORTEILE-->", vorteile("../")).replace("<!--VIDEO-->", video_trigger("pro")).replace("<!--BEWERTUNGEN-->", BEW_HTML).replace("<!--BEW-KURZ-->", BEW_KURZ).replace("<!--HEADER-->", header("../", "pro")).replace("<!--FOOTER-->", footer("../")) + \
+pro_html = pro_head + (S / "pro-body.html").read_text().replace("<!--VORTEILE-->", vorteile("../")).replace("<!--VERGLEICH-->", vergleich().replace("{{PRO_PRICE}}", _cv("price"))).replace("<!--VIDEO-->", video_trigger("pro")).replace("<!--BEWERTUNGEN-->", BEW_HTML).replace("<!--BEW-KURZ-->", BEW_KURZ).replace("<!--HEADER-->", header("../", "pro")).replace("<!--FOOTER-->", footer("../")) + \
     "\n<script>\n" + "\n".join([js("sim.js"), plz2_js, js("draw.js"), js("markt.js"), (S / "pro-config.js").read_text(), js("pro.js"), (S / "felder.js").read_text(), (S / "pro-ui.js").read_text()]) + "</script>\n</body>\n</html>\n"
 (S.parent / "pro").mkdir(exist_ok=True)
 (S.parent / "pro" / "index.html").write_text(pro_html)

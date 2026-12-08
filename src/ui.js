@@ -407,6 +407,6 @@
 (function(){
   var b=document.getElementById("pricebox");if(!b)return;
   var today=new Date().toISOString().slice(0,10),pub=b.getAttribute("data-public"),intro=b.getAttribute("data-intro");
-  if(intro&&today>intro){document.getElementById("pro-price").innerHTML=b.getAttribute("data-regular")+" € <small>einmalig</small>";document.getElementById("pro-intro").hidden=true;}
+  if(intro&&today>intro){document.getElementById("pro-price").innerHTML=b.getAttribute("data-regular")+" € <small>einmalig</small>";document.getElementById("pro-intro").hidden=true;[].forEach.call(document.querySelectorAll(".js-price"),function(el){el.textContent=b.getAttribute("data-regular")+" €";});}
   if(pub&&today>=pub){document.getElementById("pro-buy").hidden=false;document.getElementById("pro-tag").textContent="Speicherklar Pro";}
 })();
