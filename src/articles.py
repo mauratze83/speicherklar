@@ -15,8 +15,8 @@ ARTICLES = [
 "cta": "pro",
 "kennzahl": {"v": "6 kWh", "t": "bleiben im Beispiel die beste Speichergröße, mit festem und mit dynamischem Tarif"},
 "related": ["speicher-e-auto", "stromspeicher-lohnt-sich-2027", "pv-angebot-pruefen"],
-"bars": {"title": "Bilanz des 6-kWh-Speichers nach 15 Jahren: fester und dynamischer Tarif", "caption": "9 kWp Süd, 35°, 4.500 kWh, Speicher 500 €/kWh, mittlerer Strompreis 33 ct/kWh, Einspeisung 7,70 ct (0 ct bei negativem Börsenpreis außer beim festen Tarif), Börsenpreise 2025. Die beiden unteren Zeilen sind Obergrenzen mit voller Kenntnis des ganzen Jahres.",
-         "rows": [["Fester Preis", 2899], ["Dynamisch, ohne Preissteuerung", 3499], ["Dynamisch, klug gesteuert", 4077], ["Dynamisch, klug mit Netzladung", 4204]], "best": "Dynamisch, klug mit Netzladung", "mark": "Fester Preis"},
+"bars": {"title": "Bilanz des 6-kWh-Speichers nach 15 Jahren: fester und dynamischer Tarif", "caption": "9 kWp Süd, 35°, 4.500 kWh, Speicher 500 €/kWh, mittlerer Strompreis 33 ct/kWh, Einspeisung 7,70 ct (0 ct bei negativem Börsenpreis, bei beiden Tarifen), Börsenpreise 2025. Die beiden unteren Zeilen sind Obergrenzen mit voller Kenntnis des ganzen Jahres.",
+         "rows": [["Fester Preis", 3070], ["Dynamisch, ohne Preissteuerung", 3499], ["Dynamisch, klug gesteuert", 4069], ["Dynamisch, klug mit Netzladung", 4195]], "best": "Dynamisch, klug mit Netzladung", "mark": "Fester Preis"},
 "title": "Dynamischer Stromtarif mit Speicher: Lohnt sich das?",
 "seo_title": "Dynamischer Stromtarif mit Speicher",
 "h1": "Dynamischer Stromtarif mit Speicher: Lohnt sich das?",
@@ -32,17 +32,17 @@ ARTICLES = [
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Tarif und Steuerung</th><th>Beste Größe</th><th>Ersparnis pro Jahr</th><th>Bilanz nach 15 Jahren</th></tr></thead>
 <tbody>
-<tr><td>Fester Preis 33 ct</td><td class="num">6 kWh</td><td class="num">393 €</td><td class="num">+2.899 €</td></tr>
+<tr><td>Fester Preis 33 ct</td><td class="num">6 kWh</td><td class="num">405 €</td><td class="num">+3.070 €</td></tr>
 <tr><td>Dynamisch, ohne Preissteuerung</td><td class="num">6 kWh</td><td class="num">433 €</td><td class="num">+3.499 €</td></tr>
-<tr><td>Dynamisch, klug gesteuert</td><td class="num">6 kWh</td><td class="num">472 €</td><td class="num">+4.077 €</td></tr>
-<tr class="hl"><td>Dynamisch, klug mit Netzladung</td><td class="num">6 kWh</td><td class="num">480 €</td><td class="num">+4.204 €</td></tr>
+<tr><td>Dynamisch, klug gesteuert</td><td class="num">6 kWh</td><td class="num">471 €</td><td class="num">+4.069 €</td></tr>
+<tr class="hl"><td>Dynamisch, klug mit Netzladung</td><td class="num">6 kWh</td><td class="num">480 €</td><td class="num">+4.195 €</td></tr>
 </tbody></table></div>
-<p>In allen Fällen bringen 6 kWh am meisten. Die klug gesteuerten Fälle sind eine Obergrenze: Die Rechnung kennt Preise, Sonne und Verbrauch des ganzen Jahres im Voraus. Das schafft kein Gerät. Echte Steuerungen landen irgendwo zwischen der zweiten und der vierten Zeile. Netzladung bringt im Haus ohne Wärmepumpe wenig, der Speicher lädt dafür nur rund 230 kWh im Jahr aus dem Netz.</p>
+<p>In allen Fällen bringen 6 kWh am meisten. Beim festen Preis zeigt der kostenlose Rechner 393 € statt 405 €, weil er die Stunden mit negativem Börsenpreis nicht kennt (dazu unten mehr). Die klug gesteuerten Fälle sind eine Obergrenze: Die Rechnung kennt Preise, Sonne und Verbrauch des ganzen Jahres im Voraus. Das schafft kein Gerät. Echte Steuerungen landen irgendwo zwischen der zweiten und der vierten Zeile. Netzladung bringt im Haus ohne Wärmepumpe wenig, der Speicher lädt dafür nur rund 230 kWh im Jahr aus dem Netz.</p>
 <!--BARS-->
 
 <h2>Ohne Speicher wird es teurer</h2>
 <p>Ein PV-Haus kauft Strom vor allem abends und im Winter zu. Genau dann ist Börsenstrom teuer. Mittags, wenn er billig ist, liefert das eigene Dach. Im Beispiel kostet der Strom aus dem Netz ohne Speicher deshalb 539 € im Jahr statt 490 € mit festem Preis, jeweils abzüglich der Einspeisevergütung. Ein dynamischer Tarif lohnt sich für ein PV-Haus erst, wenn Speicher, E-Auto oder Wärmepumpe nach dem Preis gesteuert werden.</p>
-<p>Bei den 490 € ist schon eingerechnet, dass neue Anlagen bei negativen Börsenpreisen keine Einspeisevergütung bekommen. Das gilt nach dem Solarspitzengesetz für alle Anlagen ab dem 25.02.2025, egal welchen Stromtarif du hast. 2025 gab es 401 Stunden mit negativem Preis.</p>
+<p>In beiden Zahlen ist eingerechnet, dass neue Anlagen bei negativen Börsenpreisen keine Einspeisevergütung bekommen. Das gilt nach <a href="https://www.gesetze-im-internet.de/eeg_2014/__51.html" rel="noopener">§ 51 EEG</a> für Anlagen ab dem 25.02.2025, egal welchen Stromtarif du hast, und zwar ab dem Jahr nach dem Einbau des Smart Meters. Ab 7 kWp ist das Smart Meter Pflicht. 2025 gab es 401 Stunden mit negativem Preis. Die ausgefallenen Stunden hängt das EEG hinten an die 20 Jahre Vergütung an (§ 51a). Das rechne ich nicht ein.</p>
 
 <h2>Mit Wärmepumpe und Modul 3</h2>
 <p>Modul 3 bekommt nur, wer eine Wärmepumpe, eine Wallbox oder einen Speicher ab 4,2 kW Ladeleistung aus dem Netz hat, dazu ein Smart Meter. Es kommt immer zusammen mit Modul 1, dem pauschalen Rabatt aufs Netzentgelt. Die Zeitfenster legt jeder Netzbetreiber selbst fest. Bei Westnetz im Ruhrgebiet kostet das Netzentgelt 2026 von 0 bis 7 Uhr 0,95 ct statt 9,53 ct, von 15 bis 20 Uhr 15,65 ct, jeweils netto (Preisblatt 2026 laut <a href="https://www.14a-atlas.de/netzbetreiber/westnetz/" rel="noopener">§14a-Atlas</a>).</p>
@@ -50,10 +50,10 @@ ARTICLES = [
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Tarif und Steuerung</th><th>Beste Größe</th><th>Ersparnis mit 8 kWh pro Jahr</th></tr></thead>
 <tbody>
-<tr><td>Fester Preis 33 ct</td><td class="num">8 kWh</td><td class="num">432 €</td></tr>
+<tr><td>Fester Preis 33 ct</td><td class="num">8 kWh</td><td class="num">450 €</td></tr>
 <tr><td>Dynamisch + Modul 3, ohne Preissteuerung</td><td class="num">8 kWh</td><td class="num">487 €</td></tr>
-<tr><td>Dynamisch + Modul 3, klug gesteuert</td><td class="num">8 kWh</td><td class="num">550 €</td></tr>
-<tr class="hl"><td>Dynamisch + Modul 3, klug mit Netzladung</td><td class="num">8 kWh</td><td class="num">703 €</td></tr>
+<tr><td>Dynamisch + Modul 3, klug gesteuert</td><td class="num">8 kWh</td><td class="num">549 €</td></tr>
+<tr class="hl"><td>Dynamisch + Modul 3, klug mit Netzladung</td><td class="num">8 kWh</td><td class="num">702 €</td></tr>
 </tbody></table></div>
 <p>Auch hier bleibt die beste Größe bei 8 kWh. Modul 3 allein bringt ohne Steuerung fast nichts. Erst wenn der Speicher nachts billig lädt und zwischen 15 und 20 Uhr entlädt, wird es deutlich mehr. Dafür lädt er rund 1.280 kWh im Jahr aus dem Netz. Bei Netzbetreibern mit dem billigen Fenster mittags, etwa Bayernwerk, bringt Netzladung weniger, weil dann ohnehin Sonnenstrom da ist.</p>
 

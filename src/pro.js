@@ -229,7 +229,8 @@ var PRO = (function () {
   // Rechnet dasselbe Angebot mit Börsenpreisen eines echten Jahres (spot: 8.760 Stundenwerte in €/MWh, Ortszeit) und auf Wunsch
   // mit zeitvariablem Netzentgelt nach § 14a EnWG Modul 3 (netz: Schlüssel aus MARKT.MODUL3). Das mittlere Preisniveau bleibt
   // gleich: Ein Haushalt ohne PV mit Standardprofil zahlt im Mittel genau o.price. Neue Anlagen bekommen bei negativen
-  // Börsenpreisen keine Vergütung (Solarspitzengesetz, Inbetriebnahme ab 25.02.2025).
+  // Börsenpreisen keine Vergütung (§ 51 EEG, gilt mit Smart Meter, unabhängig vom Bezugstarif; daher auch in der Spalte
+  // "fest", die deshalb von der Hauptrechnung abweicht, wenn es negative Stunden gibt).
   // Drei Steuerungen: "regel" = Speicher wie in der Hauptrechnung (Überschuss laden, Bedarf decken), nur anders bepreist;
   // "klug" = Laden und Entladen nach Preis, nur mit Sonnenstrom; "netz" = zusätzlich billig aus dem Netz laden.
   // "klug" und "netz" sind eine Optimierung über das ganze Jahr mit voller Kenntnis von Preisen, Sonne und Verbrauch, also eine
@@ -300,20 +301,21 @@ var PRO = (function () {
     if (W && !o.region.wx) { o = clone(o); o.region = Object.assign({}, o.region, { wx: W.wx(W.main) }); }
     var pr = S.profiles(o), feedc = tariff(o, kwpOf(o.roofs)), T = dynTariff(o, spot, netz, feedc);
     var caps = DYNCAPS.slice(); if (caps.indexOf(r.cap) < 0) caps.push(r.cap); caps.sort(function (a, b) { return a - b; });
-    var TF = { buy: new Float64Array(8760).fill(o.price), feed: new Float64Array(8760).fill(feedc) };
+    // Fester Preis mit derselben Einspeiseregel: § 51 EEG hängt nicht am Bezugstarif, also auch hier 0 ct bei negativem Börsenpreis
+    var TF = { buy: new Float64Array(8760).fill(o.price), feed: T.feed };
     return { o: o, r: r, pr: pr, T: T, TF: TF, netz: netz || null, caps: caps, rows: [] };
   }
   function dynStep(D, cap) {
     var o = D.o, r = D.r, pr = D.pr, T = D.T, pw = cap > 0 ? power(o, cap, r.cap) : 0;
-    if (cap <= 0) { var c0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, true), h0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, false); D.c0 = c0; D.h0 = h0; D.f0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, D.TF, true); D.rows.push({ cap: 0, regel: 0, klug: 0, netz: 0, gc: 0, cost: 0 }); return; }
+    if (cap <= 0) { var c0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, true), h0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, T, false); D.c0 = c0; D.h0 = h0; D.f0 = costRule(pr.gen, pr.load, 0, 0, pr.fc, D.TF, true); D.rows.push({ cap: 0, fest: 0, regel: 0, klug: 0, netz: 0, gc: 0, cost: 0 }); return; }
     var fine = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, true), hr = costRule(pr.gen, pr.load, cap, pw, pr.fc, T, false);
     var k = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, false), n = costOpt(pr.gen, pr.load, cap, pw, pr.fc, T, true);
     var regel = D.c0 - fine, add = function (c) { return regel + Math.max(0, hr - c); };
-    D.rows.push({ cap: cap, regel: regel, klug: add(k.cost), netz: add(n.cost), gc: n.gridCharge, cost: costFor(cap, r.cap, r.store) });
+    var fest = D.f0 - costRule(pr.gen, pr.load, cap, pw, pr.fc, D.TF, true);
+    D.rows.push({ cap: cap, fest: fest, regel: regel, klug: add(k.cost), netz: add(n.cost), gc: n.gridCharge, cost: costFor(cap, r.cap, r.store) });
   }
   function dynFinish(D) {
-    var life = D.o.life, fixRow = function (c) { return D.r.rows.filter(function (x) { return Math.abs(x.cap - c) < 1e-9; })[0]; };
-    D.rows.forEach(function (x) { var f = fixRow(x.cap); x.fest = f ? f.save : 0; });
+    var life = D.o.life;
     var pick = function (k) {
       var b = D.rows.reduce(function (a, x) { return x[k] * life - x.cost > a[k] * life - a.cost + 1e-6 ? x : a; });
       return { cap: b.cap, save: b[k], net: b[k] * life - b.cost };
