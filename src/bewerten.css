@@ -1,0 +1,18 @@
+/* Bewertungsformular für Rechner und kostenlose Ampel (src/bewerten.js); Grundstil wie das Käufer-Formular in pro.css */
+.bw-form{max-width:760px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:4px}
+.bw-form h2{font-family:var(--f-display);font-stretch:105%;font-size:20px;margin:0 0 4px}
+.bw-form .sub{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.bw-form textarea{width:100%;min-height:100px;resize:vertical;font:inherit;line-height:1.45}
+.bw-form input[type=text]{max-width:32ch}
+.bw-form .btn{justify-self:start}
+.bw-pick{display:flex;gap:4px}
+.bw-pick button{font:inherit;font-size:30px;line-height:1;background:none;border:0;padding:6px 4px;min-width:44px;min-height:44px;color:var(--line);cursor:pointer;border-radius:6px}
+.bw-pick button.on{color:var(--sun)}
+.bw-pick button:focus-visible{outline:2px solid var(--sun-ink);outline-offset:1px}
+.bw-ok{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:6px 0 10px}
+.bw-ok input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--sun)}
+.bw-frei{margin:24px 0 0;max-width:none}
+.bw-more{display:grid;gap:4px;margin-top:10px}
+.bw-more[hidden],.bw-pub[hidden]{display:none}
+.bw-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bw-danke h2{margin:0}

@@ -194,6 +194,7 @@
     var p=read();outputs(p,plzOk);
     if(miss.length){showEmpty(miss);return;}
     $("leer").hidden=true;$("res-body").hidden=false;$("f-bat").hidden=false;$("res-tag").hidden=!example;
+    BEWERTEN.show("rechner",!example);
     $("rbar").href="#ergebnis";$("rbar").querySelector(".rbar-cap").textContent=example?"Beispielhaus":"Dein Ergebnis";
     var res=evaluate(p);
     // Solange niemand die Speichergröße verschoben hat, zeigt der Rechner die Größe, bei der am meisten übrig bleibt

@@ -85,7 +85,7 @@ assert.equal((await call(env({ REVIEW_ADMIN_KEY: "" }), "/admin/reviews", {}, "a
 assert.equal((await call(e, "/admin/review", { rid: saved.rid, status: "weg" }, "admin-123")).s, 400);
 assert.equal((await call(e, "/admin/review", { rid: "000000000000", status: "frei" }, "admin-123")).s, 404); ok("ungültige Freigabe abgelehnt");
 { const r = await call(e, "/admin/review", { rid: saved.rid, status: "frei" }, "admin-123"); assert.deepEqual(r.j, { ok: true, build: true }); assert.equal(dispatches, 1); }
-{ assert.equal((await call(e, "/reviews")).j.offen, 0); const pub = (await call(e, "/reviews")).j.reviews; assert.equal(pub.length, 1); assert.deepEqual(Object.keys(pub[0]).sort(), ["date", "name", "rid", "stars", "text"]);
+{ assert.equal((await call(e, "/reviews")).j.offen, 0); const pub = (await call(e, "/reviews")).j.reviews; assert.equal(pub.length, 1); assert.deepEqual(Object.keys(pub[0]).sort(), ["art", "date", "name", "rid", "stars", "text"]); assert.equal(pub[0].art, "pro");
   assert.ok(!JSON.parse(e.LICENSES.m.get("rev:cs_paid"))._k); ok("freigegeben: öffentlich, nur erlaubte Felder, Neubau gestartet"); }
 { const r = await call(e, "/admin/review", { rid: saved.rid, status: "ab" }, "admin-123"); assert.equal(r.j.build, true); assert.equal(dispatches, 2);
   assert.deepEqual((await call(e, "/reviews")).j.reviews, []); ok("wieder entfernt: Neubau, nicht mehr öffentlich"); }
@@ -93,5 +93,47 @@ assert.equal((await call(e, "/admin/review", { rid: "000000000000", status: "fre
   const r = await call(e2, "/admin/review", { rid, status: "ab" }, "admin-123"); assert.equal(r.j.build, false); assert.equal(dispatches, 2); ok("offene ablehnen: kein Neubau"); }
 { const e3 = env({ GH_DISPATCH_TOKEN: "" }); await call(e3, "/review", { key: K, ...GOOD }); const rid = JSON.parse(e3.LICENSES.m.get("rev:cs_paid")).rid;
   const r = await call(e3, "/admin/review", { rid, status: "frei" }, "admin-123"); assert.deepEqual(r.j, { ok: true, build: false }); ok("ohne GitHub-Schlüssel: gespeichert, build false"); }
+
+// Käufer: nur Sterne ohne Text geht (Name und Einwilligung entfallen)
+{ const e4 = env(); const r = await call(e4, "/review", { key: K, stars: 4, text: "", name: "Petra" });
+  assert.equal(r.j.ok, true); const sv = JSON.parse(e4.LICENSES.m.get("rev:cs_paid"));
+  assert.equal(sv.text, ""); assert.equal(sv.name, ""); assert.equal(sv.art, "pro"); assert.equal(sv.status, "offen"); ok("Käufer: nur Sterne gespeichert"); }
+
+// Rechner und Ampel ohne Schlüssel (seit 09.12.2026)
+const reqIp = (path, body, ip) => new Request("https://w.test" + path, { method: "POST", headers: { Origin: ORIGIN, "Content-Type": "application/json", "CF-Connecting-IP": ip }, body: JSON.stringify(body) });
+const callIp = async (e, body, ip = "1.2.3.4") => { const r = await W.fetch(reqIp("/review", body, ip), e); return { s: r.status, j: await r.json() }; };
+const FREE = { art: "rechner", stars: 4, text: "Der Rechner hat mir gezeigt, welche Größe passt.", name: "Jens", ok: true, hp: "", ms: 8000 };
+{ const f = env();
+  assert.equal((await callIp(f, FREE)).j.ok, true);
+  const k = [...f.LICENSES.m.keys()].find((x) => x.startsWith("rev:f-")); const sv = JSON.parse(f.LICENSES.m.get(k));
+  assert.equal(sv.art, "rechner"); assert.equal(sv.status, "offen"); assert.equal(k, "rev:f-" + sv.rid); ok("Rechner: Bewertung mit Text offen gespeichert");
+  // Spam: verstecktes Feld oder zu schnell → stilles ok, nichts gespeichert
+  const before = [...f.LICENSES.m.keys()].filter((x) => x.startsWith("rev:")).length;
+  assert.equal((await callIp(f, { ...FREE, hp: "http://spam" }, "9.9.9.1")).j.ok, true);
+  assert.equal((await callIp(f, { ...FREE, ms: 500 }, "9.9.9.2")).j.ok, true);
+  assert.equal((await callIp(f, { ...FREE, ms: undefined }, "9.9.9.3")).j.ok, true);
+  assert.equal([...f.LICENSES.m.keys()].filter((x) => x.startsWith("rev:")).length, before); ok("Bots: stilles ok, nichts gespeichert");
+  // Nur Sterne → Statistik, keine Bewertung
+  assert.equal((await callIp(f, { art: "ampel", stars: 5, hp: "", ms: 4000 }, "5.5.5.5")).j.ok, true);
+  assert.equal((await callIp(f, { art: "ampel", stars: 3, text: "  ", hp: "", ms: 4000 }, "5.5.5.6")).j.ok, true);
+  const st = JSON.parse(f.LICENSES.m.get("stat:bew:" + new Date().toISOString().slice(0, 7)));
+  assert.deepEqual(st.ampel, { n: 2, sum: 8 }); assert.equal([...f.LICENSES.m.keys()].filter((x) => x.startsWith("rev:")).length, before); ok("nur Sterne: nur Statistik");
+  // Eingaben wie bei Käufern geprüft
+  assert.equal((await callIp(f, { ...FREE, text: "kurz" }, "7.7.7.1")).s, 400);
+  assert.equal((await callIp(f, { ...FREE, ok: false }, "7.7.7.2")).s, 400);
+  assert.equal((await callIp(f, { ...FREE, text: "Schaut auf www.example.com vorbei, super Seite!" }, "7.7.7.3")).s, 400); ok("Rechner: ungültige Eingaben 400");
+  // Grenze je Anschluss
+  const g = env();
+  for (let i = 0; i < 3; i++) assert.equal((await callIp(g, FREE, "8.8.8.8")).s, 200);
+  assert.equal((await callIp(g, FREE, "8.8.8.8")).s, 429); assert.equal((await callIp(g, FREE, "8.8.4.4")).s, 200); ok("höchstens 3 je Anschluss und Tag");
+  assert.ok(![...g.LICENSES.m.keys()].some((x) => x.includes("8.8.8.8"))); ok("IP-Adresse nicht im Klartext gespeichert");
+  // Unbekannte Art ohne Schlüssel → Käufer-Weg → 403
+  assert.equal((await callIp(f, { ...FREE, art: "pro" }, "6.6.6.6")).s, 403); ok("art pro ohne Schlüssel 403");
+  // Admin sieht Art und Sterne-Statistik, öffentlich keine Statistik
+  const a = (await call(f, "/admin/reviews", {}, "admin-123")).j; assert.equal(a.reviews[0].art, "rechner"); assert.equal(a.sterne[0].ampel.n, 2);
+  assert.ok(!("sterne" in (await call(f, "/reviews")).j)); ok("Admin: Art und Sterne, öffentlich nicht");
+  // Freigabe einer Rechner-Bewertung
+  const r = await call(f, "/admin/review", { rid: sv.rid, status: "frei" }, "admin-123"); assert.equal(r.j.ok, true);
+  assert.equal((await call(f, "/reviews")).j.reviews[0].art, "rechner"); ok("Rechner-Bewertung freigegeben und öffentlich mit Art"); }
 
 console.log(`\n${n} Prüfungen bestanden`);

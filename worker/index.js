@@ -6,9 +6,13 @@
    POST /validate  { key, device }     → { ok, email, until } Schlüssel prüfen: Signatur, bezahlt, nicht erstattet, nicht gesperrt, nicht abgelaufen, Gerätelimit
    POST /recover   { email }           → { ok }             Schlüssel noch einmal per Mail an diese Adresse (Antwort verrät nichts)
 
-   Bewertungen (nur echte Käufer, eine je Kauf, erst nach Freigabe durch Manuel sichtbar):
+   Bewertungen (seit 09.12.2026 auch für Rechner und kostenlose Ampel; erst nach Freigabe durch Manuel sichtbar):
    POST /review/status { key }                         → { can, done }    darf dieser Schlüssel bewerten? schon bewertet?
-   POST /review        { key, stars, text, name, ok }  → { ok }           Bewertung speichern, Status "offen"
+   POST /review        { key, stars, text, name, ok }  → { ok }           Käufer: Bewertung zu Speicherklar Pro speichern, Status "offen", eine je Kauf
+   POST /review        { art, stars, text, name, ok, hp, ms } → { ok }   art "rechner" oder "ampel", ohne Schlüssel. Text ist freiwillig:
+                       ohne Text zählen nur die Sterne in stat:bew:JJJJ-MM (nie öffentlich), mit Text Bewertung rev:f-<rid> mit Status "offen".
+                       Spam-Schutz: hp (verstecktes Feld) muss leer sein, ms (Zeit seit Formularanfang) mindestens MIN_MS,
+                       höchstens FREE_PER_IP je Tag und Anschluss (Hash der IP-Adresse, 1 Tag gespeichert), höchstens FREE_PER_DAY insgesamt"
    POST /reviews       {}                              → { reviews: [..], offen } freigegebene Bewertungen (ohne Kauf-ID) und Zahl der offenen; liest der Workflow "Bewertungen" und der Umsatz-Review
    POST /admin/reviews {}            + Authorization: Bearer REVIEW_ADMIN_KEY → { reviews: [..] } alle Bewertungen mit Status
    POST /admin/review  { rid, status } + Authorization                         → { ok, build }  "frei" oder "ab"; startet den Workflow "Bewertungen"
@@ -19,7 +23,10 @@
    KV LICENSES:  "lic:<checkout-id>" → { devices: [..], email: "m•••@gmx.de", mailed: true, blocked: false,
                                          activatedAt: "2026-12-03T10:00:00.000Z", until: "2027-06-30" (optional) }
                  "rec:<email>:<tag>" → Zähler gegen Missbrauch von /recover
-                 "rev:<checkout-id>" → { rid, stars, text, name, date: "2026-11-24", status: "offen"|"frei"|"ab", decided }
+                 "rev:<checkout-id>" → { rid, art: "pro", stars, text, name, date: "2026-11-24", status: "offen"|"frei"|"ab", decided }  (text "" = nur Sterne)
+                 "rev:f-<rid>"       → { rid, art: "rechner"|"ampel", stars, text, name, date, status, decided }
+                 "stat:bew:<JJJJ-MM>" → { rechner: { n, sum }, ampel: { n, sum } }   Sterne ohne Text von Rechner und Ampel
+                 "rl:<hash>"         → Zähler je Anschluss und Tag (Hash aus IP, Datum und LICENSE_SECRET), "rlday:<datum>" → Zähler je Tag
    Sperren: im Cloudflare-Dashboard unter Workers KV den Eintrag lic:<checkout-id> öffnen und "blocked": true setzen.
    Verlängern: dort "until": "JJJJ-MM-TT" setzen (letzter gültiger Tag); das ersetzt das berechnete Ende.
 
@@ -154,10 +161,12 @@ async function reviewer(env, key) {
   if (lic.blocked) return { ok: false, reason: "blocked" };
   return { ok: true, id };
 }
+// Text ist freiwillig (seit 09.12.2026): ohne Text zählen nur die Sterne, Name und Einwilligung entfallen dann.
 function cleanReview(body) {
   const stars = Number(body.stars), text = String(body.text || "").replace(/\r/g, "").replace(/\n{3,}/g, "\n\n").trim();
   const name = String(body.name || "").replace(/\s+/g, " ").trim();
   if (!Number.isInteger(stars) || stars < 1 || stars > 5) return { error: "Bitte wähl 1 bis 5 Sterne." };
+  if (!text) return { stars, text: "", name: "" };
   if (text.length < REVIEW_MIN) return { error: `Bitte schreib mindestens ${REVIEW_MIN} Zeichen.` };
   if (text.length > REVIEW_MAX) return { error: `Bitte höchstens ${REVIEW_MAX} Zeichen.` };
   if (name.length > NAME_MAX) return { error: `Der Name darf höchstens ${NAME_MAX} Zeichen haben.` };
@@ -166,7 +175,43 @@ function cleanReview(body) {
   if (body.ok !== true) return { error: "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." };
   return { stars, text, name };
 }
-const publicReview = (r) => ({ rid: r.rid, stars: r.stars, text: r.text, name: r.name, date: r.date });
+const publicReview = (r) => ({ rid: r.rid, art: r.art || "pro", stars: r.stars, text: r.text, name: r.name, date: r.date });
+const ARTEN = ["rechner", "ampel"];
+const MIN_MS = 3000, FREE_PER_IP = 3, FREE_PER_DAY = 60;
+// Zähler mit Grenze; true = Grenze erreicht
+async function overLimit(env, k, max) {
+  const n = Number((await env.LICENSES.get(k)) || 0);
+  if (n >= max) return true;
+  await env.LICENSES.put(k, String(n + 1), { expirationTtl: 172800 });
+  return false;
+}
+// Bewertung ohne Kauf (Rechner, kostenlose Ampel). Bots bekommen ein stilles ok, damit sie nicht nachbessern.
+async function freeReview(req, env, body) {
+  const art = String(body.art);
+  const c = cleanReview(body);
+  if (c.error) return { s: 400, j: { error: c.error } };
+  if (!env.LICENSES) return { s: 500, j: { error: "Speicher fehlt" } };
+  if (String(body.hp || "") !== "" || !(Number(body.ms) >= MIN_MS)) return { s: 200, j: { ok: true } };
+  const ip = req.headers.get("CF-Connecting-IP") || "";
+  if (await overLimit(env, `rl:${await sha(ip + "|" + today() + "|" + env.LICENSE_SECRET)}`, FREE_PER_IP)) return { s: 429, j: { error: "Von diesem Anschluss kamen heute schon mehrere Bewertungen. Bitte versuch es morgen wieder." } };
+  if (await overLimit(env, `rlday:${today()}`, FREE_PER_DAY)) return { s: 429, j: { error: "Heute kamen schon sehr viele Bewertungen. Bitte versuch es morgen wieder." } };
+  if (!c.text) {
+    const k = `stat:bew:${today().slice(0, 7)}`, st = (await env.LICENSES.get(k, "json")) || {};
+    const a = st[art] || { n: 0, sum: 0 }; a.n++; a.sum += c.stars; st[art] = a;
+    await env.LICENSES.put(k, JSON.stringify(st));
+    return { s: 200, j: { ok: true } };
+  }
+  const rid = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  await env.LICENSES.put(`rev:f-${rid}`, JSON.stringify({ rid, art, ...c, date: today(), status: "offen" }));
+  return { s: 200, j: { ok: true } };
+}
+// Sterne ohne Text von Rechner und Ampel, die letzten 12 Monate (nur für die Freigabeseite)
+async function starStats(env) {
+  if (!env.LICENSES) return [];
+  const l = await env.LICENSES.list({ prefix: "stat:bew:" }), out = [];
+  for (const k of l.keys) out.push({ monat: k.name.slice(9), ...((await env.LICENSES.get(k.name, "json")) || {}) });
+  return out.sort((a, b) => b.monat.localeCompare(a.monat)).slice(0, 12);
+}
 async function allReviews(env) {
   if (!env.LICENSES) return [];
   const out = [];
@@ -270,6 +315,11 @@ export default {
         return json(req, env, { can: true, done });
       }
 
+      if (path === "/review" && ARTEN.includes(body.art) && !body.key) {
+        const r = await freeReview(req, env, body);
+        return json(req, env, r.j, r.s);
+      }
+
       if (path === "/review") {
         const v = await reviewer(env, body.key);
         if (!v.ok) return json(req, env, { error: "Bewerten kann nur, wer Speicherklar Pro gekauft hat." }, 403);
@@ -278,7 +328,7 @@ export default {
         if (!env.LICENSES) return json(req, env, { error: "Speicher fehlt" }, 500);
         if (await env.LICENSES.get(`rev:${v.id}`)) return json(req, env, { error: "Zu diesem Kauf gibt es schon eine Bewertung." }, 409);
         const rid = [...crypto.getRandomValues(new Uint8Array(6))].map((b) => b.toString(16).padStart(2, "0")).join("");
-        await env.LICENSES.put(`rev:${v.id}`, JSON.stringify({ rid, ...c, date: today(), status: "offen" }));
+        await env.LICENSES.put(`rev:${v.id}`, JSON.stringify({ rid, art: "pro", ...c, date: today(), status: "offen" }));
         return json(req, env, { ok: true });
       }
 
@@ -292,7 +342,7 @@ export default {
         if (!env.REVIEW_ADMIN_KEY) return json(req, env, { error: "Unbekannter Pfad" }, 404);
         if (!(await isAdmin(req, env))) return json(req, env, { error: "Falscher Schlüssel" }, 401);
         const list = await allReviews(env);
-        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })) });
+        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })), sterne: await starStats(env) });
         const status = String(body.status || "");
         if (!["frei", "ab"].includes(status)) return json(req, env, { error: "Status muss frei oder ab sein" }, 400);
         const r = list.find((x) => x.rid === body.rid);

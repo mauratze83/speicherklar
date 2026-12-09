@@ -244,6 +244,8 @@
     Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .to-price"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); showStep(1, "f-total"); });
     });
+    // Bewertung der kostenlosen Ampel (seit 09.12.2026); nach dem Freischalten übernimmt das Käufer-Formular unter dem Bericht
+    BEWERTEN.show("ampel", !state.unlocked);
     state.checks = (state.checks || 0) + 1;
     state.ampel = ampelData(t);
     // wievielte Prüfung in diesem Seitenaufruf (zeigt, ob Leute so lange probieren, bis alles grün ist)
@@ -419,6 +421,7 @@
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; $("teaser").classList.add("unlocked");
+    BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
     else { var m = $("kaufmsg"); m.hidden = false; m.className = "wait-msg ok"; m.textContent = "Speicherklar Pro ist auf diesem Gerät freigeschaltet. Trag dein Angebot ein und klick auf „Angebot prüfen“, dann erscheint der vollständige Bericht."; }
@@ -768,6 +771,7 @@
   }
 
   // ---------- Bewertung nach dem Bericht (nur gekaufte Schlüssel, eine je Kauf; Worker prüft, Manuel gibt frei) ----------
+  // Seit 09.12.2026 geht auch nur Sterne ohne Text: zählt nach der Freigabe in die Sternezahl, ohne eigene Karte.
   var reviewAsked = false;
   function reviewSetup() {
     var lic = load(KEY_LIC);
@@ -779,26 +783,27 @@
     var stars = 0, btns = document.querySelectorAll("#bw-stars button");
     function paint(n) { Array.prototype.forEach.call(btns, function (b) { var v = +b.getAttribute("data-v"); b.classList.toggle("on", v <= n); b.setAttribute("aria-checked", String(v === stars)); }); }
     Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener("click", function () { stars = +b.getAttribute("data-v"); paint(stars); });
+      b.addEventListener("click", function () { stars = +b.getAttribute("data-v"); paint(stars); $("bw-more").hidden = false; });
       b.addEventListener("mouseenter", function () { paint(+b.getAttribute("data-v")); });
       b.addEventListener("mouseleave", function () { paint(stars); });
       b.addEventListener("keydown", function (e) {
         var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (!d) return;
-        e.preventDefault(); stars = Math.max(1, Math.min(5, (stars || 0) + d)); paint(stars); btns[stars - 1].focus();
+        e.preventDefault(); stars = Math.max(1, Math.min(5, (stars || 0) + d)); paint(stars); $("bw-more").hidden = false; btns[stars - 1].focus();
       });
     });
+    $("bw-text").addEventListener("input", function () { $("bw-pub").hidden = !this.value.trim(); });
     $("bwform").addEventListener("submit", function (e) {
       e.preventDefault();
-      var msg = $("bw-msg"), btn = $("bw-btn"), text = $("bw-text").value.trim(), name = $("bw-name").value.trim(), lic = load(KEY_LIC);
-      var err = !stars ? "Bitte wähl 1 bis 5 Sterne." : text.length < 20 ? "Bitte schreib mindestens 20 Zeichen." : /https?:|www\.|@/i.test(text + " " + name) ? "Bitte ohne Links und Mailadressen." : !$("bw-ok").checked ? "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." : "";
+      var msg = $("bw-msg"), btn = $("bw-btn"), text = $("bw-text").value.trim(), name = text ? $("bw-name").value.trim() : "", lic = load(KEY_LIC);
+      var err = !stars ? "Bitte wähl 1 bis 5 Sterne." : text && text.length < 20 ? "Bitte schreib mindestens 20 Zeichen oder lass das Feld leer." : /https?:|www\.|@/i.test(text + " " + name) ? "Bitte ohne Links und Mailadressen." : text && !$("bw-ok").checked ? "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." : "";
       if (err) { msg.className = "wait-msg err"; msg.textContent = err; return; }
       if (!lic || !lic.key) { msg.className = "wait-msg err"; msg.textContent = "Dein Lizenzschlüssel fehlt auf diesem Gerät."; return; }
       btn.disabled = true; btn.textContent = "Wird gesendet…";
-      api("/review", { key: lic.key, stars: stars, text: text, name: name, ok: true }).then(function (j) {
+      api("/review", { key: lic.key, stars: stars, text: text, name: name, ok: !!text }).then(function (j) {
         btn.disabled = false; btn.textContent = "Bewertung abschicken";
         if (j.ok) {
-          track("pro-bewertung", { sterne: String(stars) });
-          $("bwform").innerHTML = '<h2>Danke für deine Bewertung!</h2><p class="sub">Ich lese sie und gebe sie dann frei. Auf dieser Seite erscheinen die Bewertungen, sobald es mindestens drei sind.</p>';
+          track("pro-bewertung", { sterne: String(stars), text: text ? "ja" : "nein" });
+          $("bwform").innerHTML = '<h2>Danke für deine Bewertung!</h2><p class="sub">' + (text ? "Ich lese sie und gebe sie dann frei." : "Ich gebe deine Sterne frei, dann zählen sie in die Bewertung von Speicherklar Pro.") + " Auf dieser Seite erscheinen die Bewertungen, sobald es mindestens drei sind.</p>";
         } else { msg.className = "wait-msg err"; msg.textContent = j.error || "Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal."; }
       }, function () { btn.disabled = false; btn.textContent = "Bewertung abschicken"; msg.className = "wait-msg err"; msg.textContent = "Keine Verbindung. Bitte versuch es gleich noch einmal."; });
     });
