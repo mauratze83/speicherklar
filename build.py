@@ -60,7 +60,7 @@ head = f"""<!doctype html>
 {head_meta("img/og/start.png", "Speicherklar: Lohnt sich dein Stromspeicher? Verkäufer rechnen mit Juli, ich rechne auch mit November.")}
 {analytics()}
 <style>
-{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}{(S / "vergleich.css").read_text()}{(S / "rechner.css").read_text()}</style>
+{(S / "fonts.css").read_text()}{(S / "style.css").read_text()}{(S / "felder.css").read_text()}{(S / "vergleich.css").read_text()}{(S / "rechner.css").read_text()}{(S / "bewerten.css").read_text()}</style>
 </head>
 <body>
 """
@@ -72,7 +72,9 @@ def vorteile(prefix):
     """Vorteile-Kacheln aus src/vorteile.html (Startseite und Speicherklar Pro)."""
     return "\n".join(l for l in (S / "vorteile.html").read_text().splitlines() if not l.startswith("<!--")).replace("{P}", prefix)
 
-html = head + prerender((S / "body.html").read_text().replace("<!--VORTEILE-->", vorteile("")).replace("<!--VERGLEICH-->", vergleich())).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
+# Bewertung für Rechner und kostenlose Ampel (src/bewerten.js), Worker-Adresse aus pro-config.js
+BW_JS = "var BW_API=" + json.dumps(re.search(r'api:\s*"([^"]*)"', (S / "pro-config.js").read_text()).group(1)) + ";\n" + (S / "bewerten.js").read_text()
+html = head + prerender((S / "body.html").read_text().replace("<!--VORTEILE-->", vorteile("")).replace("<!--VERGLEICH-->", vergleich())).replace("<!--RATGEBER-->", (S / "ratgeber-teaser.html").read_text()).replace("<!--VIDEO-->", video_trigger("start")).replace("<!--HEADER-->", header("./", "rechner")).replace("<!--FOOTER-->", footer("./")) + "\n<script>\n" + sim + "\n" + (S / "draw.js").read_text().split("if (typeof module")[0] + "\n" + (S / "felder.js").read_text() + "\n" + BW_JS + "\nvar SCENE0=" + json.dumps(PRERENDER["scene"]) + ";\n" + (S / "ui.js").read_text() + "</script>\n</body>\n</html>\n"
 _cfg = (S / "pro-config.js").read_text()
 _cv = lambda k: re.search(k + r'\s*:\s*"?([^",\n]*)"?', _cfg).group(1)
 PRO_VALUES = {"{{PRO_PUBLIC}}": _cv("publicFrom"), "{{PRO_INTRO}}": _cv("introUntil"), "{{PRO_PRICE}}": _cv("price"), "{{PRO_REGULAR}}": _cv("regularPrice")}
@@ -87,40 +89,59 @@ def js(name): return (S / name).read_text().split('if(typeof module!=="undefined
 _plz2 = S / "plz2.json"
 _areas = json.loads(_plz2.read_text())["gebiete"] if _plz2.exists() else {}
 plz2_js = "var PLZ2=" + json.dumps({k: {"n": a["n"], "lat": a["lat"], "lon": a["lon"], "H": a["H"], "Kd": a["Kd"]} for k, a in _areas.items()}, ensure_ascii=False, separators=(",", ":")) + ";"
-pro_css = ((S / "fonts.css").read_text() + (S / "style.css").read_text()).replace("url(fonts/", "url(../fonts/") + (S / "felder.css").read_text() + (S / "vergleich.css").read_text() + (S / "pro.css").read_text()
+pro_css = ((S / "fonts.css").read_text() + (S / "style.css").read_text()).replace("url(fonts/", "url(../fonts/") + (S / "felder.css").read_text() + (S / "vergleich.css").read_text() + (S / "bewerten.css").read_text() + (S / "pro.css").read_text()
 # Kundenbewertungen auf /pro/: nur freigegebene aus src/bewertungen.json (schreibt der Workflow "Bewertungen").
-# Sichtbar erst ab BEWERTUNGEN_AB Stück; darüber steht immer der Hinweis zur Echtheit (§ 5b Abs. 3 UWG).
+# Seit 09.12.2026 mit Art: "pro" (Kauf geprüft, auch nur Sterne ohne Text), "rechner", "ampel" (immer mit Text).
+# Sternezahl, Kurzzeile im Kaufkasten und JSON-LD zählen nur Käufer und erscheinen ab BEWERTUNGEN_AB Käufer-Bewertungen.
+# Karten (nur mit Text, Käufer zuerst) erscheinen ab BEWERTUNGEN_AB Karten. Darüber steht immer der Hinweis zur Echtheit (§ 5b Abs. 3 UWG).
 import html as _html, datetime as _dt
 BEWERTUNGEN_AB = 3
 _bew = json.loads((S / "bewertungen.json").read_text())["bewertungen"]
-_bew_on = len(_bew) >= BEWERTUNGEN_AB
+for _b in _bew: _b.setdefault("art", "pro")
+_pro = [b for b in _bew if b["art"] == "pro"]
+_cards = sorted([b for b in _bew if b["text"]], key=lambda b: (b["art"] != "pro", b["art"] != "ampel"))
+_frei = [b for b in _cards if b["art"] != "pro"]
+_pro_on = len(_pro) >= BEWERTUNGEN_AB
+_bew_on = _pro_on or len(_cards) >= BEWERTUNGEN_AB
 def _stars(n): return f'<span class="bw-stars" role="img" aria-label="{n} von 5 Sternen">' + "★" * n + '<span class="bw-off">' + "★" * (5 - n) + "</span></span>"
-_avg = round(sum(b["stars"] for b in _bew) / len(_bew), 1) if _bew else 0
+_avg = round(sum(b["stars"] for b in _pro) / len(_pro), 1) if _pro else 0
 _avg_de = f"{_avg:.1f}".replace(".", ",")
 _date_de = lambda d: ".".join(reversed(d.split("-")))
+_ART = {"pro": ('<span class="bw-art pro">Speicherklar Pro · Kauf geprüft</span>', "Käufer von Speicherklar Pro"),
+        "ampel": ('<span class="bw-art">Kostenlose Ampel</span>', "Nutzer der kostenlosen Ampel"),
+        "rechner": ('<span class="bw-art">Rechner</span>', "Nutzer des Rechners")}
 BEW_HTML, BEW_KURZ, BEW_LD = "", "", ""
 if _bew_on:
     _items = "".join(
-        f'<li class="bw-item"><div class="bw-top">{_stars(b["stars"])} <span class="bw-who"><b>{_html.escape(b["name"]) or "Käufer von Speicherklar Pro"}</b> <span>· Kauf geprüft · {_date_de(b["date"])}</span></span></div>'
-        f'<p>{_html.escape(b["text"]).replace(chr(10), "<br>")}</p></li>' for b in _bew)
+        f'<li class="bw-item"><div class="bw-top">{_stars(b["stars"])} {_ART[b["art"]][0]}</div>'
+        f'<p class="bw-who"><b>{_html.escape(b["name"]) or _ART[b["art"]][1]}</b> <span>· {_date_de(b["date"])}</span></p>'
+        f'<p>{_html.escape(b["text"]).replace(chr(10), "<br>")}</p></li>' for b in _cards)
+    _nfrei = f"{len(_frei)} {'Bewertung' if len(_frei) == 1 else 'Bewertungen'} zu Rechner und Ampel"
+    if _pro_on:
+        _sum = f'{_stars(round(_avg))} <b>{_avg_de} von 5</b> <span class="bw-n">aus {len(_pro)} Bewertungen von Käufern' + (f", dazu {_nfrei}" if _frei else "") + "</span>"
+    else:
+        _sum = f'<span class="bw-n">{_nfrei}' + (f", dazu {len(_pro)} von {'einem Käufer' if len(_pro) == 1 else 'Käufern'}" if _pro else "") + "</span>"
     BEW_HTML = f"""<section class="bw" id="bewertungen" aria-labelledby="bw-h">
   <div class="wrap">
-    <h2 id="bw-h">Was Käufer sagen</h2>
-    <p class="bw-sum">{_stars(round(_avg))} <b>{_avg_de} von 5</b> <span class="bw-n">aus {len(_bew)} Bewertungen</span></p>
-    <p class="bw-echt"><b>So prüfe ich die Bewertungen:</b> Bewerten kann nur, wer Speicherklar Pro gekauft hat. Das Formular erscheint erst nach dem Kauf, prüft den Lizenzschlüssel, und je Kauf geht eine Bewertung. Ich veröffentliche alle Bewertungen, auch kritische, und ändere keine Texte. Weg lasse ich nur Beleidigungen, Werbung und Texte mit persönlichen Daten. Für eine Bewertung gibt es kein Geld und keinen Rabatt.</p>
-    <ul class="bw-list">{_items}</ul>
+    <h2 id="bw-h">Was andere sagen</h2>
+    <p class="bw-sum">{_sum}</p>
+    <p class="bw-echt"><b>So prüfe ich die Bewertungen:</b> Bewertungen mit „Kauf geprüft“ kommen von Käufern von Speicherklar Pro. Das Formular dafür erscheint erst nach dem Kauf und prüft den Lizenzschlüssel, je Kauf geht eine Bewertung. Nur diese Bewertungen zählen in die Sterne oben, auch wenn jemand nur Sterne ohne Text vergibt. Rechner und kostenlose Ampel kann jeder bewerten, der dort ein Ergebnis gesehen hat. Ob die Person sie für ihr eigenes Haus genutzt hat, kann ich nicht prüfen. Von dort erscheinen nur Bewertungen mit Text. Ich veröffentliche alle Bewertungen, auch kritische, und ändere keine Texte. Weg lasse ich nur Beleidigungen, Werbung, Spam und Texte mit persönlichen Daten. Für eine Bewertung gibt es kein Geld und keinen Rabatt.</p>
+    {'<ul class="bw-list">' + _items + '</ul>' if _cards else ''}
   </div>
 </section>"""
-    BEW_KURZ = f'<p class="note bw-kurz"><a href="#bewertungen">{_stars(round(_avg))} {_avg_de} von 5 aus {len(_bew)} Bewertungen von Käufern</a></p>'
+if _pro_on:
+    BEW_KURZ = f'<p class="note bw-kurz"><a href="#bewertungen">{_stars(round(_avg))} {_avg_de} von 5 aus {len(_pro)} Bewertungen von Käufern</a></p>'
     _intro_on = _dt.date.today().isoformat() <= PRO_VALUES["{{PRO_INTRO}}"]
     _offer = {"@type": "Offer", "price": PRO_VALUES["{{PRO_PRICE}}" if _intro_on else "{{PRO_REGULAR}}"], "priceCurrency": "EUR", "url": SITE + "pro/", "availability": "https://schema.org/InStock"}
     if _intro_on: _offer["priceValidUntil"] = PRO_VALUES["{{PRO_INTRO}}"]
     _prod = {"@context": "https://schema.org", "@type": "Product", "name": "Speicherklar Pro", "url": SITE + "pro/",
              "description": "Angebots-Check für PV-Anlage und Speicher mit PDF-Bericht: beste Kombination aus PV-Größe und Speicher, Preis-Check, Fragen an den Installateur.",
              "brand": {"@type": "Brand", "name": "Speicherklar"}, "image": SITE + "img/og/pro.png", "offers": _offer,
-             "aggregateRating": {"@type": "AggregateRating", "ratingValue": _avg, "reviewCount": len(_bew), "bestRating": 5, "worstRating": 1},
+             "aggregateRating": {"@type": "AggregateRating", "ratingValue": _avg, "ratingCount": len(_pro), "bestRating": 5, "worstRating": 1},
              "review": [{"@type": "Review", "author": {"@type": "Person", "name": b["name"]}, "datePublished": b["date"], "reviewBody": b["text"],
-                         "reviewRating": {"@type": "Rating", "ratingValue": b["stars"], "bestRating": 5, "worstRating": 1}} for b in _bew if b["name"]][:10]}
+                         "reviewRating": {"@type": "Rating", "ratingValue": b["stars"], "bestRating": 5, "worstRating": 1}} for b in _pro if b["name"] and b["text"]][:10]}
+    _ntext = len([b for b in _pro if b["text"]])
+    if _ntext: _prod["aggregateRating"]["reviewCount"] = _ntext
     BEW_LD = '<script type="application/ld+json">' + json.dumps(_prod, ensure_ascii=False).replace("</", "<\\/") + "</script>\n"
 pro_head = f"""<!doctype html>
 <html lang="de">
@@ -144,7 +165,7 @@ pro_head = f"""<!doctype html>
 <body>
 """
 pro_html = pro_head + (S / "pro-body.html").read_text().replace("<!--VORTEILE-->", vorteile("../")).replace("<!--VERGLEICH-->", vergleich().replace("{{PRO_PRICE}}", _cv("price"))).replace("<!--VIDEO-->", video_trigger("pro")).replace("<!--BEWERTUNGEN-->", BEW_HTML).replace("<!--BEW-KURZ-->", BEW_KURZ).replace("<!--HEADER-->", header("../", "pro")).replace("<!--FOOTER-->", footer("../")) + \
-    "\n<script>\n" + "\n".join([js("sim.js"), plz2_js, js("draw.js"), js("markt.js"), (S / "pro-config.js").read_text(), js("pro.js"), (S / "felder.js").read_text(), (S / "pro-ui.js").read_text()]) + "</script>\n</body>\n</html>\n"
+    "\n<script>\n" + "\n".join([js("sim.js"), plz2_js, js("draw.js"), js("markt.js"), (S / "pro-config.js").read_text(), js("pro.js"), (S / "felder.js").read_text(), BW_JS, (S / "pro-ui.js").read_text()]) + "</script>\n</body>\n</html>\n"
 (S.parent / "pro").mkdir(exist_ok=True)
 (S.parent / "pro" / "index.html").write_text(pro_html)
 print("pro/index.html:", len(pro_html), "Zeichen,", len(_areas), "PLZ-Gebiete,", len(_bew), "Bewertungen" + ("" if _bew_on else f" (sichtbar ab {BEWERTUNGEN_AB})"))

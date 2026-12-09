@@ -33,6 +33,8 @@ button:disabled{opacity:.5;cursor:wait}
 .text{white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0 12px}
 .st{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;border:1px solid var(--line)}
 .st.frei{color:var(--pos);border-color:var(--pos)} .st.ab{color:var(--neg);border-color:var(--neg)}
+.art{font-size:13px;font-weight:700;padding:2px 8px;border-radius:99px;background:var(--surface);border:1px solid var(--line)} .art.pro{border-color:var(--sun)}
+.sterne{font-size:14px;margin:0 0 14px}
 .msg{font-weight:600;font-size:14.5px;margin:10px 0}
 .msg.ok{color:var(--pos)} .msg.err{color:var(--neg)}
 .rule{font-size:14px;color:var(--muted);border-left:3px solid var(--sun);padding:8px 12px;margin:0 0 16px;background:var(--surface);border-radius:0 8px 8px 0}
@@ -58,6 +60,7 @@ button:disabled{opacity:.5;cursor:wait}
     </div>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <div id="list"></div>
+    <p class="meta sterne" id="sterne"></p>
     <div class="row"><button type="button" class="link" id="reload">Neu laden</button> <button type="button" class="link" id="logout">Abmelden</button></div>
   </div>
 </main>
@@ -80,9 +83,15 @@ button:disabled{opacity:.5;cursor:wait}
     call("/admin/reviews").then(function (j) {
       if (j.status === 401 || j.status === 404) { setKey(""); showLogin(j.status === 404 ? "Die Freigabe ist im Worker noch nicht eingerichtet (Secret REVIEW_ADMIN_KEY fehlt)." : "Der Schlüssel stimmt nicht."); return; }
       if (!j.reviews) { say("Laden hat nicht geklappt.", "err"); return; }
-      all = j.reviews; $("login").hidden = true; $("app").hidden = false; say(""); draw();
+      all = j.reviews; stats(j.sterne || []); $("login").hidden = true; $("app").hidden = false; say(""); draw();
     }, function () { say("Keine Verbindung zum Worker.", "err"); $("app").hidden = false; $("login").hidden = true; });
   }
+  // Sterne ohne Text von Rechner und Ampel (nie öffentlich), je Monat
+  function stats(list) {
+    var f = function (a) { return a && a.n ? a.n + "× im Schnitt " + (a.sum / a.n).toFixed(1).replace(".", ",") : "keine"; };
+    $("sterne").innerHTML = list.length ? "<b>Nur Sterne, ohne Text</b> (nicht öffentlich): " + list.map(function (m) { return esc(m.monat.split("-").reverse().join(".")) + ": Rechner " + f(m.rechner) + ", Ampel " + f(m.ampel); }).join(" · ") : "";
+  }
+  var ART = { pro: "Speicherklar Pro · Kauf geprüft", ampel: "Kostenlose Ampel", rechner: "Rechner" };
   function draw() {
     Array.prototype.forEach.call($("tabs").querySelectorAll("button"), function (b) {
       var s = b.getAttribute("data-s"), n = all.filter(function (r) { return r.status === s; }).length;
@@ -93,9 +102,10 @@ button:disabled{opacity:.5;cursor:wait}
       var btns = r.status === "offen" ? '<button class="frei" data-a="frei">Freigeben</button> <button class="ab" data-a="ab">Ablehnen</button>'
         : r.status === "frei" ? '<button class="ab" data-a="ab">Wieder entfernen</button>' : '<button class="frei" data-a="frei">Doch freigeben</button>';
       return '<div class="card" data-rid="' + esc(r.rid) + '"><div class="row"><span class="stars" aria-label="' + r.stars + ' von 5 Sternen">' + "★".repeat(r.stars) + "<i>" + "★".repeat(5 - r.stars) + "</i></span> " +
+        '<span class="art ' + esc(r.art || "pro") + '">' + (ART[r.art] || ART.pro) + "</span> " +
         '<span class="meta"><b>' + (esc(r.name) || "ohne Namen") + "</b> · eingegangen " + de(r.date) + (r.decided ? " · entschieden " + de(r.decided) : "") + "</span>" +
         (r.status !== "offen" ? ' <span class="st ' + r.status + '">' + (r.status === "frei" ? "freigegeben" : "abgelehnt") + "</span>" : "") +
-        '</div><p class="text">' + esc(r.text) + '</p><div class="row">' + btns + "</div></div>";
+        '</div><p class="text">' + (r.text ? esc(r.text) : "<i>nur Sterne, ohne Text (zählt in die Sternezahl, keine eigene Karte)</i>") + '</p><div class="row">' + btns + "</div></div>";
     }).join("") : '<p class="meta">Keine Bewertungen in dieser Liste.</p>';
   }
   $("list").addEventListener("click", function (e) {
@@ -107,7 +117,7 @@ button:disabled{opacity:.5;cursor:wait}
       all.forEach(function (r) { if (r.rid === rid) { r.status = a; r.decided = new Date().toISOString().slice(0, 10); } });
       draw();
       var shown = all.filter(function (r) { return r.status === "frei"; }).length;
-      if (a === "frei" || j.build) say(j.build ? "Gespeichert. Die Seite wird neu gebaut und ist in etwa zwei Minuten aktuell." + (shown < 3 ? " Sichtbar werden die Bewertungen erst ab drei freigegebenen (jetzt " + shown + ")." : "") : "Gespeichert, aber der Neubau ließ sich nicht starten (Secret GH_DISPATCH_TOKEN prüfen). In GitHub den Workflow „Bewertungen“ von Hand starten.", j.build ? "ok" : "err");
+      if (a === "frei" || j.build) say(j.build ? "Gespeichert. Die Seite wird neu gebaut und ist in etwa zwei Minuten aktuell." + (shown < 3 ? " Sichtbar werden die Bewertungen erst ab drei freigegebenen mit Text oder drei von Käufern (jetzt " + shown + " freigegeben)." : "") : "Gespeichert, aber der Neubau ließ sich nicht starten (Secret GH_DISPATCH_TOKEN prüfen). In GitHub den Workflow „Bewertungen“ von Hand starten.", j.build ? "ok" : "err");
       else say("Abgelehnt. Die Bewertung erscheint nicht auf der Seite.", "ok");
     }, function () { say("Keine Verbindung zum Worker.", "err"); draw(); });
   });

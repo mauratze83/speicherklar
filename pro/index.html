@@ -494,6 +494,24 @@ fieldset>.hint{font-size:13px;color:var(--muted)}
 #pro .vergleich h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;text-wrap:balance}
 #pro .vergleich .sub{margin:0 0 8px;color:var(--muted)}
 @media (max-width:560px){#pro .vergleich{padding:18px 14px}}
+/* Bewertungsformular für Rechner und kostenlose Ampel (src/bewerten.js); Grundstil wie das Käufer-Formular in pro.css */
+.bw-form{max-width:760px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:4px}
+.bw-form h2{font-family:var(--f-display);font-stretch:105%;font-size:20px;margin:0 0 4px}
+.bw-form .sub{color:var(--muted);font-size:14.5px;margin:0 0 10px}
+.bw-form textarea{width:100%;min-height:100px;resize:vertical;font:inherit;line-height:1.45}
+.bw-form input[type=text]{max-width:32ch}
+.bw-form .btn{justify-self:start}
+.bw-pick{display:flex;gap:4px}
+.bw-pick button{font:inherit;font-size:30px;line-height:1;background:none;border:0;padding:6px 4px;min-width:44px;min-height:44px;color:var(--line);cursor:pointer;border-radius:6px}
+.bw-pick button.on{color:var(--sun)}
+.bw-pick button:focus-visible{outline:2px solid var(--sun-ink);outline-offset:1px}
+.bw-ok{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:6px 0 10px}
+.bw-ok input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--sun)}
+.bw-frei{margin:24px 0 0;max-width:none}
+.bw-more{display:grid;gap:4px;margin-top:10px}
+.bw-more[hidden],.bw-pub[hidden]{display:none}
+.bw-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.bw-danke h2{margin:0}
 /* Speicherklar Pro: Eingabe, Einordnung, Bericht, Druck */
 [hidden]{display:none!important}
 .unlocked .locked{display:none}
@@ -673,19 +691,7 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .gap-ok{border-style:solid;border-color:var(--pos)}
 .gap-ok p{margin:0;font-size:14px;color:var(--muted)}
 
-/* Kundenbewertungen: Formular nach dem Bericht (nur Käufer) und Anzeige unter dem Angebots-Check */
-.bw-form{max-width:760px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:4px}
-.bw-form h2{font-family:var(--f-display);font-stretch:105%;font-size:20px;margin:0 0 4px}
-.bw-form .sub{color:var(--muted);font-size:14.5px;margin:0 0 14px}
-.bw-form #bw-name{max-width:32ch}
-.bw-form textarea{width:100%;min-height:110px;resize:vertical;font:inherit;line-height:1.45}
-.bw-pick{display:flex;gap:4px}
-.bw-pick button{font:inherit;font-size:30px;line-height:1;background:none;border:0;padding:6px 4px;min-width:44px;min-height:44px;color:var(--line);cursor:pointer;border-radius:6px}
-.bw-pick button.on{color:var(--sun)}
-.bw-pick button:focus-visible{outline:2px solid var(--sun-ink);outline-offset:1px}
-.bw-ok{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;margin:6px 0 10px}
-.bw-ok input{width:20px;height:20px;margin-top:2px;flex:none;accent-color:var(--sun)}
-.bw-form .btn{justify-self:start}
+/* Kundenbewertungen: Formular nach dem Bericht (nur Käufer, Grundstile in bewerten.css) und Anzeige unter dem Angebots-Check */
 .bw{padding-block:44px 36px;border-top:1px solid var(--line)}
 .bw h2{font-family:var(--f-display);font-stretch:105%;font-size:24px;margin:0 0 8px}
 .bw-sum{display:flex;flex-wrap:wrap;gap:8px;align-items:baseline;margin:0 0 10px;font-size:16px}
@@ -695,8 +701,10 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .bw-list{list-style:none;margin:0;padding:0;display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr))}
 .bw-item{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:16px 18px}
 .bw-item p{margin:8px 0 0;overflow-wrap:anywhere}
-.bw-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
-.bw-who{font-size:14px}
+.bw-top{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center}
+.bw-who{font-size:14px;margin:6px 0 0!important}
+.bw-art{display:inline-block;font-size:12.5px;font-weight:600;line-height:1.5;padding:1px 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted);background:var(--bg)}
+.bw-art.pro{background:var(--sun-soft);border-color:var(--sun);color:var(--ink)}
 .bw-who span{color:var(--muted)}
 .bw-stars{color:var(--sun);letter-spacing:1px;white-space:nowrap}
 .bw-stars .bw-off{color:var(--line)}
@@ -947,6 +955,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <p class="wait-msg" id="recmsg" role="status" aria-live="polite"></p>
         </form>
       </details>
+      <div class="bwf" data-art="ampel" hidden></div>
     </div>
   </div>
 
@@ -983,7 +992,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <article class="report" id="report"></article>
       <form class="bw-form" id="bwform" novalidate hidden>
         <h2>Wie hilfreich war der Bericht?</h2>
-        <p class="sub">Deine Bewertung hilft anderen bei der Entscheidung. Ich veröffentliche sie auf dieser Seite, auch wenn sie kritisch ist, und ändere nichts daran. Bewerten kann nur, wer gekauft hat, einmal je Kauf.</p>
+        <p class="sub">Deine Bewertung hilft anderen bei der Entscheidung. Ich veröffentliche sie auf dieser Seite mit dem Hinweis „Kauf geprüft“, auch wenn sie kritisch ist, und ändere nichts daran. Bewerten kann nur, wer gekauft hat, einmal je Kauf.</p>
         <div class="field"><span class="flabel" id="l-bw-stars">Sterne</span>
           <div class="bw-pick" role="radiogroup" aria-labelledby="l-bw-stars" id="bw-stars">
             <button type="button" role="radio" aria-checked="false" data-v="1" aria-label="1 Stern">★</button>
@@ -992,15 +1001,19 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
             <button type="button" role="radio" aria-checked="false" data-v="4" aria-label="4 Sterne">★</button>
             <button type="button" role="radio" aria-checked="false" data-v="5" aria-label="5 Sterne">★</button>
           </div></div>
-        <div class="field"><label for="bw-text">Deine Bewertung</label>
-          <textarea class="in" id="bw-text" rows="4" minlength="20" maxlength="1000" placeholder="Was hat dir der Bericht gebracht? Was hat gefehlt?"></textarea>
-          <span class="hint">20 bis 1.000 Zeichen, ohne Links und Mailadressen.</span></div>
+        <div class="bw-more" id="bw-more" hidden>
+        <div class="field"><label for="bw-text">Ein paar Sätze dazu <small>(freiwillig)</small></label>
+          <textarea class="in" id="bw-text" rows="4" maxlength="1000" placeholder="Was hat dir der Bericht gebracht? Was hat gefehlt?"></textarea>
+          <span class="hint">20 bis 1.000 Zeichen, ohne Links und Mailadressen. Ohne Text zählen nur deine Sterne.</span></div>
+        <div class="bw-pub" id="bw-pub" hidden>
         <div class="field"><label for="bw-name">Name, wie er unter der Bewertung stehen soll <small>(optional)</small></label>
           <input class="in" type="text" id="bw-name" maxlength="40" autocomplete="off" placeholder="z. B. Petra aus Krefeld">
           <span class="hint">Leer lassen, dann steht dort „Käufer von Speicherklar Pro“.</span></div>
         <label class="bw-ok"><input type="checkbox" id="bw-ok"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="../datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label>
+        </div>
         <p class="wait-msg" id="bw-msg" role="status" aria-live="polite"></p>
         <button class="btn btn-on" type="submit" id="bw-btn">Bewertung abschicken</button>
+        </div>
       </form>
     </div>
   </section>
@@ -1976,6 +1989,83 @@ var FELDER = (function () {
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
 })();
 
+var BW_API="https://speicherklar-pro.speicherklar.workers.dev";
+/* Bewertung für Rechner und kostenlose Ampel (seit 09.12.2026). Eingebunden von build.py in index.html und pro/index.html.
+   Platzhalter im HTML: <div class="bwf" data-art="rechner" hidden></div> bzw. data-art="ampel".
+   BEWERTEN.show(art, an) blendet das Formular ein oder aus. Erst nur Sterne; nach dem ersten Stern klappen Text (freiwillig),
+   Name und Einwilligung auf. Ohne Text zählt der Worker nur die Sterne (nie öffentlich), mit Text wartet die Bewertung
+   auf Manuels Freigabe (/freigabe/). Spam-Schutz: verstecktes Feld "hp" und Zeit seit dem Einblenden "ms" (Worker prüft).
+   Wer abgeschickt hat, sieht das Formular dieser Art nicht mehr (Local Storage "speicherklar-bewertet-<art>").
+   Umami: "bewertung" mit art, sterne, text (ja/nein). Worker-Adresse: BW_API (build.py, aus pro-config.js). */
+var BEWERTEN = (function () {
+  var NAME = { rechner: ["der Rechner", "Rechner", "Nutzer des Rechners", "Was hat dir der Rechner gezeigt? Was hat gefehlt?"],
+    ampel: ["die Ampel", "Kostenlose Ampel", "Nutzer der kostenlosen Ampel", "Hat dir die Ampel bei deinem Angebot geholfen? Was hat gefehlt?"] };
+  var MIN = 20, MAX = 1000, done = {};
+  var mem = function (art, v) { try { if (v) localStorage.setItem("speicherklar-bewertet-" + art, v); return localStorage.getItem("speicherklar-bewertet-" + art); } catch (e) { return null; } };
+  var track = function (d) { try { if (window.umami) window.umami.track("bewertung", d); } catch (e) {} };
+  function build(el) {
+    var art = el.getAttribute("data-art"), N = NAME[art], id = "bwf-" + art;
+    el.innerHTML = '<form class="bw-form bw-frei" novalidate>' +
+      '<h2 id="' + id + '-h">War ' + N[0] + ' hilfreich?</h2>' +
+      '<p class="sub">Ich lese jede Bewertung selbst und veröffentliche sie mit dem Hinweis „' + N[1] + '“, auch wenn sie kritisch ist.</p>' +
+      '<div class="bw-pick" role="radiogroup" aria-labelledby="' + id + '-h">' + [1, 2, 3, 4, 5].map(function (v) {
+        return '<button type="button" role="radio" aria-checked="false" data-v="' + v + '" aria-label="' + v + (v === 1 ? " Stern" : " Sterne") + '">★</button>'; }).join("") + "</div>" +
+      '<div class="bw-more" hidden>' +
+      '<div class="field"><label for="' + id + '-t">Ein paar Sätze dazu <small>(freiwillig)</small></label>' +
+      '<textarea class="in" id="' + id + '-t" rows="4" maxlength="' + MAX + '" placeholder="' + N[3] + '"></textarea>' +
+      '<span class="hint">Mit Text kann ich deine Bewertung veröffentlichen, 20 bis 1.000 Zeichen, ohne Links und Mailadressen. Nur Sterne helfen mir auch, die bleiben bei mir.</span></div>' +
+      '<div class="bw-pub" hidden><div class="field"><label for="' + id + '-n">Name, wie er unter der Bewertung stehen soll <small>(freiwillig)</small></label>' +
+      '<input class="in" type="text" id="' + id + '-n" maxlength="40" autocomplete="off" placeholder="z. B. Petra aus Krefeld">' +
+      '<span class="hint">Leer lassen, dann steht dort „' + N[2] + '“.</span></div>' +
+      '<label class="bw-ok"><input type="checkbox"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="' + (location.pathname.indexOf("/pro/") >= 0 ? "../" : "") + 'datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label></div>' +
+      '<div class="bw-hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
+      '<p class="wait-msg" role="status" aria-live="polite"></p>' +
+      '<button class="btn btn-on" type="submit">Abschicken</button></div></form>';
+    var f = el.querySelector("form"), btns = f.querySelectorAll(".bw-pick button"), more = f.querySelector(".bw-more"), pub = f.querySelector(".bw-pub"),
+      ta = f.querySelector("textarea"), nm = f.querySelector("input[type=text]"), ok = f.querySelector(".bw-ok input"), hp = f.querySelector(".bw-hp input"),
+      msg = f.querySelector(".wait-msg"), sub = f.querySelector("button[type=submit]"), stars = 0;
+    el._t0 = Date.now();
+    function paint(n) { Array.prototype.forEach.call(btns, function (b) { var v = +b.getAttribute("data-v"); b.classList.toggle("on", v <= n); b.setAttribute("aria-checked", String(v === stars)); }); }
+    function pick(v) { stars = v; paint(v); more.hidden = false; }
+    Array.prototype.forEach.call(btns, function (b) {
+      b.addEventListener("click", function () { pick(+b.getAttribute("data-v")); });
+      b.addEventListener("mouseenter", function () { paint(+b.getAttribute("data-v")); });
+      b.addEventListener("mouseleave", function () { paint(stars); });
+      b.addEventListener("keydown", function (e) {
+        var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (!d) return;
+        e.preventDefault(); pick(Math.max(1, Math.min(5, (stars || 0) + d))); btns[stars - 1].focus();
+      });
+    });
+    ta.addEventListener("input", function () { pub.hidden = !ta.value.trim(); });
+    f.addEventListener("submit", function (e) {
+      e.preventDefault();
+      var text = ta.value.trim(), name = text ? nm.value.trim() : "";
+      var err = !stars ? "Bitte wähl 1 bis 5 Sterne." : text && text.length < MIN ? "Bitte schreib mindestens 20 Zeichen oder lass das Feld leer." : /https?:|www\.|@/i.test(text + " " + name) ? "Bitte ohne Links und Mailadressen." : text && !ok.checked ? "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." : "";
+      if (err) { msg.className = "wait-msg err"; msg.textContent = err; return; }
+      sub.disabled = true; sub.textContent = "Wird gesendet…";
+      fetch(BW_API + "/review", { method: "POST", headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ art: art, stars: stars, text: text, name: name, ok: !!text, hp: hp.value, ms: Date.now() - el._t0 }) })
+        .then(function (r) { return r.json(); }).then(function (j) {
+          sub.disabled = false; sub.textContent = "Abschicken";
+          if (!j.ok) { msg.className = "wait-msg err"; msg.textContent = j.error || "Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal."; return; }
+          track({ art: art, sterne: String(stars), text: text ? "ja" : "nein" });
+          mem(art, new Date().toISOString().slice(0, 10)); done[art] = true;
+          el.innerHTML = '<div class="bw-form bw-frei bw-danke" role="status"><h2>Danke!</h2><p class="sub">' + (text
+            ? "Ich lese deine Bewertung und gebe sie dann frei. Sie erscheint auf der Seite von Speicherklar Pro, sobald dort mindestens drei Bewertungen stehen."
+            : "Deine Sterne sind angekommen. Sie helfen mir zu sehen, was ich besser machen kann.") + "</p></div>";
+        }, function () { sub.disabled = false; sub.textContent = "Abschicken"; msg.className = "wait-msg err"; msg.textContent = "Keine Verbindung. Bitte versuch es gleich noch einmal."; });
+    });
+  }
+  function show(art, on) {
+    var el = document.querySelector('.bwf[data-art="' + art + '"]');
+    if (!el || typeof BW_API === "undefined" || !BW_API) return;
+    if (on && (mem(art) && !done[art])) on = false;
+    if (on && !el.firstChild) build(el);
+    el.hidden = !on;
+  }
+  return { show: show };
+})();
+
 /* Speicherklar Pro – Seite: Eingabe, kostenlose Einordnung, Freischaltung, Bericht. Braucht sim.js, draw.js, markt.js, pro.js, pro-config.js. */
 (function () {
   var C = PRO_CONFIG, $ = function (id) { return document.getElementById(id); };
@@ -2222,6 +2312,8 @@ var FELDER = (function () {
     Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .to-price"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); showStep(1, "f-total"); });
     });
+    // Bewertung der kostenlosen Ampel (seit 09.12.2026); nach dem Freischalten übernimmt das Käufer-Formular unter dem Bericht
+    BEWERTEN.show("ampel", !state.unlocked);
     state.checks = (state.checks || 0) + 1;
     state.ampel = ampelData(t);
     // wievielte Prüfung in diesem Seitenaufruf (zeigt, ob Leute so lange probieren, bis alles grün ist)
@@ -2397,6 +2489,7 @@ var FELDER = (function () {
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; $("teaser").classList.add("unlocked");
+    BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
     else { var m = $("kaufmsg"); m.hidden = false; m.className = "wait-msg ok"; m.textContent = "Speicherklar Pro ist auf diesem Gerät freigeschaltet. Trag dein Angebot ein und klick auf „Angebot prüfen“, dann erscheint der vollständige Bericht."; }
@@ -2746,6 +2839,7 @@ var FELDER = (function () {
   }
 
   // ---------- Bewertung nach dem Bericht (nur gekaufte Schlüssel, eine je Kauf; Worker prüft, Manuel gibt frei) ----------
+  // Seit 09.12.2026 geht auch nur Sterne ohne Text: zählt nach der Freigabe in die Sternezahl, ohne eigene Karte.
   var reviewAsked = false;
   function reviewSetup() {
     var lic = load(KEY_LIC);
@@ -2757,26 +2851,27 @@ var FELDER = (function () {
     var stars = 0, btns = document.querySelectorAll("#bw-stars button");
     function paint(n) { Array.prototype.forEach.call(btns, function (b) { var v = +b.getAttribute("data-v"); b.classList.toggle("on", v <= n); b.setAttribute("aria-checked", String(v === stars)); }); }
     Array.prototype.forEach.call(btns, function (b) {
-      b.addEventListener("click", function () { stars = +b.getAttribute("data-v"); paint(stars); });
+      b.addEventListener("click", function () { stars = +b.getAttribute("data-v"); paint(stars); $("bw-more").hidden = false; });
       b.addEventListener("mouseenter", function () { paint(+b.getAttribute("data-v")); });
       b.addEventListener("mouseleave", function () { paint(stars); });
       b.addEventListener("keydown", function (e) {
         var d = e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : 0; if (!d) return;
-        e.preventDefault(); stars = Math.max(1, Math.min(5, (stars || 0) + d)); paint(stars); btns[stars - 1].focus();
+        e.preventDefault(); stars = Math.max(1, Math.min(5, (stars || 0) + d)); paint(stars); $("bw-more").hidden = false; btns[stars - 1].focus();
       });
     });
+    $("bw-text").addEventListener("input", function () { $("bw-pub").hidden = !this.value.trim(); });
     $("bwform").addEventListener("submit", function (e) {
       e.preventDefault();
-      var msg = $("bw-msg"), btn = $("bw-btn"), text = $("bw-text").value.trim(), name = $("bw-name").value.trim(), lic = load(KEY_LIC);
-      var err = !stars ? "Bitte wähl 1 bis 5 Sterne." : text.length < 20 ? "Bitte schreib mindestens 20 Zeichen." : /https?:|www\.|@/i.test(text + " " + name) ? "Bitte ohne Links und Mailadressen." : !$("bw-ok").checked ? "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." : "";
+      var msg = $("bw-msg"), btn = $("bw-btn"), text = $("bw-text").value.trim(), name = text ? $("bw-name").value.trim() : "", lic = load(KEY_LIC);
+      var err = !stars ? "Bitte wähl 1 bis 5 Sterne." : text && text.length < 20 ? "Bitte schreib mindestens 20 Zeichen oder lass das Feld leer." : /https?:|www\.|@/i.test(text + " " + name) ? "Bitte ohne Links und Mailadressen." : text && !$("bw-ok").checked ? "Bitte bestätige, dass ich die Bewertung veröffentlichen darf." : "";
       if (err) { msg.className = "wait-msg err"; msg.textContent = err; return; }
       if (!lic || !lic.key) { msg.className = "wait-msg err"; msg.textContent = "Dein Lizenzschlüssel fehlt auf diesem Gerät."; return; }
       btn.disabled = true; btn.textContent = "Wird gesendet…";
-      api("/review", { key: lic.key, stars: stars, text: text, name: name, ok: true }).then(function (j) {
+      api("/review", { key: lic.key, stars: stars, text: text, name: name, ok: !!text }).then(function (j) {
         btn.disabled = false; btn.textContent = "Bewertung abschicken";
         if (j.ok) {
-          track("pro-bewertung", { sterne: String(stars) });
-          $("bwform").innerHTML = '<h2>Danke für deine Bewertung!</h2><p class="sub">Ich lese sie und gebe sie dann frei. Auf dieser Seite erscheinen die Bewertungen, sobald es mindestens drei sind.</p>';
+          track("pro-bewertung", { sterne: String(stars), text: text ? "ja" : "nein" });
+          $("bwform").innerHTML = '<h2>Danke für deine Bewertung!</h2><p class="sub">' + (text ? "Ich lese sie und gebe sie dann frei." : "Ich gebe deine Sterne frei, dann zählen sie in die Bewertung von Speicherklar Pro.") + " Auf dieser Seite erscheinen die Bewertungen, sobald es mindestens drei sind.</p>";
         } else { msg.className = "wait-msg err"; msg.textContent = j.error || "Das hat gerade nicht geklappt. Bitte versuch es gleich noch einmal."; }
       }, function () { btn.disabled = false; btn.textContent = "Bewertung abschicken"; msg.className = "wait-msg err"; msg.textContent = "Keine Verbindung. Bitte versuch es gleich noch einmal."; });
     });
