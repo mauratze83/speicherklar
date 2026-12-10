@@ -125,7 +125,7 @@
 
   seg("capkind", "capKind"); seg("invkind", "inv"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
-    if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 0); }
+    if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 7); }
     else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
     assumeSum();
   });
@@ -318,7 +318,7 @@
     var o = read(), r = o.region;
     var parts = ["PLZ " + esc(o.plz) + (r ? " (" + esc(r.n.split(",")[0]) + ")" : ""), nf0.format(o.cons) + " kWh Haushalt" + (o.monthly ? " nach Monaten" : ""),
       o.hp ? nf0.format(o.hp) + " kWh Wärmepumpe" : "keine Wärmepumpe", o.ev ? nf0.format(o.ev) + " kWh E-Auto, lädt meist " + (o.evTime === "day" ? "tagsüber" : "abends") : "kein E-Auto"];
-    $("haus-sum-v").innerHTML = parts.join(" · ") + '<br><small>' + esc(FELDER.assumeText(o.price, o.feed, o.life).slice(1, -1)) + (o.eeg === "reform" ? ", EEG-Reform 2027" : "") + "</small>";
+    $("haus-sum-v").innerHTML = parts.join(" · ") + '<br><small>' + esc(FELDER.assumeText(o.price, o.feed, o.life).slice(1, -1)) + (o.eeg === "reform" ? ", EEG 2027" : "") + "</small>";
     $("haus-sum-next").hidden = !state.roofs.some(function (x) { return !(+x.kwp > 0); });
   }
   function hausMode(on, label) {
@@ -629,7 +629,7 @@
     h += "</tbody></table></div></section>";
 
     // 3 PV-Größe und beste Kombination
-    var curName = o.eeg === "reform" ? "EEG-Reform 2027" : "EEG heute", altName = o.eeg === "reform" ? "EEG heute" : "EEG-Reform 2027", pa = r.pvAlt;
+    var curName = o.eeg === "reform" ? "EEG 2027" : "EEG heute", altName = o.eeg === "reform" ? "EEG heute" : "EEG 2027", pa = r.pvAlt;
     h += '<section class="rsec"><h2><span>3</span>Passt die Größe der PV-Anlage?</h2>';
     h += "<p>Hier rechnet der Bericht PV-Anlage und Speicher zusammen: für jede Anlagengröße mit dem jeweils passenden Speicher. Die PV-Anlage zählt über " + PRO.PVLIFE + " Jahre, so lange läuft die EEG-Vergütung, der Speicher über " + life + " Jahre. " +
       (pv.maxGiven ? "Größer als " + kwp(pv.Kmax) + " geht nicht, so viel passt laut deinen Angaben aufs Dach." : "Wie viel aufs Dach passt, hast du nicht angegeben. Deshalb prüft der Bericht nur kleinere Anlagen als im Angebot.") + "</p>";
@@ -701,7 +701,7 @@
     h += '<section class="rsec"><h2><span>9</span>Annahmen und Grenzen</h2><div class="tablewrap"><table class="rtab"><tbody>' +
       "<tr><td>Deine Eingaben</td><td>" + kwh(o.cap) + " " + (o.capKind === "brutto" ? "brutto, gerechnet mit " + Math.round(PRO.BRUTTO * 100) + " % nutzbar" : o.capKind === "unklar" ? "(Art nicht angegeben, gerechnet als nutzbar)" : "nutzbar") +
       (o.pow ? ", " + nf1.format(o.pow) + " kW Leistung" : ", Leistung nicht angegeben (gerechnet: halbe Kapazität pro Stunde, höchstens 5 kW)") +
-      "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG-Reform 2027 (keine Vergütung, Einspeisung höchstens 50 %)" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
+      "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG 2027 (Bundestag 10.12.2026, Bundesrat steht aus): Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh für Anlagen unter 20 kWp, ab 20 kWp ohne feste Vergütung gerechnet, Einspeisung höchstens 50 % der Anlagenleistung" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
       "<tr><td>Rechnung</td><td>Jahressimulation in 5-Minuten-Schritten mit Sonnendaten PVGIS-SARAH3 2014–2023 für " + o.region.area + " (Mittelpunkt " + nf2.format(o.region.lat) + "° N, " + nf2.format(o.region.lon) + "° O)" + (r.years ? ": Stundenwerte von Sonne und Wolken mit Lufttemperatur und Wind (ERA5), Verlauf des Jahres " + WX_MAIN + " auf das Mittel 2014–2023 gebracht. Die Module werden in der Sonne warm und verlieren dabei Leistung: Modultemperatur nach dem Modell von PVGIS, −0,35 % je Grad über 25 °C" : "") + ". Standardlastprofil H0" + (o.hp ? ", Wärmepumpe nach Heizmonaten verteilt und gleichmäßig über den Tag" : "") + ". Speicher mit 88 % Wirkungsgrad je Zyklus und 25 W Standby. Erzeugung im Jahr: " + nf0.format(Math.round(r.gen / 10) * 10) + " kWh, Verbrauch: " + nf0.format(Math.round(r.load / 10) * 10) + " kWh.</td></tr>" +
       "<tr><td>Ort</td><td>Mittelpunkt des PLZ-Gebiets aus den Postleitzahlen von GeoNames (geonames.org, CC BY 4.0). Innerhalb eines Gebiets ändert sich die Sonneneinstrahlung im Monatsmittel nur wenig.</td></tr>" +
       "<tr><td>PV-Anlage</td><td>Rechenzeitraum " + PRO.PVLIFE + " Jahre. Wert = selbst genutzter Solarstrom zum Strompreis plus Einspeisung zur Vergütung. Größere Anlagen nutzen die zusätzliche Dachfläche, kleinere verkleinern alle Dachflächen gleichmäßig.</td></tr>" +

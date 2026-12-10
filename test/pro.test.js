@@ -9,7 +9,7 @@ var r=run("10 kWh, 650 €/kWh");
 run("15 kWh teuer",{cap:15,store:11000});
 run("5 kWh günstig",{cap:5,store:2200});
 run("brutto 10.24, ohne Preis",{cap:10.24,capKind:"brutto",store:0,pow:0});
-run("Reform",{eeg:"reform",feed:0,feedLimit:0.5});
+run("EEG 2027",{eeg:"reform",feed:7,feedLimit:0.5});
 run("E-Auto + WP",{ev:3000,hp:4000,cap:12,store:7000});
 run("Mehrere Dächer",{roofs:[{kwp:6,tilt:30,aspect:-90},{kwp:6,tilt:30,aspect:90},{kwp:2,tilt:10,aspect:0}],total:24000});
 run("billig 3 kWh",{cap:3,store:1500});
@@ -28,7 +28,8 @@ var A=require("../src/plz2.json").gebiete["47"];
 function pvrun(name,over){var o=Object.assign({},base,{region:A},over||{});var t=Date.now(),r=P.check(o),v=r.pvSize;
   console.log(name.padEnd(30),"PV",v.verdict.padEnd(7),"Angebot",v.Ko,"kWp",Math.round(v.offer.total),"| beste",v.best.K,"kWp +",v.best.bestCap,"kWh",Math.round(v.best.total),"| Empf.",v.rec.K,"| alt beste",r.pvAlt.best.K,"+",r.pvAlt.best.bestCap,"|",Date.now()-t,"ms");return r;}
 pvrun("Dach max 15, EEG heute",{roofs:[{kwp:9,tilt:35,aspect:0,max:15}]});
-pvrun("Dach max 15, Reform",{roofs:[{kwp:9,tilt:35,aspect:0,max:15}],eeg:"reform",feed:0,feedLimit:0.5});
+pvrun("Dach max 15, EEG 2027",{roofs:[{kwp:9,tilt:35,aspect:0,max:15}],eeg:"reform",feed:7,feedLimit:0.5});
+pvrun("Dach max 25, EEG 2027",{roofs:[{kwp:9,tilt:35,aspect:0,max:25}],eeg:"reform",feed:7,feedLimit:0.5});
 pvrun("ohne Max, EEG heute");
 pvrun("Ost-West max 8+8",{roofs:[{kwp:5,tilt:30,aspect:-90,max:8},{kwp:5,tilt:30,aspect:90,max:8}],total:21000});
 assert(Math.abs(P.tariff({feed:7.7},12)-7.527)<0.01,"Mischsatz 12 kWp");

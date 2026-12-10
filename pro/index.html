@@ -873,7 +873,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
             <button type="button" data-v="now" aria-pressed="true">EEG heute</button>
-            <button type="button" data-v="reform" aria-pressed="false">EEG-Reform 2027</button>
+            <button type="button" data-v="reform" aria-pressed="false">EEG 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
         <div class="field nr" id="feedfield"><div class="row"><label for="f-feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="f-feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
@@ -913,7 +913,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <li>Ersparnis, Amortisation und Bilanz für Angebot und passende Größe</li>
           <li>Gerechnet mit dem Wetter in deinem PLZ-Gebiet: Sonne, Wolken und Temperatur Stunde für Stunde, gegengeprüft mit allen zehn Wetterjahren 2014–2023</li>
           <li>November gegen Juli: wann dein Speicher voll wird und wann nicht</li>
-          <li>Wie sich die richtige Größe mit der EEG-Reform 2027 verschiebt, dazu Strompreis, E-Auto und Wärmepumpe</li>
+          <li>Wie sich die richtige Größe mit dem EEG 2027 verschiebt, dazu Strompreis, E-Auto und Wärmepumpe</li>
           <li>Dynamischer Stromtarif und Modul 3: was dein Speicher damit bringen kann, als Spanne von ohne bis mit kluger Steuerung</li>
           <li>Fragen an deinen Installateur, passend zu deinem Angebot</li>
         </ul>
@@ -973,7 +973,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
     <tr><th scope="row">Jede Dachfläche mit eigener Leistung und Neigung</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
     <tr><th scope="row">Was die passende Größe in der Anschaffung spart</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
     <tr><th scope="row">Fragen an deinen Installateur</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
-    <tr><th scope="row">Szenarien nebeneinander: EEG-Reform, Strompreis, E-Auto, Wärmepumpe</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
+    <tr><th scope="row">Szenarien nebeneinander: EEG 2027, Strompreis, E-Auto, Wärmepumpe</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
     <tr><th scope="row">Dynamischer Stromtarif und Modul 3, als Spanne je nach Steuerung</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
     <tr><th scope="row">Bericht als PDF zum Behalten</th><td class="n"><span aria-hidden="true">–</span><span class="sr-only">nein</span></td><td class="y"><svg viewBox="0 0 16 16" width="18" height="18" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only">ja</span></td></tr>
     <tr class="preis"><th scope="row">Preis</th><td>0 €</td><td><span class="js-price">49 €</span> <small>einmalig</small></td></tr>
@@ -1594,8 +1594,12 @@ var PRO = (function () {
   var TARIF = [[10, 7.70], [40, 6.66], [100, 5.44]];
 
   // Mittlere Vergütung einer Anlage mit K kWp. o.feed ist der Satz bis 10 kWp; die höheren Stufen sinken im selben Verhältnis.
+  // EEG 2027 (eeg "reform", Bundestag 10.12.2026): o.feed nur für Anlagen unter 20 kWp; darüber gibt es keine feste Vergütung
+  // mehr (Marktwert), die rechne ich nicht ein. Die 50-%-Grenze kommt über o.feedLimit.
+  var EEG27_MAX = 20;
   function tariff(o, K) {
     if (!(o.feed > 0) || !(K > 0)) return 0;
+    if (o.eeg === "reform") return K < EEG27_MAX ? o.feed : 0;
     var sum = 0, lo = 0;
     TARIF.forEach(function (t) { var part = Math.max(0, Math.min(K, t[0]) - lo); sum += part * t[1]; lo = t[0]; });
     if (K > 100) sum += (K - 100) * TARIF[2][1];
@@ -1709,7 +1713,7 @@ var PRO = (function () {
     var list = [{ name: "Deine Eingaben", o: o, en: baseEn }];
     var alt = clone(o);
     if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; list.push({ name: "EEG heute (7,7 ct Vergütung)", o: alt }); }
-    else { alt.eeg = "reform"; alt.feed = 0; alt.feedLimit = 0.5; list.push({ name: "EEG-Reform 2027 (keine Vergütung, 50-%-Grenze)", o: alt }); }
+    else { alt.eeg = "reform"; alt.feed = 7; alt.feedLimit = 0.5; list.push({ name: "EEG 2027 (7 ct, 50-%-Grenze)", o: alt }); }
     var lo = clone(o); lo.price = o.price - 5; list.push({ name: "Strom 5 ct billiger", o: lo, en: baseEn });
     var hi = clone(o); hi.price = o.price + 5; list.push({ name: "Strom 5 ct teurer", o: hi, en: baseEn });
     var l10 = clone(o); l10.life = 10; list.push({ name: "Speicher hält nur 10 Jahre", o: l10, en: baseEn });
@@ -1739,7 +1743,7 @@ var PRO = (function () {
     if (pv.verdict === "mehr") q.push(["Passen " + kw(pv.rec.K) + " aufs Dach, und was kostet jedes zusätzliche kWp?", "Nach dieser Rechnung lohnt sich eine größere Anlage als die angebotenen " + kw(pv.Ko) + ". Zusätzliche Module kosten meist weniger als der Durchschnittspreis, weil Gerüst und Anmeldung schon bezahlt sind."]);
     if (pv.verdict === "weniger") q.push(["Was kostet die Anlage mit " + kw(pv.rec.K) + " statt " + kw(pv.Ko) + "?", "Nach dieser Rechnung bringt die kleinere Anlage fast denselben Nutzen. Frag nach dem genauen Preisunterschied."]);
     if (pv.verdict === "offen") q.push(["Passen mehr Module aufs Dach, und was kostet jedes zusätzliche kWp?", "Jedes weitere kWp bringt nach dieser Rechnung mehr, als es kostet. Wie viel Platz das Dach hat, stand nicht in deinen Angaben."]);
-    if (r.pvAlt && Math.abs(r.pvAlt.best.K - pv.best.K) >= 2) q.push(["Wann geht die Anlage ans Netz, und welche Einspeiseregeln gelten dann?", "Mit " + (o.eeg === "reform" ? "der geplanten EEG-Reform" : "der heutigen Vergütung") + " passt " + kw(pv.best.K) + ", mit " + (o.eeg === "reform" ? "der heutigen Vergütung" : "der geplanten EEG-Reform") + " " + kw(r.pvAlt.best.K) + ". Der Termin der Inbetriebnahme entscheidet mit über die richtige Größe."]);
+    if (r.pvAlt && Math.abs(r.pvAlt.best.K - pv.best.K) >= 2) q.push(["Wann geht die Anlage ans Netz, und welche Einspeiseregeln gelten dann?", "Mit " + (o.eeg === "reform" ? "dem EEG 2027" : "der heutigen Vergütung") + " passt " + kw(pv.best.K) + ", mit " + (o.eeg === "reform" ? "der heutigen Vergütung" : "dem EEG 2027") + " " + kw(r.pvAlt.best.K) + ". Der Termin der Inbetriebnahme entscheidet mit über die richtige Größe."]);
     if (r.storeEst) q.push(["Was kostet dieselbe Anlage ohne Speicher?", "Erst damit lässt sich der Speicher allein bewerten. Viele Angebote nennen nur den Gesamtpreis."]);
     if (r.storeInv) q.push(["Was kostet dieselbe Anlage ohne Speicher, mit einem normalen Wechselrichter?", "Im Speicherpreis steckt der Wechselrichter, den du auch ohne Speicher bräuchtest. " + (r.invDed ? "Der Bericht hat dafür " + nf(r.invDed) + " € angenommen. Mit dem echten Preis ohne Speicher wird die Rechnung genau." : "Erst mit dem Preis ohne Speicher lassen sich Speicher und PV-Anlage einzeln bewerten.")]);
     if (!r.storeEst && o.inv === "unklar") q.push(["Steckt im Speicherpreis der Wechselrichter?", "Bei Hybrid-Wechselrichtern oder einem „Hauskraftwerk“ ist das oft so. Dann ist der echte Aufpreis für den Speicher kleiner als die Position im Angebot."]);
@@ -1787,7 +1791,7 @@ var PRO = (function () {
     res.pvPrice = P; res.pvPriceEst = !(pv > 0) || sp.est;
     res.pvSize = pvGrid(o, cap, sp.v, P);
     var alt = clone(o);
-    if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; } else { alt.eeg = "reform"; alt.feed = 0; alt.feedLimit = 0.5; }
+    if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; } else { alt.eeg = "reform"; alt.feed = 7; alt.feedLimit = 0.5; }
     res.pvAlt = pvGrid(alt, cap, sp.v, P);
     res.scen = scenarios(o, cap, sp.v, en, ec);
     res.robust = res.scen.every(function (s) { return s.verdict === res.verdict; });
@@ -1983,8 +1987,8 @@ var FELDER = (function () {
     return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
   }
   var EEG_HINT = {
-    reform: "Kabinettsentwurf vom Juli: keine feste Vergütung, Einspeisung höchstens 50 % der Anlagenleistung. So nicht beschlossen: Der Bundestag hat am 10.12.2026 für neue Dachanlagen unter 20 kW ab 2027 7 ct beschlossen, mit höchstens 50 % Einspeisung bis zum Smart Meter. Der Bundesrat entscheidet am 18.12.2026.",
-    now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp. Für Anlagen ab 2027 hat der Bundestag 7 ct beschlossen (Bundesrat am 18.12.2026)."
+    reform: "EEG 2027: 7 ct für neue Dachanlagen unter 20 kW bei Inbetriebnahme 2027 oder 2028, Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp ohne Vergütung gerechnet. Vom Bundestag am 10.12.2026 beschlossen, Bundesrat am 18.12.2026.",
+    now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp. Für Anlagen ab 2027 den Knopf „EEG 2027“ wählen."
   };
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
 })();
@@ -2193,7 +2197,7 @@ var BEWERTEN = (function () {
 
   seg("capkind", "capKind"); seg("invkind", "inv"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
-    if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 0); }
+    if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 7); }
     else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
     assumeSum();
   });
@@ -2386,7 +2390,7 @@ var BEWERTEN = (function () {
     var o = read(), r = o.region;
     var parts = ["PLZ " + esc(o.plz) + (r ? " (" + esc(r.n.split(",")[0]) + ")" : ""), nf0.format(o.cons) + " kWh Haushalt" + (o.monthly ? " nach Monaten" : ""),
       o.hp ? nf0.format(o.hp) + " kWh Wärmepumpe" : "keine Wärmepumpe", o.ev ? nf0.format(o.ev) + " kWh E-Auto, lädt meist " + (o.evTime === "day" ? "tagsüber" : "abends") : "kein E-Auto"];
-    $("haus-sum-v").innerHTML = parts.join(" · ") + '<br><small>' + esc(FELDER.assumeText(o.price, o.feed, o.life).slice(1, -1)) + (o.eeg === "reform" ? ", EEG-Reform 2027" : "") + "</small>";
+    $("haus-sum-v").innerHTML = parts.join(" · ") + '<br><small>' + esc(FELDER.assumeText(o.price, o.feed, o.life).slice(1, -1)) + (o.eeg === "reform" ? ", EEG 2027" : "") + "</small>";
     $("haus-sum-next").hidden = !state.roofs.some(function (x) { return !(+x.kwp > 0); });
   }
   function hausMode(on, label) {
@@ -2697,7 +2701,7 @@ var BEWERTEN = (function () {
     h += "</tbody></table></div></section>";
 
     // 3 PV-Größe und beste Kombination
-    var curName = o.eeg === "reform" ? "EEG-Reform 2027" : "EEG heute", altName = o.eeg === "reform" ? "EEG heute" : "EEG-Reform 2027", pa = r.pvAlt;
+    var curName = o.eeg === "reform" ? "EEG 2027" : "EEG heute", altName = o.eeg === "reform" ? "EEG heute" : "EEG 2027", pa = r.pvAlt;
     h += '<section class="rsec"><h2><span>3</span>Passt die Größe der PV-Anlage?</h2>';
     h += "<p>Hier rechnet der Bericht PV-Anlage und Speicher zusammen: für jede Anlagengröße mit dem jeweils passenden Speicher. Die PV-Anlage zählt über " + PRO.PVLIFE + " Jahre, so lange läuft die EEG-Vergütung, der Speicher über " + life + " Jahre. " +
       (pv.maxGiven ? "Größer als " + kwp(pv.Kmax) + " geht nicht, so viel passt laut deinen Angaben aufs Dach." : "Wie viel aufs Dach passt, hast du nicht angegeben. Deshalb prüft der Bericht nur kleinere Anlagen als im Angebot.") + "</p>";
@@ -2769,7 +2773,7 @@ var BEWERTEN = (function () {
     h += '<section class="rsec"><h2><span>9</span>Annahmen und Grenzen</h2><div class="tablewrap"><table class="rtab"><tbody>' +
       "<tr><td>Deine Eingaben</td><td>" + kwh(o.cap) + " " + (o.capKind === "brutto" ? "brutto, gerechnet mit " + Math.round(PRO.BRUTTO * 100) + " % nutzbar" : o.capKind === "unklar" ? "(Art nicht angegeben, gerechnet als nutzbar)" : "nutzbar") +
       (o.pow ? ", " + nf1.format(o.pow) + " kW Leistung" : ", Leistung nicht angegeben (gerechnet: halbe Kapazität pro Stunde, höchstens 5 kW)") +
-      "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG-Reform 2027 (keine Vergütung, Einspeisung höchstens 50 %)" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
+      "; Strompreis " + nf2.format(o.price) + " ct/kWh; " + (o.eeg === "reform" ? "EEG 2027 (Bundestag 10.12.2026, Bundesrat steht aus): Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh für Anlagen unter 20 kWp, ab 20 kWp ohne feste Vergütung gerechnet, Einspeisung höchstens 50 % der Anlagenleistung" : "Einspeisevergütung " + nf2.format(o.feed) + " ct/kWh") + "; Lebensdauer " + life + " Jahre" + (o.monthly ? "; Verbrauch nach Monaten" : "") + "</td></tr>" +
       "<tr><td>Rechnung</td><td>Jahressimulation in 5-Minuten-Schritten mit Sonnendaten PVGIS-SARAH3 2014–2023 für " + o.region.area + " (Mittelpunkt " + nf2.format(o.region.lat) + "° N, " + nf2.format(o.region.lon) + "° O)" + (r.years ? ": Stundenwerte von Sonne und Wolken mit Lufttemperatur und Wind (ERA5), Verlauf des Jahres " + WX_MAIN + " auf das Mittel 2014–2023 gebracht. Die Module werden in der Sonne warm und verlieren dabei Leistung: Modultemperatur nach dem Modell von PVGIS, −0,35 % je Grad über 25 °C" : "") + ". Standardlastprofil H0" + (o.hp ? ", Wärmepumpe nach Heizmonaten verteilt und gleichmäßig über den Tag" : "") + ". Speicher mit 88 % Wirkungsgrad je Zyklus und 25 W Standby. Erzeugung im Jahr: " + nf0.format(Math.round(r.gen / 10) * 10) + " kWh, Verbrauch: " + nf0.format(Math.round(r.load / 10) * 10) + " kWh.</td></tr>" +
       "<tr><td>Ort</td><td>Mittelpunkt des PLZ-Gebiets aus den Postleitzahlen von GeoNames (geonames.org, CC BY 4.0). Innerhalb eines Gebiets ändert sich die Sonneneinstrahlung im Monatsmittel nur wenig.</td></tr>" +
       "<tr><td>PV-Anlage</td><td>Rechenzeitraum " + PRO.PVLIFE + " Jahre. Wert = selbst genutzter Solarstrom zum Strompreis plus Einspeisung zur Vergütung. Größere Anlagen nutzen die zusätzliche Dachfläche, kleinere verkleinern alle Dachflächen gleichmäßig.</td></tr>" +
