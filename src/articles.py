@@ -87,7 +87,7 @@ ARTICLES = [
 "h1": "Stromspeicher-Preisentwicklung: Lohnt sich Warten bis 2027?",
 "desc": "Stromspeicher-Preisentwicklung 2027: Warten lohnt im Beispiel nur, wenn der Preis von 500 auf unter rund 435 €/kWh fällt. Ein Jahr Warten kostet 393 €.",
 "date": "2026-11-25",
-"updated": "2026-11-30",
+"updated": "2026-12-10",
 "lead": "Meistens nicht. Jedes Jahr ohne Speicher kostet dich im Beispiel 393 € Ersparnis. Damit sich ein Jahr Warten lohnt, müsste der Speicher danach unter rund 435 €/kWh kosten statt 500 €/kWh, also gut 13 % billiger sein.",
 "body": """
 <p>Speicher werden billiger, das liest man überall. Also lieber noch warten? Wie schnell die Preise fallen, kann ich dir nicht sagen, das weiß niemand. Ich kann dir aber ausrechnen, wie stark sie fallen müssten, damit Warten sich lohnt.</p>
@@ -112,7 +112,7 @@ ARTICLES = [
 <p>Wie du den Preis je kWh aus deinem Angebot ausrechnest und welche Größe zu welchem Preis passt, steht unter <a href="stromspeicher-preis-pro-kwh.html">Was darf ein Stromspeicher pro kWh kosten?</a></p>
 
 <h2>Und wenn die EEG-Reform kommt?</h2>
-<p>Für Anlagen ab 01.01.2027 steht noch nicht fest, welche Einspeisevergütung gilt (Stand November 2026, Bundesnetzagentur). Der Kabinettsentwurf vom 29.07.2026 sah für neue Anlagen unter 25 kW keine feste Vergütung mehr vor und höchstens 50 % Einspeiseleistung. Am 30.11.2026 haben sich Union und SPD geeinigt, die feste Vergütung für kleine Anlagen zu behalten, laut Berichten befristet. Die Höhe ist offen, beschlossen ist nichts. Was das für deinen Speicher heißt, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
+<p>Stand 10.12.2026: Der Bundestag hat das neue EEG am 10.12.2026 beschlossen. Neue Dachanlagen unter 20 kW bekommen 20 Jahre lang eine feste Vergütung: 7 ct je kWh bei Inbetriebnahme 2027 oder 2028, 6,5 ct im Jahr 2029 und 6 ct im Jahr 2030 (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag</a>, <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Bis ein Smart Meter mit Steuerbox eingebaut ist, dürfen sie höchstens 50 % ihrer Leistung einspeisen. Noch offen: Der Bundesrat berät am 18.12.2026, und die EU muss die Förderung genehmigen. Gelten soll das Gesetz ab 01.01.2027. Was das für deinen Speicher heißt, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
 <p>Käme es wie im Kabinettsentwurf, wäre der Speicher mehr wert. Im Beispiel bringen dann 7 kWh am meisten, mit 598 € Ersparnis im Jahr. Warten wird teurer: Nach einem Jahr müsste der Speicher unter rund 419 €/kWh kosten, nach zwei Jahren unter rund 344 €/kWh.</p>
 <p>Was die Reform sonst für deinen Speicher ändert, steht unter <a href="stromspeicher-lohnt-sich-2027.html">Lohnt sich ein Stromspeicher 2027?</a></p>
 
@@ -311,13 +311,13 @@ ARTICLES = [
 "related": ["stromspeicher-groesse-berechnen", "dynamischer-stromtarif-speicher", "stromsteuer-stromspeicher"],
 "kennzahl": {"v": "+2.899 €", "t": "Gewinn nach 15 Jahren mit 6 kWh, heute gerechnet"},
 "chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße", "caption": "9 kWp Süd, 4.500 kWh Verbrauch, Speicher 500 €/kWh, Strom 33 ct/kWh. Der Punkt markiert die wirtschaftlichste Größe.",
-  "series": [{"label": "EEG heute (7,7 ct Einspeisung)", "p": {}}, {"label": "EEG-Reform (keine Vergütung, max. 50 % Einspeisung)", "p": {"feed": 0, "feedLimit": 0.5}}]},
+  "series": [{"label": "Anlage 2026 (7,7 ct Einspeisung)", "p": {}}, {"label": "Anlage 2027 (7 ct, max. 50 % Einspeisung)", "p": {"feed": 7, "feedLimit": 0.5}}, {"label": "Kabinettsentwurf (keine Vergütung, max. 50 %)", "p": {"feed": 0, "feedLimit": 0.5}}]},
 "title": "Lohnt sich ein Stromspeicher 2027?",
 "h1": "Lohnt sich ein Stromspeicher 2027?",
-"desc": "Meistens ja, wenn er nicht zu groß ist: wann sich ein Stromspeicher rechnet, was die EEG-Reform ändert und welche Größe am meisten bringt.",
+"desc": "Meistens ja, wenn er nicht zu groß ist: wann sich ein Stromspeicher rechnet, was das neue EEG ändert und welche Größe am meisten bringt.",
 "date": "2026-11-09",
-"updated": "2026-11-30",
-"lead": "Kurze Antwort: Bei den heutigen Preisen meistens ja, wenn der Speicher nicht zu groß ist. Sollte die geplante EEG-Reform kommen, rechnet er sich sogar deutlich schneller.",
+"updated": "2026-12-10",
+"lead": "Kurze Antwort: Bei den heutigen Preisen meistens ja, wenn der Speicher nicht zu groß ist. Mit der niedrigeren Vergütung aus dem neuen EEG rechnet er sich sogar etwas schneller.",
 "body": """
 <p>Ob sich ein Speicher lohnt, hängt an vier Zahlen: was er kostet, was dein Netzstrom kostet, was du für eingespeisten Strom bekommst und wie viel Solarstrom er dir zusätzlich nutzbar macht. Ich habe das für ein typisches Einfamilienhaus durchgerechnet: 9 kWp auf einem Süddach, 4.500 kWh Verbrauch im Jahr.</p>
 
@@ -335,14 +335,15 @@ ARTICLES = [
 </tbody></table></div>
 <p>Am meisten bleibt bei 6 kWh übrig. Ein 15-kWh-Speicher macht das Haus kaum unabhängiger als einer mit 8 kWh, kostet aber fast doppelt so viel. Er braucht fast die vollen 15 Jahre, bis er seine Kosten wieder reingeholt hat. Übrig bleibt praktisch nichts.</p>
 
-<h2>Was die EEG-Reform ändern würde</h2>
-<p>Das Bundeskabinett hat am 29. Juli 2026 einen Entwurf für ein neues EEG beschlossen. Für neue kleine Dachanlagen soll die feste Einspeisevergütung nach einer Übergangszeit wegfallen. Außerdem darf nur noch höchstens die Hälfte der Anlagenleistung ins Netz. Bundestag und Bundesrat müssen noch zustimmen. Stand 30. November 2026: Union und SPD haben sich geeinigt, die feste Einspeisevergütung für kleine Anlagen doch zu behalten, laut Berichten befristet auf fünf Jahre. Wie hoch sie ab 2027 ist, steht noch nicht fest, und beschlossen ist nichts. Der Rechner zeigt die Reform weiter so, wie das Kabinett sie geplant hat, also als Fall ohne Vergütung. Was andere Vergütungen für den Speicher heißen, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
-<p>Für den Speicher ist das eine gute Nachricht. Jede Kilowattstunde, die du selbst nutzt, spart weiter 33 ct. Eine eingespeiste bringt dann nichts mehr. Und Strom, der wegen der 50-%-Grenze gar nicht ins Netz darf, geht verloren, wenn ihn kein Speicher auffängt. Im Beispielhaus wären das rund 560 kWh im Jahr.</p>
+<h2>Was das neue EEG ändert</h2>
+<p>Das Bundeskabinett hatte am 29. Juli 2026 einen Entwurf beschlossen, nach dem neue kleine Dachanlagen ab 2027 keine feste Einspeisevergütung mehr bekommen und höchstens die Hälfte ihrer Leistung einspeisen dürfen. So ist es nicht gekommen. Stand 10.12.2026: Der Bundestag hat das neue EEG am 10.12.2026 beschlossen. Neue Dachanlagen unter 20 kW bekommen 20 Jahre lang eine feste Vergütung: 7 ct je kWh bei Inbetriebnahme 2027 oder 2028, 6,5 ct im Jahr 2029 und 6 ct im Jahr 2030 (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag</a>, <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Bis ein Smart Meter mit Steuerbox eingebaut ist, dürfen sie höchstens 50 % ihrer Leistung einspeisen. Noch offen: Der Bundesrat berät am 18.12.2026, und die EU muss die Förderung genehmigen. Gelten soll das Gesetz ab 01.01.2027. Die Tabelle unten zeigt den Entwurf ohne Vergütung als äußersten Fall. Was 7 ct für den Speicher heißen, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
+<p>Für den Speicher ist eine niedrigere Vergütung eine gute Nachricht. Jede Kilowattstunde, die du selbst nutzt, spart weiter 33 ct. Eine eingespeiste bringt weniger als heute. Und Strom, der wegen der 50-%-Grenze gar nicht ins Netz darf, geht verloren, wenn ihn kein Speicher auffängt. Im Beispielhaus wären das ohne Speicher rund 560 kWh im Jahr.</p>
 <div class="tablewrap"><table>
 <thead><tr><th>Szenario</th><th>Beste Größe</th><th>Ersparnis/Jahr</th><th>Amortisation</th><th>Bilanz nach 15 Jahren</th></tr></thead>
 <tbody>
-<tr><td>EEG heute</td><td class="num">6 kWh</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
-<tr><td>EEG-Reform</td><td class="num">7 kWh</td><td class="num">598 €</td><td class="num">5,9 Jahre</td><td class="num">+5.467 €</td></tr>
+<tr><td>Anlage 2026 (7,70 ct)</td><td class="num">6 kWh</td><td class="num">393 €</td><td class="num">7,6 Jahre</td><td class="num">+2.899 €</td></tr>
+<tr><td>Anlage 2027 (7 ct, max. 50 %)</td><td class="num">6 kWh</td><td class="num">411 €</td><td class="num">7,3 Jahre</td><td class="num">+3.165 €</td></tr>
+<tr><td>Kabinettsentwurf (0 ct, max. 50 %)</td><td class="num">7 kWh</td><td class="num">598 €</td><td class="num">5,9 Jahre</td><td class="num">+5.467 €</td></tr>
 </tbody></table></div>
 
 <h2>Was am stärksten zählt: der Speicherpreis</h2>
@@ -834,7 +835,7 @@ ARTICLES = [
 "h1": "Wie groß soll meine PV-Anlage sein?",
 "desc": "Mit heutiger Einspeisevergütung lohnt sich meist ein volles Dach: im Beispiel 14,5 statt 9 kWp. Nach dem EEG-Entwurf wären es 4,5 bis 5,5 kWp.",
 "date": "2026-11-23",
-"updated": "2026-11-29",
+"updated": "2026-12-10",
 "lead": "Mit der heutigen Einspeisevergütung meist so groß, wie dein Dach es hergibt. In meinem Beispiel empfiehlt Speicherklar Pro 14,5 statt der angebotenen 9 kWp. Käme die EEG-Reform so, wie das Kabinett sie im Juli beschlossen hat, wäre es umgekehrt: dann eher 4,5 bis 5,5 kWp.",
 "body": """
 <p>Das Beispiel ist mein Musterangebot: 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher mit 10 kWh nutzbar, Gesamtpreis 19.000 €, davon 6.500 € für den Speicher. Die PV-Anlage allein kostet also 12.500 €, rund 1.390 € je kWp. Aufs Dach passen höchstens 15 kWp. Gerechnet hab ich mit Speicherklar Pro und den Sonnendaten für das PLZ-Gebiet 47 (Duisburg, Niederrhein), Stunde für Stunde mit Sonne, Wolken und Temperatur: 1.031 kWh je kWp im Jahr. Strompreis 33 ct, Einspeisevergütung 7,70 ct bis 10 kWp und 6,66 ct für den Teil darüber.</p>
@@ -846,7 +847,7 @@ ARTICLES = [
 <h2>Beispielrechnung: 9 kWp im Angebot, Platz für 15</h2>
 <!--BARS-->
 <div class="tablewrap"><table class="fit">
-<thead><tr><th>PV-Anlage</th><th>EEG heute<br>Überschuss, Speicher</th><th>EEG-Entwurf<br>Überschuss, Speicher</th></tr></thead>
+<thead><tr><th>PV-Anlage</th><th>EEG heute<br>Überschuss, Speicher</th><th>Kabinetts&shy;entwurf<br>Überschuss, Speicher</th></tr></thead>
 <tbody>
 <tr><td>4,5 kWp</td><td class="num">+6.614 €<br>6 kWh</td><td class="num">+3.788 €<br>6 kWh</td></tr>
 <tr><td>5,5 kWp</td><td class="num">+7.966 €<br>6 kWh</td><td class="num">+3.843 €<br>7 kWh</td></tr>
@@ -858,13 +859,13 @@ ARTICLES = [
 <tr><td>15 kWp</td><td class="num">+15.092 €<br>7 kWh</td><td class="num">−2.204 €<br>8 kWh</td></tr>
 </tbody></table></div>
 <p><b>Mit heutiger Vergütung</b> steigt der Überschuss bis zum vollen Dach. 14,5 kWp bringen 3.403 € mehr als die angebotenen 9 kWp. Speicherklar Pro empfiehlt die kleinste Größe, die höchstens 500 € unter der besten liegt, deshalb 14,5 und nicht 15 kWp. Der Speicher wächst dabei kaum mit: von 6 auf 7 kWh.</p>
-<p><b>Mit dem EEG-Entwurf</b> (keine Vergütung, höchstens 50 % der Leistung einspeisen) ist es umgekehrt. Am meisten bleibt bei 5,5 kWp übrig, die Empfehlung liegt bei 4,5 kWp. Ab 12,5 kWp bleibt zusammen mit dem Speicher nichts mehr übrig. Ohne Vergütung zählt nur der Strom, den du selbst nutzt, und den deckt eine kleine Anlage mit Speicher schon weitgehend.</p>
+<p><b>Mit dem Kabinettsentwurf vom Juli</b> (keine Vergütung, höchstens 50 % der Leistung einspeisen) ist es umgekehrt. So ist das Gesetz nicht beschlossen worden, aber es zeigt den äußersten Fall. Am meisten bleibt bei 5,5 kWp übrig, die Empfehlung liegt bei 4,5 kWp. Ab 12,5 kWp bleibt zusammen mit dem Speicher nichts mehr übrig. Ohne Vergütung zählt nur der Strom, den du selbst nutzt, und den deckt eine kleine Anlage mit Speicher schon weitgehend.</p>
 <p>In beiden Fällen ist der 10-kWh-Speicher aus dem Angebot größer als nötig. Mehr dazu unter <a href="pv-angebot-pruefen.html">PV-Angebot prüfen</a>.</p>
 
 <h2>Was gerade beim EEG gilt</h2>
-<p>Stand 24.11.2026. Heute gilt das EEG 2023, laut Bundesnetzagentur anwendbar bis 31.12.2026: Für neue Anlagen mit Inbetriebnahme vom 01.08.2026 bis 31.12.2026 gibt es bei Überschusseinspeisung 7,70 ct je kWh bis 10 kWp und 6,66 ct für den Teil darüber, 20 Jahre lang. Für die Zeit ab 01.01.2027 gibt es noch keine beschlossene Regelung, eine Nachfolge wird im Bundestag beraten (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>).</p>
-<p>Das Bundeskabinett hat am 29.07.2026 einen Entwurf beschlossen, nach dem neue kleine Anlagen ab 2027 keine feste Vergütung mehr bekommen und höchstens 50 % ihrer Leistung einspeisen dürfen (<a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/07/20260729-eeg-novelle-und-netzanschlusspaket.html" rel="noopener">Bundeswirtschaftsministerium, 29.07.2026</a>; <a href="https://dserver.bundestag.de/btd/21/078/2107867.pdf" rel="noopener">Bundestag, Drucksache 21/7867</a>). Mitte November haben Medien berichtet, dass Union und SPD die Vergütung für neue Anlagen unter 25 kWp doch behalten und die 50-%-Grenze erst darüber anwenden wollen (<a href="https://www.cleanthinking.de/eeg-2027-wirkleistungsbegrenzung-einigung/" rel="noopener">Cleanthinking, 14.11.2026</a>). Wie hoch die Vergütung dann wäre, ist nicht bekannt. Ein Gesetzestext dazu lag nicht vor, die Union will das EEG nur zusammen mit dem Netzpaket verabschieden.</p>
-<p><b>Noch nicht beschlossen:</b> Bundestag und Bundesrat haben nicht abgestimmt. Anlagen, die bis 31.12.2026 in Betrieb gehen, betrifft der Entwurf nicht. Für deine Planung heißt das: Der Tag der Inbetriebnahme entscheidet mit über die richtige Größe. Frag deinen Installateur, wann die Anlage ans Netz gehen kann.</p>
+<p>Stand 10.12.2026. Für neue Anlagen mit Inbetriebnahme bis 31.12.2026 gilt das EEG 2023: bei Überschusseinspeisung 7,70 ct je kWh bis 10 kWp und 6,66 ct für den Teil darüber, 20 Jahre lang (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>).</p>
+<p>Für Anlagen ab 2027 hat der Bundestag am 10.12.2026 das neue EEG beschlossen (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag</a>, <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Neue Dachanlagen unter 20 kW bekommen 20 Jahre lang 7 ct je kWh bei Inbetriebnahme 2027 oder 2028, 6,5 ct im Jahr 2029 und 6 ct im Jahr 2030. Bis ein Smart Meter mit Steuerbox eingebaut ist, dürfen sie höchstens 50 % ihrer Leistung einspeisen. Ab 20 kW gibt es keine feste Vergütung mehr, und Anlagen von 20 bis unter 100 kW dürfen dauerhaft höchstens 50 % einspeisen. Der Kabinettsentwurf vom Juli, mit dem die Tabelle oben rechnet, hatte für kleine Anlagen gar keine Vergütung mehr vorgesehen.</p>
+<p><b>Noch offen:</b> Der Bundesrat berät am 18.12.2026, und die EU muss die Förderung genehmigen. Gelten soll das Gesetz ab 01.01.2027. Für deine Planung heißt das: Der Tag der Inbetriebnahme entscheidet mit über die richtige Größe, und 20 kW sind eine Grenze, die du kennen solltest. Frag deinen Installateur, wann die Anlage ans Netz gehen kann.</p>
 
 <h2>Und der Speicher? Wächst kaum mit</h2>
 <p>Das siehst du auch im kostenlosen Rechner. Gleiches Haus, Region Ruhrgebiet (PLZ 4), Speicher 500 € je kWh, Einspeisung 7,70 ct, nur die Größe der PV-Anlage ändert sich:</p>
@@ -877,19 +878,19 @@ ARTICLES = [
 <tr><td>15 kWp</td><td class="num">15.059 kWh</td><td class="num">40 %<br>80 %</td><td class="num">6 kWh<br>+3.126 €</td></tr>
 </tbody></table></div>
 <p>Die Anlage wird zweieinhalbmal so groß, der beste Speicher bleibt bei 6 kWh. Was der Speicher abends liefern kann, hängt an deinem Verbrauch, nicht an der Dachfläche. Die Regel „1 kWh Speicher je kWp“ führt deshalb bei großen Anlagen zu großen Speichern, die sich nicht rechnen. Siehe <a href="stromspeicher-groesse-berechnen.html">Stromspeicher-Größe berechnen</a>.</p>
-<p>Der kostenlose Rechner bewertet nur den Speicher, nicht die Kosten der PV-Anlage. Welche PV-Größe und welcher Speicher zusammen am meisten bringen, rechnet der <a href="../pro/" data-umami-event="artikel-zu-pro" data-umami-event-artikel="pv-anlage-groesse">Angebots-Check</a> von Speicherklar Pro aus deinem Angebot. Vorab bekommst du kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot, für Speichergröße, Größe der PV-Anlage, Speicherpreis je kWh und PV-Preis je kWp. Trag dafür ein, wie viel kWp höchstens aufs Dach passen. Der Bericht zeigt dann die beste Kombination, mit heutiger Vergütung und mit dem EEG-Entwurf.</p>
+<p>Der kostenlose Rechner bewertet nur den Speicher, nicht die Kosten der PV-Anlage. Welche PV-Größe und welcher Speicher zusammen am meisten bringen, rechnet der <a href="../pro/" data-umami-event="artikel-zu-pro" data-umami-event-artikel="pv-anlage-groesse">Angebots-Check</a> von Speicherklar Pro aus deinem Angebot. Vorab bekommst du kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot, für Speichergröße, Größe der PV-Anlage, Speicherpreis je kWh und PV-Preis je kWp. Trag dafür ein, wie viel kWp höchstens aufs Dach passen. Der Bericht zeigt dann die beste Kombination, mit heutiger Vergütung und ohne Vergütung.</p>
 
 <h2>Wann eine große Anlage eher nicht passt</h2>
 <ul>
-<li><b>Der EEG-Entwurf kommt so wie im Juli geplant:</b> Ohne Vergütung landet das volle Dach im Beispiel bei −2.204 €, die 9 kWp aus dem Angebot bei +2.382 €.</li>
-<li><b>Kleiner Verbrauch und keine Vergütung:</b> Bei 3.000 kWh im Jahr bleiben nach dem EEG-Entwurf mit 4,5 kWp nur +490 €, mit 9 kWp sind es −2.457 €. Mit heutiger Vergütung lohnt sich das volle Dach auch hier: 15 kWp bringen +11.098 €, 9 kWp +8.042 €.</li>
+<li><b>Es gibt keine Vergütung:</b> So hatte es der Kabinettsentwurf im Juli geplant, beschlossen ist das nicht. Ohne Vergütung landet das volle Dach im Beispiel bei −2.204 €, die 9 kWp aus dem Angebot bei +2.382 €.</li>
+<li><b>Kleiner Verbrauch und keine Vergütung:</b> Bei 3.000 kWh im Jahr bleiben ohne Vergütung mit 4,5 kWp nur +490 €, mit 9 kWp sind es −2.457 €. Mit heutiger Vergütung lohnt sich das volle Dach auch hier: 15 kWp bringen +11.098 €, 9 kWp +8.042 €.</li>
 <li><b>Teure Zusatzmodule:</b> Die Rechnung nimmt an, dass jedes weitere kWp rund 1.040 € kostet. Wird es deutlich teurer, etwa wegen einer zweiten Dachfläche mit eigenem Gerüst, kippt die Rechnung früher.</li>
 <li><b>Schatten oder Norddach:</b> Flächen, die wenig Sonne abbekommen, bringen weniger, als die Tabelle zeigt.</li>
 </ul>
 <p>Was das Modell nicht abbildet: Verschattung, Alterung von Modulen und Speicher, Notstrom, dynamische Stromtarife, Zinsen und steigende Strompreise. Auch die 60-%-Grenze des Solarspitzengesetzes für Anlagen ohne Smart Meter und die Stunden mit negativen Börsenpreisen, in denen es keine Vergütung gibt, rechnet es im Fall „EEG heute“ nicht ein. Beides trifft große Anlagen stärker als kleine. Eine Wärmepumpe trägst du getrennt ein; mit Wärmepumpe rechnet der Rechner die Autarkie rund 4 Punkte zu hoch, den Zugewinn durch den Speicher trifft er.</p>
 """,
 "faq": [
- ("Wie viel kWp brauche ich bei 4.500 kWh Verbrauch?", "Mit heutiger Einspeisevergütung lohnt sich im Beispiel mehr, als du verbrauchst: Speicherklar Pro empfiehlt 14,5 kWp, wenn 15 aufs Dach passen. Nach dem EEG-Entwurf ohne Vergütung wären es 4,5 bis 5,5 kWp. Der Entwurf ist noch nicht beschlossen (Stand 23.11.2026)."),
+ ("Wie viel kWp brauche ich bei 4.500 kWh Verbrauch?", "Mit heutiger Einspeisevergütung lohnt sich im Beispiel mehr, als du verbrauchst: Speicherklar Pro empfiehlt 14,5 kWp, wenn 15 aufs Dach passen. Ohne Vergütung, wie im Kabinettsentwurf vom Juli, wären es 4,5 bis 5,5 kWp. Beschlossen hat der Bundestag am 10.12.2026 aber 7 ct für neue Anlagen unter 20 kW ab 2027 (Bundesrat steht aus)."),
  ("Brauche ich bei einer größeren PV-Anlage auch einen größeren Speicher?", "Kaum. Im kostenlosen Rechner bleibt die beste Größe bei 4.500 kWh Verbrauch von 6 bis 15 kWp bei 6 kWh. Der Speicher richtet sich nach deinem Verbrauch am Abend, nicht nach der Dachfläche."),
  ("Lohnt sich ein volles Dach auch ohne Einspeisevergütung?", "Im Beispiel nicht. Ohne Vergütung und mit höchstens 50 % Einspeisung kosten 15 kWp mehr, als sie in 20 Jahren sparen. Am meisten bleibt bei 5,5 kWp übrig."),
 ],
@@ -904,6 +905,7 @@ ARTICLES = [
 "h1": "Stromspeicher mit E-Auto: Welche Größe passt?",
 "desc": "Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.",
 "date": "2026-11-30",
+"updated": "2026-12-10",
 "lead": "Das hängt vor allem daran, wann das Auto lädt. Im Beispiel mit 2.500 kWh fürs E-Auto ist abends geladen ein 10-kWh-Speicher am wirtschaftlichsten. Lädt das Auto tagsüber vom Dach, reichen 7 kWh, und du zahlst unterm Strich deutlich weniger.",
 "body": """
 <p>Das Beispiel ist mein Standard-Haus: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Haushaltsstrom im Jahr. Dazu kommt ein E-Auto, das zu Hause 2.500 kWh im Jahr lädt, also knapp 7 kWh am Tag. Speicher 500 € je kWh nutzbar inklusive Einbau, Strompreis 33 ct, Einspeisevergütung 7,70 ct, 15 Jahre. Im Rechner gibst du das Auto mit dem Feld „E-Auto pro Jahr“ ein und wählst, ob es meist abends oder tagsüber lädt. Abends heißt im Rechner 18 bis 23 Uhr, tagsüber 10 bis 16 Uhr.</p>
@@ -954,7 +956,7 @@ ARTICLES = [
 <li><b>Das Auto kommt erst in ein paar Jahren.</b> Dann reicht heute die Größe für den Haushalt. Viele Speicher lassen sich später um Module erweitern. Frag danach, bevor du kaufst.</li>
 </ul>
 <p>Was das Modell sonst nicht abbildet: Das Auto lädt im Rechner jeden Tag gleich viel, auch am Wochenende und im Urlaub. Überschussladen, das nur bei genug Sonne startet, Verschattung, Alterung des Speichers, Notstrom und dynamische Stromtarife rechnet er nicht. Den Strompreis setzt er 15 Jahre lang auf 33 ct, einen eigenen Autostromtarif kennt er nicht.</p>
-<p>Zur Einspeisevergütung, Stand 24.11.2026: Die 7,70 ct je kWh gelten für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026. Für Anlagen ab 01.01.2027 gibt es noch keine beschlossene Regelung (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Was die Einigung der Koalition vom 30.11.2026 für deinen Speicher heißt, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
+<p>Zur Einspeisevergütung, Stand 10.12.2026: Die 7,70 ct je kWh gelten für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026 (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Für neue Dachanlagen unter 20 kW ab 2027 hat der Bundestag am 10.12.2026 7 ct beschlossen, der Bundesrat entscheidet am 18.12.2026 (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag</a>, <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Was das für deinen Speicher heißt, steht unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</p>
 
 <h2>Du hast schon ein Angebot mit E-Auto-Paket?</h2>
 <p>Kommt dein Angebot mit Wallbox und großem Speicher, kann das passen, wenn das Auto abends lädt. Trag im Rechner dein Auto mit der Ladezeit ein, die bei dir wirklich vorkommt, und vergleich die beste Größe mit dem Angebot. Wenn du das Angebot direkt prüfen willst: <a href="../pro/">Speicherklar Pro</a> rechnet mit E-Auto und zeigt dir kostenlos eine erste Einschätzung als Ampel (grün, gelb oder rot). Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen.</p>
@@ -969,66 +971,66 @@ ARTICLES = [
 "slug": "einspeiseverguetung-2027",
 "kennzahl": {"v": "6 kWh", "t": "liegen im Beispiel bei jeder Einspeisevergütung von 7,70 ct bis 0 ct höchstens 66 € neben der besten Speichergröße"},
 "related": ["stromspeicher-lohnt-sich-2027", "pv-anlage-groesse", "stromspeicher-preisentwicklung-2027"],
-"chart": {"kind": "sweep", "title": "Gewinn des Speichers nach 15 Jahren je Größe, bei drei Einspeisevergütungen", "caption": "9 kWp Süd, 35°, 4.500 kWh Verbrauch, Speicher 500 €/kWh, Strom 33 ct/kWh, 15 Jahre. Die Einspeisevergütung ab 2027 ist nicht bekannt; 4 ct und 0 ct sind Annahmen zum Durchrechnen. Der Punkt markiert die wirtschaftlichste Größe.",
-  "series": [{"label": "7,7 ct (heute)", "p": {}}, {"label": "4 ct (Annahme)", "p": {"feed": 4}}, {"label": "0 ct (Annahme)", "p": {"feed": 0}}]},
-"title": "Einspeisevergütung 2027: Was die Einigung für deinen Stromspeicher heißt",
+"chart": {"kind": "sweep", "title": "Gewinn des Speichers nach 15 Jahren je Größe, bei drei Einspeisevergütungen", "caption": "9 kWp Süd, 35°, 4.500 kWh Verbrauch, Speicher 500 €/kWh, Strom 33 ct/kWh, 15 Jahre. 7 ct mit 50-%-Grenze gelten laut Bundestagsbeschluss vom 10.12.2026 für Anlagen ab 2027 (Bundesrat steht aus); 0 ct ist eine Annahme zum Durchrechnen. Der Punkt markiert die wirtschaftlichste Größe.",
+  "series": [{"label": "7,7 ct (Anlage 2026)", "p": {}}, {"label": "7 ct, max. 50 % (Anlage 2027)", "p": {"feed": 7, "feedLimit": 0.5}}, {"label": "0 ct (Annahme)", "p": {"feed": 0}}]},
+"title": "Einspeisevergütung 2027: Was das neue EEG für deinen Stromspeicher heißt",
 "seo_title": "Einspeisevergütung 2027: Was gilt jetzt?",
-"h1": "Einspeisevergütung 2027: Was die Einigung für deinen Stromspeicher heißt",
-"desc": "Die Einspeisevergütung soll für Anlagen bis 20 kW bleiben, die Höhe ab 2027 ist offen (Stand 07.12.2026). Selbst bei 0 ct bleibt die beste Speichergröße im Beispiel bei 6 bis 7 kWh.",
+"h1": "Einspeisevergütung 2027: Was das neue EEG für deinen Stromspeicher heißt",
+"desc": "Der Bundestag hat beschlossen: 7 ct je kWh für neue Dachanlagen unter 20 kW ab 2027 (Stand 10.12.2026). Die beste Speichergröße bleibt im Beispiel bei 6 kWh.",
 "date": "2026-11-30",
-"updated": "2026-12-07",
-"lead": "Die feste Einspeisevergütung für kleine PV-Anlagen soll bleiben, aber wie hoch sie ab 2027 ist, steht nirgends, und beschlossen ist nichts (Stand 07.12.2026). Für die Speichergröße ist das zum Glück fast egal: Im Beispiel bleibt die beste Größe bei 6 bis 7 kWh, egal ob es 7,70 ct oder gar nichts gibt. Was sich stark ändert, ist der Wert der PV-Anlage.",
+"updated": "2026-12-10",
+"lead": "Die feste Einspeisevergütung für kleine PV-Anlagen bleibt: Der Bundestag hat am 10.12.2026 für neue Dachanlagen unter 20 kW 7 ct je kWh ab 2027 beschlossen. Der Bundesrat entscheidet am 18.12.2026. Für die Speichergröße ändert sich im Beispiel nichts, sie bleibt bei 6 kWh.",
 "body": """
-<h2>Was am 30.11.2026 passiert ist</h2>
-<p>Das Bundeskabinett hatte am 29.07.2026 einen Entwurf für ein neues EEG beschlossen: Neue Anlagen unter 25 kW sollten ab 2027 nach einer Übergangszeit keine feste Einspeisevergütung mehr bekommen und höchstens 50 % ihrer Leistung einspeisen dürfen (<a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/07/20260729-eeg-novelle-und-netzanschlusspaket.html" rel="noopener">Bundeswirtschaftsministerium</a>).</p>
-<p>Am 30.11.2026 hat die SPD-Fraktion mitgeteilt, dass sich Union und SPD bei EEG-Novelle und Netzpaket geeinigt haben. Die feste Vergütung für kleine Solaranlagen soll nicht abgeschafft werden (<a href="https://www.t-online.de/nachrichten/deutschland/innenpolitik/id_101553574/netzpaket-und-eeg-novelle-einspeiseverguetung-bleibt-doch-mit-einem-haken.html" rel="noopener">t-online</a>, <a href="https://www.stuttgarter-zeitung.de/wirtschaft/sicherheit-fuer-solar-besitzer-koalition-einigt-sich-bei-eeg-novelle-und-netzpaket-79801286.html" rel="noopener">Stuttgarter Zeitung</a>). Was bisher bekannt ist:</p>
+<h2>Was der Bundestag beschlossen hat</h2>
+<p>Stand 10.12.2026. Das Bundeskabinett hatte am 29.07.2026 einen Entwurf vorgelegt, nach dem neue Anlagen unter 25 kW ab 2027 keine feste Einspeisevergütung mehr bekommen sollten (<a href="https://www.bundeswirtschaftsministerium.de/Redaktion/DE/Pressemitteilungen/2026/07/20260729-eeg-novelle-und-netzanschlusspaket.html" rel="noopener">Bundeswirtschaftsministerium</a>). Nach der Einigung von Union und SPD vom 30.11.2026 hat der Wirtschaftsausschuss den Entwurf am 09.12.2026 geändert, und der Bundestag hat ihn am 10.12.2026 in dieser Fassung beschlossen (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag, Ausschuss für Wirtschaft und Energie, 09.12.2026</a>; <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Für neue Anlagen heißt das:</p>
 <ul>
-<li><b>Bis 20 kW:</b> Die feste Vergütung soll für neue Dachanlagen auf Einfamilienhäusern bis 20 kW gelten. So steht es in einem Schreiben der Fraktionsvizes Müller (CDU) und Zorn (SPD), über das <a href="https://www.cleanthinking.de/eeg-novelle-netzpaket-einigung" rel="noopener">cleanthinking</a> und <a href="https://www.zdfheute.de/politik/deutschland/koalition-eeg-novelle-netzpaket-einigung-100.html" rel="noopener">ZDF</a> übereinstimmend berichten. Die 25 kW aus Berichten von Mitte November gehörten zur geplanten Einspeisegrenze von 50 %: Die soll für Anlagen unter 25 kW wegfallen.</li>
-<li><b>Befristet auf fünf Jahre:</b> Laut dem Schreiben bekommen Anlagen, die in den nächsten fünf Jahren ans Netz gehen, weiter 20 Jahre lang eine feste Vergütung. Danach sollen neue Anlagen in die geförderte Direktvermarktung (<a href="https://www.topagrar.com/energie/news/neue-einigung-der-regierung-zu-eeg-und-netzpaket-20031704.html" rel="noopener">top agrar</a>). Wie genau das geregelt wird, steht erst im Gesetz.</li>
-<li><b>Höhe offen:</b> Wie viel Cent es ab 2027 gibt, nennt keiner der Berichte. Einen Gesetzestext gibt es noch nicht.</li>
-<li><b>Nicht beschlossen:</b> Bundestag und Bundesrat müssen zustimmen, die EU muss die Förderung beihilferechtlich genehmigen. Die Abstimmung im Bundestag war für 09. bis 11.12.2026 geplant. Laut Unionsfraktion fällt sie aus, ein neuer Termin steht nicht fest (<a href="https://www.solarserver.de/2026/12/04/einigung-beim-eeg-2027-vertagt/" rel="noopener">Solarserver</a>, Stand 07.12.2026).</li>
+<li><b>Feste Vergütung unter 20 kW:</b> Neue Solaranlagen auf Gebäuden mit weniger als 20 kW bekommen weiter 20 Jahre lang eine feste Einspeisevergütung, wenn sie bis Ende 2030 in Betrieb gehen.</li>
+<li><b>Die Sätze:</b> 7 ct je kWh bei Inbetriebnahme 2027 und 2028, 6,5 ct im Jahr 2029, 6 ct im Jahr 2030. Ab 2031 gibt es für neue kleine Anlagen nur noch den Marktwert des Vorjahres.</li>
+<li><b>50 % Einspeisung bis zum Smart Meter:</b> Bis ein Smart Meter mit Steuerbox eingebaut ist, dürfen neue Dachanlagen unter 20 kW höchstens 50 % ihrer Leistung ins Netz geben (§ 9 Abs. 2 in der Fassung der <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Heute sind es 60 %. Anlagen von 20 bis unter 100 kW bleiben dauerhaft bei 50 %.</li>
+<li><b>Noch offen:</b> Der Bundesrat berät am 18.12.2026. Die EU muss die Förderung beihilferechtlich genehmigen. Gelten soll das Gesetz ab 01.01.2027.</li>
 </ul>
-<p>Sicher ist nur das geltende Recht: Geht deine Anlage vom 01.08. bis 31.12.2026 in Betrieb, bekommst du bei Überschusseinspeisung 7,70 ct je kWh für den Anteil bis 10 kWp und 6,66 ct für den Anteil darüber, 20 Jahre lang (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Ob das bei dir noch klappt, hängt an Installateur und Netzbetreiber. Ich rechne weiter mit 7,70 ct, bis ein Gesetz mit Zahl da ist.</p>
+<p>Für Anlagen, die bis 31.12.2026 in Betrieb gehen, ändert sich nichts: Bei Überschusseinspeisung gibt es 7,70 ct je kWh für den Anteil bis 10 kWp und 6,66 ct für den Anteil darüber, 20 Jahre lang (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Ob das bei dir noch klappt, hängt an Installateur und Netzbetreiber.</p>
 
-<h2>Was eine niedrigere Vergütung für den Speicher heißt</h2>
-<p>Weil die Höhe offen ist, hab ich mein Standard-Haus mit verschiedenen Vergütungen durchgerechnet: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh Verbrauch, Speicher 500 € je kWh inklusive Einbau, Strompreis 33 ct, 15 Jahre. Die Werte unter 7,70 ct sind Annahmen zum Durchrechnen, keine Vorhersage.</p>
+<h2>Was die neue Vergütung für den Speicher heißt</h2>
+<p>Ich hab mein Standard-Haus mit den beschlossenen Sätzen durchgerechnet: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh Verbrauch, Speicher 500 € je kWh inklusive Einbau, Strompreis 33 ct, 15 Jahre. Ab 2027 rechne ich mit der 50-%-Grenze, also ohne Smart Meter. Die Zeile mit 0 ct ist eine Annahme zum Durchrechnen.</p>
 <div class="tablewrap"><table class="fit">
-<thead><tr><th>Einspeise&shy;vergütung</th><th>Beste Größe</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th></tr></thead>
+<thead><tr><th>Inbetrieb&shy;nahme</th><th>Beste Größe</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th></tr></thead>
 <tbody>
-<tr class="hl"><td>7,70 ct (heute)</td><td class="num">6 kWh</td><td class="num">+2.899 €</td><td class="num">7,6 Jahre</td></tr>
-<tr><td>6 ct</td><td class="num">6 kWh</td><td class="num">+3.451 €</td><td class="num">7,0 Jahre</td></tr>
-<tr><td>4 ct</td><td class="num">6 kWh</td><td class="num">+4.101 €</td><td class="num">6,3 Jahre</td></tr>
-<tr><td>2 ct</td><td class="num">7 kWh</td><td class="num">+4.778 €</td><td class="num">6,3 Jahre</td></tr>
-<tr><td>0 ct</td><td class="num">7 kWh</td><td class="num">+5.467 €</td><td class="num">5,9 Jahre</td></tr>
+<tr><td>2026: 7,70 ct</td><td class="num">6 kWh</td><td class="num">+2.899 €</td><td class="num">7,6 Jahre</td></tr>
+<tr class="hl"><td>2027/28: 7 ct, max. 50 %</td><td class="num">6 kWh</td><td class="num">+3.165 €</td><td class="num">7,3 Jahre</td></tr>
+<tr><td>2029: 6,5 ct, max. 50 %</td><td class="num">6 kWh</td><td class="num">+3.325 €</td><td class="num">7,1 Jahre</td></tr>
+<tr><td>2030: 6 ct, max. 50 %</td><td class="num">6 kWh</td><td class="num">+3.484 €</td><td class="num">6,9 Jahre</td></tr>
+<tr><td>0 ct (Annahme)</td><td class="num">7 kWh</td><td class="num">+5.467 €</td><td class="num">5,9 Jahre</td></tr>
 </tbody></table></div>
-<p>Je weniger du für eingespeisten Strom bekommst, desto mehr ist jede selbst genutzte kWh wert, und desto mehr bringt der Speicher. Die beste Größe wandert dabei kaum: von 6 auf 7 kWh. Auch bei 0 ct liegt ein 6-kWh-Speicher nur 66 € hinter 7 kWh. Ein 10-kWh-Speicher kommt bei 0 ct auf +4.972 €, bei 7,70 ct auf +2.053 €. Zu groß bleibt also zu groß, nur weniger schlimm.</p>
-<p>Der Kabinettsentwurf mit 0 ct und höchstens 50 % Einspeiseleistung ergibt im Beispiel dasselbe wie 0 ct: 7 kWh, +5.467 €. Die 50-%-Grenze kappt zwar rund 560 kWh im Jahr, aber die hätten bei 0 ct ohnehin nichts gebracht.</p>
+<p>Je weniger du für eingespeisten Strom bekommst, desto mehr ist jede selbst genutzte kWh wert, und desto mehr bringt der Speicher. Die beste Größe bleibt mit den beschlossenen Sätzen bei 6 kWh. Erst bei 0 ct rutscht sie auf 7 kWh, und auch dann liegt ein 6-kWh-Speicher nur 66 € dahinter. Ein 10-kWh-Speicher kommt bei 7 ct mit 50-%-Grenze auf +2.363 €, bei 7,70 ct auf +2.053 €. Zu groß bleibt also zu groß.</p>
+<p>Die 50-%-Grenze kappt im Beispiel ohne Speicher rund 560 kWh im Jahr, mit 6 kWh Speicher rund 520 kWh. Fällt sie mit dem Smart Meter weg, bleibt es bei 6 kWh: +3.126 € bei 7 ct.</p>
 
 <h2>Was sich stärker ändert: der Wert der PV-Anlage</h2>
 <p>Ohne Speicher nutzt das Beispielhaus rund 1.600 kWh seines Solarstroms selbst und speist rund 7.400 kWh ein. Damit hängt mehr als die Hälfte dessen, was die Anlage im Jahr bringt, an der Einspeisevergütung:</p>
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Einspeise&shy;vergütung</th><th>PV ohne Speicher pro Jahr</th><th>PV mit bestem Speicher pro Jahr</th></tr></thead>
 <tbody>
-<tr class="hl"><td>7,70 ct (heute)</td><td class="num">1.104 €</td><td class="num">1.498 €</td></tr>
-<tr><td>4 ct</td><td class="num">829 €</td><td class="num">1.303 €</td></tr>
-<tr><td>0 ct</td><td class="num">532 €</td><td class="num">1.130 €</td></tr>
+<tr><td>7,70 ct (2026)</td><td class="num">1.102 €</td><td class="num">1.495 €</td></tr>
+<tr class="hl"><td>7 ct, max. 50 % (2027)</td><td class="num">1.011 €</td><td class="num">1.422 €</td></tr>
+<tr><td>0 ct (Annahme)</td><td class="num">530 €</td><td class="num">1.127 €</td></tr>
 </tbody></table></div>
-<p>„Pro Jahr“ heißt: gesparter Netzstrom zu 33 ct plus Einspeisevergütung, ohne die Kosten der Anlage. Ohne Vergütung bringt die PV-Anlage ohne Speicher im Beispiel weniger als halb so viel wie heute. Der Speicher fängt einen Teil davon auf, aber nicht alles. Deshalb trifft die Höhe der Vergütung vor allem die Frage, wie groß die PV-Anlage sein soll. Dazu steht mehr unter <a href="pv-anlage-groesse.html">Wie groß soll meine PV-Anlage sein?</a></p>
+<p>„Pro Jahr“ heißt: gesparter Netzstrom zu 33 ct plus Einspeisevergütung, ohne die Kosten der Anlage. Mit den beschlossenen 7 ct und der 50-%-Grenze bringt die PV-Anlage ohne Speicher im Beispiel rund 90 € im Jahr weniger als eine Anlage von 2026. Ohne Vergütung wäre es weniger als die Hälfte gewesen. Die Höhe der Vergütung trifft vor allem die Frage, wie groß die PV-Anlage sein soll. Dazu steht mehr unter <a href="pv-anlage-groesse.html">Wie groß soll meine PV-Anlage sein?</a></p>
 
 <h2>Wann dir das wenig bringt</h2>
 <ul>
-<li><b>Deine Anlage geht 2026 in Betrieb:</b> Dann gelten die 7,70 ct für 20 Jahre, die Reform betrifft dich nicht. Rechne mit „EEG heute“.</li>
+<li><b>Deine Anlage geht 2026 in Betrieb:</b> Dann gelten die 7,70 ct für 20 Jahre, das neue EEG betrifft dich nicht. Rechne mit „EEG heute“.</li>
 <li><b>Du hast schon eine Anlage:</b> Laufende Anlagen behalten ihre Vergütung. Ob ein Nachrüst-Speicher sich lohnt, steht unter <a href="stromspeicher-nachruesten.html">Stromspeicher nachrüsten</a>.</li>
-<li><b>Du willst auf das Gesetz warten:</b> Kann man machen, aber dann fehlt dir das Jahr mit Anlage. Was Warten beim Speicher kostet, steht unter <a href="stromspeicher-preisentwicklung-2027.html">Lohnt sich Warten bis 2027?</a></li>
+<li><b>Du willst auf den Bundesrat warten:</b> Kann man machen, die Entscheidung fällt am 18.12.2026. Was längeres Warten beim Speicher kostet, steht unter <a href="stromspeicher-preisentwicklung-2027.html">Lohnt sich Warten bis 2027?</a></li>
 </ul>
 
 <h2>Was das Modell nicht abbildet</h2>
-<p>Der Rechner kennt keine Direktvermarktung und keine Börsenpreise. Für Anlagen ab dem 25.02.2025 gilt das Solarspitzengesetz: Bei negativen Börsenpreisen gibt es keine Vergütung, und ohne Smart Meter mit Steuerbox dürfen sie höchstens 60 % ihrer Leistung einspeisen (<a href="https://www.pv-magazine.de/2025/02/18/bsw-solar-veroeffentlicht-merkblatt-zum-solarspitzen-gesetz/" rel="noopener">pv magazine</a>). Beides rechnet der Rechner im Modus „EEG heute“ nicht mit. Dazu fehlen Verschattung, Alterung des Speichers, Notstrom und dynamische Tarife. Der Strompreis bleibt 15 Jahre bei 33 ct. Den Regler für die Einspeisevergütung kannst du im Rechner frei einstellen, auch auf 0 ct.</p>
+<p>Der Rechner kennt keine Direktvermarktung und keine Börsenpreise. Für Anlagen ab dem 25.02.2025 gilt das Solarspitzengesetz: Bei negativen Börsenpreisen gibt es keine Vergütung, und ohne Smart Meter mit Steuerbox dürfen sie höchstens 60 % ihrer Leistung einspeisen (<a href="https://www.pv-magazine.de/2025/02/18/bsw-solar-veroeffentlicht-merkblatt-zum-solarspitzen-gesetz/" rel="noopener">pv magazine</a>). Beides rechnet der Rechner im Modus „EEG heute“ nicht mit. Die Zahlen für 2027 bis 2030 oben rechnen die 50-%-Grenze mit, die Stunden mit negativen Preisen nicht. Dazu fehlen Verschattung, Alterung des Speichers, Notstrom und dynamische Tarife. Der Strompreis bleibt 15 Jahre bei 33 ct. Den Regler für die Einspeisevergütung kannst du im Rechner frei einstellen, zum Beispiel auf 7 ct.</p>
 """,
 "faq": [
- ("Wird die Einspeisevergütung 2027 abgeschafft?", "Nach der Einigung von Union und SPD vom 30.11.2026 nicht. Die feste Vergütung soll für neue Dachanlagen bis 20 kW bleiben, die in den nächsten fünf Jahren ans Netz gehen. Wie hoch sie ab 2027 ist, steht noch nicht fest, und Bundestag, Bundesrat und EU müssen noch zustimmen. Die für Dezember geplante Abstimmung im Bundestag ist abgesagt (Stand 07.12.2026)."),
+ ("Wird die Einspeisevergütung 2027 abgeschafft?", "Nein. Der Bundestag hat am 10.12.2026 beschlossen, dass neue Dachanlagen unter 20 kW weiter 20 Jahre lang eine feste Vergütung bekommen: 7 ct je kWh bei Inbetriebnahme 2027 und 2028, 6,5 ct 2029, 6 ct 2030. Der Bundesrat entscheidet am 18.12.2026, die EU muss die Förderung noch genehmigen (Stand 10.12.2026)."),
+ ("Wie viel Einspeisevergütung gibt es 2027?", "Laut Bundestagsbeschluss vom 10.12.2026 7 ct je kWh für neue Dachanlagen unter 20 kW, 20 Jahre lang. Bis ein Smart Meter mit Steuerbox eingebaut ist, dürfen sie höchstens 50 % ihrer Leistung einspeisen. Bundesrat und EU-Genehmigung stehen noch aus."),
  ("Welche Einspeisevergütung gilt, wenn meine Anlage 2026 in Betrieb geht?", "Bei Inbetriebnahme vom 01.08. bis 31.12.2026 gibt es bei Überschusseinspeisung 7,70 ct je kWh für den Anteil bis 10 kWp und 6,66 ct darüber, 20 Jahre lang (Bundesnetzagentur)."),
- ("Brauche ich ohne Einspeisevergütung einen größeren Stromspeicher?", "Kaum. Im Beispiel mit 9 kWp und 4.500 kWh steigt die beste Größe von 6 auf 7 kWh, und 6 kWh liegen auch bei 0 ct nur 66 € dahinter. Der Speicher rechnet sich aber schneller: nach 5,9 statt 7,6 Jahren."),
+ ("Brauche ich mit dem neuen EEG einen größeren Stromspeicher?", "Nein. Im Beispiel mit 9 kWp und 4.500 kWh bleibt die beste Größe bei 7 ct und 50-%-Grenze bei 6 kWh. Der Speicher rechnet sich etwas schneller: nach 7,3 statt 7,6 Jahren. Selbst bei 0 ct lägen 6 kWh nur 66 € hinter der besten Größe."),
 ],
 },
 {
@@ -1042,6 +1044,7 @@ ARTICLES = [
 "h1": "Welche Speichergröße bei 3.000 kWh Verbrauch?",
 "desc": "Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +1.858 € nach 15 Jahren. 10 kWh bringen nur +129 €. Mit Ost-West und Single.",
 "date": "2026-12-07",
+"updated": "2026-12-10",
 "lead": "Bei 3.000 kWh im Jahr rechnet sich im Beispiel ein Stromspeicher mit 4 kWh nutzbarer Kapazität am besten. 3 und 5 kWh liegen knapp dahinter. Ab 8 kWh bleibt vom Speicher nach 15 Jahren nur noch wenig übrig.",
 "body": """
 <p>3.000 kWh im Jahr verbraucht zum Beispiel ein Paar ohne Wärmepumpe und ohne E-Auto, oder ein Single in einem älteren Haus mit vielen Geräten. Gerechnet hab ich mit meinem Standard-Haus, nur mit kleinerem Verbrauch: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, Speicher 500 € je kWh inklusive Einbau, Strompreis 33 ct, Einspeisevergütung 7,70 ct, 15 Jahre Nutzung.</p>
@@ -1079,7 +1082,7 @@ ARTICLES = [
 <h2>Was die Größe noch verschiebt</h2>
 <ul>
 <li><b>Der Speicherpreis.</b> Bei 400 € je kWh lohnen sich 5 kWh (+2.318 €), bei 600 € bleiben es 4 kWh (+1.458 €), bei 700 € sind es 3 kWh (+1.087 €, bezahlt nach 9,9 Jahren). Rechne deshalb mit dem Preis aus deinem Angebot. Was üblich ist, steht unter <a href="stromspeicher-preis-pro-kwh.html">Was darf ein Stromspeicher pro kWh kosten?</a></li>
-<li><b>Die Einspeisevergütung.</b> Bekäme die Anlage gar keine Vergütung mehr, wären 5 kWh am besten (+3.748 €, bezahlt nach 6,0 Jahren). Das ist eine Annahme zum Durchrechnen. Stand 07.12.2026 gelten 7,70 ct je kWh für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026; für Anlagen ab 01.01.2027 gibt es noch keine beschlossene Regelung (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>). Mehr unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</li>
+<li><b>Die Einspeisevergütung.</b> Bekäme die Anlage gar keine Vergütung mehr, wären 5 kWh am besten (+3.748 €, bezahlt nach 6,0 Jahren). Das ist eine Annahme zum Durchrechnen. Stand 10.12.2026 gelten 7,70 ct je kWh für Anlagen bis 10 kWp mit Inbetriebnahme bis 31.12.2026 (<a href="https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html" rel="noopener">Bundesnetzagentur</a>); für neue Dachanlagen unter 20 kW ab 2027 hat der Bundestag 7 ct beschlossen, der Bundesrat entscheidet am 18.12.2026 (<a href="https://www.bundestag.de/presse/hib/kurzmeldungen-1244174" rel="noopener">Bundestag</a>, <a href="https://dserver.bundestag.de/btd/21/096/2109691.pdf" rel="noopener">Drucksache 21/9691</a>). Mehr unter <a href="einspeiseverguetung-2027.html">Einspeisevergütung 2027</a>.</li>
 <li><b>Tagsüber zu Hause.</b> Der Rechner nutzt für den Haushalt ein typisches Lastprofil mit Spitzen am Morgen und am Abend. Bist du tagsüber viel zu Hause, etwa im Homeoffice oder in Rente, verbrauchst du mehr Solarstrom direkt. Dann bleibt für den Abend weniger übrig, und eher das untere Ende (3 kWh) passt. Wie viel genau, bildet das Modell nicht ab.</li>
 <li><b>Ein E-Auto oder eine Wärmepumpe kommt dazu.</b> Dann bist du keine 3.000 kWh mehr. Trag den Strom dafür im Rechner in die eigenen Felder ein. Wie stark ein E-Auto die Größe verschiebt, steht unter <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>.</li>
 </ul>
