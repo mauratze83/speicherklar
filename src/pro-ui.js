@@ -746,6 +746,13 @@
     });
   }
   function dynHtml(d, o, r) {
+    // Monate, in denen die Modul-3-Stufen gelten, als Zeitraum („April bis September“, „Oktober bis März“)
+    function qText(q) {
+      var M = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+      var start = q.filter(function (m) { return q.indexOf((m + 11) % 12) < 0; })[0], end = start;
+      while (q.indexOf((end + 1) % 12) >= 0 && (end + 1) % 12 !== start) end = (end + 1) % 12;
+      return M[start] + " bis " + M[end];
+    }
     var b = d.best, off = d.offer, life = d.life, N = d.netz ? MARKT.MODUL3[d.netz] : null, h = "";
     var ct = function (v) { return nf2.format(v) + " ct"; };
     var span = b.regel.cap === b.netz.cap ? kwh(b.regel.cap) : kwh(b.regel.cap) + " bis " + kwh(b.netz.cap);
@@ -765,7 +772,7 @@
     h += "<p><b>Steuerung:</b> Ohne Preissteuerung lädt der Speicher Überschuss und deckt Bedarf, wie im übrigen Bericht. Klug gesteuert hält er Strom für teure Stunden zurück und lädt bei negativen Börsenpreisen. Mit Netzstrom lädt er zusätzlich nachts oder mittags billig nach, bei deinem Angebot rund " + nf0.format(Math.round(off.gc / 10) * 10) + " kWh im Jahr. Die beiden rechten Spalten kennen Preise, Sonne und Verbrauch des ganzen Jahres im Voraus. Das schafft kein Gerät, echte Steuerungen liegen dazwischen. Frag deinen Installateur, ob das System nach Börsenpreisen steuern kann. Lädt dein E-Auto selbst in den billigsten Stunden, reicht oft ein kleinerer Speicher.</p>";
     if (N && !d.steuVE) h += '<p class="fine">Modul 3 bekommt nur, wer eine steuerbare Verbrauchseinrichtung hat. In deinen Angaben steht keine Wärmepumpe und kein E-Auto, und die Leistung des Speichers liegt unter 4,2 kW oder fehlt. Dann gilt für dich die Spalte ohne Modul 3.</p>';
     h += '<p class="fine">Börsenpreise: Day-Ahead Deutschland/Luxemburg ' + PREIS_JAHR + " (SMARD, Bundesnetzagentur), Stunde für Stunde, " + d.neg + " Stunden mit negativem Preis. Das mittlere Preisniveau bleibt bei deinen " + nf2.format(o.price) + " ct/kWh: Ein Haushalt ohne PV zahlt im Mittel genau so viel wie mit festem Preis. Bei negativem Börsenpreis gibt es keine Einspeisevergütung, bei beiden Tarifen (§ 51 EEG, mit Smart Meter). Deshalb weicht der feste Preis hier etwas vom übrigen Bericht ab. " +
-      (N ? "Modul 3 " + N.name + " (" + MARKT.MODUL3_STAND + ", netto): " + ct(N.nt[0]) + " von " + N.nt[1] + " bis " + N.nt[2] + " Uhr, " + ct(N.ht[0]) + " von " + N.ht[1] + " bis " + N.ht[2] + " Uhr, sonst " + ct(N.st) + (N.q ? ", nur April bis September" : ", ganzjährig") + ". " : "") +
+      (N ? "Modul 3 " + N.name + " (" + MARKT.MODUL3_STAND + ", netto): " + ct(N.nt[0]) + " von " + N.nt[1] + " bis " + N.nt[2] + " Uhr, " + ct(N.ht[0]) + " von " + N.ht[1] + " bis " + N.ht[2] + " Uhr, sonst " + ct(N.st) + (N.q ? ", nur " + qText(N.q) : ", ganzjährig") + ". " : "") +
       "Wetter wie im übrigen Bericht, sonnige und billige Stunden fallen also nicht genau zusammen. Netzstrom im Speicher einer Anlage mit Einspeisevergütung regelt die Festlegung MiSpeL der Bundesnetzagentur, bis 30.09.2027 nur mit Einverständnis von Netz- und Messstellenbetreiber (Stand 01.10.2026).</p>";
     return h;
   }

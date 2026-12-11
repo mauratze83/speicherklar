@@ -22,7 +22,9 @@ var MARKT = {
   MODUL3: {
     westnetz: { name: "Westnetz", st: 9.53, nt: [0.95, 0, 7], ht: [15.65, 15, 20], q: null },
     netzebw: { name: "Netze BW", st: 7.57, nt: [3.03, 10, 14], ht: [11.06, 17, 22], q: null },
-    bayernwerk: { name: "Bayernwerk Netz", st: 4.72, nt: [0.47, 10, 15], ht: [9.03, 17, 22], q: [3, 4, 5, 6, 7, 8] }
+    bayernwerk: { name: "Bayernwerk Netz", st: 4.72, nt: [0.47, 10, 15], ht: [9.03, 17, 22], q: [3, 4, 5, 6, 7, 8] },
+    // Syna (seit 11.12.2026): Preisblatt 6a/6b 2026 laut 14a-atlas.de, Stufen nur Q1 + Q4
+    syna: { name: "Syna", st: 8.67, nt: [0.87, 0, 6], ht: [13.46, 17, 21], q: [0, 1, 2, 9, 10, 11] }
   }
 };
 if (typeof module !== "undefined") module.exports = MARKT;
