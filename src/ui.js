@@ -43,7 +43,7 @@
   function read(){
     return {region:state.region,roofs:roofs(),cons:V("cons"),ev:V("ev"),hp:V("hp"),evTime:state.evTime,
       bat:V("bat"),bprice:V("bprice"),life:V("life"),price:V("price"),
-      feed:V("feed"),feedLimit:state.eeg==="reform"?0.5:0};
+      feed:state.eeg==="reform"&&roofs().reduce(function(s,r){return s+r.kwp;},0)>=20?0:V("feed"),feedLimit:state.eeg==="reform"?0.5:0};
   }
 
   function outputs(p,plzOk){
@@ -246,7 +246,8 @@
   seg("evtime","evTime");
   Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(btn){btn.addEventListener("click",function(){dayState.month=+btn.getAttribute("data-v");Array.prototype.forEach.call(document.querySelectorAll("#daymonth button"),function(x){x.setAttribute("aria-pressed",String(x===btn));});drawDay();});});
   seg("eeg","eeg",function(){
-    if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",0);}
+    // EEG 2027 (Bundestag 10.12.2026): 7 ct für Dachanlagen unter 20 kW, Einspeisung höchstens 50 % bis zum Smart Meter
+    if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",7);}
     else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7);
   });
 

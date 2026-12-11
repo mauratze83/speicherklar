@@ -21,8 +21,12 @@ var PRO = (function () {
   var TARIF = [[10, 7.70], [40, 6.66], [100, 5.44]];
 
   // Mittlere Vergütung einer Anlage mit K kWp. o.feed ist der Satz bis 10 kWp; die höheren Stufen sinken im selben Verhältnis.
+  // EEG 2027 (eeg "reform", Bundestag 10.12.2026): o.feed nur für Anlagen unter 20 kWp; darüber gibt es keine feste Vergütung
+  // mehr (Marktwert), die rechne ich nicht ein. Die 50-%-Grenze kommt über o.feedLimit.
+  var EEG27_MAX = 20;
   function tariff(o, K) {
     if (!(o.feed > 0) || !(K > 0)) return 0;
+    if (o.eeg === "reform") return K < EEG27_MAX ? o.feed : 0;
     var sum = 0, lo = 0;
     TARIF.forEach(function (t) { var part = Math.max(0, Math.min(K, t[0]) - lo); sum += part * t[1]; lo = t[0]; });
     if (K > 100) sum += (K - 100) * TARIF[2][1];
@@ -136,7 +140,7 @@ var PRO = (function () {
     var list = [{ name: "Deine Eingaben", o: o, en: baseEn }];
     var alt = clone(o);
     if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; list.push({ name: "EEG heute (7,7 ct Vergütung)", o: alt }); }
-    else { alt.eeg = "reform"; alt.feed = 0; alt.feedLimit = 0.5; list.push({ name: "EEG-Reform 2027 (keine Vergütung, 50-%-Grenze)", o: alt }); }
+    else { alt.eeg = "reform"; alt.feed = 7; alt.feedLimit = 0.5; list.push({ name: "EEG 2027 (7 ct, 50-%-Grenze)", o: alt }); }
     var lo = clone(o); lo.price = o.price - 5; list.push({ name: "Strom 5 ct billiger", o: lo, en: baseEn });
     var hi = clone(o); hi.price = o.price + 5; list.push({ name: "Strom 5 ct teurer", o: hi, en: baseEn });
     var l10 = clone(o); l10.life = 10; list.push({ name: "Speicher hält nur 10 Jahre", o: l10, en: baseEn });
@@ -166,7 +170,7 @@ var PRO = (function () {
     if (pv.verdict === "mehr") q.push(["Passen " + kw(pv.rec.K) + " aufs Dach, und was kostet jedes zusätzliche kWp?", "Nach dieser Rechnung lohnt sich eine größere Anlage als die angebotenen " + kw(pv.Ko) + ". Zusätzliche Module kosten meist weniger als der Durchschnittspreis, weil Gerüst und Anmeldung schon bezahlt sind."]);
     if (pv.verdict === "weniger") q.push(["Was kostet die Anlage mit " + kw(pv.rec.K) + " statt " + kw(pv.Ko) + "?", "Nach dieser Rechnung bringt die kleinere Anlage fast denselben Nutzen. Frag nach dem genauen Preisunterschied."]);
     if (pv.verdict === "offen") q.push(["Passen mehr Module aufs Dach, und was kostet jedes zusätzliche kWp?", "Jedes weitere kWp bringt nach dieser Rechnung mehr, als es kostet. Wie viel Platz das Dach hat, stand nicht in deinen Angaben."]);
-    if (r.pvAlt && Math.abs(r.pvAlt.best.K - pv.best.K) >= 2) q.push(["Wann geht die Anlage ans Netz, und welche Einspeiseregeln gelten dann?", "Mit " + (o.eeg === "reform" ? "der geplanten EEG-Reform" : "der heutigen Vergütung") + " passt " + kw(pv.best.K) + ", mit " + (o.eeg === "reform" ? "der heutigen Vergütung" : "der geplanten EEG-Reform") + " " + kw(r.pvAlt.best.K) + ". Der Termin der Inbetriebnahme entscheidet mit über die richtige Größe."]);
+    if (r.pvAlt && Math.abs(r.pvAlt.best.K - pv.best.K) >= 2) q.push(["Wann geht die Anlage ans Netz, und welche Einspeiseregeln gelten dann?", "Mit " + (o.eeg === "reform" ? "dem EEG 2027" : "der heutigen Vergütung") + " passt " + kw(pv.best.K) + ", mit " + (o.eeg === "reform" ? "der heutigen Vergütung" : "dem EEG 2027") + " " + kw(r.pvAlt.best.K) + ". Der Termin der Inbetriebnahme entscheidet mit über die richtige Größe."]);
     if (r.storeEst) q.push(["Was kostet dieselbe Anlage ohne Speicher?", "Erst damit lässt sich der Speicher allein bewerten. Viele Angebote nennen nur den Gesamtpreis."]);
     if (r.storeInv) q.push(["Was kostet dieselbe Anlage ohne Speicher, mit einem normalen Wechselrichter?", "Im Speicherpreis steckt der Wechselrichter, den du auch ohne Speicher bräuchtest. " + (r.invDed ? "Der Bericht hat dafür " + nf(r.invDed) + " € angenommen. Mit dem echten Preis ohne Speicher wird die Rechnung genau." : "Erst mit dem Preis ohne Speicher lassen sich Speicher und PV-Anlage einzeln bewerten.")]);
     if (!r.storeEst && o.inv === "unklar") q.push(["Steckt im Speicherpreis der Wechselrichter?", "Bei Hybrid-Wechselrichtern oder einem „Hauskraftwerk“ ist das oft so. Dann ist der echte Aufpreis für den Speicher kleiner als die Position im Angebot."]);
@@ -214,7 +218,7 @@ var PRO = (function () {
     res.pvPrice = P; res.pvPriceEst = !(pv > 0) || sp.est;
     res.pvSize = pvGrid(o, cap, sp.v, P);
     var alt = clone(o);
-    if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; } else { alt.eeg = "reform"; alt.feed = 0; alt.feedLimit = 0.5; }
+    if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; } else { alt.eeg = "reform"; alt.feed = 7; alt.feedLimit = 0.5; }
     res.pvAlt = pvGrid(alt, cap, sp.v, P);
     res.scen = scenarios(o, cap, sp.v, en, ec);
     res.robust = res.scen.every(function (s) { return s.verdict === res.verdict; });
