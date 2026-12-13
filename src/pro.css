@@ -212,3 +212,26 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .lohnt-row b{font-family:var(--f-mono,inherit);white-space:nowrap}
 .lohnt-row b.pos{color:var(--pos)}
 .field .lbl{font-weight:600;font-size:15.5px}
+
+/* Kaufangebot im Kopf: Preiszeile, Beispielzahl, zweiter Knopf (seit 13.12.2026) */
+.hero-price{margin:14px 0 0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.hero-price b{color:var(--ink)}
+.hero-proof{margin:8px 0 0;font-size:15.5px;line-height:1.45}
+.hero-proof small{display:block;color:var(--muted);font-size:13px}
+.hero-more{margin-top:10px}
+.hero-more:empty{display:none}
+.lohnt-big{font-size:17px}
+.lohnt-big b{font-size:20px}
+/* Kauf-Leiste am Handy; Klara rückt nach oben */
+.buy-sticky{position:fixed;z-index:39;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,20,30,.12)}
+.buy-sticky .btn{display:block;width:100%;text-align:center}
+.buy-sticky[hidden]{display:none}
+body.buy-sticky-on .kl-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px)}
+body.buy-sticky-on{padding-bottom:72px}
+@media (min-width:641px){.buy-sticky{display:none!important}}
+@media print{.buy-sticky{display:none!important}}
+.pro-hero .hero-cta .btn{max-width:none;flex:0 1 auto}
+@media (max-width:640px){
+  .pro-hero .lede + .lede{display:none}
+  .pro-hero .hero-cta .btn{flex:1 1 100%}
+}

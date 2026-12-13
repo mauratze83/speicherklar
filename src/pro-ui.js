@@ -360,27 +360,64 @@
     var note = [];
     if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
     var btn = $("b-btn");
+    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy"));
+    [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
     if (open) {
       btn.href = "#"; btn.textContent = "Bericht freischalten · " + price + " €"; btn.removeAttribute("target");
-      btn.addEventListener("click", function (e) {
-        e.preventDefault(); if (btn.getAttribute("aria-busy") === "true") return;
-        track("pro-kauf-klick", state.ampel || { ampel: "ohne" }); btn.setAttribute("aria-busy", "true"); btn.textContent = "Bezahlseite wird geöffnet…";
+      // Alle Kauf-Knöpfe (Kopf, Leiste am Handy, Preiskasten) öffnen dieselbe Bezahlseite; ort zeigt, welcher Knopf wirkt
+      var busy = false;
+      var go = function (e) {
+        e.preventDefault(); if (busy) return; busy = true;
+        var el = e.currentTarget, label = el.innerHTML, d = {}, a = state.ampel || { ampel: "ohne" };
+        for (var k in a) d[k] = a[k];
+        d.ort = el.getAttribute("data-ort") || "preisblock";
+        track("pro-kauf-klick", d); el.setAttribute("aria-busy", "true"); el.textContent = "Bezahlseite wird geöffnet…";
         api("/checkout").then(function (j) {
           if (j.url) { location.href = j.url; return; }
           throw new Error();
         }).catch(function () {
-          btn.removeAttribute("aria-busy"); btn.textContent = "Bericht freischalten · " + price + " €";
+          busy = false; el.removeAttribute("aria-busy"); el.innerHTML = label;
           $("b-note").textContent = "Die Bezahlseite ließ sich gerade nicht öffnen. Bitte versuch es gleich noch einmal.";
+          if (el !== btn) alertBuy();
         });
-      });
+      };
+      btn.addEventListener("click", go);
+      heroBuy.forEach(function (el) { el.addEventListener("click", go); });
+      stickyBuy();
       note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
     } else {
+      heroBuy.forEach(function (el) { el.hidden = true; });
       btn.removeAttribute("href"); btn.classList.remove("btn-on"); btn.setAttribute("aria-disabled", "true");
       btn.textContent = C.publicFrom ? "Kauf ab " + dateDe(C.publicFrom) : "Kauf startet bald";
       note.push('Die Einordnung oben ist schon jetzt kostenlos. Den Start kündige ich auf Instagram an: <a href="https://www.instagram.com/speicherklar/" target="_blank" rel="noopener">@speicherklar</a>.');
     }
     $("b-note").innerHTML = note.join(" ");
+  }
+
+  // Fehler beim Öffnen der Bezahlseite aus Kopf oder Leiste: zum Preiskasten springen, dort steht der Hinweis
+  function alertBuy() { $("buy").scrollIntoView({ behavior: SCROLL, block: "start" }); }
+
+  // Kauf-Leiste am Handy: sobald die Knöpfe im Kopf nicht im Bild sind, nicht beim Tippen (Tastatur offen), nicht über Preiskasten oder Bericht
+  function stickyBuy() {
+    var bar = $("buy-sticky");
+    if (!bar || !window.IntersectionObserver || !window.matchMedia) return;
+    var mq = matchMedia("(max-width:640px)"), seen = {}, typing = false;
+    var watch = [document.querySelector(".pro-hero .hero-cta"), $("buy"), $("report-wrap")].filter(Boolean);
+    var upd = function () {
+      var block = watch.some(function (el) { return seen[el.id || "hero"]; });
+      var on = mq.matches && !state.unlocked && !typing && !block;
+      bar.hidden = !on; document.body.classList.toggle("buy-sticky-on", on);
+    };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { seen[x.target.id || "hero"] = x.isIntersecting && !x.target.hidden; });
+      upd();
+    });
+    watch.forEach(function (el) { io.observe(el); });
+    document.addEventListener("focusin", function (e) { typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName); upd(); });
+    document.addEventListener("focusout", function () { typing = false; setTimeout(upd, 50); });
+    if (mq.addEventListener) mq.addEventListener("change", upd);
+    stickyBuy.upd = upd;
   }
 
   // Zufällige Geräte-ID für das Gerätelimit (keine Gerätedaten, nur eine Zahl in diesem Browser)
@@ -420,7 +457,8 @@
   function selectKey() { var r = document.createRange(); r.selectNodeContents($("mykey-v")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   function unlock(key, email, until) {
     showUntil(until);
-    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; $("teaser").classList.add("unlocked");
+    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
+    [].forEach.call(document.querySelectorAll(".js-buy"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
