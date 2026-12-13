@@ -1,0 +1,49 @@
+{
+ "name": "reel13-drei-fragen-anzeige",
+ "audio": "reels/vo/reel13-drei-fragen-anzeige.mp3",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "hell",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Dein PV-Angebot liegt auf dem Tisch, die Unterschrift fehlt noch?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot</div><h1 style=\"font-size:116px\">Vor der Unterschrift:<br><em>3 Fragen.</em></h1></div>"
+  },
+  {
+   "dark": true,
+   "text": "Stell vorher [[3|drei]] Fragen.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot</div><h1 style=\"font-size:116px\">Vor der Unterschrift:<br><em>3 Fragen.</em></h1></div>"
+  },
+  {
+   "text": "Speicher und PV-Anlage sollen das ganze Jahr zu deinem Haus passen.",
+   "html": "<div class=\"tag\">Warum</div><h2>Zu groß, zu klein <em>oder passend?</em></h2><p>Für dein Haus, im Juli und auch im November.</p>"
+  },
+  {
+   "text": "Ich rechne gegen, mit [[10|zehn]] echten Wetterjahren und ohne Provision.",
+   "html": "<div class=\"tag\">Die zweite Rechnung</div><h2>10 echte Wetterjahre. <em>Keine Provision.</em></h2><p>Ich verdiene nichts an deinem Speicher.</p>"
+  },
+  {
+   "text": "Eins: Passt der Speicher? Gelb. [[5|Fünf]] statt [[10 kWh|zehn Kilowattstunden]] kosten [[2.275 €|zweitausendzweihundertfünfundsiebzig Euro]] weniger.",
+   "html": "<div class=\"tag\">Frage 1 · Speicher</div><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>10 kWh: eher zu groß</small></span></div><div style=\"opacity:.45\"><i style=\"background:#CBD3DA\"></i><span>PV-Anlage<small>?</small></span></div><div style=\"opacity:.45\"><i style=\"background:#CBD3DA\"></i><span>Speicherpreis je kWh<small>?</small></span></div><div style=\"opacity:.45\"><i style=\"background:#CBD3DA\"></i><span>PV-Preis je kWp<small>?</small></span></div></div><h2 style=\"font-size:72px;margin-top:30px\">5 statt 10&nbsp;kWh: <em>2.275&nbsp;€ weniger.</em></h2>"
+  },
+  {
+   "text": "Zwei: Passt die PV-Anlage? Gelb. Aufs Dach passt mehr, und das lohnt sich.",
+   "html": "<div class=\"tag\">Frage 2 · PV-Anlage</div><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>10 kWh: eher zu groß</small></span></div><div><i class=\"y\"></i><span>PV-Anlage<small>9 kWp: größer lohnt sich</small></span></div><div style=\"opacity:.45\"><i style=\"background:#CBD3DA\"></i><span>Speicherpreis je kWh<small>?</small></span></div><div style=\"opacity:.45\"><i style=\"background:#CBD3DA\"></i><span>PV-Preis je kWp<small>?</small></span></div></div><h2 style=\"font-size:72px;margin-top:30px\">Platz für 15&nbsp;kWp. <em>Größer lohnt sich.</em></h2>"
+  },
+  {
+   "text": "Drei: Passen die Preise? Grün, beide sind üblich.",
+   "html": "<div class=\"tag\">Frage 3 · Preise</div><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>10 kWh: eher zu groß</small></span></div><div><i class=\"y\"></i><span>PV-Anlage<small>9 kWp: größer lohnt sich</small></span></div><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>650 €: üblich</small></span></div><div><i class=\"g\"></i><span>PV-Preis je kWp<small>1.389 €: üblich</small></span></div></div><h2 style=\"font-size:72px;margin-top:30px\">Beide Preise <em>üblich.</em></h2>"
+  },
+  {
+   "text": "Passt dein Angebot, sag ich dir das auch.",
+   "html": "<div class=\"tag\">Ehrlich</div><h2>Passt dein Angebot, <em>sag ich dir das auch.</em></h2>"
+  },
+  {
+   "dark": true,
+   "text": "Die erste Einschätzung als Ampel ist kostenlos. Link unten.",
+   "html": "<div class=\"tag\">Speicherklar Pro</div><h1 style=\"font-size:104px\">Erste Einschätzung als Ampel: <em>kostenlos.</em></h1><p>Bericht mit bester Größe für Speicher und PV-Anlage: 49 € bis 31.01.2027, danach 89 €. 14 Tage Geld zurück.</p><div><span class=\"cta\">Link unten</span></div><p class=\"src\">Beispiel (Musterangebot, erfunden): PLZ 47051, 9 kWp Süd, 35°, Platz für 15 kWp, 4.500 kWh, 10 kWh Speicher für 6.500 € (19.000 € gesamt), Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre. Gerechnet mit Speicherklar Pro (Stundenwetter PLZ 47), 13.12.2026.</p>"
+  }
+ ]
+}
