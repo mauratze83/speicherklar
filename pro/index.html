@@ -726,6 +726,29 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .lohnt-row b{font-family:var(--f-mono,inherit);white-space:nowrap}
 .lohnt-row b.pos{color:var(--pos)}
 .field .lbl{font-weight:600;font-size:15.5px}
+
+/* Kaufangebot im Kopf: Preiszeile, Beispielzahl, zweiter Knopf (seit 13.12.2026) */
+.hero-price{margin:14px 0 0;font-size:15.5px;line-height:1.45;color:var(--muted)}
+.hero-price b{color:var(--ink)}
+.hero-proof{margin:8px 0 0;font-size:15.5px;line-height:1.45}
+.hero-proof small{display:block;color:var(--muted);font-size:13px}
+.hero-more{margin-top:10px}
+.hero-more:empty{display:none}
+.lohnt-big{font-size:17px}
+.lohnt-big b{font-size:20px}
+/* Kauf-Leiste am Handy; Klara rückt nach oben */
+.buy-sticky{position:fixed;z-index:39;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,20,30,.12)}
+.buy-sticky .btn{display:block;width:100%;text-align:center}
+.buy-sticky[hidden]{display:none}
+body.buy-sticky-on .kl-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px)}
+body.buy-sticky-on{padding-bottom:72px}
+@media (min-width:641px){.buy-sticky{display:none!important}}
+@media print{.buy-sticky{display:none!important}}
+.pro-hero .hero-cta .btn{max-width:none;flex:0 1 auto}
+@media (max-width:640px){
+  .pro-hero .lede + .lede{display:none}
+  .pro-hero .hero-cta .btn{flex:1 1 100%}
+}
 </style>
 </head>
 <body>
@@ -754,7 +777,10 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <h1>Dein Angebot soll zu deinem Haus passen. <em>Prüf’s, bevor du unterschreibst.</em></h1>
       <p class="lede">Ob Speicher und PV-Anlage für deinen Verbrauch und dein Dach zu groß, zu klein oder richtig sind, steht in keinem Angebot. Ich rechne es nach. Ich verdiene nichts an deinem Speicher. Weder am großen noch am kleinen.</p>
       <p class="lede">Die Ampel bekommst du sofort und kostenlos. Der Bericht zeigt, was zu deinem Dach passt und was du deinen Installateur fragen solltest.</p>
-      <div class="hero-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot eintragen</a><a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF)</a> <button type="button" class="vid-open" data-vid-ort="pro"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.2v5.6L11 8z" fill="currentColor"/></svg> <span>In 75 Sekunden erklärt</span></button></div>
+      <div class="hero-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot kostenlos prüfen</a> <a class="btn btn-on btn-line js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a></div>
+      <p class="hero-price"><b><span class="js-price">49 €</span> einmalig</b><span class="js-intro"> bis 31.01.2027, danach 89 €</span>. Kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen, Berichte als PDF zum Behalten.</p>
+      <p class="hero-proof">Im <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 5 statt 10 kWh Speicher, geschätzt <b>2.275 € weniger</b> in der Anschaffung. <small>Beispiel, keine Zusage für dein Angebot.</small></p>
+      <div class="hero-more"><button type="button" class="vid-open" data-vid-ort="pro"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.2v5.6L11 8z" fill="currentColor"/></svg> <span>In 75 Sekunden erklärt</span></button></div>
       </div>
       <figure class="peek">
         <img class="peek-photo" src="../img/angebot-tisch-960.webp" srcset="../img/angebot-tisch-640.webp 640w, ../img/angebot-tisch-960.webp 960w, ../img/angebot-tisch-1280.webp 1280w" sizes="(max-width:900px) 100vw, 480px" width="1280" height="720" alt="Ausgedrucktes Angebot für eine PV-Anlage mit Speicher auf dem Küchentisch, daneben Kaffee und Kugelschreiber">
@@ -919,16 +945,16 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         </ul>
         <div class="lohnt">
           <h4>Was die Prüfung im Beispiel bringt</h4>
+          <div class="lohnt-row lohnt-big"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
+          <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
           <div class="lohnt-row"><span>Speicherklar Pro, einmalig</span> <b class="js-price">49 €</b></div>
-          <div class="lohnt-row"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
-          <div class="lohnt-row"><span>Mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
           <p class="note">Aus dem <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 9 kWp Süd, 10 kWh Speicher für 6.500 €, PLZ-Gebiet 47, 4.500 kWh Haushalt, 15 Jahre. Was bei dir rauskommt, hängt von deinem Angebot ab. Passt es, steht das genauso im Bericht.</p>
         </div>
         
-        <p class="note"><a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF, 9 Seiten)</a>: der vollständige Bericht für ein Beispielangebot mit 9 kWp und 10 kWh.</p>
+        <p class="note"><a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF, 9 Seiten)</a>: der vollständige Bericht für ein Beispielangebot mit 9 kWp und 10 kWh. Jede Seite beantwortet eine Frage zu deinem Angebot, von der Speichergröße bis zu den Fragen an deinen Installateur.</p>
         <div class="buyrow">
           <div class="price" id="b-price">49 € <small>einmalig</small></div>
-          <a class="btn btn-on" id="b-btn" href="#" target="_blank" rel="noopener">Bericht freischalten</a>
+          <a class="btn btn-on" id="b-btn" href="#" target="_blank" rel="noopener" data-ort="preisblock">Bericht freischalten</a>
         </div>
         <p class="note" id="b-note"></p>
         <p class="note">Einmal zahlen, 90 Tage ab Freischaltung nutzen. In der Zeit prüfst du beliebig viele Angebote, auch die von anderen Installateuren. Deine PDF-Berichte bleiben dauerhaft deine. Kein Abo, keine automatische Verlängerung. Brauchst du länger, reicht eine Mail an kontakt@speicherklar.de, dann verlängere ich kostenlos.</p>
@@ -1018,6 +1044,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
     </div>
   </section>
   
+  <div class="buy-sticky" id="buy-sticky" hidden><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="sticky">Bericht freischalten · <span class="js-price">49 €</span></a></div>
 </main>
 <dialog class="vid-dlg" id="vid-dlg" aria-label="Erklärvideo Speicherklar">
   <div class="vid-box">
@@ -2434,27 +2461,64 @@ var BEWERTEN = (function () {
     var note = [];
     if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
     var btn = $("b-btn");
+    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy"));
+    [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
     if (open) {
       btn.href = "#"; btn.textContent = "Bericht freischalten · " + price + " €"; btn.removeAttribute("target");
-      btn.addEventListener("click", function (e) {
-        e.preventDefault(); if (btn.getAttribute("aria-busy") === "true") return;
-        track("pro-kauf-klick", state.ampel || { ampel: "ohne" }); btn.setAttribute("aria-busy", "true"); btn.textContent = "Bezahlseite wird geöffnet…";
+      // Alle Kauf-Knöpfe (Kopf, Leiste am Handy, Preiskasten) öffnen dieselbe Bezahlseite; ort zeigt, welcher Knopf wirkt
+      var busy = false;
+      var go = function (e) {
+        e.preventDefault(); if (busy) return; busy = true;
+        var el = e.currentTarget, label = el.innerHTML, d = {}, a = state.ampel || { ampel: "ohne" };
+        for (var k in a) d[k] = a[k];
+        d.ort = el.getAttribute("data-ort") || "preisblock";
+        track("pro-kauf-klick", d); el.setAttribute("aria-busy", "true"); el.textContent = "Bezahlseite wird geöffnet…";
         api("/checkout").then(function (j) {
           if (j.url) { location.href = j.url; return; }
           throw new Error();
         }).catch(function () {
-          btn.removeAttribute("aria-busy"); btn.textContent = "Bericht freischalten · " + price + " €";
+          busy = false; el.removeAttribute("aria-busy"); el.innerHTML = label;
           $("b-note").textContent = "Die Bezahlseite ließ sich gerade nicht öffnen. Bitte versuch es gleich noch einmal.";
+          if (el !== btn) alertBuy();
         });
-      });
+      };
+      btn.addEventListener("click", go);
+      heroBuy.forEach(function (el) { el.addEventListener("click", go); });
+      stickyBuy();
       note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
     } else {
+      heroBuy.forEach(function (el) { el.hidden = true; });
       btn.removeAttribute("href"); btn.classList.remove("btn-on"); btn.setAttribute("aria-disabled", "true");
       btn.textContent = C.publicFrom ? "Kauf ab " + dateDe(C.publicFrom) : "Kauf startet bald";
       note.push('Die Einordnung oben ist schon jetzt kostenlos. Den Start kündige ich auf Instagram an: <a href="https://www.instagram.com/speicherklar/" target="_blank" rel="noopener">@speicherklar</a>.');
     }
     $("b-note").innerHTML = note.join(" ");
+  }
+
+  // Fehler beim Öffnen der Bezahlseite aus Kopf oder Leiste: zum Preiskasten springen, dort steht der Hinweis
+  function alertBuy() { $("buy").scrollIntoView({ behavior: SCROLL, block: "start" }); }
+
+  // Kauf-Leiste am Handy: sobald die Knöpfe im Kopf nicht im Bild sind, nicht beim Tippen (Tastatur offen), nicht über Preiskasten oder Bericht
+  function stickyBuy() {
+    var bar = $("buy-sticky");
+    if (!bar || !window.IntersectionObserver || !window.matchMedia) return;
+    var mq = matchMedia("(max-width:640px)"), seen = {}, typing = false;
+    var watch = [document.querySelector(".pro-hero .hero-cta"), $("buy"), $("report-wrap")].filter(Boolean);
+    var upd = function () {
+      var block = watch.some(function (el) { return seen[el.id || "hero"]; });
+      var on = mq.matches && !state.unlocked && !typing && !block;
+      bar.hidden = !on; document.body.classList.toggle("buy-sticky-on", on);
+    };
+    var io = new IntersectionObserver(function (es) {
+      es.forEach(function (x) { seen[x.target.id || "hero"] = x.isIntersecting && !x.target.hidden; });
+      upd();
+    });
+    watch.forEach(function (el) { io.observe(el); });
+    document.addEventListener("focusin", function (e) { typing = /INPUT|SELECT|TEXTAREA/.test(e.target.tagName); upd(); });
+    document.addEventListener("focusout", function () { typing = false; setTimeout(upd, 50); });
+    if (mq.addEventListener) mq.addEventListener("change", upd);
+    stickyBuy.upd = upd;
   }
 
   // Zufällige Geräte-ID für das Gerätelimit (keine Gerätedaten, nur eine Zahl in diesem Browser)
@@ -2494,7 +2558,8 @@ var BEWERTEN = (function () {
   function selectKey() { var r = document.createRange(); r.selectNodeContents($("mykey-v")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   function unlock(key, email, until) {
     showUntil(until);
-    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; $("teaser").classList.add("unlocked");
+    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
+    [].forEach.call(document.querySelectorAll(".js-buy"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
