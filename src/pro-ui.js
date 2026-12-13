@@ -360,7 +360,7 @@
     var note = [];
     if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
     var btn = $("b-btn");
-    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy"));
+    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy, .hero-refund"));
     [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
     if (open) {
       btn.href = "#"; btn.textContent = "Bericht freischalten · " + price + " €"; btn.removeAttribute("target");
@@ -382,7 +382,7 @@
         });
       };
       btn.addEventListener("click", go);
-      heroBuy.forEach(function (el) { el.addEventListener("click", go); });
+      heroBuy.forEach(function (el) { if (el.classList.contains("js-buy")) el.addEventListener("click", go); });
       stickyBuy();
       note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
@@ -458,7 +458,7 @@
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
-    [].forEach.call(document.querySelectorAll(".js-buy"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
+    [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();

@@ -740,8 +740,8 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .buy-sticky{position:fixed;z-index:39;left:0;right:0;bottom:0;padding:10px max(14px,env(safe-area-inset-right,0px)) max(10px,env(safe-area-inset-bottom,0px)) max(14px,env(safe-area-inset-left,0px));background:var(--surface);border-top:1px solid var(--line);box-shadow:0 -6px 20px rgba(10,20,30,.12)}
 .buy-sticky .btn{display:block;width:100%;text-align:center}
 .buy-sticky[hidden]{display:none}
-body.buy-sticky-on .kl-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 70px)}
-body.buy-sticky-on{padding-bottom:72px}
+body.buy-sticky-on .kl-fab{bottom:calc(max(16px,env(safe-area-inset-bottom,0px)) + 90px)}
+body.buy-sticky-on{padding-bottom:92px}
 @media (min-width:641px){.buy-sticky{display:none!important}}
 @media print{.buy-sticky{display:none!important}}
 .pro-hero .hero-cta .btn{max-width:none;flex:0 1 auto}
@@ -749,6 +749,13 @@ body.buy-sticky-on{padding-bottom:72px}
   .pro-hero .lede + .lede{display:none}
   .pro-hero .hero-cta .btn{flex:1 1 100%}
 }
+.tick{display:inline-grid;place-items:center;flex:0 0 auto;width:22px;height:22px;border-radius:50%;background:var(--pos);color:#fff;font-size:13px;font-weight:700;line-height:1}
+.hero-refund{display:flex;gap:10px;align-items:center;margin:14px 0 0;padding:10px 14px;border:1.5px solid var(--pos);border-radius:10px;font-size:16px;line-height:1.4;max-width:600px}
+.hero-refund a{white-space:nowrap}
+.refund{margin:12px 0 4px;padding:12px 14px;border:1.5px solid var(--pos);border-radius:10px}
+.refund p{margin:0;font-size:14.5px;line-height:1.5}
+.refund .refund-h{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:6px}
+.buy-sticky small{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px}
 </style>
 </head>
 <body>
@@ -778,6 +785,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <p class="lede">Ob Speicher und PV-Anlage für deinen Verbrauch und dein Dach zu groß, zu klein oder richtig sind, steht in keinem Angebot. Ich rechne es nach. Ich verdiene nichts an deinem Speicher. Weder am großen noch am kleinen.</p>
       <p class="lede">Die Ampel bekommst du sofort und kostenlos. Der Bericht zeigt, was zu deinem Dach passt und was du deinen Installateur fragen solltest.</p>
       <div class="hero-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot kostenlos prüfen</a> <a class="btn btn-on btn-line js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a></div>
+      <p class="hero-refund"><span class="tick" aria-hidden="true">✓</span> <span><b>14 Tage Geld zurück</b>, wenn dir der Bericht nicht hilft. <a href="#geld-zurueck">So läuft das</a></span></p>
       <p class="hero-price"><b><span class="js-price">49 €</span> einmalig</b><span class="js-intro"> bis 31.01.2027, danach 89 €</span>. Kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen, Berichte als PDF zum Behalten.</p>
       <p class="hero-proof">Im <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 5 statt 10 kWh Speicher, geschätzt <b>2.275 € weniger</b> in der Anschaffung. <small>Beispiel, keine Zusage für dein Angebot.</small></p>
       <div class="hero-more"><button type="button" class="vid-open" data-vid-ort="pro"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.2v5.6L11 8z" fill="currentColor"/></svg> <span>In 75 Sekunden erklärt</span></button></div>
@@ -956,6 +964,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <div class="price" id="b-price">49 € <small>einmalig</small></div>
           <a class="btn btn-on" id="b-btn" href="#" target="_blank" rel="noopener" data-ort="preisblock">Bericht freischalten</a>
         </div>
+        <div class="refund" id="geld-zurueck"><p class="refund-h"><span class="tick" aria-hidden="true">✓</span> <b>14 Tage Geld zurück</b></p><p>Hilft dir der Bericht nicht, schreib mir innerhalb von 14 Tagen nach dem Kauf an <a href="mailto:kontakt@speicherklar.de?subject=Geld%20zur%C3%BCck%20f%C3%BCr%20Speicherklar%20Pro">kontakt@speicherklar.de</a>. Ein Satz dazu, warum er dir nicht geholfen hat, macht den Bericht für die Nächsten besser. Dein Geld bekommst du auch ohne Begründung zurück. Mit der Erstattung wird dein Schlüssel gesperrt. Diese Zusage gebe ich freiwillig, deine gesetzlichen Rechte bleiben davon unberührt.</p></div>
         <p class="note" id="b-note"></p>
         <p class="note">Einmal zahlen, 90 Tage ab Freischaltung nutzen. In der Zeit prüfst du beliebig viele Angebote, auch die von anderen Installateuren. Deine PDF-Berichte bleiben dauerhaft deine. Kein Abo, keine automatische Verlängerung. Brauchst du länger, reicht eine Mail an kontakt@speicherklar.de, dann verlängere ich kostenlos.</p>
         <p class="note">Keine Weitergabe an Installateure. Deine Mail nutze ich nur für deinen Lizenzschlüssel, nicht für einen Newsletter. Speicherklar bekommt kein Geld von Herstellern oder Installateuren. Der Bericht rechnet nur mit deinen Angaben, dem Wetter deines PLZ-Gebiets und dem <a href="../methodik.html">offenen Rechenkern</a>.</p>
@@ -1044,7 +1053,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
     </div>
   </section>
   
-  <div class="buy-sticky" id="buy-sticky" hidden><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="sticky">Bericht freischalten · <span class="js-price">49 €</span></a></div>
+  <div class="buy-sticky" id="buy-sticky" hidden><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="sticky">Bericht freischalten · <span class="js-price">49 €</span></a> <small>14 Tage Geld zurück</small></div>
 </main>
 <dialog class="vid-dlg" id="vid-dlg" aria-label="Erklärvideo Speicherklar">
   <div class="vid-box">
@@ -2461,7 +2470,7 @@ var BEWERTEN = (function () {
     var note = [];
     if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
     var btn = $("b-btn");
-    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy"));
+    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy, .hero-refund"));
     [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
     if (open) {
       btn.href = "#"; btn.textContent = "Bericht freischalten · " + price + " €"; btn.removeAttribute("target");
@@ -2483,7 +2492,7 @@ var BEWERTEN = (function () {
         });
       };
       btn.addEventListener("click", go);
-      heroBuy.forEach(function (el) { el.addEventListener("click", go); });
+      heroBuy.forEach(function (el) { if (el.classList.contains("js-buy")) el.addEventListener("click", go); });
       stickyBuy();
       note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
@@ -2559,7 +2568,7 @@ var BEWERTEN = (function () {
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
-    [].forEach.call(document.querySelectorAll(".js-buy"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
+    [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
