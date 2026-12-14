@@ -17,23 +17,23 @@ Manuel gibt frei. Danach build.py laufen lassen und pushen. Abgelaufene Einträg
 -->
 
 ## Einspeisevergütung heute (EEG 2023)
-- Stand: 2026-12-07
+- Stand: 2026-12-14
 - Status: geltendes Recht
 - Quelle: Bundesnetzagentur, https://www.bundesnetzagentur.de/DE/Fachthemen/ElektrizitaetundGas/ErneuerbareEnergien/EEG_Foerderung/start.html
 - Prüfen bis: 2026-12-31
 
-Für neue PV-Anlagen auf Gebäuden mit Inbetriebnahme vom 01.08.2026 bis 31.12.2026 gelten bei Teileinspeisung (Überschuss) 7,70 ct/kWh für den Anteil bis 10 kWp und 6,66 ct/kWh für den Anteil über 10 bis 40 kWp, bei Volleinspeisung bis 10 kWp 12,22 ct/kWh. Der Satz gilt 20 Jahre plus den Rest des Jahres der Inbetriebnahme; maßgeblich ist der Tag der Inbetriebnahme. Die Bundesnetzagentur veröffentlicht die Sätze nur bis 31.12.2026, weil das EEG 2023 bis dahin anwendbar ist; die Nachfolgeregelung für Anlagen ab 01.01.2027 hat der Bundestag am 10.12.2026 beschlossen, der Bundesrat entscheidet am 18.12.2026 (siehe EEG 2027). Der Rechner nimmt 7,70 ct als Startwert.
+Für neue PV-Anlagen auf Gebäuden mit Inbetriebnahme vom 01.08.2026 bis 31.12.2026 gelten bei Teileinspeisung (Überschuss) 7,70 ct/kWh für den Anteil bis 10 kWp und 6,66 ct/kWh für den Anteil über 10 bis 40 kWp, bei Volleinspeisung bis 10 kWp 12,22 ct/kWh. Der Satz gilt 20 Jahre plus den Rest des Jahres der Inbetriebnahme; maßgeblich ist der Tag der Inbetriebnahme. Die Bundesnetzagentur veröffentlicht die Sätze nur bis 31.12.2026, weil das EEG 2023 bis dahin anwendbar ist; die Nachfolgeregelung für Anlagen ab 01.01.2027 hat der Bundestag am 10.12.2026 beschlossen, der Bundesrat befasst sich am 18.12.2026 damit (siehe EEG 2027). Der Rechner nimmt 7,70 ct als Startwert.
 
 ## EEG 2027 (vom Bundestag beschlossen)
-- Stand: 2026-12-10
-- Status: beschlossen vom Bundestag am 10.12.2026 (2./3. Lesung, Fassung des Wirtschaftsausschusses); Bundesrat am 18.12.2026 und EU-Beihilfegenehmigung stehen aus; Inkrafttreten geplant 01.01.2027
-- Quelle: Deutscher Bundestag, hib 1014/2026 vom 09.12.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1244174; Beschlussempfehlung Drucksache 21/9691, https://dserver.bundestag.de/btd/21/096/2109691.pdf; Tagesordnung 10.12.2026, https://www.bundestag.de/tagesordnung?week=50&year=2026; cleanthinking, 10.12.2026, https://www.cleanthinking.de/bundestag-beschliesst-eeg-netzpaket
-- Prüfen bis: 2026-12-21
+- Stand: 2026-12-14
+- Status: beschlossen vom Bundestag am 10.12.2026 (2./3. Lesung, Fassung des Wirtschaftsausschusses); Bundesrat am 18.12.2026 (TOP 58, Drucksache 735/26), die Ausschüsse empfehlen laut ZfK, den Vermittlungsausschuss nicht anzurufen; EU-Beihilfegenehmigung steht aus; Inkrafttreten geplant 01.01.2027
+- Quelle: Deutscher Bundestag, hib 1014/2026 vom 09.12.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1244174; Beschlussempfehlung Drucksache 21/9691, https://dserver.bundestag.de/btd/21/096/2109691.pdf; Tagesordnung 10.12.2026, https://www.bundestag.de/tagesordnung?week=50&year=2026; cleanthinking, 10.12.2026, https://www.cleanthinking.de/bundestag-beschliesst-eeg-netzpaket; Bundesrat, 1071. Sitzung am 18.12.2026, TOP 58, https://www.bundesrat.de/SharedDocs/TO/1071/tops/58.html; ZfK, Energiegesetze-Ticker, Eintrag 11.12.2026, https://www.zfk.de/politik/deutschland/energiegesetze-ticker-deutschland-reiche
+- Prüfen bis: 2026-12-18
 
-Der Bundestag hat am 10.12.2026 das neue EEG beschlossen, zusammen mit dem Netzpaket. Neue Solaranlagen auf Gebäuden mit weniger als 20 kW, die bis Ende 2030 in Betrieb gehen, bekommen 20 Jahre lang eine feste Einspeisevergütung: 7 ct/kWh bei Inbetriebnahme 2027 und 2028, 6,5 ct/kWh 2029 und 6 ct/kWh 2030. Für neue kleine Anlagen ab 2031 gibt es nur noch den Marktwert, jährlich nach den Strompreisen des Vorjahres. Bis ein intelligentes Messsystem (Smart Meter) mit Steuerungseinrichtung eingebaut ist, dürfen neue Dachanlagen unter 20 kW höchstens 50 % ihrer Leistung einspeisen (§ 9 Abs. 2 in der Ausschussfassung); Anlagen von 20 bis unter 100 kW dauerhaft höchstens 50 %. Der Kabinettsentwurf vom 29.07.2026 hatte für kleine Anlagen keine feste Vergütung mehr vorgesehen; so ist es nicht beschlossen worden. Noch nicht abgeschlossen: Der Bundesrat befasst sich am 18.12.2026 damit, und die EU muss die Förderung beihilferechtlich genehmigen. Anlagen, die bis 31.12.2026 in Betrieb gehen, betrifft das neue EEG nicht. Im Rechner und in Speicherklar Pro rechnet der Knopf „EEG 2027“ damit: 7 ct, Einspeisung höchstens 50 % der Anlagenleistung, ab 20 kWp ohne Vergütung.
+Der Bundestag hat am 10.12.2026 das neue EEG beschlossen, zusammen mit dem Netzpaket. Neue Solaranlagen auf Gebäuden mit weniger als 20 kW, die bis Ende 2030 in Betrieb gehen, bekommen 20 Jahre lang eine feste Einspeisevergütung: 7 ct/kWh bei Inbetriebnahme 2027 und 2028, 6,5 ct/kWh 2029 und 6 ct/kWh 2030. Für neue kleine Anlagen ab 2031 gibt es nur noch den Marktwert, jährlich nach den Strompreisen des Vorjahres. Bis ein intelligentes Messsystem (Smart Meter) mit Steuerungseinrichtung eingebaut ist, dürfen neue Dachanlagen unter 20 kW höchstens 50 % ihrer Leistung einspeisen (§ 9 Abs. 2 in der Ausschussfassung); Anlagen von 20 bis unter 100 kW dauerhaft höchstens 50 %. Der Kabinettsentwurf vom 29.07.2026 hatte für kleine Anlagen keine feste Vergütung mehr vorgesehen; so ist es nicht beschlossen worden. Noch nicht abgeschlossen: Der Bundesrat befasst sich am 18.12.2026 damit (seine Ausschüsse empfehlen laut ZfK vom 11.12.2026, den Vermittlungsausschuss nicht anzurufen), und die EU muss die Förderung beihilferechtlich genehmigen; eine Genehmigung war bis 14.12.2026 nicht bekannt. Anlagen, die bis 31.12.2026 in Betrieb gehen, betrifft das neue EEG nicht. Im Rechner und in Speicherklar Pro rechnet der Knopf „EEG 2027“ damit: 7 ct, Einspeisung höchstens 50 % der Anlagenleistung, ab 20 kWp ohne Vergütung.
 
 ## Solarspitzengesetz
-- Stand: 2026-12-07
+- Stand: 2026-12-14
 - Status: geltendes Recht (seit 25.02.2025)
 - Quelle: Verbraucherzentrale Hamburg, „Solarspitzen und Fördergelder: Neue Regeln für Photovoltaikanlagen“, https://www.vzhh.de/themen/bauen-immobilien-energie/erneuerbare-energien/solarspitzen-foerdergelder-neue-regeln-fuer-photovoltaikanlagen
 - Prüfen bis: 2027-02-28
@@ -41,7 +41,7 @@ Der Bundestag hat am 10.12.2026 das neue EEG beschlossen, zusammen mit dem Netzp
 Für PV-Anlagen über 2 kWp, die ab dem 25.02.2025 in Betrieb gehen, gibt es keine Einspeisevergütung in Zeiten negativer Börsenstrompreise; diese Zeiten werden an die 20 Jahre Förderdauer angehängt. Solange kein intelligentes Messsystem mit Steuerbox eingebaut ist, darf die Anlage höchstens 60 % ihrer Leistung ins Netz einspeisen (Leistung, nicht Menge). Für neue Dachanlagen unter 20 kW ab 2027 hat der Bundestag am 10.12.2026 diese Grenze auf 50 % gesenkt (siehe EEG 2027, Bundesrat steht aus). Ein Speicher kann Strom aus diesen Zeiten auffangen. Der Rechner bildet im Modus „EEG heute“ weder die 60-%-Grenze noch die Stunden mit negativen Preisen ab.
 
 ## Umsatzsteuer: Nullsteuersatz
-- Stand: 2026-12-07
+- Stand: 2026-12-14
 - Status: geltendes Recht (seit 01.01.2023)
 - Quelle: § 12 Abs. 3 Umsatzsteuergesetz, https://www.gesetze-im-internet.de/ustg_1980/__12.html
 - Prüfen bis: 2027-05-30
@@ -49,7 +49,7 @@ Für PV-Anlagen über 2 kWp, die ab dem 25.02.2025 in Betrieb gehen, gibt es kei
 Auf Lieferung und Installation von Solarmodulen, wesentlichen Komponenten und Speichern an den Betreiber einer PV-Anlage auf oder in der Nähe von Wohngebäuden fallen 0 % Umsatzsteuer an. Die Voraussetzung gilt als erfüllt, wenn die Anlage laut Marktstammdatenregister höchstens 30 kW (peak) hat. Auf der Rechnung steht dann 0 % Umsatzsteuer, Netto ist gleich Brutto. Ob es im Einzelfall passt, klärt der Installateur oder ein Steuerberater.
 
 ## Einkommensteuer: Steuerbefreiung kleiner Anlagen
-- Stand: 2026-12-07
+- Stand: 2026-12-14
 - Status: geltendes Recht
 - Quelle: § 3 Nr. 72 Einkommensteuergesetz, https://www.gesetze-im-internet.de/estg/__3.html
 - Prüfen bis: 2027-05-30
@@ -57,15 +57,15 @@ Auf Lieferung und Installation von Solarmodulen, wesentlichen Komponenten und Sp
 Einnahmen aus PV-Anlagen auf, an oder in Gebäuden sind einkommensteuerfrei, wenn die Anlage laut Marktstammdatenregister höchstens 30 kW (peak) je Wohn- oder Gewerbeeinheit hat, insgesamt höchstens 100 kW (peak) je Person oder Gesellschaft. Die einheitliche 30-kW-Grenze gilt für Anlagen, die nach dem 31.12.2024 angeschafft, in Betrieb genommen oder erweitert wurden (Jahressteuergesetz 2024); davor galten für Mehrfamilienhäuser 15 kW (peak) je Einheit. Für Einzelfälle (Vermietung, mehrere Anlagen, Gewerbe) ist ein Steuerberater oder Lohnsteuerhilfeverein die richtige Stelle.
 
 ## Stromsteuer
-- Stand: 2026-12-07
-- Status: beschlossen vom Bundestag am 27.11.2026 (Haushaltsbegleitgesetz 2027), befristet auf 2027; abschließende Befassung des Bundesrats am 18.12.2026, Verkündung steht noch aus; Fortsetzung ab 2028 geplant, nicht beschlossen
-- Quelle: Bundesregierung, 27.11.2026, https://www.bundesregierung.de/breg-de/aktuelles/stromsteuer-spritpreisdeckel-2461514; Deutscher Bundestag (hib), 27.11.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1238868; Zoll, Fachmeldung 03.12.2026, https://www.zoll.de/SharedDocs/Fachmeldungen/Aktuelle-Einzelmeldungen/2026/steuern_stromsteuer_senkung_1.html; zusammengefasst im Artikel https://speicherklar.de/ratgeber/stromsteuer-stromspeicher.html
+- Stand: 2026-12-14
+- Status: beschlossen vom Bundestag am 27.11.2026 (Haushaltsbegleitgesetz 2027), befristet auf 2027; Bundesrat am 18.12.2026 (TOP 1b, Drucksache 688/26), seine Ausschüsse empfehlen, den Vermittlungsausschuss nicht anzurufen; Verkündung steht noch aus; Fortsetzung ab 2028 geplant, nicht beschlossen
+- Quelle: Bundesregierung, 27.11.2026, https://www.bundesregierung.de/breg-de/aktuelles/stromsteuer-spritpreisdeckel-2461514; Deutscher Bundestag (hib), 27.11.2026, https://www.bundestag.de/presse/hib/kurzmeldungen-1238868; Zoll, Fachmeldung 03.12.2026, https://www.zoll.de/SharedDocs/Fachmeldungen/Aktuelle-Einzelmeldungen/2026/steuern_stromsteuer_senkung_1.html; Bundesrat, Plenarsitzung 18.12.2026, TOP 1b (Stand 08.12.2026), https://www.bundesrat.de/DE/plenum/bundesrat-kompakt/26/1071/01b.html; zusammengefasst im Artikel https://speicherklar.de/ratgeber/stromsteuer-stromspeicher.html
 - Prüfen bis: 2026-12-18
 
-Die Stromsteuer beträgt bis Ende 2026 2,05 ct je kWh, dazu kommt Umsatzsteuer. Der Bundestag hat am 27.11.2026 mit dem Haushaltsbegleitgesetz 2027 beschlossen, sie für alle Verbraucher aufs EU-Minimum von 0,1 ct je kWh zu senken, gültig vom 1. Januar bis 31. Dezember 2027. Laut Zoll befasst sich der Bundesrat am 18.12.2026 abschließend damit, danach soll die Senkung voraussichtlich zum 1. Januar 2027 in Kraft treten (Stand 03.12.2026). Eine Fortsetzung über 2027 hinaus ist angestrebt, muss aber im Haushalt 2028 finanziert werden und ist nicht beschlossen. Gibt der Versorger die Senkung voll weiter, wird Strom rund 2,32 ct je kWh billiger. Für die Planung eines Speichers ändert sich laut Speicherklar-Artikel wenig: Die beste Größe bleibt gleich, mit der Senkung für 2027 bezahlt sich der Speicher im Beispiel nach 7,7 statt 7,6 Jahren.
+Die Stromsteuer beträgt bis Ende 2026 2,05 ct je kWh, dazu kommt Umsatzsteuer. Der Bundestag hat am 27.11.2026 mit dem Haushaltsbegleitgesetz 2027 beschlossen, sie für alle Verbraucher aufs EU-Minimum von 0,1 ct je kWh zu senken, gültig vom 1. Januar bis 31. Dezember 2027. Laut Zoll befasst sich der Bundesrat am 18.12.2026 abschließend damit, danach soll die Senkung voraussichtlich zum 1. Januar 2027 in Kraft treten (Stand 03.12.2026). Die Ausschüsse des Bundesrats empfehlen, den Vermittlungsausschuss nicht anzurufen; der Wirtschaftsausschuss möchte die Senkung über 2027 hinaus (Bundesrat, Stand 08.12.2026). Eine Fortsetzung über 2027 hinaus ist angestrebt, muss aber im Haushalt 2028 finanziert werden und ist nicht beschlossen. Gibt der Versorger die Senkung voll weiter, wird Strom rund 2,32 ct je kWh billiger. Für die Planung eines Speichers ändert sich laut Speicherklar-Artikel wenig: Die beste Größe bleibt gleich, mit der Senkung für 2027 bezahlt sich der Speicher im Beispiel nach 7,7 statt 7,6 Jahren.
 
 ## KfW-Kredit
-- Stand: 2026-12-07
+- Stand: 2026-12-14
 - Status: geltendes Programm
 - Quelle: KfW, Programm 270 „Erneuerbare Energien – Standard“, https://www.kfw.de/270
 - Prüfen bis: 2027-03-31
