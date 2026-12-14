@@ -767,7 +767,8 @@ body.buy-sticky-on{padding-bottom:92px}
 @media print{.wer{display:none}}
 
 /* Preisfrist und Kauf am Ampel-Ergebnis (seit 14.12.2026) */
-.frist{margin:12px 0 0;font-size:15px;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+.frist{margin:12px 0 0;font-size:15px;line-height:1.6}
+.frist-tag{margin-right:6px;vertical-align:1px}
 .frist-tag{display:inline-block;background:var(--sun-soft);color:var(--ink);border:1px solid var(--sun);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
 .frist .js-days{color:var(--ink);font-weight:600;white-space:nowrap}
 .buy .frist{margin:10px 0 0}
@@ -805,7 +806,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <p class="lede">Ob Speicher und PV-Anlage für deinen Verbrauch und dein Dach zu groß, zu klein oder richtig sind, steht in keinem Angebot. Ich rechne es nach. Ich verdiene nichts an deinem Speicher. Weder am großen noch am kleinen.</p>
       <p class="lede">Die Ampel bekommst du sofort und kostenlos. Der Bericht zeigt, was zu deinem Dach passt und was du deinen Installateur fragen solltest.</p>
       <div class="hero-cta"><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a> <a class="btn btn-on btn-line" href="#offer">Angebot kostenlos prüfen</a></div>
-      <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <span><b class="js-price">49 €</b> nur bis 31.01.2027, ab 01.02.2027 <b>89 €</b>. <span class="js-days"></span></span></p>
+      <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <b class="js-price">49 €</b> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></p>
       <p class="hero-refund"><span class="tick" aria-hidden="true">✓</span> <span><b>14 Tage Geld zurück</b>, wenn dir der Bericht nicht hilft. <a href="#geld-zurueck">So läuft das</a></span></p>
       <p class="hero-price"><b><span class="js-price">49 €</span> einmalig.</b> Kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen, Berichte als PDF zum Behalten.</p>
       <p class="hero-proof">Im <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 5 statt 10 kWh Speicher, geschätzt <b>2.275 € weniger</b> in der Anschaffung. <small>Beispiel, keine Zusage für dein Angebot.</small></p>
@@ -985,7 +986,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <div class="price" id="b-price">49 € <small>einmalig</small></div>
           <a class="btn btn-on" id="b-btn" href="#" target="_blank" rel="noopener" data-ort="preisblock">Bericht freischalten</a>
         </div>
-        <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <span><b class="js-price">49 €</b> nur bis 31.01.2027, ab 01.02.2027 <b>89 €</b>. <span class="js-days"></span></span></p>
+        <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <b class="js-price">49 €</b> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></p>
         <div class="refund" id="geld-zurueck"><p class="refund-h"><span class="tick" aria-hidden="true">✓</span> <b>14 Tage Geld zurück</b></p><p>Hilft dir der Bericht nicht, schreib mir innerhalb von 14 Tagen nach dem Kauf an <a href="mailto:kontakt@speicherklar.de?subject=Geld%20zur%C3%BCck%20f%C3%BCr%20Speicherklar%20Pro">kontakt@speicherklar.de</a>. Ein Satz dazu, warum er dir nicht geholfen hat, macht den Bericht für die Nächsten besser. Dein Geld bekommst du auch ohne Begründung zurück. Mit der Erstattung wird dein Schlüssel gesperrt. Diese Zusage gebe ich freiwillig, deine gesetzlichen Rechte bleiben davon unberührt.</p></div>
         <p class="note" id="b-note"></p>
         <p class="note">Einmal zahlen, 90 Tage ab Freischaltung nutzen. In der Zeit prüfst du beliebig viele Angebote, auch die von anderen Installateuren. Deine PDF-Berichte bleiben dauerhaft deine. Kein Abo, keine automatische Verlängerung. Brauchst du länger, reicht eine Mail an kontakt@speicherklar.de, dann verlängere ich kostenlos.</p>
