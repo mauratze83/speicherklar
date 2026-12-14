@@ -1,0 +1,45 @@
+{
+ "name": "reel16-brutto-nutzbar",
+ "audio": "reels/vo/reel16-brutto-nutzbar.mp3",
+ "wortzeiten": "reels/vo/reel16-brutto-nutzbar.words.json",
+ "tempo": 0.97,
+ "format": "9:16",
+ "titel": "hell",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "In deinem Angebot stehen [[10 kWh.|zehn Kilowattstunden.]] Aber welche?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot lesen</div><h1>10&nbsp;kWh im Angebot.<br><em>Brutto oder nutzbar?</em></h1></div>"
+  },
+  {
+   "text": "Brutto oder nutzbar? Das steht oft gar nicht dabei.",
+   "html": "<div class=\"tag\">Kennst du das?</div><h2>Eine Zahl. <em>Aber welche?</em></h2><p>Im Angebot fehlt die Angabe oft.</p>"
+  },
+  {
+   "text": "Dabei sparst du nur mit dem Strom, den du wirklich rausholen kannst.",
+   "html": "<div class=\"tag\">Warum das zählt</div><h2>Du sparst nur mit dem, <em>was rauskommt.</em></h2><p>Dein Speicher soll zu deinem Haus passen. Mit echten Zahlen.</p>"
+  },
+  {
+   "text": "Ich rechne immer mit der nutzbaren Kapazität, ohne Provision.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Immer mit der <em>nutzbaren Kapazität.</em></h2><p>Keine Provision. Weder am großen noch am kleinen Speicher.</p>"
+  },
+  {
+   "text": "Brutto ist alles, was in den Zellen steckt. Nutzbar ist etwas weniger.",
+   "html": "<div class=\"tag\">Der Unterschied</div><div class=\"card\"><div class=\"k\">Brutto</div><div class=\"v\" style=\"font-size:80px\">alles in den Zellen</div></div><div class=\"card best\"><div class=\"k\">Nutzbar</div><div class=\"v\" style=\"font-size:80px\">etwas weniger</div><div class=\"d\">das, was du wirklich entladen kannst</div></div>"
+  },
+  {
+   "text": "Mit brutto gerechnet sieht der Preis je Kilowattstunde günstiger aus, als er ist.",
+   "html": "<div class=\"tag\">Beim Preis</div><h2>Brutto gerechnet <em>sieht's günstiger aus.</em></h2><p>Rechne den Preis je kWh immer mit der nutzbaren Kapazität.</p>"
+  },
+  {
+   "text": "Im Datenblatt stehen beide Werte, frag nach dem nutzbaren.",
+   "html": "<div class=\"tag\">Was du tun kannst</div><h2>Datenblatt anschauen. <em>Nach nutzbar fragen.</em></h2><p>Dort stehen beide Werte.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Dann rechne nach, welche Größe zu deinem Haus passt. Kostenlos, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Welche Größe <em>passt zu deinem Haus?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Kostenloser Stromspeicher-Rechner auf speicherklar.de: Der Rechner rechnet mit nutzbarer Kapazität. Brutto und nutzbar stehen im Datenblatt des Speichers.</p>"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "name": "reel14-3000-kwh-angebot-10",
+ "audio": "reels/vo/reel14-3000-kwh-angebot-10.mp3",
+ "wortzeiten": "reels/vo/reel14-3000-kwh-angebot-10.words.json",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "hell",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[3.000 kWh|Dreitausend Kilowattstunden]] Verbrauch, aber [[10 kWh|zehn Kilowattstunden]] in deinem Angebot?",
+   "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot</div><h1>3.000&nbsp;kWh Verbrauch.<br>10&nbsp;kWh im Angebot?<br><em>4 reichen.</em></h1></div>"
+  },
+  {
+   "text": "Passt das zu deinem Haus, bevor du unterschreibst?",
+   "html": "<div class=\"tag\">Bevor du unterschreibst</div><h2>Passt das Angebot <em>zu deinem Haus?</em></h2><p>Zu groß, zu klein oder genau richtig.</p>"
+  },
+  {
+   "text": "Ich rechne dein Angebot das ganze Jahr durch. Passt es, sag ich's auch.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Mit deinem Angebotspreis. <em>Auch im November.</em></h2><p>Keine Provision. Passt es, sag ich's dir auch.</p>"
+  },
+  {
+   "text": "Ein Haus bei Hannover, [[8 kWp.|acht Kilowatt Peak.]]",
+   "html": "<div class=\"tag\">Das Beispiel</div><h2>Haus bei Hannover</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">8 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">3.000 kWh</div><div class=\"d\">Angebot: 10 kWh Speicher für 5.500 €</div></div>"
+  },
+  {
+   "text": "Vier Kilowattstunden reichen und kosten [[2.310 €|zweitausenddreihundertzehn Euro]] weniger.",
+   "html": "<div class=\"tag\">Der Speicher</div>{{wheels:2310}}<h2>Euro weniger <em>mit 4 statt 10&nbsp;kWh.</em></h2><p class=\"muted\">Rund 3.190 € statt 5.500 €.</p>"
+  },
+  {
+   "text": "Nach fünfzehn Jahren stehen sie [[1.167 €|tausendeinhundertsiebenundsechzig Euro]] besser da.",
+   "html": "<div class=\"tag\">Nach 15 Jahren</div><div class=\"pair\"><div class=\"card best\"><div class=\"k\">4 kWh</div><div class=\"v\">+697 €</div><div class=\"d\">beste Wahl im Bericht</div></div><div class=\"card\"><div class=\"k\">10 kWh</div><div class=\"v\">−470 €</div><div class=\"d\">wie angeboten</div></div></div><p>Der große Speicher holt seine Kosten nicht rein.</p>"
+  },
+  {
+   "text": "Erste Einschätzung kostenlos, als Ampel: grün, gelb oder rot.",
+   "html": "<div class=\"tag\">Speicherklar Pro · kostenlos</div><h2>Erste Einschätzung. <em>Kostenlos.</em></h2><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div><div><i class=\"y\"></i><span>Größe der PV-Anlage<small>größer lohnt sich</small></span></div><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>üblich</small></span></div><div><i class=\"g\"></i><span>Preis der PV-Anlage je kWp<small>üblich</small></span></div></div>"
+  },
+  {
+   "text": "Der Bericht zeigt die beste Kombination aus PV-Anlage und Speicher, für [[49 €.|neunundvierzig Euro.]]",
+   "html": "<div class=\"tag\">Der Bericht</div><h2>Welche PV-Anlage und welcher Speicher <em>zusammenpassen.</em></h2><div class=\"pair\"><div class=\"card\"><div class=\"k\">Prüfung</div><div class=\"v\">49 €</div><div class=\"d\">bis 31.01.2027</div></div><div class=\"card best\"><div class=\"k\">Im Beispiel</div><div class=\"v\">−2.310 €</div><div class=\"d\">4 statt 10 kWh</div></div></div><p class=\"muted\">Beste Kombination hier: 10 kWp und 5 kWh.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Bis [[31. Januar,|einunddreißigsten Januar,]] danach [[89.|neunundachtzig.]] Speicherklar Pro, Link in der Bio.",
+   "html": "<div class=\"tag\">Ab sofort für alle</div><h1 style=\"font-size:108px\">Speicherklar Pro</h1><div class=\"price\">49 €</div><p>bis 31.01.2027, danach 89 €. Einmalig, kein Abo.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel, Angebot erfunden: PLZ 30 (Hannover), 8 kWp Süd 35°, Platz für 10 kWp, 3.000 kWh im Jahr, 10 kWh nutzbar für 5.500 € (16.000 € gesamt), Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre, Preis kleinerer Speicher geschätzt (30 % Fixanteil). Speicherklar Pro mit Stundenwetter, 14.12.2026.</p>"
+  }
+ ]
+}

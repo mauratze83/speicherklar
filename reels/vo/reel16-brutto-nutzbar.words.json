@@ -1,0 +1,435 @@
+{
+"quelle": "ElevenLabs-Wortzeiten (Rohaudio, vor tempo)",
+"words": [
+{
+"text": "In",
+"start": 0.073,
+"end": 0.08
+},
+{
+"text": "deinem",
+"start": 0.16,
+"end": 0.4
+},
+{
+"text": "Angebot",
+"start": 0.48,
+"end": 0.8
+},
+{
+"text": "stehen",
+"start": 0.88,
+"end": 1.2
+},
+{
+"text": "zehn",
+"start": 1.24,
+"end": 1.44
+},
+{
+"text": "Kilowattstunden.",
+"start": 1.52,
+"end": 2.56
+},
+{
+"text": "Aber",
+"start": 2.6,
+"end": 2.8
+},
+{
+"text": "welche?",
+"start": 2.92,
+"end": 3.44
+},
+{
+"text": "Brutto",
+"start": 3.52,
+"end": 3.92
+},
+{
+"text": "oder",
+"start": 4.0,
+"end": 4.08
+},
+{
+"text": "nutzbar?",
+"start": 4.16,
+"end": 4.96
+},
+{
+"text": "Das",
+"start": 5.04,
+"end": 5.12
+},
+{
+"text": "steht",
+"start": 5.16,
+"end": 5.28
+},
+{
+"text": "oft",
+"start": 5.36,
+"end": 5.44
+},
+{
+"text": "gar",
+"start": 5.52,
+"end": 5.6
+},
+{
+"text": "nicht",
+"start": 5.653,
+"end": 5.76
+},
+{
+"text": "dabei.",
+"start": 5.893,
+"end": 6.56
+},
+{
+"text": "Dabei",
+"start": 6.63,
+"end": 6.8
+},
+{
+"text": "sparst",
+"start": 6.92,
+"end": 7.12
+},
+{
+"text": "du",
+"start": 7.2,
+"end": 7.36
+},
+{
+"text": "nur",
+"start": 7.44,
+"end": 7.6
+},
+{
+"text": "mit",
+"start": 7.68,
+"end": 7.76
+},
+{
+"text": "dem",
+"start": 7.88,
+"end": 8.0
+},
+{
+"text": "Strom,",
+"start": 8.08,
+"end": 8.36
+},
+{
+"text": "den",
+"start": 8.4,
+"end": 8.48
+},
+{
+"text": "du",
+"start": 8.56,
+"end": 8.72
+},
+{
+"text": "wirklich",
+"start": 8.8,
+"end": 9.12
+},
+{
+"text": "rausholen",
+"start": 9.16,
+"end": 9.6
+},
+{
+"text": "kannst.",
+"start": 9.653,
+"end": 10.28
+},
+{
+"text": "Ich",
+"start": 10.32,
+"end": 10.48
+},
+{
+"text": "rechne",
+"start": 10.52,
+"end": 10.88
+},
+{
+"text": "immer",
+"start": 11.0,
+"end": 11.12
+},
+{
+"text": "mit",
+"start": 11.16,
+"end": 11.2
+},
+{
+"text": "der",
+"start": 11.28,
+"end": 11.36
+},
+{
+"text": "nutzbaren",
+"start": 11.44,
+"end": 11.84
+},
+{
+"text": "Kapazität,",
+"start": 11.88,
+"end": 12.68
+},
+{
+"text": "ohne",
+"start": 12.72,
+"end": 12.96
+},
+{
+"text": "Provision.",
+"start": 13.04,
+"end": 13.88
+},
+{
+"text": "Brutto",
+"start": 13.92,
+"end": 14.24
+},
+{
+"text": "ist",
+"start": 14.36,
+"end": 14.48
+},
+{
+"text": "alles,",
+"start": 14.56,
+"end": 14.853
+},
+{
+"text": "was",
+"start": 14.907,
+"end": 14.96
+},
+{
+"text": "in",
+"start": 15.0,
+"end": 15.04
+},
+{
+"text": "den",
+"start": 15.12,
+"end": 15.2
+},
+{
+"text": "Zellen",
+"start": 15.28,
+"end": 15.52
+},
+{
+"text": "steckt.",
+"start": 15.6,
+"end": 16.12
+},
+{
+"text": "Nutzbar",
+"start": 16.16,
+"end": 16.64
+},
+{
+"text": "ist",
+"start": 16.76,
+"end": 16.88
+},
+{
+"text": "etwas",
+"start": 16.96,
+"end": 17.2
+},
+{
+"text": "weniger.",
+"start": 17.32,
+"end": 18.04
+},
+{
+"text": "Mit",
+"start": 18.08,
+"end": 18.24
+},
+{
+"text": "brutto",
+"start": 18.28,
+"end": 18.56
+},
+{
+"text": "gerechnet",
+"start": 18.68,
+"end": 19.04
+},
+{
+"text": "sieht",
+"start": 19.08,
+"end": 19.2
+},
+{
+"text": "der",
+"start": 19.28,
+"end": 19.36
+},
+{
+"text": "Preis",
+"start": 19.44,
+"end": 19.6
+},
+{
+"text": "je",
+"start": 19.68,
+"end": 19.76
+},
+{
+"text": "Kilowattstunde",
+"start": 19.8,
+"end": 20.56
+},
+{
+"text": "günstiger",
+"start": 20.667,
+"end": 21.04
+},
+{
+"text": "aus,",
+"start": 21.12,
+"end": 21.32
+},
+{
+"text": "als",
+"start": 21.36,
+"end": 21.44
+},
+{
+"text": "er",
+"start": 21.52,
+"end": 21.6
+},
+{
+"text": "ist.",
+"start": 21.68,
+"end": 22.2
+},
+{
+"text": "Im",
+"start": 22.24,
+"end": 22.32
+},
+{
+"text": "Datenblatt",
+"start": 22.4,
+"end": 22.88
+},
+{
+"text": "stehen",
+"start": 22.92,
+"end": 23.2
+},
+{
+"text": "beide",
+"start": 23.24,
+"end": 23.44
+},
+{
+"text": "Werte,",
+"start": 23.52,
+"end": 24.0
+},
+{
+"text": "frag",
+"start": 24.12,
+"end": 24.24
+},
+{
+"text": "nach",
+"start": 24.28,
+"end": 24.4
+},
+{
+"text": "dem",
+"start": 24.48,
+"end": 24.56
+},
+{
+"text": "nutzbaren.",
+"start": 24.64,
+"end": 25.52
+},
+{
+"text": "Dann",
+"start": 25.651,
+"end": 25.68
+},
+{
+"text": "rechne",
+"start": 25.72,
+"end": 26.0
+},
+{
+"text": "nach,",
+"start": 26.04,
+"end": 26.32
+},
+{
+"text": "welche",
+"start": 26.4,
+"end": 26.64
+},
+{
+"text": "Größe",
+"start": 26.72,
+"end": 26.96
+},
+{
+"text": "zu",
+"start": 27.04,
+"end": 27.12
+},
+{
+"text": "deinem",
+"start": 27.2,
+"end": 27.44
+},
+{
+"text": "Haus",
+"start": 27.52,
+"end": 27.68
+},
+{
+"text": "passt.",
+"start": 27.76,
+"end": 28.24
+},
+{
+"text": "Kostenlos,",
+"start": 28.347,
+"end": 28.96
+},
+{
+"text": "Link",
+"start": 29.04,
+"end": 29.2
+},
+{
+"text": "in",
+"start": 29.24,
+"end": 29.28
+},
+{
+"text": "der",
+"start": 29.36,
+"end": 29.44
+},
+{
+"text": "Bio.",
+"start": 29.56,
+"end": 30.0
+}
+]
+}

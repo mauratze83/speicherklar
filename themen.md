@@ -28,8 +28,11 @@ Erledigt:
 - 2026-12-07 reel12-erst-rechnen: Reel C „Erst rechnen. Dann Angebot einholen.“ (wenig Zahlen), Titel Dunkel, geplant 12.12.2026 10:00 (wochen/2026-12-07)
 
 - 2026-12-14 post14-6000-kwh: „6.000 kWh im Jahr? 8 kWh Speicher passen.“ zum Artikel speichergroesse-6000-kwh (+3.787 €, 12 kWh 908 € weniger; E-Auto abends 9 / tagsüber 6 / Wärmepumpe 6 kWh; Tabelle 3.000/4.500/6.000 kWh → 4/6/8 kWh), Titel Dunkel, geplant 18.12.2026 10:00 (wochen/2026-12-14)
+- 2026-12-14 reel14-3000-kwh-angebot-10: Reel A Speicherklar Pro „3.000 kWh Verbrauch. 10 kWh im Angebot? 4 reichen.“ (Haus Hannover, 8 kWp, 4 kWh 2.310 € weniger, +697 € statt −470 €), 34,5 s, Titel Hell, geplant 15.12.2026 18:00 (wochen/2026-12-14)
+- 2026-12-14 reel15-6000-kwh-8-kwh: Reel B „6.000 kWh im Jahr? 8 kWh Speicher reichen.“ zum Artikel speichergroesse-6000-kwh (+3.787 €, 12 kWh 908 € weniger, mit Wärmepumpe 6 kWh), 32,4 s, Titel Bernstein, geplant 17.12.2026 18:00 (wochen/2026-12-14)
+- 2026-12-14 reel16-brutto-nutzbar: Reel C „10 kWh im Angebot. Brutto oder nutzbar?“ (wenig Zahlen), 32,0 s, Titel Hell, geplant 19.12.2026 10:00 (wochen/2026-12-14)
 
-Nächste freie Post-Nummer: post15. Reels der KW 51 (reel14–reel16) sind geschrieben und vertont, aber noch nicht gebaut (ElevenLabs-Download gesperrt); reel13 ist das Werbe-Reel „Drei Fragen“. Nächste freie Reel-Nummer: reel14.
+Nächste freie Post-Nummer: post15. reel13 ist das Werbe-Reel „Drei Fragen“. Nächste freie Reel-Nummer: reel17.
 
 Offen (oben zuerst; jede Woche zwei, eins davon passend zum neuen Ratgeber-Artikel):
 - EEG-Update: Koalition will feste Vergütung bis 25 kW behalten (Reuters 14.11.2026, noch nicht beschlossen); erst nach Bundestagsbeschluss, korrigiert post3

@@ -1,0 +1,395 @@
+{
+"quelle": "ElevenLabs-Wortzeiten (Rohaudio, vor tempo)",
+"words": [
+{
+"text": "Sechstausend",
+"start": 0.16,
+"end": 0.8
+},
+{
+"text": "Kilowattstunden",
+"start": 0.84,
+"end": 1.52
+},
+{
+"text": "im",
+"start": 1.6,
+"end": 1.68
+},
+{
+"text": "Jahr?",
+"start": 1.76,
+"end": 2.12
+},
+{
+"text": "Dann",
+"start": 2.32,
+"end": 2.48
+},
+{
+"text": "reichen",
+"start": 2.52,
+"end": 2.8
+},
+{
+"text": "dir",
+"start": 2.92,
+"end": 3.04
+},
+{
+"text": "acht",
+"start": 3.12,
+"end": 3.28
+},
+{
+"text": "Kilowattstunden",
+"start": 3.36,
+"end": 4.0
+},
+{
+"text": "Speicher.",
+"start": 4.12,
+"end": 4.81
+},
+{
+"text": "Mit",
+"start": 4.88,
+"end": 5.04
+},
+{
+"text": "zwölf",
+"start": 5.12,
+"end": 5.44
+},
+{
+"text": "statt",
+"start": 5.52,
+"end": 5.84
+},
+{
+"text": "acht",
+"start": 5.92,
+"end": 6.16
+},
+{
+"text": "bleiben",
+"start": 6.24,
+"end": 6.48
+},
+{
+"text": "nach",
+"start": 6.52,
+"end": 6.72
+},
+{
+"text": "fünfzehn",
+"start": 6.76,
+"end": 7.12
+},
+{
+"text": "Jahren",
+"start": 7.2,
+"end": 7.52
+},
+{
+"text": "neunhundertacht",
+"start": 7.6,
+"end": 8.4
+},
+{
+"text": "Euro",
+"start": 8.48,
+"end": 8.72
+},
+{
+"text": "weniger",
+"start": 8.8,
+"end": 9.12
+},
+{
+"text": "übrig.",
+"start": 9.16,
+"end": 9.92
+},
+{
+"text": "Ich",
+"start": 10.0,
+"end": 10.08
+},
+{
+"text": "rechne",
+"start": 10.12,
+"end": 10.32
+},
+{
+"text": "das",
+"start": 10.4,
+"end": 10.56
+},
+{
+"text": "ganze",
+"start": 10.68,
+"end": 10.88
+},
+{
+"text": "Jahr",
+"start": 10.96,
+"end": 11.12
+},
+{
+"text": "in",
+"start": 11.2,
+"end": 11.28
+},
+{
+"text": "Fünf-Minuten-Schritten,",
+"start": 11.32,
+"end": 12.44
+},
+{
+"text": "auch",
+"start": 12.48,
+"end": 12.56
+},
+{
+"text": "den",
+"start": 12.64,
+"end": 12.72
+},
+{
+"text": "November.",
+"start": 13.08,
+"end": 13.493
+},
+{
+"text": "Das",
+"start": 13.547,
+"end": 13.6
+},
+{
+"text": "Beispiel:",
+"start": 13.64,
+"end": 14.427
+},
+{
+"text": "eine",
+"start": 14.453,
+"end": 14.64
+},
+{
+"text": "große",
+"start": 14.76,
+"end": 15.04
+},
+{
+"text": "Familie",
+"start": 15.147,
+"end": 15.44
+},
+{
+"text": "im",
+"start": 15.52,
+"end": 15.6
+},
+{
+"text": "Ruhrgebiet,",
+"start": 15.64,
+"end": 16.347
+},
+{
+"text": "neun",
+"start": 16.373,
+"end": 16.48
+},
+{
+"text": "Kilowatt",
+"start": 16.56,
+"end": 16.96
+},
+{
+"text": "Peak",
+"start": 17.04,
+"end": 17.2
+},
+{
+"text": "auf",
+"start": 17.28,
+"end": 17.36
+},
+{
+"text": "dem",
+"start": 17.44,
+"end": 17.52
+},
+{
+"text": "Süddach.",
+"start": 17.6,
+"end": 18.32
+},
+{
+"text": "Mit",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "acht",
+"start": 18.6,
+"end": 18.72
+},
+{
+"text": "Kilowattstunden",
+"start": 18.76,
+"end": 19.44
+},
+{
+"text": "stehen",
+"start": 19.52,
+"end": 19.76
+},
+{
+"text": "nach",
+"start": 19.813,
+"end": 19.92
+},
+{
+"text": "fünfzehn",
+"start": 19.96,
+"end": 20.36
+},
+{
+"text": "Jahren",
+"start": 20.4,
+"end": 20.64
+},
+{
+"text": "dreitausendsiebenhundertsiebenundachtzig",
+"start": 20.72,
+"end": 22.64
+},
+{
+"text": "Euro",
+"start": 22.72,
+"end": 22.88
+},
+{
+"text": "im",
+"start": 22.96,
+"end": 23.04
+},
+{
+"text": "Plus.",
+"start": 23.12,
+"end": 23.707
+},
+{
+"text": "Steckt",
+"start": 23.733,
+"end": 23.92
+},
+{
+"text": "eine",
+"start": 23.973,
+"end": 24.08
+},
+{
+"text": "Wärmepumpe",
+"start": 24.16,
+"end": 24.64
+},
+{
+"text": "in",
+"start": 24.72,
+"end": 24.8
+},
+{
+"text": "den",
+"start": 24.84,
+"end": 24.88
+},
+{
+"text": "sechstausend,",
+"start": 24.96,
+"end": 25.787
+},
+{
+"text": "reichen",
+"start": 25.813,
+"end": 26.08
+},
+{
+"text": "schon",
+"start": 26.12,
+"end": 26.24
+},
+{
+"text": "sechs.",
+"start": 26.32,
+"end": 26.902
+},
+{
+"text": "Was",
+"start": 27.098,
+"end": 27.12
+},
+{
+"text": "passt",
+"start": 27.16,
+"end": 27.28
+},
+{
+"text": "zu",
+"start": 27.36,
+"end": 27.44
+},
+{
+"text": "deinem",
+"start": 27.48,
+"end": 27.68
+},
+{
+"text": "Verbrauch?",
+"start": 27.76,
+"end": 28.427
+},
+{
+"text": "Kostenloser",
+"start": 28.453,
+"end": 28.96
+},
+{
+"text": "Rechner,",
+"start": 29.04,
+"end": 29.44
+},
+{
+"text": "ohne",
+"start": 29.48,
+"end": 29.68
+},
+{
+"text": "Anmeldung,",
+"start": 29.76,
+"end": 30.4
+},
+{
+"text": "Link",
+"start": 30.48,
+"end": 30.56
+},
+{
+"text": "in",
+"start": 30.6,
+"end": 30.64
+},
+{
+"text": "der",
+"start": 30.72,
+"end": 30.8
+},
+{
+"text": "Bio.",
+"start": 30.92,
+"end": 31.28
+}
+]
+}

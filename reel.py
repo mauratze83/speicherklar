@@ -17,6 +17,8 @@ Spec (JSON):
 - "cover": Nummer der Slide fürs Titelbild (Standard 1; bei geteiltem Hook die Slide mit dem ganzen Hook).
   Das Titelbild wird eigens gerendert: Inhalt mittig im 3:4-Ausschnitt des Profilrasters (y 240–1680),
   Hook innerhalb des 1:1-Ausschnitts (y 420–1500), keine Untertitel.
+- "wortzeiten" (optional): Pfad zu JSON {"words": [{"text","start","end"}]} mit Wortzeiten des Rohaudios (z. B. von
+  ElevenLabs, creative_get_flow_run_status); dann läuft kein Whisper (Hugging Face ist in der Cloud gesperrt).
 - "satz_zeiten" (optional): {"Slide-Nr": [Start, Ende]} korrigiert falsch erkannte Wort-Zeitpunkte einer Slide.
 - Ausgabe: out/<name>.mp4, out/<name>-titelbild.png, out/<name>-<n>.png (Slides) und out/<name>-uebersicht.png (zum Prüfen).
 
@@ -94,15 +96,20 @@ def units(text):
 def norm(w):
     return re.sub(r"[^a-zäöüß0-9]", "", w.lower())
 
-def word_times(audio, script_words, prompt):
-    """Zeitpunkte je Skript-Wort: Whisper-Wörter per difflib zuordnen, Lücken linear füllen."""
-    import difflib, numpy as np
-    from faster_whisper import WhisperModel
-    raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
-                         capture_output=True, check=True).stdout
-    a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
-    segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language="de", word_timestamps=True, initial_prompt=prompt)
-    ww = [w for sg in segs for w in sg.words]
+def word_times(audio, script_words, prompt, given=None):
+    """Zeitpunkte je Skript-Wort: Whisper-Wörter (oder fertige Wortzeiten) per difflib zuordnen, Lücken linear füllen."""
+    import difflib
+    from types import SimpleNamespace
+    if given is not None:
+        ww = [SimpleNamespace(word=w["text"], start=w["start"], end=w["end"]) for w in given]
+    else:
+        import numpy as np
+        from faster_whisper import WhisperModel
+        raw = subprocess.run(["ffmpeg", "-nostdin", "-v", "error", "-i", str(audio), "-f", "s16le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        a = np.frombuffer(raw, np.int16).astype(np.float32) / 32768
+        segs, _ = WhisperModel("small", device="cpu", compute_type="int8").transcribe(a, language="de", word_timestamps=True, initial_prompt=prompt)
+        ww = [w for sg in segs for w in sg.words]
     A, B = [norm(w) for w in script_words], [norm(w.word) for w in ww]
     times = [None] * len(A)
     for blk in difflib.SequenceMatcher(None, A, B, autojunk=False).get_matching_blocks():
@@ -198,7 +205,13 @@ def main(spec_path):
     speech = dur - 1.2
     # 3. Wort-Zeitpunkte (Whisper) und Schnitte: kurz vor dem ersten Wort der nächsten Slide
     words = [w for s in slides for _, sp in units(s["text"]) for w in sp]
-    times = word_times(audio, words, " ".join(spoken(s["text"]) for s in slides))
+    # "wortzeiten" (optional): JSON mit {"words": [{"text","start","end"}]} vom Rohaudio (z. B. von ElevenLabs);
+    # ersetzt Whisper, Zeiten werden durch tempo geteilt.
+    given = None
+    if spec.get("wortzeiten"):
+        given = [dict(w, start=w["start"] / tempo, end=w["end"] / tempo)
+                 for w in json.load(open(spec["wortzeiten"]))["words"]]
+    times = word_times(audio, words, " ".join(spoken(s["text"]) for s in slides), given)
     # Optional: "satz_zeiten": {"7": [27.3, 30.8]} – Whisper hat einen Satz falsch verortet (Sekunden nach Tempo,
     # aus ffmpeg silencedetect auf out/.<name>/vo.m4a). Die Wörter der Slide werden nach Zeichenzahl neu verteilt.
     fix, wi0 = spec.get("satz_zeiten", {}), 0

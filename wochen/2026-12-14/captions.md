@@ -9,8 +9,6 @@ Alle Zahlen frisch gerechnet am 14.12.2026: `src/sim.js` (kostenloser Rechner) b
 | Fr 18.12.2026, 10:00 | Karussell: „6.000 kWh im Jahr? 8 kWh Speicher passen.“ | Instagram + Facebook | Dunkel |
 | Sa 19.12.2026, 10:00 | Reel C, wenig Zahlen: „10 kWh im Angebot. Brutto oder nutzbar?“ | Instagram + Facebook + YouTube Short | Hell |
 
-**Stand Reels:** Skripte und Voice-over sind fertig (ElevenLabs, je 1 Take). Die MP4s fehlen noch, weil diese Umgebung die Audiodateien nicht von ElevenLabs herunterladen darf (Host `elevenlabsusercontent.com` gesperrt). Sie werden nachgebaut, sobald der Host erlaubt ist.
-
 ---
 
 # Karussell
@@ -61,7 +59,7 @@ Alle Zahlen zu 6.000 kWh, auch mit E-Auto, Wärmepumpe und Ost-West-Dach: https:
 ## Reel A: reel14-3000-kwh-angebot-10 (Speicherklar Pro)
 
 **Termin:** Dienstag, 15.12.2026, 18:00, Instagram + Facebook + YouTube Short
-**Datei:** `reel14-3000-kwh-angebot-10.mp4` (9:16, noch nicht gebaut; Stimme 35,0 s roh, mit Tempo 1,05 rund 33 s), Titelbild `reel14-3000-kwh-angebot-10-titelbild.png` (Hell)
+**Datei:** `reel14-3000-kwh-angebot-10.mp4` (9:16, 34,5 s), Titelbild `reel14-3000-kwh-angebot-10-titelbild.png` (Hell)
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
 
@@ -108,7 +106,7 @@ Dein Angebot kostenlos einordnen lassen, als Ampel: https://speicherklar.de/pro/
 ## Reel B: reel15-6000-kwh-8-kwh (Rechen-Reel, zum Artikel speichergroesse-6000-kwh)
 
 **Termin:** Donnerstag, 17.12.2026, 18:00, Instagram + Facebook + YouTube Short
-**Datei:** `reel15-6000-kwh-8-kwh.mp4` (9:16, noch nicht gebaut; Stimme 31,2 s roh, wird mit Tempo 1,0 gebaut, damit das Reel über 30 s bleibt), Titelbild `reel15-6000-kwh-8-kwh-titelbild.png` (Bernstein)
+**Datei:** `reel15-6000-kwh-8-kwh.mp4` (9:16, 32,4 s), Titelbild `reel15-6000-kwh-8-kwh-titelbild.png` (Bernstein)
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
 
@@ -153,7 +151,7 @@ Alle Zahlen zu 6.000 kWh, mit E-Auto, Wärmepumpe und Ost-West: https://speicher
 ## Reel C: reel16-brutto-nutzbar (wenig Zahlen)
 
 **Termin:** Samstag, 19.12.2026, 10:00, Instagram + Facebook + YouTube Short
-**Datei:** `reel16-brutto-nutzbar.mp4` (9:16, noch nicht gebaut; Stimme 29,9 s roh, wird mit Tempo 0,97 gebaut, damit das Reel über 30 s bleibt), Titelbild `reel16-brutto-nutzbar-titelbild.png` (Hell)
+**Datei:** `reel16-brutto-nutzbar.mp4` (9:16, 32,0 s), Titelbild `reel16-brutto-nutzbar-titelbild.png` (Hell)
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
 
@@ -196,7 +194,7 @@ Worauf du im Angebot sonst noch achten solltest: https://speicherklar.de/ratgebe
 
 ## Zeilen für „Veröffentlicht“
 
-| 15.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, rund 33 s, Titel: Hell | „3.000 kWh Verbrauch. 10 kWh im Angebot? 4 reichen.“ Speicherklar Pro, Haus Hannover (PLZ 30, 8 kWp, 3.000 kWh, 10 kWh für 5.500 €, erfunden): 4 kWh 2.310 € weniger, +697 € statt −470 € nach 15 J.; Prüfung 49 € (reel14) |
-| 17.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, rund 31 s, Titel: Bernstein | „6.000 kWh im Jahr? 8 kWh Speicher reichen.“ Zum Artikel speichergroesse-6000-kwh: 8 kWh +3.787 €, 12 kWh 908 € weniger, mit Wärmepumpe 6 kWh (reel15) |
+| 15.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 34,5 s, Titel: Hell | „3.000 kWh Verbrauch. 10 kWh im Angebot? 4 reichen.“ Speicherklar Pro, Haus Hannover (PLZ 30, 8 kWp, 3.000 kWh, 10 kWh für 5.500 €, erfunden): 4 kWh 2.310 € weniger, +697 € statt −470 € nach 15 J.; Prüfung 49 € (reel14) |
+| 17.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 32,4 s, Titel: Bernstein | „6.000 kWh im Jahr? 8 kWh Speicher reichen.“ Zum Artikel speichergroesse-6000-kwh: 8 kWh +3.787 €, 12 kWh 908 € weniger, mit Wärmepumpe 6 kWh (reel15) |
 | 18.12.2026, 10:00 | Instagram + Facebook | Karussell, 8 Slides, Titel: Dunkel | „6.000 kWh im Jahr? 8 kWh Speicher passen.“ Zum Artikel speichergroesse-6000-kwh: +3.787 €, 12 kWh 908 € weniger; E-Auto abends 9 / tagsüber 6 / Wärmepumpe 6 kWh; Tabelle 3.000/4.500/6.000 kWh → 4/6/8 kWh (post14) |
-| 19.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, rund 31 s, Titel: Hell | „10 kWh im Angebot. Brutto oder nutzbar?“ Wenig Zahlen: nur nutzbare kWh sparen, brutto lässt den Preis je kWh günstiger aussehen, Datenblatt nennt beide (reel16) |
+| 19.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, 32,0 s, Titel: Hell | „10 kWh im Angebot. Brutto oder nutzbar?“ Wenig Zahlen: nur nutzbare kWh sparen, brutto lässt den Preis je kWh günstiger aussehen, Datenblatt nennt beide (reel16) |
