@@ -1,0 +1,50 @@
+{
+ "name": "reel17-echtes-angebot-rot",
+ "audio": "reels/vo/reel17-echtes-angebot-rot.mp3",
+ "wortzeiten": "reels/vo/reel17-echtes-angebot-rot.words.json",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "bernstein",
+ "cover": 2,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[27.000 €,|Siebenundzwanzigtausend Euro,]] ein echtes Angebot, und meine Ampel zeigt Rot.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Echtes Angebot, durchgerechnet</div><h1>27.000&nbsp;€ Angebot.<br><em>Ampel: Rot.</em></h1></div>"
+  },
+  {
+   "dark": true,
+   "text": "Aber nicht da, wo du's erwartest: beim Speicher.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Echtes Angebot, durchgerechnet</div><h1 style=\"font-size:100px\">27.000&nbsp;€ Angebot.<br><em>Ampel: Rot.</em><br>Aber nicht beim Speicher.</h1></div>"
+  },
+  {
+   "text": "Vor der Unterschrift willst du wissen, ob das zu deinem Haus passt.",
+   "html": "<div class=\"tag\">Bevor du unterschreibst</div><h2>Passen Speicher und PV-Anlage <em>zu deinem Haus?</em></h2><p>Zu groß, zu klein oder genau richtig.</p>"
+  },
+  {
+   "text": "Ich rechne das ganze Jahr durch, ohne Provision.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Das ganze Jahr. <em>Zehn echte Wetterjahre.</em></h2><p>Keine Provision. Ich verdiene an keinem Speicher.</p>"
+  },
+  {
+   "text": "Das Haus: [[14 kWp,|vierzehn Kilowatt Peak,]] [[9,7 kWh|neun Komma sieben Kilowattstunden]] Speicher.",
+   "html": "<div class=\"tag\">Das Angebot</div><h2>Haus in Süddeutschland</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">rund 14 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Speicher</div><div class=\"v\">9,7 kWh</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">3.500 kWh</div><div class=\"d\">Gesamt rund 27.000 €</div></div>"
+  },
+  {
+   "text": "Der Speicher: rund [[550 €|fünfhundertfünfzig Euro]] je Kilowattstunde. Üblich, also Grün.",
+   "html": "<div class=\"tag\">Speicherpreis</div>{{wheels:548}}<h2>Euro je kWh. <em>Üblich.</em></h2><div class=\"amp\"><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>üblich: 350 bis 700 € inkl. Einbau</small></span></div></div>"
+  },
+  {
+   "text": "Fünf Kilowattstunden würden reichen, für rund [[1.800 €|tausendachthundert Euro]] weniger. Gelb.",
+   "html": "<div class=\"tag\">Speichergröße</div><div class=\"pair\"><div class=\"card best\"><div class=\"k\">5 kWh</div><div class=\"v\">+1.787 €</div><div class=\"d\">rund 1.800 € billiger</div></div><div class=\"card\"><div class=\"k\">9,7 kWh</div><div class=\"v\">+1.426 €</div><div class=\"d\">wie angeboten</div></div></div><p class=\"muted\">Übrig nach 15 Jahren.</p><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div></div>"
+  },
+  {
+   "text": "Rot ist die PV-Anlage: [[1.550 €|tausendfünfhundertfünfzig Euro]] je [[kWp,|Kilowatt Peak,]] üblich sind höchstens [[1.200.|zwölfhundert.]]",
+   "html": "<div class=\"tag\">PV-Preis</div>{{wheels:1550}}<h2>Euro je kWp. <em>Teuer.</em></h2><div class=\"amp\"><div><i class=\"r\"></i><span>Preis der PV-Anlage je kWp<small>üblich: 970 bis 1.200 €</small></span></div></div>"
+  },
+  {
+   "dark": true,
+   "text": "Prüf dein Angebot vorher. Die Ampel ist kostenlos, Link in der Bio.",
+   "html": "<div class=\"tag\">Speicherklar Pro</div><h1 style=\"font-size:96px\">Ampel kostenlos.</h1><p>Ganzer Bericht mit bester Kombination aus PV-Anlage und Speicher: 49 € bis 31.01.2027, danach 89 €. Einmalig, kein Abo.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Echtes Angebot, anonymisiert und gerundet: PLZ-Gebiet 78, 13,9 kWp Süd 45°, 3.500 kWh im Jahr, 9,7 kWh nutzbar, gesamt 26.905 €. Speicher und Wechselrichter in einer Position, dafür 1.500 € geschätzt abgezogen; kleinere Speicher mit 30 % Fixanteil. Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre, Wetter 2014–2023. Mit EEG 2027 bleibt die Einordnung gleich. Speicherklar Pro, 14.12.2026.</p>"
+  }
+ ]
+}
