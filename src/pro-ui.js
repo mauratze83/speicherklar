@@ -457,7 +457,7 @@
   function selectKey() { var r = document.createRange(); r.selectNodeContents($("mykey-v")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   function unlock(key, email, until) {
     showUntil(until);
-    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
+    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; if ($("wer")) $("wer").hidden = true;
     [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);

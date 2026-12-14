@@ -242,3 +242,12 @@ body.buy-sticky-on{padding-bottom:92px}
 .refund p{margin:0;font-size:14.5px;line-height:1.5}
 .refund .refund-h{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:6px}
 .buy-sticky small{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px}
+/* Wer dahinter steckt: Foto (freigestellt) im Kreis, daneben der Text; nach dem Freischalten ausgeblendet */
+.wer{padding-block:4px 40px}
+.wer-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;max-width:820px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.wer-foto{display:block;width:160px;height:160px;border-radius:50%;background:var(--sun-soft);object-fit:cover;object-position:50% 0}
+.wer h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 8px}
+.wer-text p{margin:0;font-size:17px;line-height:1.55}
+.wer-text .wer-links{margin-top:10px;font-size:15.5px;font-weight:600}
+@media (max-width:640px){.wer-card{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px;align-items:start}.wer-foto{width:84px;height:84px}.wer-text p{font-size:16px}}
+@media print{.wer{display:none}}

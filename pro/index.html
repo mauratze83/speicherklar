@@ -756,6 +756,15 @@ body.buy-sticky-on{padding-bottom:92px}
 .refund p{margin:0;font-size:14.5px;line-height:1.5}
 .refund .refund-h{display:flex;gap:10px;align-items:center;font-size:17px;margin-bottom:6px}
 .buy-sticky small{display:block;text-align:center;font-size:12.5px;color:var(--muted);margin-top:4px}
+/* Wer dahinter steckt: Foto (freigestellt) im Kreis, daneben der Text; nach dem Freischalten ausgeblendet */
+.wer{padding-block:4px 40px}
+.wer-card{display:grid;grid-template-columns:160px minmax(0,1fr);gap:28px;align-items:center;max-width:820px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+.wer-foto{display:block;width:160px;height:160px;border-radius:50%;background:var(--sun-soft);object-fit:cover;object-position:50% 0}
+.wer h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 8px}
+.wer-text p{margin:0;font-size:17px;line-height:1.55}
+.wer-text .wer-links{margin-top:10px;font-size:15.5px;font-weight:600}
+@media (max-width:640px){.wer-card{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px;align-items:start}.wer-foto{width:84px;height:84px}.wer-text p{font-size:16px}}
+@media print{.wer{display:none}}
 </style>
 </head>
 <body>
@@ -784,7 +793,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <h1>Dein Angebot soll zu deinem Haus passen. <em>Prüf’s, bevor du unterschreibst.</em></h1>
       <p class="lede">Ob Speicher und PV-Anlage für deinen Verbrauch und dein Dach zu groß, zu klein oder richtig sind, steht in keinem Angebot. Ich rechne es nach. Ich verdiene nichts an deinem Speicher. Weder am großen noch am kleinen.</p>
       <p class="lede">Die Ampel bekommst du sofort und kostenlos. Der Bericht zeigt, was zu deinem Dach passt und was du deinen Installateur fragen solltest.</p>
-      <div class="hero-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot kostenlos prüfen</a> <a class="btn btn-on btn-line js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a></div>
+      <div class="hero-cta"><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a> <a class="btn btn-on btn-line" href="#offer">Angebot kostenlos prüfen</a></div>
       <p class="hero-refund"><span class="tick" aria-hidden="true">✓</span> <span><b>14 Tage Geld zurück</b>, wenn dir der Bericht nicht hilft. <a href="#geld-zurueck">So läuft das</a></span></p>
       <p class="hero-price"><b><span class="js-price">49 €</span> einmalig</b><span class="js-intro"> bis 31.01.2027, danach 89 €</span>. Kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen, Berichte als PDF zum Behalten.</p>
       <p class="hero-proof">Im <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 5 statt 10 kWh Speicher, geschätzt <b>2.275 € weniger</b> in der Anschaffung. <small>Beispiel, keine Zusage für dein Angebot.</small></p>
@@ -1015,6 +1024,17 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
   </tbody>
 </table></div>
     <p class="vgl-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot eintragen</a></p>
+  </section>
+
+  <section class="wrap wer" id="wer" aria-labelledby="wer-h">
+    <div class="wer-card">
+      <img class="wer-foto" src="../img/manuel-frei-320.webp" srcset="../img/manuel-frei-320.webp 320w, ../img/manuel-frei-640.webp 640w" sizes="160px" width="320" height="320" loading="lazy" decoding="async" alt="Manuel Maurer, der Macher von Speicherklar">
+      <div class="wer-text">
+        <h2 id="wer-h">Wer dahinter steckt</h2>
+        <p>Ich bin Manuel. Verkäufer rechnen mit Juli, ich rechne auch mit November. Speicherklar rechnet dein Angebot über das ganze Jahr, ohne Provision und mit offener Rechnung – geprüft gegen 30 echte Häuser.</p>
+        <p class="wer-links"><a href="../ueber-mich.html">Mehr über mich</a> <span aria-hidden="true">·</span> <a href="../methodik.html">So rechne ich</a></p>
+      </div>
+    </div>
   </section>
 
   <section class="report-wrap" id="report-wrap" tabindex="-1" aria-label="Dein Bericht" hidden>
@@ -2567,7 +2587,7 @@ var BEWERTEN = (function () {
   function selectKey() { var r = document.createRange(); r.selectNodeContents($("mykey-v")); var sel = getSelection(); sel.removeAllRanges(); sel.addRange(r); }
   function unlock(key, email, until) {
     showUntil(until);
-    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true;
+    state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; if ($("wer")) $("wer").hidden = true;
     [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
