@@ -33,6 +33,7 @@ Nicht im Modell: Wärmepumpen-Lastprofil (nur in Speicherklar Pro), Notstrom, Ve
 - [Stromspeicher mit E-Auto: Welche Größe passt?](https://speicherklar.de/ratgeber/speicher-e-auto.html): Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.
 - [Einspeisevergütung 2027: Was das neue EEG für deinen Stromspeicher heißt](https://speicherklar.de/ratgeber/einspeiseverguetung-2027.html): Der Bundestag hat beschlossen: 7 ct je kWh für neue Dachanlagen unter 20 kW ab 2027 (Stand 10.12.2026). Die beste Speichergröße bleibt im Beispiel bei 6 kWh.
 - [Welche Speichergröße bei 3.000 kWh Verbrauch?](https://speicherklar.de/ratgeber/speichergroesse-3000-kwh.html): Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +1.858 € nach 15 Jahren. 10 kWh bringen nur +129 €. Mit Ost-West und Single.
+- [Welche Speichergröße bei 6.000 kWh Verbrauch?](https://speicherklar.de/ratgeber/speichergroesse-6000-kwh.html): Bei 6.000 kWh im Jahr rechnet sich ein Speicher mit 8 kWh am besten: +3.787 € nach 15 Jahren. Mit E-Auto, Wärmepumpe, Ost-West und Preis je kWh.
 
 ## Optional
 
