@@ -251,3 +251,14 @@ body.buy-sticky-on{padding-bottom:92px}
 .wer-text .wer-links{margin-top:10px;font-size:15.5px;font-weight:600}
 @media (max-width:640px){.wer-card{grid-template-columns:84px minmax(0,1fr);gap:16px;padding:18px;align-items:start}.wer-foto{width:84px;height:84px}.wer-text p{font-size:16px}}
 @media print{.wer{display:none}}
+
+/* Preisfrist und Kauf am Ampel-Ergebnis (seit 14.12.2026) */
+.frist{margin:12px 0 0;font-size:15px;line-height:1.45;display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 8px}
+.frist-tag{display:inline-block;background:var(--sun-soft);color:var(--ink);border:1px solid var(--sun);border-radius:999px;padding:1px 9px;font-size:12.5px;font-weight:700;letter-spacing:.02em;text-transform:uppercase}
+.frist .js-days{color:var(--ink);font-weight:600;white-space:nowrap}
+.buy .frist{margin:10px 0 0}
+.gap-buy{margin-top:14px;padding-top:14px;border-top:1px solid var(--line)}
+.gap-buy p{margin:0 0 12px;font-size:15px;line-height:1.45}
+.gap-buy .btn{width:100%;justify-content:center;text-align:center}
+.gap-buy .gap-frist{margin:8px 0 0;font-size:13.5px;color:var(--muted);text-align:center}
+@media print{.frist,.gap-buy{display:none}}

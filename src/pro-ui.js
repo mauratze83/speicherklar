@@ -225,11 +225,21 @@
       return '<div class="gap gap-ok"><h3>Dein Angebot passt.</h3><p>Nach der Ampel gibt es nichts, wo du genauer hinschauen müsstest. Den Bericht brauchst du dafür nicht. Er lohnt sich, wenn du die Zahlen schwarz auf weiß willst, mehrere Angebote vergleichst oder Fragen für das Gespräch mit dem Installateur suchst.</p></div>';
     var blk = function (n) { return '<span class="blk" aria-hidden="true">' + new Array(n + 1).join("0") + '</span> <span class="sr-only">im Bericht</span>'; };
     var row = function (k, v, off) { return "<li><span class=\"gk\">" + k + "</span> <span class=\"gv\">" + v + (off ? ' <small>statt ' + off + "</small>" : "") + "</span></li>"; };
+    // Kauf direkt am Ergebnis (seit 14.12.2026): ein Satz, was der Bericht zu genau diesem Ergebnis zusätzlich zeigt, dazu der Kauf-Knopf
+    var lead = t.verdict === "gross" || t.verdict === "klein" ? "welche Speichergröße zu deinem Haus passt" :
+      t.verdict === "nolohn" ? "ob du mit einer kleineren Größe oder ganz ohne Speicher besser fährst" :
+      t.pvSize !== "passt" ? "welche Größe der PV-Anlage zu deinem Dach passt" :
+      "was dein Angebot gegenüber der besten Kombination für dein Dach kostet";
+    var buy = BUY.go ? '<div class="gap-buy"><p>Der Bericht zeigt dir, ' + lead + ", was der Unterschied in " + life +
+      ' Jahren in Euro ausmacht und welche Fragen du deinem Installateur dazu stellen solltest.</p>' +
+      '<a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="ampel">Bericht freischalten · ' + BUY.price + " €</a>" +
+      '<p class="gap-frist">' + (BUY.intro ? "Einführungspreis bis " + dateDe(C.introUntil) + ", ab " + dateDe(nextDay(C.introUntil)) + " " + C.regularPrice + "\u00a0€. " : "") +
+      "14 Tage Geld zurück.</p></div>" : "";
     var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
       (open && t.storeInv ? '<p class="gap-na">' + invText + "</p>" : open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
     s += row("Unterschied zu deinem Angebot in " + life + " Jahren", blk(3) + " €");
     s += row("Beste Kombination für dein Dach", blk(2) + " kWp + " + (t.verdict === "nolohn" ? blk(2) : blk(1) + " kWh"), kwp(r.kwp) + " + " + kwh(r.cap));
-    s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="#buy" id="t-gap-buy">Bericht ansehen</a></p></div>';
+    s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="#buy" id="t-gap-buy">Was im Bericht steht</a></p>' + buy + "</div>";
     return s;
   }
   function showTeaser() {
@@ -241,6 +251,7 @@
     $("t-gap-wrap").innerHTML = gap(t, r, state.input);
     var gb = $("t-gap-buy");
     if (gb) gb.addEventListener("click", function (e) { e.preventDefault(); track("pro-luecke-klick", state.ampel); $("buy").scrollIntoView({ behavior: SCROLL, block: "start" }); });
+    Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .js-buy"), function (b) { b.addEventListener("click", BUY.go); });
     Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .to-price"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); showStep(1, "f-total"); });
     });
@@ -340,6 +351,9 @@
 
   // ---------- Kauf und Freischaltung über Stripe (Cloudflare Worker, siehe worker/index.js) ----------
   function today() { return new Date().toISOString().slice(0, 10); }
+  function nextDay(iso) { var d = new Date(iso + "T12:00:00Z"); d.setUTCDate(d.getUTCDate() + 1); return d.toISOString().slice(0, 10); }
+  // Kaufzustand für später gezeichnete Knöpfe (Ampel-Ergebnis): Preis, Einführungspreis, Klick-Ablauf
+  var BUY = { go: null, price: C.price, intro: false };
   function dateDe(iso) { var p = iso.split("-"); return p[2] + "." + p[1] + "." + p[0]; }
   function api(path, body) {
     return fetch(C.api + path, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(body || {}) })
@@ -358,7 +372,10 @@
     $("b-price").innerHTML = price + " € <small>einmalig</small>";
     [].forEach.call(document.querySelectorAll(".js-price"), function (el) { el.textContent = price + " €"; });
     var note = [];
-    if (intro) note.push("Einführungspreis bis " + dateDe(C.introUntil) + ", danach " + C.regularPrice + " €.");
+    BUY.price = price; BUY.intro = !!intro;
+    // Preisfrist (seit 14.12.2026): Tage bis zum Ende des Einführungspreises, letzter Tag zählt mit
+    var days = intro ? Math.round((Date.parse(C.introUntil + "T12:00:00Z") - Date.parse(today() + "T12:00:00Z")) / 864e5) + 1 : 0;
+    [].forEach.call(document.querySelectorAll(".js-days"), function (el) { el.textContent = days > 1 ? "Noch " + days + " Tage." : "Nur noch heute."; });
     var btn = $("b-btn");
     var heroBuy = [].slice.call(document.querySelectorAll(".js-buy, .hero-refund"));
     [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
@@ -381,7 +398,7 @@
           if (el !== btn) alertBuy();
         });
       };
-      btn.addEventListener("click", go);
+      BUY.go = go; btn.addEventListener("click", go);
       heroBuy.forEach(function (el) { if (el.classList.contains("js-buy")) el.addEventListener("click", go); });
       stickyBuy();
       note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
@@ -458,7 +475,7 @@
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; if ($("wer")) $("wer").hidden = true;
-    [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
+    [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund, .frist"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
