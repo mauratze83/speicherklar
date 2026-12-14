@@ -505,6 +505,39 @@ posts["post13-kwp-regel"] = [
   frame(f'<h1>Wie viel kWh <em>für deinen Verbrauch?</em></h1><p>Der Rechner probiert 1 bis 15 kWh durch. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Beispiel: Ruhrgebiet, 10 kWp Süd, 35°, 3.000 / 4.500 / 6.000 kWh im Jahr, Speicher 500 €/kWh, Strom {pr} ct, Einspeisung 7,70 ct, 15 Jahre, ohne Zinsen und Alterung. Faustformel gerundet (3 / 5 / 6 kWh). Sonnendaten PVGIS (EU-Kommission), eigene Simulation, 07.12.2026.</p>', 8, T, tp, dark=True),
 ]
 
+# ---------- Post 14: Großer Haushalt, 6.000 kWh (8 Slides), zum Artikel speichergroesse-6000-kwh, frisch mit sim.js 14.12.2026, Titel: Dunkel ----------
+_js14 = r"""
+const S=require(process.argv[1]);
+const b={region:"4",roofs:[{kwp:9,tilt:35,aspect:0}],ev:0,hp:0,evTime:"eve",bat:6,bprice:500,life:15,price:%s,feed:7.7,feedLimit:0};
+const run=p=>{const r=S.evaluate({...b,...p});const sw={};for(const x of r.sweep)sw[x.cap]=Math.round(x.net);
+ return {best:r.best.cap,net:Math.round(r.best.net),pb:r.best.payback,aut0:r.base.autarky,aut:r.best.r.autarky,sw:sw};};
+console.log(JSON.stringify({c3:run({cons:3000}),c45:run({cons:4500}),c6:run({cons:6000}),evEve:run({cons:4500,ev:1500,evTime:"eve"}),
+ evDay:run({cons:4500,ev:1500,evTime:"day"}),hp:run({cons:3500,hp:2500})}));
+"""
+G = json.loads(subprocess.run(["node", "-e", _js14 % _price, str(SITE / "src/sim.js")], capture_output=True, text=True, check=True).stdout)
+assert [G[k]["best"] for k in ("c3", "c45", "c6", "evEve", "evDay", "hp")] == [4, 6, 8, 9, 6, 6], "Zahlen haben sich verschoben, Post 14 umschreiben"
+G6 = G["c6"]; L12 = G6["net"] - G6["sw"]["12"]
+def table14():
+    th = 'style="text-align:right;font-family:JetBrains Mono;font-size:26px;color:var(--muted);font-weight:500;padding:0 0 10px"'
+    td = 'style="text-align:right;font-family:Archivo;font-weight:800;font-stretch:90%"'
+    rows = "".join(f'<tr style="border-top:1px solid var(--line)"><td style="padding:16px 0">{fmt(int(n))} kWh</td><td {td}>{G[k]["best"]} kWh</td><td {td}>+{fmt(G[k]["net"])} €</td></tr>' for k, n in (("c3", 3000), ("c45", 4500), ("c6", 6000)))
+    return f'<div class="card" style="padding:28px 36px"><table style="width:100%;border-collapse:collapse;font-size:40px"><tr><td style="font-family:JetBrains Mono;font-size:26px;color:var(--muted);padding:0 0 10px">VERBRAUCH</td><td {th}>SPEICHER</td><td {th}>PLUS 15 J.</td></tr>{rows}</table></div>'
+T = 8; tp = "Speichergröße"
+posts["post14-6000-kwh"] = [
+  frame(f'<h1>6.000 kWh im Jahr? <em>{G6["best"]}&nbsp;kWh Speicher passen.</em></h1><div class="card" style="padding:28px 36px"><div class="k" style="color:var(--muted)">Großer Haushalt, 9 kWp Süd, nach 15 Jahren</div><div class="v" style="font-size:88px;color:var(--ink)">+{fmt(G6["net"])} €</div><div class="d">mit {G6["best"]} kWh Speicher</div></div><p class="promise" style="color:#CBD3DA">Welcher Stromspeicher zu einem großen Haushalt passt. Hab’s durchgerechnet.</p>', 1, T, tp, dark=True),
+  frame(f'<h2>Dein Speicher soll zu deinem Haus passen</h2>{wheels(L12)}<p>Euro weniger in 15 Jahren, wenn derselbe Haushalt 12 statt {G6["best"]}&nbsp;kWh kauft. Der große Speicher kostet 2.000&nbsp;€ mehr und holt das nicht rein.</p>', 2, T, tp),
+  frame('<h2>So rechne ich</h2>' + summary(["Ein ganzes Jahr in 5-Minuten-Schritten, auch der November.", "Jede Größe von 1 bis 15 kWh durchgerechnet.", "An 30 gemessenen Häusern geprüft. Keine Provision."]), 3, T, tp),
+  frame('<h2>8 kWh knapp vorn</h2><p class="muted" style="font-size:32px">6.000 kWh, 9 kWp Süd. Bilanz nach 15 Jahren</p>'
+        + hbars([(f"{c} kWh" + (" (beste Größe)" if c == G6["best"] else ""), G6["sw"][str(c)], "#E39A0B" if c == G6["best"] else "#B9C3CB", c == G6["best"]) for c in (4, 6, 7, 8, 10, 12)], 0, 4000)
+        + f'<p>7 kWh liegt nur 3 € dahinter, darüber wird es schlechter. Autarkie mit {G6["best"]}&nbsp;kWh: {round(G6["aut"]*100)}&nbsp;%.</p>', 4, T, tp),
+  frame('<h2>Was steckt in deinen 6.000&nbsp;kWh?</h2><p class="muted" style="font-size:32px">Beste Größe, jeweils 6.000 kWh im Jahr, 9 kWp Süd</p>'
+        + summary([f"Nur Haushalt: {G6['best']}&nbsp;kWh", f"E-Auto lädt abends: {G['evEve']['best']}&nbsp;kWh", f"E-Auto lädt tagsüber: {G['evDay']['best']}&nbsp;kWh", f"Mit Wärmepumpe: {G['hp']['best']}&nbsp;kWh"])
+        + '<p class="muted" style="font-size:34px">E-Auto: 4.500 + 1.500 kWh. Wärmepumpe: 3.500 + 2.500 kWh. Sie braucht ihren Strom im Winter, wenn wenig Sonne da ist.</p>', 5, T, tp),
+  frame(f'<h2>Zum Speichern: 9&nbsp;kWp Süd</h2>{table14()}<p>Faustformel: rund 1 bis 1,5&nbsp;kWh je 1.000&nbsp;kWh Verbrauch. Mit Wärmepumpe eher weniger.</p>', 6, T, tp),
+  frame('<h2>Kurz gesagt</h2>' + summary([f"Bei 6.000&nbsp;kWh passen {G6['best']}&nbsp;kWh: +{fmt(G6['net'])}&nbsp;€ nach 15 Jahren.", f"12&nbsp;kWh lassen {fmt(L12)}&nbsp;€ weniger übrig.", "E-Auto lädt abends? Eher größer.", "Wärmepumpe? Eher kleiner."]), 7, T, tp),
+  frame(f'<h1>Wie viel kWh <em>für deinen Verbrauch?</em></h1><p>Haushalt, E-Auto und Wärmepumpe getrennt eintragen. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 3.000 / 4.500 / 6.000 kWh im Jahr, Speicher 500 €/kWh, Strom {pr} ct, Einspeisung 7,70 ct, 15 Jahre, ohne Zinsen und Alterung. E-Auto 1.500 kWh, abends 18–23 Uhr bzw. tagsüber. Sonnendaten PVGIS (EU-Kommission), eigene Simulation, 14.12.2026.</p>', 8, T, tp, dark=True),
+]
+
 PROFILE = f"""<div style="width:1080px;height:1080px;background:#15212B;display:flex;align-items:center;justify-content:center">
 <svg width="620" height="620" viewBox="0 0 26 26"><rect x="5.6" y="4.4" width="14.8" height="19" rx="2.6" fill="none" stroke="#E6ECF1" stroke-width="1.7"/><rect x="10" y="1.7" width="6" height="2.6" rx="0.9" fill="#E6ECF1"/><rect x="8.2" y="13.6" width="9.6" height="7.4" rx="1" fill="#E39A0B"/><rect x="8.2" y="9.4" width="9.6" height="2.8" rx="1" fill="#E39A0B" opacity=".45"/></svg></div>"""
 
