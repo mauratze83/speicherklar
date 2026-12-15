@@ -68,7 +68,8 @@ def header(prefix="./", active=None):
         # Speicherklar Pro als hervorgehobener Knopf ganz rechts (seit 03.12.2026, Conversion-Audit)
         item(f"{prefix}pro/", "Speicherklar Pro", "pro").replace("<a ", '<a class="nav-pro" data-umami-event="nav-zu-pro" ', 1),
     ])
-    return f"""<header class="top">
+    return f"""<a class="skip" href="#inhalt">Zum Inhalt</a>
+<header class="top">
   <div class="wrap">
     <a class="brand" href="{prefix}" aria-label="Speicherklar, zur Startseite">
       {LOGO}
@@ -220,6 +221,7 @@ def klara_widget(prefix="./"):
     <div class="kl-head">{klara_avatar(36)} <div><b>Klara</b> <span>KI-Assistentin von Speicherklar. Antworten können Fehler enthalten.</span></div> <button type="button" class="kl-neu" aria-label="Gespräch neu starten" title="Gespräch neu starten" hidden>{neu}</button> <button type="button" class="kl-x" aria-label="Chat schließen">{close}</button></div>
     <div class="kl-log" aria-live="polite"></div>
     <form class="kl-form"><label class="sr-only" for="kl-in">Deine Frage an Klara</label> <textarea id="kl-in" rows="1" maxlength="600" placeholder="Deine Frage …"></textarea> <button type="submit" class="kl-send" aria-label="Frage senden">{send}</button></form>
+    <p class="kl-foot kl-werte" hidden>Auf dieser Seite geht mit deiner Frage mit, was im Rechner steht (von der PLZ nur die erste Ziffer).</p>
     <p class="kl-foot">Lieber direkt an Manuel? <a class="kl-mail" href="mailto:kontakt@speicherklar.de">kontakt@speicherklar.de</a> · <a href="{prefix}datenschutz.html#klara">Datenschutz</a></p>
   </section>
 </div>
@@ -300,7 +302,7 @@ async function frage(text){text=(text||'').trim();if(!text||busy)return;if(ablau
   if(!ok&&!a.text){fehlschlag(FEHLER.api);return}V.push(a);sichern()}
  catch(e){fehlschlag(FEHLER.api)}finally{busy=false;zeigen();if(!I.disabled)I.focus()}}
 function groesse(){I.style.height='auto';I.style.height=Math.min(I.scrollHeight,120)+'px'}
-async function auf(){ablauf();P.hidden=false;fab.setAttribute('aria-expanded','true');S.set('klara.offen',1);zeigen();if(matchMedia('(min-width:561px)').matches)I.focus();T('klara-open',{ort:ort});
+async function auf(){ablauf();P.hidden=false;var kw=R.querySelector('.kl-werte');if(kw)kw.hidden=ort!=='start';fab.setAttribute('aria-expanded','true');S.set('klara.offen',1);zeigen();if(matchMedia('(min-width:561px)').matches)I.focus();T('klara-open',{ort:ort});
  if(!stat){try{stat=await(await fetch(C.api+'/status')).json()}catch(e){stat={on:false,grund:'aus'}}zeigen()}}
 var vor=function(){if(stat&&stat.on&&!tok&&!tokP)token().catch(function(){})};I.addEventListener('focus',vor);I.addEventListener('input',vor);
 function zu(fokus){P.hidden=true;fab.setAttribute('aria-expanded','false');S.set('klara.offen',0);if(fokus!==false)fab.focus()}

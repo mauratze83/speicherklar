@@ -198,7 +198,7 @@ def page(title, desc, canonical, main, extra_head="", prefix="../", active="ratg
 {head_meta(None if robots else og_image, html.escape(title))}{analytics()}<style>{base}{DOC}</style>{extra_head}</head>
 <body>
 {header(prefix, active)}
-<main class="wrap page">{main}</main>
+<main class="wrap page" id="inhalt">{main}</main>
 {footer(prefix)}
 {REVEAL}
 </body></html>
@@ -422,7 +422,8 @@ for f in ("impressum", "datenschutz"):
         extra = ([KLARA_TEXT] if KLARA["aktiv"] else []) + ([UMAMI_TEXT.replace("<!--KLARA_EVENTS-->", KLARA_EVENTS if KLARA["aktiv"] else "")] if UMAMI_ID else [])
         extra = [x.replace("{N}", str(7 + i)) for i, x in enumerate(extra)]
         body = body.replace("<!--ANALYTICS-->", "".join(extra)).replace("<h2>8. Deine Rechte</h2>", f"<h2>{7 + len(extra)}. Deine Rechte</h2>")
-        if KLARA["aktiv"]: body = body.replace("MailerLite schickt dir den Schlüssel per Mail.</p>", "MailerLite schickt dir den Schlüssel per Mail. Wenn du Klara, der KI-Hilfe, eine Frage stellst, geht sie über einen Dienst bei Cloudflare an Anthropic.</p>")
+        if UMAMI_ID: body = body.replace("setzt keine Cookies, nutzt kein Tracking und lädt keine Inhalte von fremden Servern.", 'setzt keine Cookies. Wie oft welche Seite aufgerufen wird, zähle ich ohne Cookies mit Umami (siehe <a href="#reichweite">Reichweitenmessung</a>); dafür lädt die Seite ein Skript von cloud.umami.is. Andere Inhalte von fremden Servern lädt sie nicht.')
+        if KLARA["aktiv"]: body = body.replace("MailerLite schickt dir den Schlüssel per Mail.</p>", "MailerLite schickt dir den Schlüssel per Mail. Wenn du Klara, der KI-Hilfe, eine Frage stellst, geht sie über einen Dienst bei Cloudflare an Anthropic, auf der Startseite zusammen mit den Werten aus dem Rechner.</p>")
     (ROOT / f"{f}.html").write_text(page(f"{title} – Speicherklar", title, "", f'<div class="doc">{body}</div>', prefix="./", active=None, robots=True))
 
 # Ratgeber-Liste für die Startseite

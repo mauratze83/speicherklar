@@ -249,9 +249,10 @@
       (open && t.storeInv ? '<p class="gap-na">' + invText + "</p>" : open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
     // Größenordnung statt Betrag (seit 15.12.2026): sagt, ob sich Nachverhandeln lohnen kann, ohne den Bericht zu verraten
     var pz = r.pvSize, diff = pz.best.total - (pz.offer.pvNet + r.offer.net);
-    s += row("Unterschied zu deinem Angebot in " + life + " Jahren", diff < 300 ? "unter 300 €" : diff < 1000 ? "300 bis 1.000 €" : "über 1.000 €");
+    // Richtung ausdrücklich (Audit 15.12.2026): so viel mehr bleibt mit der besten Kombination; ohne Vorteil keine Ersparnis behaupten
+    s += row("Mehr übrig mit der besten Kombination in " + life + " Jahren", diff < 50 ? "kaum etwas" : diff < 300 ? "bis 300 €" : diff < 1000 ? "300 bis 1.000 €" : "über 1.000 €");
     s += row("Beste Kombination für dein Dach", blk(2) + " kWp + " + (t.verdict === "nolohn" ? blk(2) : blk(1) + " kWh"), kwp(r.kwp) + " + " + kwh(r.cap));
-    s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="musterbericht.pdf" target="_blank" rel="noopener" id="t-gap-buy">Musterbericht ansehen (PDF)</a></p>' + buy + "</div>";
+    s += '</ul><p class="gap-foot">Modellrechnung, keine Zusage. Steht im Bericht, mit Rechenweg. <a href="musterbericht.pdf" target="_blank" rel="noopener" id="t-gap-buy">Musterbericht ansehen (PDF)</a></p>' + buy + "</div>";
     return s;
   }
   function showTeaser() {
@@ -300,7 +301,8 @@
       btn.disabled = false; btn.textContent = "Angebot prüfen";
       showTeaser(); if (manual) track("pro-geprueft", state.ampel);
       if (state.unlocked) { renderReport(); if (scroll) { $("report-wrap").scrollIntoView({ behavior: SCROLL }); $("report-wrap").focus({ preventScroll: true }); } }
-      else if (scroll) $("teaser").scrollIntoView({ behavior: SCROLL, block: "start" });
+      // Fokus auf das Urteil: Der Knopf war beim Rechnen gesperrt, sonst landet der Fokus auf der Seite
+      else if (scroll) { $("teaser").scrollIntoView({ behavior: SCROLL, block: "start" }); $("t-verdict").focus({ preventScroll: true }); }
     }, 30); });
   }
   $("offer").addEventListener("submit", function (e) {
