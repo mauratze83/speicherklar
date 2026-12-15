@@ -134,6 +134,7 @@ ARTICLES = [
 },
 {
 "slug": "stromspeicher-rechner-test-echte-daten",
+"updated": "2026-12-15",
 "kennzahl": {"v": "1–2 Punkte", "t": "trifft der Rechner die Autarkie echter Häuser mit Speicher"},
 "related": ["stromspeicher-groesse-berechnen", "ost-west-dach-speicher", "pv-angebot-pruefen"],
 "bars": {"title": "Was der 10-kWh-Speicher an meiner Anlage im Jahr spart", "caption": "Netzstrom, den der Speicher ersetzt. Gemessen gegen drei Stände des Rechners.", "unit": "kWh",
@@ -145,6 +146,21 @@ ARTICLES = [
 "date": "2026-11-14",
 "lead": "Mit Speicher trifft der Speicherklar-Rechner die Autarkie echter Häuser heute auf 1–2 Prozentpunkte. Auf dem Weg dahin habe ich zwei Fehler gefunden, die ich hier offen zeige, mit allen Zahlen.",
 "body": """
+<h2 id="kurz">Das Ergebnis in Kürze</h2>
+<p>Geprüft habe ich den kostenlosen Speicherklar-Rechner mit Rechenstand vom 14.11.2026 an zwei Datenquellen. Die erste sind 30 Einfamilienhäuser aus dem öffentlichen Datensatz WPuQ des Instituts für Solarenergieforschung Hameln (ISFH), mit minutengenau gemessenem Haushaltsstrom und Wärmepumpe im Jahr 2019. Die zweite ist meine eigene Anlage in Krefeld (12,92 kWp Ost-West, 10 kWh Speicher, 5-Minuten-Werte vom 26.10.2025 bis 25.10.2026). Mit Speicher trifft der Rechner die Autarkie der 30 Häuser auf 1–2 Prozentpunkte. Mit Wärmepumpe rechnet er die Autarkie rund 4 Punkte zu hoch, den Zugewinn durch den Speicher trifft er aber: 19 Punkte im Rechner, 20 gemessen. Verschattung, langsam ladende Speicher, Überschussladen eines E-Autos und dynamische Stromtarife bildet er nicht ab.</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Prüfung</th><th>Gemessen</th><th>Rechner</th></tr></thead>
+<tbody>
+<tr class="hl"><td>30 Häuser, 6 kWh je 4.500 kWh: Autarkie</td><td class="num">69 %</td><td class="num">70 %</td></tr>
+<tr><td>30 Häuser, 10 kWh je 4.500 kWh: Autarkie</td><td class="num">76 %</td><td class="num">77 %</td></tr>
+<tr><td>Dieselben Häuser mit Wärmepumpe, 6 kWh: Autarkie</td><td class="num">39 %</td><td class="num">43 %</td></tr>
+<tr><td>Eigene Anlage, nur Speichermodell: Netzbezug an 336 Tagen</td><td class="num">9.493 kWh</td><td class="num">9.716 kWh</td></tr>
+<tr><td>Eigene Anlage: Netzstrom, den der Speicher im Jahr ersetzt</td><td class="num">1.860 kWh</td><td class="num">1.735 kWh</td></tr>
+<tr><td>Eigene Anlage: Ertrag im Jahr</td><td class="num">9.027–10.334 kWh (2022–2025)</td><td class="num">9.764 kWh</td></tr>
+</tbody></table></div>
+<p class="note">Quellen: WPuQ, Schlemminger u. a., ISFH 2022, CC BY 4.0, Wetter 2019 von PVGIS-SARAH3 für Hameln; eigene Messwerte aus dem Export meines Speichers. Anlagen der 30 Häuser wie im Standard-Beispiel bemessen, 9 kWp je 4.500 kWh Haushaltsstrom. Gerechnet mit <code>src/sim.js</code>, Stand 14.11.2026. Wie ich zu diesen Zahlen gekommen bin und welche zwei Fehler ich dabei gefunden habe, steht unten.</p>
+
+<h2>Warum ich das geprüft habe</h2>
 <p>Jeder Rechner ist ein Modell. Ob er stimmt, sieht man erst, wenn man ihn gegen echte Messwerte hält. Genau das habe ich gemacht, mit meiner eigenen PV-Anlage und mit einem öffentlichen Datensatz von 30 Einfamilienhäusern. Hier steht, wie ich vorgegangen bin, was herauskam und was ich deshalb am Rechner geändert habe.</p>
 
 <h2>Das Setup: meine Anlage</h2>
@@ -207,7 +223,7 @@ ARTICLES = [
 </tbody></table></div>
 <p class="note">Gemessen: ein volles Jahr, 29 Lückentage aus dem Vorjahr ergänzt; „ohne Speicher“ gerechnet aus den gemessenen 5-Minuten-Werten. Im Rechner: 4.500 kWh als Haushaltsstrom angenommen, der Rest als gleichmäßiger Verbrauch nach meinen echten Monatswerten. Die Lücke bei der Autarkie kommt vor allem vom Ertrag: Mit dem Wetterjahr rechnet der Rechner etwas weniger, als meine Anlage im Prüfjahr erzeugt hat.</p>
 
-<h2>Gegenprobe an 30 fremden Häusern</h2>
+<h2 id="dreissig-haeuser">Gegenprobe an 30 fremden Häusern</h2>
 <p>Ein Haus kann Zufall sein. Deshalb habe ich den Rechner zusätzlich an einem öffentlichen Datensatz geprüft. Das Institut für Solarenergieforschung Hameln hat bei rund 40 Einfamilienhäusern Haushaltsstrom und Wärmepumpe getrennt gemessen, minutengenau (Datensatz WPuQ, frei verfügbar). 30 Häuser haben ein lückenloses Jahr 2019. Ich habe ihren echten Verbrauch mit dem echten Wetter 2019 am Ort durchgerechnet und mit dem verglichen, was der Rechner nur aus dem Jahresverbrauch macht. Die Anlagen sind wie im Standard-Beispiel bemessen, 9 kWp je 4.500 kWh Haushaltsstrom.</p>
 <div class="tablewrap"><table class="fit">
 <thead><tr><th>Autarkie, Speicher je 4.500 kWh</th><th>ohne</th><th>4 kWh</th><th>6 kWh</th><th>8 kWh</th><th>10 kWh</th></tr></thead>
@@ -579,7 +595,7 @@ ARTICLES = [
 </ul>
 
 <h2>Was das Modell nicht abbildet</h2>
-<p>Die Rechnung kennt keine Verschattung, keine Alterung des Speichers und keinen Notstrom. Eine Wärmepumpe trägst du im kostenlosen Rechner und im Angebots-Check getrennt ein.</p>
+<p>Die Rechnung kennt keine Verschattung, keine Alterung des Speichers und keinen Notstrom. Eine Wärmepumpe trägst du im kostenlosen Rechner und im Angebots-Check getrennt ein. Wie genau der Rechner ist, habe ich an 30 gemessenen Häusern geprüft: mit Speicher auf 1–2 Prozentpunkte bei der Autarkie (<a href="stromspeicher-rechner-test-echte-daten.html#kurz">Test mit echten Messdaten</a>).</p>
 """,
 "faq": [
  ("Wie groß sollte ein Speicher bei 4.500 kWh sein?", "Im Beispiel mit 9 kWp lohnen sich 5 bis 7 kWh am meisten. Mit E-Auto oder anderer Dachausrichtung kann es anders aussehen."),
@@ -670,7 +686,7 @@ ARTICLES = [
 <li><b>Speicherpreis:</b> Bei 400 €/kWh lohnen sich 7 kWh, bei 700 €/kWh nur 5 kWh.</li>
 <li><b>Wärmepumpe:</b> Ihr Verbrauch fällt vor allem im Winter an, wenn die Anlage wenig liefert. Mit 3.500 kWh Wärmepumpe zusätzlich lohnen sich im Beispiel 7 kWh statt 6, es bleibt aber weniger übrig: 2.534 € statt 2.899 €. Trag sie im Rechner getrennt ein, statt sie in die Faustformel zu rechnen.</li>
 </ul>
-<p>Was das Modell außerdem nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife.</p>
+<p>Was das Modell außerdem nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife. An 30 gemessenen Häusern trifft es die Autarkie mit Speicher auf 1–2 Prozentpunkte, nachzulesen im <a href="stromspeicher-rechner-test-echte-daten.html#kurz">Test mit echten Messdaten</a>.</p>
 """,
 "faq": [
  ("Wie viel kWh Speicher brauche ich bei 10 kWp?", "Das hängt vom Verbrauch ab, nicht von den 10 kWp. Mit 10 kWp Süd: 4 kWh bei 3.000 kWh, 6 kWh bei 4.500 kWh und 8 kWh bei 6.000 kWh Jahresverbrauch."),
@@ -1148,7 +1164,7 @@ ARTICLES = [
 <tr><td>3.000 Haushalt + 3.000 Wärmepumpe</td><td class="num">5 kWh</td><td class="num">+1.752 €</td><td class="num">8,8 J.</td></tr>
 </tbody></table></div>
 <p>Lädt das E-Auto abends (im Rechner 18 bis 23 Uhr), braucht es Strom, wenn die Sonne weg ist. Dann lohnt sich etwas mehr Speicher. Lädt es tagsüber, nimmt es den Solarstrom direkt, und 6 kWh reichen. Mehr dazu unter <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>.</p>
-<p>Bei der Wärmepumpe ist es umgekehrt. Sie braucht ihren Strom vor allem von November bis März, wenn die Anlage wenig liefert. Im Sommer, wenn der Speicher voll wird, läuft sie kaum. Deshalb ist bei 6.000 kWh mit Wärmepumpe die beste Größe kleiner, und der Speicher bringt deutlich weniger Plus. Im Rechner gibt es dafür das Feld „Wärmepumpe pro Jahr“. Wie sich ihr Verbrauch über Monate und Stunden verteilt, habe ich an rund 30 gemessenen Häusern mit Wärmepumpe abgelesen (WPuQ, ISFH Hameln, 2019–2020). Dein Haus kann davon abweichen.</p>
+<p>Bei der Wärmepumpe ist es umgekehrt. Sie braucht ihren Strom vor allem von November bis März, wenn die Anlage wenig liefert. Im Sommer, wenn der Speicher voll wird, läuft sie kaum. Deshalb ist bei 6.000 kWh mit Wärmepumpe die beste Größe kleiner, und der Speicher bringt deutlich weniger Plus. Im Rechner gibt es dafür das Feld „Wärmepumpe pro Jahr“. Wie sich ihr Verbrauch über Monate und Stunden verteilt, habe ich an rund <a href="stromspeicher-rechner-test-echte-daten.html#dreissig-haeuser">30 gemessenen Häusern mit Wärmepumpe</a> abgelesen (WPuQ, ISFH Hameln, 2019–2020). Dein Haus kann davon abweichen.</p>
 
 <h2>Dach, Preis und Einspeisevergütung</h2>
 <div class="tablewrap"><table class="fit">
