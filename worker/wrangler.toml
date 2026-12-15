@@ -13,7 +13,8 @@ INTRO_UNTIL = "2027-01-31"   # letzter Tag des Einführungspreises (wie introUnt
 STRIPE_VERSION = ""   # nur setzen, falls Managed Payments eine bestimmte API-Version verlangt
 MAX_DEVICES = "3"     # so viele Browser/Geräte darf ein Schlüssel freischalten
 ACCESS_DAYS = "90"    # Laufzeit eines gekauften Schlüssels ab der ersten Freischaltung (Freischlüssel ohne Ablauf); wie accessDays in src/pro-config.js
-FREE_KEYS = "0681a7e8704ae25cac3dee2b4cdd38c17197e37bbe0169138447ea1dc61ef930,5daac73daa5c01db3837bc19a2ae1cc6915f2008367a7a8d8967d8e09f8f7a23"  # SHA-256 von Freischlüsseln (ohne Kauf, ohne Gerätelimit), kommagetrennt; Hash löschen = Schlüssel gesperrt
+FREE_KEYS = "0681a7e8704ae25cac3dee2b4cdd38c17197e37bbe0169138447ea1dc61ef930,5daac73daa5c01db3837bc19a2ae1cc6915f2008367a7a8d8967d8e09f8f7a23"  # SHA-256 von Freischlüsseln (Familie, ohne Kauf, ohne Gerätelimit, ohne Ablauf), kommagetrennt; Hash löschen = Schlüssel gesperrt
+TEST_KEYS = "13747568174f65b95a40667aae5c16a4bbd40825a1b518dfb49c6e0adf750c98,dce087f3a82a1d89b7ad4047f133269ed3b3ea37ae9124511c94a8beed5cb925,7a58363b55865a06e763da572e3e87bca63b0bec63e25ad0c0679f47d5bf7b85,093b004adfa81d6d5af49a8ce9bc66bc6377b3f9c3d2e2b0e91862e30279d3d6,95019c3a9ae8269156e2a03688e3551f44ff5fac207a4a5b153cf719fff16192"  # SHA-256 von Testschlüsseln (ohne Kauf, aber MAX_DEVICES Geräte und ACCESS_DAYS Tage ab erster Freischaltung), seit 15.12.2026 für 5 Forennutzer gegen Feedback; Hash löschen = gesperrt
 ML_GROUP_BUYERS = "203693629868345239"  # MailerLite-Gruppe "Käufer Pro" (Mail mit Schlüssel nach dem Kauf)
 GH_REPO = "mauratze83/speicherklar"   # Repo, in dem der Workflow "Bewertungen" läuft (Freigabe → /pro/ neu bauen)
 ML_GROUP_RESEND = "203693641177237009"  # MailerLite-Gruppe "Pro Schlüssel erneut" (Mail bei "Schlüssel vergessen?")
