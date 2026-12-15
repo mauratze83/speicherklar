@@ -136,4 +136,18 @@ const FREE = { art: "rechner", stars: 4, text: "Der Rechner hat mir gezeigt, wel
   const r = await call(f, "/admin/review", { rid: sv.rid, status: "frei" }, "admin-123"); assert.equal(r.j.ok, true);
   assert.equal((await call(f, "/reviews")).j.reviews[0].art, "rechner"); ok("Rechner-Bewertung freigegeben und öffentlich mit Art"); }
 
+// Testschlüssel: ohne Kauf, aber Gerätelimit und Laufzeit wie gekaufte, nicht bewertbar
+{ const h = [...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode("SK.TEST.abc")))].map((b) => b.toString(16).padStart(2, "0")).join("");
+  const te = env({ TEST_KEYS: h, MAX_DEVICES: "3", ACCESS_DAYS: "90" });
+  const a = await call(te, "/validate", { key: "SK.TEST.abc", device: "geraet-0001" }); assert.equal(a.j.ok, true);
+  const soll = new Date(Date.now() + 89 * 86400000).toISOString().slice(0, 10); assert.equal(a.j.until, soll);
+  for (const d of ["geraet-0002", "geraet-0003"]) assert.equal((await call(te, "/validate", { key: "SK.TEST.abc", device: d })).j.ok, true);
+  const vier = await call(te, "/validate", { key: "SK.TEST.abc", device: "geraet-0004" }); assert.equal(vier.s, 409); assert.equal(vier.j.error, "limit");
+  assert.equal((await call(te, "/validate", { key: "SK.TEST.abc", device: "geraet-0001" })).j.ok, true);
+  assert.equal((await call(te, "/validate", { key: "SK.TEST.xyz", device: "geraet-0001" })).s, 404);
+  const lic = JSON.parse(te.LICENSES.m.get("lic:test-" + h.slice(0, 16))); lic.activatedAt = new Date(Date.now() - 91 * 86400000).toISOString(); te.LICENSES.m.set("lic:test-" + h.slice(0, 16), JSON.stringify(lic));
+  const alt = await call(te, "/validate", { key: "SK.TEST.abc", device: "geraet-0001" }); assert.equal(alt.s, 410); assert.equal(alt.j.error, "expired");
+  assert.equal((await call(te, "/review/status", { key: "SK.TEST.abc" })).j.can, false);
+  ok("Testschlüssel: 3 Geräte, 90 Tage, nicht bewertbar"); }
+
 console.log(`\n${n} Prüfungen bestanden`);

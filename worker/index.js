@@ -80,6 +80,15 @@ async function isFreeKey(env, key) {
   const hex = [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
   return list.includes(hex);
 }
+// Testschlüssel (seit 15.12.2026, z. B. für Forennutzer gegen Feedback): ohne Kauf, aber wie gekaufte
+// mit Gerätelimit (MAX_DEVICES) und Laufzeit (ACCESS_DAYS ab erster Freischaltung). Im Repo nur der SHA-256-Hash
+// (TEST_KEYS in wrangler.toml). Liefert die KV-ID "test-<Hash-Anfang>" oder null. Bewerten können sie nicht.
+async function testKeyId(env, key) {
+  const list = String(env.TEST_KEYS || "").split(",").map((x) => x.trim()).filter(Boolean);
+  if (!list.length || !key) return null;
+  const hex = await sha(String(key).trim());
+  return list.includes(hex) ? `test-${hex.slice(0, 16)}` : null;
+}
 async function parseKey(env, key) {
   const m = /^SK\.(cs_[A-Za-z0-9_]+)\.([A-Za-z0-9_-]{16})$/.exec(String(key || "").trim());
   if (!m) return null;
@@ -277,9 +286,10 @@ export default {
 
       if (path === "/validate") {
         if (await isFreeKey(env, body.key)) return json(req, env, { ok: true, email: "" });
-        const id = await parseKey(env, body.key);
+        const tid = await testKeyId(env, body.key);
+        const id = tid || await parseKey(env, body.key);
         if (!id) return json(req, env, { ok: false, error: "unknown" }, 404);
-        const p = await paidSession(env, id);
+        const p = tid ? { ok: true, email: "" } : await paidSession(env, id);
         if (!p.ok) return json(req, env, { ok: false, error: p.reason }, p.reason === "unknown" ? 404 : 410);
         const lic = await getLic(env, id);
         const until = access(env, lic);
