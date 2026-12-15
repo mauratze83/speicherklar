@@ -61,6 +61,7 @@ button:disabled{opacity:.5;cursor:wait}
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
     <div id="list"></div>
     <p class="meta sterne" id="sterne"></p>
+    <p class="meta sterne" id="tests"></p>
     <div class="row"><button type="button" class="link" id="reload">Neu laden</button> <button type="button" class="link" id="logout">Abmelden</button></div>
   </div>
 </main>
@@ -83,8 +84,12 @@ button:disabled{opacity:.5;cursor:wait}
     call("/admin/reviews").then(function (j) {
       if (j.status === 401 || j.status === 404) { setKey(""); showLogin(j.status === 404 ? "Die Freigabe ist im Worker noch nicht eingerichtet (Secret REVIEW_ADMIN_KEY fehlt)." : "Der Schlüssel stimmt nicht."); return; }
       if (!j.reviews) { say("Laden hat nicht geklappt.", "err"); return; }
-      all = j.reviews; stats(j.sterne || []); $("login").hidden = true; $("app").hidden = false; say(""); draw();
+      all = j.reviews; stats(j.sterne || []); tests(j.tests || []); $("login").hidden = true; $("app").hidden = false; say(""); draw();
     }, function () { say("Keine Verbindung zum Worker.", "err"); $("app").hidden = false; $("login").hidden = true; });
+  }
+  // Testschlüssel (Forennutzer gegen Feedback): wer hat freigeschaltet, wie viele Geräte, bis wann
+  function tests(list) {
+    $("tests").innerHTML = list.length ? "<b>Testschlüssel</b>: " + list.map(function (t) { return "Nr. " + t.nr + ": " + (t.aktiviert ? "aktiviert " + de(t.aktiviert) + ", " + t.geraete + " Gerät" + (t.geraete === 1 ? "" : "e") + ", bis " + de(t.bis) : "noch nicht aktiviert"); }).join(" · ") : "";
   }
   // Sterne ohne Text von Rechner und Ampel (nie öffentlich), je Monat
   function stats(list) {

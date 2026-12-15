@@ -89,6 +89,17 @@ async function testKeyId(env, key) {
   const hex = await sha(String(key).trim());
   return list.includes(hex) ? `test-${hex.slice(0, 16)}` : null;
 }
+// Für /freigabe/: Stand der Testschlüssel in der Reihenfolge von TEST_KEYS (Nr. 1, 2, …), ohne Schlüssel und Geräte-IDs
+async function testStats(env) {
+  const list = String(env.TEST_KEYS || "").split(",").map((x) => x.trim()).filter(Boolean);
+  const out = [];
+  for (let i = 0; i < list.length; i++) {
+    const lic = env.LICENSES ? await env.LICENSES.get(`lic:test-${list[i].slice(0, 16)}`, "json") : null;
+    if (!lic || !lic.activatedAt) { out.push({ nr: i + 1, aktiviert: "", geraete: 0, bis: "" }); continue; }
+    out.push({ nr: i + 1, aktiviert: lic.activatedAt.slice(0, 10), geraete: (lic.devices || []).length, bis: access(env, { ...lic }) });
+  }
+  return out;
+}
 async function parseKey(env, key) {
   const m = /^SK\.(cs_[A-Za-z0-9_]+)\.([A-Za-z0-9_-]{16})$/.exec(String(key || "").trim());
   if (!m) return null;
@@ -352,7 +363,7 @@ export default {
         if (!env.REVIEW_ADMIN_KEY) return json(req, env, { error: "Unbekannter Pfad" }, 404);
         if (!(await isAdmin(req, env))) return json(req, env, { error: "Falscher Schlüssel" }, 401);
         const list = await allReviews(env);
-        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })), sterne: await starStats(env) });
+        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })), sterne: await starStats(env), tests: await testStats(env) });
         const status = String(body.status || "");
         if (!["frei", "ab"].includes(status)) return json(req, env, { error: "Status muss frei oder ab sein" }, 400);
         const r = list.find((x) => x.rid === body.rid);

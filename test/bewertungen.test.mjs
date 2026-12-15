@@ -148,6 +148,7 @@ const FREE = { art: "rechner", stars: 4, text: "Der Rechner hat mir gezeigt, wel
   const lic = JSON.parse(te.LICENSES.m.get("lic:test-" + h.slice(0, 16))); lic.activatedAt = new Date(Date.now() - 91 * 86400000).toISOString(); te.LICENSES.m.set("lic:test-" + h.slice(0, 16), JSON.stringify(lic));
   const alt = await call(te, "/validate", { key: "SK.TEST.abc", device: "geraet-0001" }); assert.equal(alt.s, 410); assert.equal(alt.j.error, "expired");
   assert.equal((await call(te, "/review/status", { key: "SK.TEST.abc" })).j.can, false);
+  const ad = await call(te, "/admin/reviews", {}, "admin-123"); assert.equal(ad.j.tests.length, 1); assert.equal(ad.j.tests[0].geraete, 3); assert.ok(ad.j.tests[0].aktiviert);
   ok("Testschlüssel: 3 Geräte, 90 Tage, nicht bewertbar"); }
 
 console.log(`\n${n} Prüfungen bestanden`);
