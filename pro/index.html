@@ -718,6 +718,8 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .gap-open{border-style:solid;border-color:var(--sun)}
 .gap-open p{margin:0;font-size:14.5px}
 .gap-na{margin:0 0 10px;font-size:14px;color:var(--muted)}
+.gap-open p+p{margin-top:10px}
+.gap-q{margin:10px 0 0;padding:10px 14px;border-left:3px solid var(--sun);background:var(--sun-soft);border-radius:0 6px 6px 0;font-weight:600}
 
 /* Beispiel im Kaufkasten und Vergleich Rechner/Ampel/Bericht (seit 03.12.2026) */
 .lohnt{border:1px solid var(--line);border-radius:10px;padding:12px 14px;display:grid;gap:6px;background:var(--bg)}
@@ -2342,13 +2344,15 @@ var BEWERTEN = (function () {
     var invNa = "Der Wechselrichter steckt im Speicherpreis. Frag nach dem Preis derselben Anlage ohne Speicher.";
     var invEst = t.invDed ? "Geschätzt: " + nf0.format(t.invDed) + " € für den Wechselrichter abgezogen." : "";
     s += t.storeRate ? amp(RATE[t.storeRate][0], "Speicherpreis je kWh", RATE[t.storeRate][1], invEst) : amp("na", "Speicherpreis je kWh", "nicht prüfbar", t.storeInv ? invNa : "Dafür fehlt der Preis des Speichers allein.");
-    s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1], t.invDed ? "Geschätzt: mit " + nf0.format(t.invDed) + " € für den Wechselrichter." : "") : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", t.storeInv ? invNa : o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
+    // Pauschalangebot (seit 15.12.2026): Speicherpreis geschätzt, dann ist auch das PV-Urteil nur ein Anhaltspunkt, grau statt Ampelfarbe
+    if (t.pvRate && t.storeEst) s += amp("na", "Preis der PV-Anlage je kWp", "geschätzt " + RATE[t.pvRate][1], "Nur ein Anhaltspunkt, weil dein Angebot den Speicher nicht einzeln nennt.");
+    else s += t.pvRate ? amp(RATE[t.pvRate][0], "Preis der PV-Anlage je kWp", RATE[t.pvRate][1], t.invDed ? "Geschätzt: mit " + nf0.format(t.invDed) + " € für den Wechselrichter." : "") : amp("na", "Preis der PV-Anlage je kWp", "nicht prüfbar", t.storeInv ? invNa : o.total > 0 ? "Dafür fehlt der Preis des Speichers allein." : "Dafür fehlt der Gesamtpreis.");
     return s;
   }
   // Farben der vier Punkte fürs Zählen (nur Farben, keine Werte aus dem Angebot)
   var COLOR = { ok: "gruen", warn: "gelb", bad: "rot", na: "offen" };
   function ampelData(t) {
-    var c = [VERDICT[t.verdict][0], PVSIZE[t.pvSize][0], t.storeRate ? RATE[t.storeRate][0] : "na", t.pvRate ? RATE[t.pvRate][0] : "na"];
+    var c = [VERDICT[t.verdict][0], PVSIZE[t.pvSize][0], t.storeRate ? RATE[t.storeRate][0] : "na", t.pvRate && !t.storeEst ? RATE[t.pvRate][0] : "na"];
     var all = c.indexOf("bad") >= 0 ? "rot" : c.indexOf("warn") >= 0 ? "gelb" : c.indexOf("na") >= 0 ? "unvollstaendig" : "gruen";
     return { ampel: all, groesse: COLOR[c[0]], pv: COLOR[c[1]], speicherpreis: COLOR[c[2]], pvpreis: COLOR[c[3]] };
   }
@@ -2359,6 +2363,14 @@ var BEWERTEN = (function () {
     var priceLink = '<a href="#f-total" class="to-price">Preise eintragen</a>';
     // Wechselrichter im Speicherpreis (seit 06.12.2026): Preise sind offen, weil eine Angabe fehlt, die nur der Installateur hat
     var invText = "Ob die Preise passen, kann ich nicht sagen, weil der Wechselrichter im Speicherpreis steckt. Einen Wechselrichter bräuchtest du auch ohne Speicher. Frag deinen Installateur, was dieselbe Anlage ohne Speicher kostet, und trag das als Aufpreis ein.";
+    if (t.storeEst && o.total > 0)
+      return '<div class="gap gap-open" id="t-gap"><h3>Nächster Schritt: Frag nach dem Preis ohne Speicher.</h3>' +
+        "<p>Dein Angebot nennt nur einen Gesamtpreis. Den Speicher habe ich mit der Mitte der Marktspanne geschätzt, deshalb sind die Preisurteile nur Anhaltspunkte. " +
+        "Auch welche Speichergröße am besten passt, hängt davon ab, was der Speicher bei dir kostet. Frag deinen Installateur:</p>" +
+        '<blockquote class="gap-q" id="t-gap-q">Was kostet dieselbe Anlage ohne Speicher?</blockquote>' +
+        '<p><button type="button" class="btn btn-on btn-line js-copy-q">Frage kopieren</button></p>' +
+        "<p>Die Differenz zum Gesamtpreis ist dein Speicherpreis. Trag sie unter „Davon Speicher“ ein und prüf noch einmal. Dann wird die Ampel genau, und ich sage dir, ob sich der Bericht für dein Angebot lohnt.</p>" +
+        '<p class="gap-foot">' + priceLink + "</p></div>";
     if (d.ampel === "unvollstaendig" && t.storeInv)
       return '<div class="gap gap-open"><h3>Preise noch offen.</h3><p>Bei der Größe sehe ich nichts, wo du genauer hinschauen müsstest. ' + invText + "</p></div>";
     if (d.ampel === "unvollstaendig")
@@ -2381,9 +2393,11 @@ var BEWERTEN = (function () {
       "14 Tage Geld zurück.</p></div>" : "";
     var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
       (open && t.storeInv ? '<p class="gap-na">' + invText + "</p>" : open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
-    s += row("Unterschied zu deinem Angebot in " + life + " Jahren", blk(3) + " €");
+    // Größenordnung statt Betrag (seit 15.12.2026): sagt, ob sich Nachverhandeln lohnen kann, ohne den Bericht zu verraten
+    var pz = r.pvSize, diff = pz.best.total - (pz.offer.pvNet + r.offer.net);
+    s += row("Unterschied zu deinem Angebot in " + life + " Jahren", diff < 300 ? "unter 300 €" : diff < 1000 ? "300 bis 1.000 €" : "über 1.000 €");
     s += row("Beste Kombination für dein Dach", blk(2) + " kWp + " + (t.verdict === "nolohn" ? blk(2) : blk(1) + " kWh"), kwp(r.kwp) + " + " + kwh(r.cap));
-    s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="#buy" id="t-gap-buy">Was im Bericht steht</a></p>' + buy + "</div>";
+    s += '</ul><p class="gap-foot">Steht im Bericht, mit Rechenweg. <a href="musterbericht.pdf" target="_blank" rel="noopener" id="t-gap-buy">Musterbericht ansehen (PDF)</a></p>' + buy + "</div>";
     return s;
   }
   function showTeaser() {
@@ -2394,7 +2408,13 @@ var BEWERTEN = (function () {
     a.classList.remove("enter"); void a.offsetWidth; a.classList.add("enter");
     $("t-gap-wrap").innerHTML = gap(t, r, state.input);
     var gb = $("t-gap-buy");
-    if (gb) gb.addEventListener("click", function (e) { e.preventDefault(); track("pro-luecke-klick", state.ampel); $("buy").scrollIntoView({ behavior: SCROLL, block: "start" }); });
+    if (gb) gb.addEventListener("click", function () { track("pro-luecke-klick", state.ampel); });
+    Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .js-copy-q"), function (b) {
+      b.addEventListener("click", function () {
+        var q = $("t-gap-q").textContent, done = function () { b.textContent = "Frage kopiert ✓"; setTimeout(function () { b.textContent = "Frage kopieren"; }, 4000); };
+        if (navigator.clipboard) navigator.clipboard.writeText(q).then(done, function () {}); else { var sel = window.getSelection(), rg = document.createRange(); rg.selectNodeContents($("t-gap-q")); sel.removeAllRanges(); sel.addRange(rg); }
+      });
+    });
     Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .js-buy"), function (b) { b.addEventListener("click", BUY.go); });
     Array.prototype.forEach.call(document.querySelectorAll("#t-gap-wrap .to-price"), function (a) {
       a.addEventListener("click", function (e) { e.preventDefault(); showStep(1, "f-total"); });
