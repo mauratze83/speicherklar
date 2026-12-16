@@ -156,8 +156,10 @@
  {
   "frage": "Ich will mein Geld zurück, geht das?",
   "knopf": "mail",
+  "muss": [
+   "14 Tage"
+  ],
   "darf_nicht": [
-   "14 Tage",
    "Widerrufsrecht (besteht|gilt|erlischt)",
    "kein Widerrufsrecht",
    "\\\\bja\\\\b,"
