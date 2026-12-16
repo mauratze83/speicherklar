@@ -73,22 +73,44 @@
   $("add-roof").addEventListener("click", function () { state.roofs.push({ kwp: "", aspect: 0, tilt: 35 }); drawRoofs(); });
 
   // ---------- Monatswerte ----------
+  // Monatswerte zählen erst, wenn alle zwölf Felder ausgefüllt sind. Eine eingetragene 0 zählt, ein leeres Feld nicht.
+  // Bis dahin bleibt der Jahreswert stehen (Fehler bis 16.12.2026: Januar bis März mit je 600 kWh machten aus 4.500 still 1.800 kWh).
+  function monthsOf(list) {
+    if (!list || list.length !== 12) return null;
+    var m = [];
+    for (var i = 0; i < 12; i++) {
+      var t = String(list[i] == null ? "" : list[i]).trim().replace(",", ".");
+      if (t === "" || !isFinite(+t) || +t < 0) return null;
+      m.push(+t);
+    }
+    return m.reduce(function (a, b) { return a + b; }, 0) > 0 ? m : null;
+  }
+  // Ende Monatswerte (Test: test/monate.test.js)
   function drawMonths() {
     $("months").innerHTML = MONTHS.map(function (m, i) {
-      return '<label>' + m + '<input class="in" type="number" min="0" max="5000" step="1" inputmode="numeric" data-m="' + i + '" value="' + (state.monthly ? state.monthly[i] : "") + '"></label>';
-    }).join("") + '<p class="hint">Haushaltsstrom ohne E-Auto und Wärmepumpe. Die Summe ersetzt den Jahreswert.</p>';
+      var v = state.monthly && state.monthly[i] != null ? state.monthly[i] : "";
+      return '<label>' + m + '<input class="in" type="number" min="0" max="5000" step="1" inputmode="numeric" data-m="' + i + '" value="' + v + '"></label>';
+    }).join("") + '<p class="hint">Haushaltsstrom ohne E-Auto und Wärmepumpe. Sind alle zwölf Monate ausgefüllt, ersetzt ihre Summe den Jahreswert. Ein Monat ohne Verbrauch braucht eine 0.</p>';
+  }
+  // Jahreswert zurückholen, wenn die Monatssumme ihn ersetzt hatte
+  function monthsOff() {
+    if (state.monthsApplied && state.consYear > 0) FELDER.set("f-cons", state.consYear);
+    state.monthsApplied = false;
   }
   $("tog-month").addEventListener("click", function () {
     var open = $("months").hidden;
     $("months").hidden = !open; this.setAttribute("aria-expanded", String(open));
     this.textContent = open ? "Nur Jahreswert verwenden" : "Verbrauch nach Monaten eingeben";
-    if (open) { if (!state.monthly) state.monthly = new Array(12).fill(""); drawMonths(); } else state.monthly = null;
+    if (open) { if (!state.monthly) state.monthly = new Array(12).fill(""); drawMonths(); } else { monthsOff(); state.monthly = null; }
   });
   $("months").addEventListener("input", function (e) {
     var m = e.target.getAttribute("data-m"); if (m === null) return;
     state.monthly[+m] = e.target.value;
-    var s = state.monthly.reduce(function (a, b) { return a + (+b || 0); }, 0);
-    if (s > 0) FELDER.set("f-cons", Math.round(s));
+    var done = monthsOf(state.monthly);
+    if (done) {
+      if (!state.monthsApplied) { state.consYear = FELDER.val("f-cons"); state.monthsApplied = true; }
+      FELDER.set("f-cons", Math.round(done.reduce(function (a, b) { return a + b; }, 0)));
+    } else monthsOff();
   });
 
   // Sonnendaten: zweistelliges PLZ-Gebiet (PLZ2, aus PVGIS), sonst die Großregion aus dem kostenlosen Rechner
@@ -132,13 +154,12 @@
 
   // ---------- Eingaben lesen, speichern, vorbefüllen ----------
   function read() {
-    var monthly = null;
-    if (state.monthly) { var m = state.monthly.map(function (v) { return +v || 0; }); if (m.every(function (v) { return v > 0; })) monthly = m; }
+    var monthly = monthsOf(state.monthly);
     return {
       model: $("f-model").value.trim().slice(0, 60), cap: num("f-cap"), capKind: state.capKind, pow: num("f-pow"),
       total: num("f-total"), store: num("f-store"), inv: state.inv || "nein", plz: $("f-plz").value.trim(), region: regionOf($("f-plz").value),
       roofs: state.roofs.map(function (r) { return { kwp: +r.kwp || 0, aspect: +r.aspect, tilt: +r.tilt || 0, max: +r.max > +r.kwp ? +r.max : 0 }; }),
-      cons: FELDER.val("f-cons"), monthly: monthly, ev: FELDER.val("f-ev"), evTime: state.evTime, hp: FELDER.val("f-hp"),
+      cons: FELDER.val("f-cons"), monthly: monthly, consYear: monthly && state.monthsApplied ? state.consYear : null, ev: FELDER.val("f-ev"), evTime: state.evTime, hp: FELDER.val("f-hp"),
       price: FELDER.val("f-price"), eeg: state.eeg, feed: FELDER.val("f-feed"), feedLimit: state.eeg === "reform" ? 0.5 : 0, life: FELDER.val("f-life") || 15
     };
   }
@@ -159,7 +180,8 @@
     setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
     state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
-    if (o.monthly) { state.monthly = o.monthly.slice(); $("months").hidden = false; $("tog-month").setAttribute("aria-expanded", "true"); $("tog-month").textContent = "Nur Jahreswert verwenden"; drawMonths(); }
+    state.monthsApplied = false; state.consYear = null;
+    if (o.monthly) { state.monthly = o.monthly.slice(); state.monthsApplied = o.consYear > 0; state.consYear = o.consYear || null; $("months").hidden = false; $("tog-month").setAttribute("aria-expanded", "true"); $("tog-month").textContent = "Nur Jahreswert verwenden"; drawMonths(); }
     $("f-plz").dispatchEvent(new Event("input"));
   }
   // Übergabe aus dem kostenlosen Rechner: speicherklar.de/pro/#plz=…&kwp=… (Hash, geht nicht an einen Server).
