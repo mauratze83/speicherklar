@@ -13,6 +13,7 @@
                        ohne Text zählen nur die Sterne in stat:bew:JJJJ-MM (nie öffentlich), mit Text Bewertung rev:f-<rid> mit Status "offen".
                        Spam-Schutz: hp (verstecktes Feld) muss leer sein, ms (Zeit seit Formularanfang) mindestens MIN_MS,
                        höchstens FREE_PER_IP je Tag und Anschluss (Hash der IP-Adresse, 1 Tag gespeichert), höchstens FREE_PER_DAY insgesamt"
+   POST /wunsch        { ort }                         → { ok }           Klick „Upload würde ich nutzen“ (ort pro/rechner/start), nur Zähler stat:upl:JJJJ-MM
    POST /reviews       {}                              → { reviews: [..], offen } freigegebene Bewertungen (ohne Kauf-ID) und Zahl der offenen; liest der Workflow "Bewertungen" und der Umsatz-Review
    POST /admin/reviews {}            + Authorization: Bearer REVIEW_ADMIN_KEY → { reviews: [..] } alle Bewertungen mit Status
    POST /admin/review  { rid, status } + Authorization                         → { ok, build }  "frei" oder "ab"; startet den Workflow "Bewertungen"
@@ -225,6 +226,24 @@ async function freeReview(req, env, body) {
   await env.LICENSES.put(`rev:f-${rid}`, JSON.stringify({ rid, art, ...c, date: today(), status: "offen" }));
   return { s: 200, j: { ok: true } };
 }
+// Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur Klicks je Ort und Monat, speichert nichts zur Person
+const UPLOAD_ORTE = ["pro", "rechner", "start"], UPLOAD_PER_DAY = 500;
+async function uploadWish(env, body) {
+  const ort = String(body.ort || "");
+  if (!UPLOAD_ORTE.includes(ort)) return { s: 400, j: { error: "Unbekannter Ort" } };
+  if (!env.LICENSES) return { s: 500, j: { error: "Speicher fehlt" } };
+  if (await overLimit(env, `rlupl:${today()}`, UPLOAD_PER_DAY)) return { s: 200, j: { ok: true } };
+  const k = `stat:upl:${today().slice(0, 7)}`, st = (await env.LICENSES.get(k, "json")) || {};
+  st[ort] = (st[ort] || 0) + 1;
+  await env.LICENSES.put(k, JSON.stringify(st));
+  return { s: 200, j: { ok: true } };
+}
+async function uploadStats(env) {
+  if (!env.LICENSES) return [];
+  const l = await env.LICENSES.list({ prefix: "stat:upl:" }), out = [];
+  for (const k of l.keys) out.push({ monat: k.name.slice(9), ...((await env.LICENSES.get(k.name, "json")) || {}) });
+  return out.sort((a, b) => b.monat.localeCompare(a.monat)).slice(0, 12);
+}
 // Sterne ohne Text von Rechner und Ampel, die letzten 12 Monate (nur für die Freigabeseite)
 async function starStats(env) {
   if (!env.LICENSES) return [];
@@ -341,6 +360,11 @@ export default {
         return json(req, env, r.j, r.s);
       }
 
+      if (path === "/wunsch") {
+        const r = await uploadWish(env, body);
+        return json(req, env, r.j, r.s);
+      }
+
       if (path === "/review") {
         const v = await reviewer(env, body.key);
         if (!v.ok) return json(req, env, { error: "Bewerten kann nur, wer Speicherklar Pro gekauft hat." }, 403);
@@ -363,7 +387,7 @@ export default {
         if (!env.REVIEW_ADMIN_KEY) return json(req, env, { error: "Unbekannter Pfad" }, 404);
         if (!(await isAdmin(req, env))) return json(req, env, { error: "Falscher Schlüssel" }, 401);
         const list = await allReviews(env);
-        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })), sterne: await starStats(env), tests: await testStats(env) });
+        if (path === "/admin/reviews") return json(req, env, { reviews: list.map((r) => ({ ...publicReview(r), status: r.status, decided: r.decided || "" })), sterne: await starStats(env), tests: await testStats(env), upload: await uploadStats(env) });
         const status = String(body.status || "");
         if (!["frei", "ab"].includes(status)) return json(req, env, { error: "Status muss frei oder ab sein" }, 400);
         const r = list.find((x) => x.rid === body.rid);

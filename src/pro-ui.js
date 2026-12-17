@@ -360,6 +360,7 @@
   // Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur den Wunsch, es wird nichts hochgeladen
   $("upl-btn").addEventListener("click", function () {
     track("pro-upload-wunsch");
+    try { if (window.BW_API) fetch(BW_API + "/wunsch", { method: "POST", keepalive: true, headers: { "Content-Type": "application/json" }, body: JSON.stringify({ ort: "pro" }) }).catch(function () {}); } catch (e) {}
     $("upl-btn").hidden = true;
     $("upl-q").hidden = true;
     $("upl-ok").hidden = false;
