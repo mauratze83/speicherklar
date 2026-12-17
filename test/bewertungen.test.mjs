@@ -151,4 +151,12 @@ const FREE = { art: "rechner", stars: 4, text: "Der Rechner hat mir gezeigt, wel
   const ad = await call(te, "/admin/reviews", {}, "admin-123"); assert.equal(ad.j.tests.length, 1); assert.equal(ad.j.tests[0].geraete, 3); assert.ok(ad.j.tests[0].aktiviert);
   ok("Testschlüssel: 3 Geräte, 90 Tage, nicht bewertbar"); }
 
+// Nachfrage-Test Angebots-Upload: zählt je Ort und Monat, Freigabeseite sieht die Summe
+{ const ue = env({});
+  for (const o of ["pro", "pro", "rechner", "start"]) assert.equal((await call(ue, "/wunsch", { ort: o })).s, 200);
+  assert.equal((await call(ue, "/wunsch", { ort: "x" })).s, 400);
+  const ad = await call(ue, "/admin/reviews", {}, "admin-123");
+  assert.equal(ad.j.upload.length, 1); assert.equal(ad.j.upload[0].pro, 2); assert.equal(ad.j.upload[0].rechner, 1); assert.equal(ad.j.upload[0].start, 1);
+  ok("Upload-Wunsch gezählt je Ort"); }
+
 console.log(`\n${n} Prüfungen bestanden`);
