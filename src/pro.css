@@ -201,7 +201,7 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .stepnr{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);margin:0 0 14px}
 .upl{margin:0 0 18px;padding:12px 14px;border:1px dashed var(--line,#d6d3cc);border-radius:10px;background:var(--sun-soft,#fff7e6)}
 .upl p{margin:0;font-size:14.5px}
-.upl .btn.upl-btn{margin-top:10px;font-size:15px;padding:9px 16px;color:var(--ink);opacity:1}
+.upl .btn.upl-btn{margin-top:10px;font-size:15px;padding:9px 16px;color:var(--ink);opacity:1;cursor:pointer}
 .upl-ok{color:var(--ink)}
 .step-hint{display:block;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .linkbtn.back{display:block;margin:12px auto 0;text-align:center}

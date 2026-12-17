@@ -23,6 +23,8 @@
 .leer-bsp{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .leer-bsp b{color:var(--ink)}
 .leer-btn{opacity:1;cursor:pointer;justify-self:start;min-height:44px;background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:15px}
+.leer-upl{margin:0;font-size:14px;color:var(--muted)}
+.leer-upl .linkbtn{font-size:14px;padding:0}
 .leer-btn:hover{border-color:var(--ink)}
 .res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .res-body[hidden],.leer-box[hidden]{display:none}

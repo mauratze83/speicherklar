@@ -270,6 +270,7 @@
   // Ohne Zwischenablage: Link zum Markieren anzeigen (nicht in die Adresszeile, sonst sähe Umami die Werte)
   function showUrl(url){var m=$("save-msg");m.className="ok";m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
   // Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur den Wunsch
+  $("upl-l-btn").addEventListener("click",function(){track("start-upload-wunsch");$("upl-l").innerHTML='Danke, das zähle ich mit. Bis dahin prüfst du dein Angebot mit drei Zahlen daraus: <a href="pro/">kostenlose Ampel</a>.';});
   $("upl-r-btn").addEventListener("click",function(){track("rechner-upload-wunsch");$("upl-r").textContent="Danke, das zähle ich mit. Bis dahin reichen drei Zahlen aus dem Angebot: Speichergröße, Gesamtpreis und PV-Leistung.";});
   $("save-link").addEventListener("click",function(){
     if(!saved)return;var url=savedUrl();track("rechner-link");
