@@ -521,6 +521,8 @@ fieldset>.hint{font-size:13px;color:var(--muted)}
 .leer-bsp{margin:0;font-size:14px;color:var(--muted);border-top:1px solid var(--line);padding-top:12px}
 .leer-bsp b{color:var(--ink)}
 .leer-btn{opacity:1;cursor:pointer;justify-self:start;min-height:44px;background:transparent;color:var(--ink);border:1.5px solid var(--line);font-size:15px}
+.leer-upl{margin:0;font-size:14px;color:var(--muted)}
+.leer-upl .linkbtn{font-size:14px;padding:0}
 .leer-btn:hover{border-color:var(--ink)}
 .res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .res-body[hidden],.leer-box[hidden]{display:none}
@@ -738,6 +740,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         <p class="leer-txt">Hier siehst du dann, ob sich ein Speicher für dein Haus lohnt, welche Größe am meisten bringt und nach wie vielen Jahren er bezahlt ist.</p>
         <p class="leer-bsp">Zum Vergleich das Beispielhaus: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +2.899&nbsp;€ nach 15 Jahren, bezahlt nach 7,6 Jahren.</p>
         <button type="button" class="btn leer-btn" id="beispiel" data-plz="44135" data-aspect="0" data-pv="9" data-cons="4500">Mit Beispielhaus ausfüllen</button>
+        <p class="leer-upl" id="upl-l">Schon ein Angebot da? Lieber als PDF oder Foto hochladen, statt Zahlen abzutippen? Das gibt es noch nicht. <button type="button" class="linkbtn" id="upl-l-btn">Würde ich nutzen</button></p>
       </div>
       <div class="res-body" id="res-body" hidden>
       <p class="res-tag" id="res-tag" hidden>Das ist das Beispielhaus. Trag deine Werte ein, dann rechne ich für dein Haus.</p>
@@ -1838,6 +1841,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   // Ohne Zwischenablage: Link zum Markieren anzeigen (nicht in die Adresszeile, sonst sähe Umami die Werte)
   function showUrl(url){var m=$("save-msg");m.className="ok";m.textContent="Kopier dir diesen Link: ";var i=document.createElement("input");i.className="in";i.readOnly=true;i.value=url;i.style.width="100%";i.addEventListener("focus",function(){i.select();});m.appendChild(i);i.focus();}
   // Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur den Wunsch
+  $("upl-l-btn").addEventListener("click",function(){track("start-upload-wunsch");$("upl-l").innerHTML='Danke, das zähle ich mit. Bis dahin prüfst du dein Angebot mit drei Zahlen daraus: <a href="pro/">kostenlose Ampel</a>.';});
   $("upl-r-btn").addEventListener("click",function(){track("rechner-upload-wunsch");$("upl-r").textContent="Danke, das zähle ich mit. Bis dahin reichen drei Zahlen aus dem Angebot: Speichergröße, Gesamtpreis und PV-Leistung.";});
   $("save-link").addEventListener("click",function(){
     if(!saved)return;var url=savedUrl();track("rechner-link");
