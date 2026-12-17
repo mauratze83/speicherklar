@@ -714,6 +714,10 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 /* Formular in zwei Schritten (seit 02.12.2026) */
 .step[hidden]{display:none}
 .stepnr{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--sun-ink);margin:0 0 14px}
+.upl{margin:0 0 18px;padding:12px 14px;border:1px dashed var(--line,#d6d3cc);border-radius:10px;background:var(--sun-soft,#fff7e6)}
+.upl p{margin:0;font-size:14.5px}
+.upl .btn.upl-btn{margin-top:10px;font-size:15px;padding:9px 16px;color:var(--ink);opacity:1}
+.upl-ok{color:var(--ink)}
 .step-hint{display:block;margin:0 0 14px;font-size:13.5px;color:var(--muted)}
 .linkbtn.back{display:block;margin:12px auto 0;text-align:center}
 .gap-open{border-style:solid;border-color:var(--sun)}
@@ -847,6 +851,11 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
     <form class="panel" id="offer" novalidate>
       <h2>Dein Angebot</h2>
       <p class="sub">Die Werte stehen im Angebot. Was du nicht weißt, lässt du leer, dann schätzt der Bericht und sagt dir, wonach du fragen solltest. Worauf ich bei einem Angebot achte, steht im Ratgeber: <a href="../ratgeber/pv-angebot-pruefen.html">PV-Angebot prüfen</a>.</p>
+      <div class="upl" id="upl">
+        <p class="upl-q" id="upl-q"><b>Lieber das Angebot hochladen statt abtippen?</b> Als PDF oder Foto, die Werte liest die Seite selbst aus. Das gibt es noch nicht. Sag mir, ob du es nutzen würdest.</p>
+        <button type="button" class="btn btn-line upl-btn" id="upl-btn">Ja, würde ich nutzen</button>
+        <p class="upl-ok" id="upl-ok" hidden>Danke, das zähle ich mit. Bis dahin reichen drei Zahlen aus dem Angebot: Speichergröße, Gesamtpreis und PV-Leistung. Alles andere darfst du leer lassen.</p>
+      </div>
 
       <div class="step" id="step-1">
         <p class="stepnr">Schritt 1 von 2 · Dein Angebot</p>
@@ -2504,8 +2513,15 @@ var BEWERTEN = (function () {
   // Formular angefangen: einmal je Seitenaufruf, beim ersten Feld, das jemand anfasst
   (function () {
     var done = false;
-    $("offer").addEventListener("focusin", function () { if (done) return; done = true; track("pro-formular-start"); });
+    $("offer").addEventListener("focusin", function (e) { if (done || e.target.closest(".upl")) return; done = true; track("pro-formular-start"); });
   })();
+  // Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur den Wunsch, es wird nichts hochgeladen
+  $("upl-btn").addEventListener("click", function () {
+    track("pro-upload-wunsch");
+    $("upl-btn").hidden = true;
+    $("upl-q").hidden = true;
+    $("upl-ok").hidden = false;
+  });
   function assumeSum() {
     $("assume-sum").textContent = FELDER.assumeText(FELDER.val("f-price"), FELDER.val("f-feed"), FELDER.val("f-life"));
     $("h-eeg").textContent = FELDER.EEG_HINT[state.eeg];

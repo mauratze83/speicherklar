@@ -355,8 +355,15 @@
   // Formular angefangen: einmal je Seitenaufruf, beim ersten Feld, das jemand anfasst
   (function () {
     var done = false;
-    $("offer").addEventListener("focusin", function () { if (done) return; done = true; track("pro-formular-start"); });
+    $("offer").addEventListener("focusin", function (e) { if (done || e.target.closest(".upl")) return; done = true; track("pro-formular-start"); });
   })();
+  // Nachfrage-Test Angebots-Upload (17.12.2026): zählt nur den Wunsch, es wird nichts hochgeladen
+  $("upl-btn").addEventListener("click", function () {
+    track("pro-upload-wunsch");
+    $("upl-btn").hidden = true;
+    $("upl-q").hidden = true;
+    $("upl-ok").hidden = false;
+  });
   function assumeSum() {
     $("assume-sum").textContent = FELDER.assumeText(FELDER.val("f-price"), FELDER.val("f-feed"), FELDER.val("f-life"));
     $("h-eeg").textContent = FELDER.EEG_HINT[state.eeg];
