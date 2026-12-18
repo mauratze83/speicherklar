@@ -75,7 +75,7 @@ var FELDER = (function () {
     return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
   }
   var EEG_HINT = {
-    reform: "EEG 2027: 7 ct für neue Dachanlagen unter 20 kW bei Inbetriebnahme 2027 oder 2028, Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp ohne Vergütung gerechnet. Vom Bundestag am 10.12.2026 beschlossen, Bundesrat am 18.12.2026.",
+    reform: "EEG 2027: 7 ct für neue Dachanlagen unter 20 kW bei Inbetriebnahme 2027 oder 2028, Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp ohne Vergütung gerechnet. Vom Bundestag am 10.12.2026 beschlossen, Bundesrat am 18.12.2026 passiert, EU-Genehmigung steht aus.",
     now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp. Für Anlagen ab 2027 den Knopf „EEG 2027“ wählen."
   };
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
