@@ -153,6 +153,18 @@ var PRO = (function () {
     });
   }
 
+  // Drei Fälle statt eines Einzelwerts (Entwurf 19.12.2026): vorsichtig und günstig verschieben Strompreis und Lebensdauer
+  // gemeinsam. Beides ändert nur die Bewertung, nicht die Energiebilanz, deshalb ohne neue Simulation.
+  var CASE_CT = 5, CASE_J = 3;
+  function cases(o, cap, sp, en, ec) {
+    function one(key, dp, dl) {
+      var c = clone(o); c.price = o.price + dp; c.life = Math.max(5, o.life + dl);
+      var e = dp || dl ? econ(en, c, cap, sp) : ec;
+      return { key: key, price: c.price, life: c.life, best: e.best.cap, bestNet: e.best.net, offerNet: e.offer.net, offerSave: e.offer.save, verdict: e.verdict };
+    }
+    return [one("vorsichtig", -CASE_CT, -CASE_J), one("basis", 0, 0), one("guenstig", CASE_CT, CASE_J)];
+  }
+
   // Zehn echte Wetterjahre (nur mit eigenem Stundenwetter des PLZ-Gebiets): dasselbe Angebot in jedem Jahr 2014–2023
   // so gerechnet, wie die Sonne damals schien, ohne Ausgleich auf das Mittel
   function weatherYears(o, cap, sp) {
@@ -221,6 +233,7 @@ var PRO = (function () {
     if (o.eeg === "reform") { alt.eeg = "now"; alt.feed = 7.7; alt.feedLimit = 0; } else { alt.eeg = "reform"; alt.feed = 7; alt.feedLimit = 0.5; }
     res.pvAlt = pvGrid(alt, cap, sp.v, P);
     res.scen = scenarios(o, cap, sp.v, en, ec);
+    res.cases = cases(o, cap, sp.v, en, ec);
     res.robust = res.scen.every(function (s) { return s.verdict === res.verdict; });
     res.weather = !!W;
     res.years = weatherYears(o, cap, sp.v);
@@ -334,6 +347,6 @@ var PRO = (function () {
   // Kostenlose Vorschau: nur die Einordnung, keine Zahlen
   function teaser(r) { return { verdict: r.verdict, pvSize: r.pvSize.verdict, storeRate: r.storeRate, pvRate: r.pvRate, storeEst: r.storeEst, storeInv: r.storeInv, invDed: r.invDed }; }
 
-  return { check: check, teaser: teaser, dynamic: dynamic, dynPrepare: dynPrepare, dynStep: dynStep, dynFinish: dynFinish, DYNCAPS: DYNCAPS, usable: usable, tariff: tariff, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
+  return { check: check, teaser: teaser, dynamic: dynamic, dynPrepare: dynPrepare, dynStep: dynStep, dynFinish: dynFinish, DYNCAPS: DYNCAPS, usable: usable, tariff: tariff, CASE_CT: CASE_CT, CASE_J: CASE_J, FIX: FIX, FIX_PV: FIX_PV, PVLIFE: PVLIFE, BRUTTO: BRUTTO, MAXCAP: MAXCAP };
 })();
 if (typeof module !== "undefined") module.exports = PRO;

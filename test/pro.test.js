@@ -76,3 +76,7 @@ console.log("WR OK");
   console.log("Dyn 8 kWh (Region 4, WP 3.500, Westnetz): fest",Math.round(x8.fest),"Regel",Math.round(x8.regel),"klug",Math.round(x8.klug),"Netz",Math.round(x8.netz),"€/J, Netzladung",Math.round(x8.gc),"kWh,",(Date.now()-t)+"ms");
   console.log("Dyn OK");
 })();
+// Spanne (seit 12/2026): drei Fälle, Basis = Hauptrechnung, Strompreis/Lebensdauer verschoben
+var rc=P.check(base);assert(rc.cases.length===3&&Math.abs(rc.cases[1].offerNet-rc.offer.net)<1e-9,"Basisfall = Hauptrechnung");
+assert(rc.cases[0].offerNet<rc.cases[1].offerNet&&rc.cases[1].offerNet<rc.cases[2].offerNet,"Spanne geordnet");
+console.log("Spanne OK",rc.cases.map(function(c){return c.key+" "+Math.round(c.offerNet)+" best "+c.best;}).join(" | "));

@@ -708,6 +708,8 @@
       row("Bilanz nach " + life + " Jahren", function (x) { return '<b class="' + (x.net >= 0 ? "pos" : "neg") + '">' + signed(x.net) + "</b>"; }) +
       row("Autarkie", function (x) { return autPct(r.base.autarky) + " → " + autPct(x.r.autarky); }, "ohne → mit Speicher") +
       "</tbody></table></div>";
+    // Spanne statt eines Einzelwerts (Entwurf 19.12.2026): kurz hier, die drei Fälle in Abschnitt 6
+    if (r.cases) h += '<p class="spanne"><b>Spanne:</b> Bringt der Speicher weniger, steht das Angebot nach ' + r.cases[0].life + " Jahren bei " + signed(r.cases[0].offerNet) + ", bringt er mehr, nach " + r.cases[2].life + " Jahren bei " + signed(r.cases[2].offerNet) + ". Beste Größe dann " + r.cases.map(function (c) { return c.best ? kwh(c.best) : "ohne Speicher"; }).filter(function (x, i) { return i !== 1; }).join(" bzw. ") + " (Abschnitt 6).</p>";
     // Über 99 % zeigt der Bericht nicht als 100 %: Schnee, Reserve und Alterung fehlen im Modell (seit 04.12.2026)
     if (cols.some(function (c) { return c[1].r.autarky > 0.99; }))
       h += '<p class="fine">Über 99 % gilt für die Rechnung. Schnee auf den Modulen, eine Reserve, die der Speicher nicht abgibt, und die Alterung des Akkus sind darin nicht enthalten. Im echten Haus bleibt deshalb meist etwas Netzbezug, vor allem in schneereichen Wintern.</p>';
@@ -769,6 +771,23 @@
     // 5 Szenarien
     var same5 = r.scen.filter(function (s) { return s.verdict === r.verdict; }).length;
     h += '<section class="rsec"><h2><span>6</span>Wie stabil ist das Ergebnis?</h2>';
+    // Drei Fälle statt eines Einzelwerts (Entwurf 19.12.2026), oben in Abschnitt 6
+    if (r.cases) {
+      var C = r.cases, cn = { vorsichtig: "Speicher bringt weniger", basis: "Deine Annahmen", guenstig: "Speicher bringt mehr" };
+      var crow = function (label, f) { return "<tr><td>" + label + "</td>" + C.map(function (c) { return '<td class="num' + (c.key === "basis" ? " hl-base" : "") + '">' + f(c) + "</td>"; }).join("") + "</tr>"; };
+      h += '<p>Die Zahlen in Abschnitt 1 gelten für deine Annahmen. Strompreis und Lebensdauer des Speichers kennt niemand genau. Deshalb rechnet der Bericht zwei weitere Fälle, in denen sich beides gemeinsam verschiebt.</p>';
+      h += '<div class="tablewrap"><table class="rtab"><thead><tr><th><span class="sr-only">Kennzahl</span></th>' + C.map(function (c) { return "<th>" + cn[c.key] + "</th>"; }).join("") + "</tr></thead><tbody>" +
+        crow("Strompreis", function (c) { return nf0.format(c.price) + " ct"; }) +
+        crow("Speicher hält", function (c) { return c.life + " Jahre"; }) +
+        crow("Bilanz Angebot · " + kwh(r.cap), function (c) { return '<b class="' + (c.offerNet >= 0 ? "pos" : "neg") + '">' + signed(c.offerNet) + "</b>"; }) +
+        crow("Beste Größe", function (c) { return c.best ? kwh(c.best) : "ohne Speicher"; }) +
+        crow("Bilanz beste Größe", function (c) { return '<span class="' + (c.bestNet >= 0 ? "pos" : "neg") + '">' + signed(c.bestNet) + "</span>"; }) +
+        crow("Einordnung", function (c) { return VERDICT[c.verdict][1]; }) + "</tbody></table></div>";
+      var yTxt = "";
+      if (r.years) { var on = r.years.map(function (y) { return y.offerNet; }); yTxt = " Das Wetter allein verschiebt die Bilanz des Angebots weniger: In den echten Jahren " + r.years[0].year + "–" + r.years[r.years.length - 1].year + " lag sie zwischen " + signed(Math.min.apply(null, on)) + " und " + signed(Math.max.apply(null, on)) + " (unten)."; }
+      h += '<p class="fine">Speicher bringt weniger: Strompreis ' + PRO.CASE_CT + " ct niedriger und Speicher " + PRO.CASE_J + " Jahre kürzer als deine Annahmen. Speicher bringt mehr: " + PRO.CASE_CT + " ct höher und " + PRO.CASE_J + " Jahre länger. Kein Fall ist eine Vorhersage oder Zusage." + yTxt + "</p>";
+    }
+    h += '<h3 class="rsub">Jede Annahme einzeln</h3>';
     h += "<p>Niemand weiß, wie sich Strompreis und Regeln entwickeln. Deshalb rechnet der Bericht dein Angebot mit veränderten Annahmen nach. In <b>" + same5 + " von " + r.scen.length + "</b> Fällen bleibt die Einordnung gleich" + (same5 === r.scen.length ? ". Das Ergebnis ist robust." : ". Wo sie sich ändert, lohnt ein zweiter Blick.") + "</p>";
     h += '<div class="tablewrap"><table class="rtab"><thead><tr><th>Annahme</th><th>beste Größe</th><th>Bilanz Angebot</th><th>Einordnung</th></tr></thead><tbody>';
     r.scen.forEach(function (s, i) {
@@ -779,7 +798,7 @@
       var Y = r.years, ys = Y.filter(function (y) { return y.verdict === r.verdict; }).length;
       var bs = Y.map(function (y) { return y.best; }), bmin = Math.min.apply(null, bs), bmax = Math.max.apply(null, bs);
       var bTxt = bmin === bmax ? (bmin ? "in jedem Jahr bei " + kwh(bmin) : "in jedem Jahr bei „ohne Speicher“") : "zwischen " + (bmin ? kwh(bmin) : "ohne") + " und " + kwh(bmax);
-      h += '<h3 class="rsub">Zehn echte Wetterjahre</h3>';
+      h += '<h3 class="rsub wxyears">Zehn echte Wetterjahre</h3>';
       h += "<p>Auch das Wetter schwankt von Jahr zu Jahr. Deshalb rechnet der Bericht dein Angebot zusätzlich mit jedem Jahr von " + Y[0].year + " bis " + Y[Y.length - 1].year + " im " + o.region.area + ", Stunde für Stunde so, wie die Sonne damals schien. In <b>" + ys + " von " + Y.length + "</b> Jahren bleibt die Einordnung gleich, die beste Größe liegt " + bTxt + ".</p>";
       h += '<div class="tablewrap"><table class="rtab"><thead><tr><th>Wetterjahr</th><th>Solarstrom</th><th>beste Größe</th><th>Bilanz Angebot</th><th>Einordnung</th></tr></thead><tbody>';
       Y.forEach(function (y) {
