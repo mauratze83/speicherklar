@@ -2885,7 +2885,7 @@ var BEWERTEN = (function () {
       row("Autarkie", function (x) { return autPct(r.base.autarky) + " → " + autPct(x.r.autarky); }, "ohne → mit Speicher") +
       "</tbody></table></div>";
     // Spanne statt eines Einzelwerts (Entwurf 19.12.2026): kurz hier, die drei Fälle in Abschnitt 6
-    if (r.cases) h += '<p class="spanne"><b>Spanne:</b> Vorsichtig gerechnet ' + signed(r.cases[0].offerNet) + ", günstig " + signed(r.cases[2].offerNet) + " Bilanz für das Angebot. Beste Größe dann " + r.cases.map(function (c) { return c.best ? kwh(c.best) : "ohne Speicher"; }).filter(function (x, i) { return i !== 1; }).join(" bzw. ") + " (Abschnitt 6).</p>";
+    if (r.cases) h += '<p class="spanne"><b>Spanne:</b> Bringt der Speicher weniger, steht das Angebot nach ' + r.cases[0].life + " Jahren bei " + signed(r.cases[0].offerNet) + ", bringt er mehr, nach " + r.cases[2].life + " Jahren bei " + signed(r.cases[2].offerNet) + ". Beste Größe dann " + r.cases.map(function (c) { return c.best ? kwh(c.best) : "ohne Speicher"; }).filter(function (x, i) { return i !== 1; }).join(" bzw. ") + " (Abschnitt 6).</p>";
     // Über 99 % zeigt der Bericht nicht als 100 %: Schnee, Reserve und Alterung fehlen im Modell (seit 04.12.2026)
     if (cols.some(function (c) { return c[1].r.autarky > 0.99; }))
       h += '<p class="fine">Über 99 % gilt für die Rechnung. Schnee auf den Modulen, eine Reserve, die der Speicher nicht abgibt, und die Alterung des Akkus sind darin nicht enthalten. Im echten Haus bleibt deshalb meist etwas Netzbezug, vor allem in schneereichen Wintern.</p>';
@@ -2949,7 +2949,7 @@ var BEWERTEN = (function () {
     h += '<section class="rsec"><h2><span>6</span>Wie stabil ist das Ergebnis?</h2>';
     // Drei Fälle statt eines Einzelwerts (Entwurf 19.12.2026), oben in Abschnitt 6
     if (r.cases) {
-      var C = r.cases, cn = { vorsichtig: "Vorsichtig", basis: "Deine Annahmen", guenstig: "Günstig" };
+      var C = r.cases, cn = { vorsichtig: "Speicher bringt weniger", basis: "Deine Annahmen", guenstig: "Speicher bringt mehr" };
       var crow = function (label, f) { return "<tr><td>" + label + "</td>" + C.map(function (c) { return '<td class="num' + (c.key === "basis" ? " hl-base" : "") + '">' + f(c) + "</td>"; }).join("") + "</tr>"; };
       h += '<p>Die Zahlen in Abschnitt 1 gelten für deine Annahmen. Strompreis und Lebensdauer des Speichers kennt niemand genau. Deshalb rechnet der Bericht zwei weitere Fälle, in denen sich beides gemeinsam verschiebt.</p>';
       h += '<div class="tablewrap"><table class="rtab"><thead><tr><th><span class="sr-only">Kennzahl</span></th>' + C.map(function (c) { return "<th>" + cn[c.key] + "</th>"; }).join("") + "</tr></thead><tbody>" +
@@ -2961,7 +2961,7 @@ var BEWERTEN = (function () {
         crow("Einordnung", function (c) { return VERDICT[c.verdict][1]; }) + "</tbody></table></div>";
       var yTxt = "";
       if (r.years) { var on = r.years.map(function (y) { return y.offerNet; }); yTxt = " Das Wetter allein verschiebt die Bilanz des Angebots weniger: In den echten Jahren " + r.years[0].year + "–" + r.years[r.years.length - 1].year + " lag sie zwischen " + signed(Math.min.apply(null, on)) + " und " + signed(Math.max.apply(null, on)) + " (unten)."; }
-      h += '<p class="fine">Vorsichtig: Strompreis ' + PRO.CASE_CT + " ct niedriger und Speicher " + PRO.CASE_J + " Jahre kürzer als deine Annahmen. Günstig: " + PRO.CASE_CT + " ct höher und " + PRO.CASE_J + " Jahre länger. Kein Fall ist eine Vorhersage oder Zusage." + yTxt + "</p>";
+      h += '<p class="fine">Speicher bringt weniger: Strompreis ' + PRO.CASE_CT + " ct niedriger und Speicher " + PRO.CASE_J + " Jahre kürzer als deine Annahmen. Speicher bringt mehr: " + PRO.CASE_CT + " ct höher und " + PRO.CASE_J + " Jahre länger. Kein Fall ist eine Vorhersage oder Zusage." + yTxt + "</p>";
     }
     h += '<h3 class="rsub">Jede Annahme einzeln</h3>';
     h += "<p>Niemand weiß, wie sich Strompreis und Regeln entwickeln. Deshalb rechnet der Bericht dein Angebot mit veränderten Annahmen nach. In <b>" + same5 + " von " + r.scen.length + "</b> Fällen bleibt die Einordnung gleich" + (same5 === r.scen.length ? ". Das Ergebnis ist robust." : ". Wo sie sich ändert, lohnt ein zweiter Blick.") + "</p>";
