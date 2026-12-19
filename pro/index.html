@@ -827,7 +827,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <div class="amps">
             <div class="amp warn"><span class="dot" aria-hidden="true"></span><div><div class="k">Speichergröße</div> <div class="v">Eher zu groß</div></div></div>
             <div class="amp warn"><span class="dot" aria-hidden="true"></span><div><div class="k">Größe der PV-Anlage</div> <div class="v">Größer lohnt sich</div></div></div>
-            <div class="amp ok"><span class="dot" aria-hidden="true"></span><div><div class="k">Speicherpreis je kWh</div> <div class="v">üblich</div></div></div>
+            <div class="amp warn"><span class="dot" aria-hidden="true"></span><div><div class="k">Speicherpreis je kWh</div> <div class="v">eher hoch</div></div></div>
             <div class="amp ok"><span class="dot" aria-hidden="true"></span><div><div class="k">Preis der PV-Anlage je kWp</div> <div class="v">üblich</div></div></div>
           </div>
           <p class="peek-note">Musterangebot: 9 kWp, 10 kWh Speicher, 19.000 €, davon 6.500 € für den Speicher, PLZ 47051.</p>
@@ -1618,17 +1618,20 @@ var DRAW = (function () {
 /* Marktspannen für den Preis-Check in Speicherklar Pro.
    Ein- bis zweimal im Jahr prüfen und STAND anpassen. Werte inkl. Montage, brutto (Privatkunden, 0 % MwSt. auf PV seit 2023). */
 var MARKT = {
-  STAND: "Juli 2026",
+  STAND: "Dezember 2026",
   QUELLEN: [
+    "Stichprobe von rund 300 echten Angeboten mit Angebotsdatum 2026 (ausgewertet Dezember 2026)",
     "42watt Magazin, Photovoltaik Kosten 2026 (Juli 2026), u. a. nach Fraunhofer ISE",
     "ADAC, Stromspeicher für PV-Anlage (August 2026)",
     "Verbraucherzentrale: 300–700 €/kWh für Speicher inkl. Einbau",
     "42watt Magazin: Austausch des Wechselrichters 1.000–2.000 €"
   ],
   // PV ohne Speicher, €/kWp nach Anlagengröße: [bis kWp, untere Grenze, obere Grenze]
-  PV: [[5, 1335, 1800], [10, 1100, 1400], [15, 970, 1200], [99, 900, 1100]],
+  // Seit 19.12.2026 aus der Angebots-Stichprobe (etwa mittlere Hälfte), bis 5 kWp unverändert (zu wenig Daten).
+  PV: [[5, 1335, 1800], [10, 1250, 1850], [15, 1000, 1300], [99, 900, 1150]],
   // Speicher inkl. Einbau, € je kWh nutzbar. Kleine Speicher kosten je kWh mehr.
-  SPEICHER: { lo: 350, hi: 700, kleinBis: 6, kleinAufschlag: 100, mitte: 525 },
+  // Seit 19.12.2026: Stichprobe Median 418 €/kWh (P10–P90 314–530), Mitte etwas höher, weil dort oft nur der Gerätepreis steht.
+  SPEICHER: { lo: 350, hi: 600, kleinBis: 6, kleinAufschlag: 100, mitte: 450 },
   // Normaler PV-Wechselrichter (ohne Speicher), €. Wird abgezogen, wenn das Angebot ihn im Speicherpreis nennt
   // (Hybrid-Wechselrichter, „Hauskraftwerk“), seit 06.12.2026. Quelle: 42watt, Kosten für den Austausch.
   WECHSELRICHTER: { lo: 1000, hi: 2000, mitte: 1500 },
