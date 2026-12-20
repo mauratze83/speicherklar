@@ -1093,7 +1093,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         <div class="field"><label for="bw-name">Name, wie er unter der Bewertung stehen soll <small>(optional)</small></label>
           <input class="in" type="text" id="bw-name" maxlength="40" autocomplete="off" placeholder="z. B. Petra aus Krefeld">
           <span class="hint">Leer lassen, dann steht dort „Käufer von Speicherklar Pro“.</span></div>
-        <label class="bw-ok"><input type="checkbox" id="bw-ok"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="../datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label>
+        <label class="bw-ok"><input type="checkbox" id="bw-ok"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf www.speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="../datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label>
         </div>
         <p class="wait-msg" id="bw-msg" role="status" aria-live="polite"></p>
         <button class="btn btn-on" type="submit" id="bw-btn">Bewertung abschicken</button>
@@ -2125,7 +2125,7 @@ var BEWERTEN = (function () {
       '<div class="bw-pub" hidden><div class="field"><label for="' + id + '-n">Name, wie er unter der Bewertung stehen soll <small>(freiwillig)</small></label>' +
       '<input class="in" type="text" id="' + id + '-n" maxlength="40" autocomplete="off" placeholder="z. B. Petra aus Krefeld">' +
       '<span class="hint">Leer lassen, dann steht dort „' + N[2] + '“.</span></div>' +
-      '<label class="bw-ok"><input type="checkbox"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="' + (location.pathname.indexOf("/pro/") >= 0 ? "../" : "") + 'datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label></div>' +
+      '<label class="bw-ok"><input type="checkbox"> <span>Ich bin einverstanden, dass meine Bewertung mit Sternen, Text, Name und Datum auf www.speicherklar.de veröffentlicht wird. Mehr dazu in der <a href="' + (location.pathname.indexOf("/pro/") >= 0 ? "../" : "") + 'datenschutz.html#bewertungen">Datenschutzerklärung</a>.</span></label></div>' +
       '<div class="bw-hp" aria-hidden="true"><label>Bitte leer lassen <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>' +
       '<p class="wait-msg" role="status" aria-live="polite"></p>' +
       '<button class="btn btn-on" type="submit">Abschicken</button></div></form>';
