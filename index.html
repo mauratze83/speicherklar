@@ -450,7 +450,8 @@ a.btn{text-decoration:none;display:inline-block}
 @media (max-width:560px){.hero-cta .btn{flex:1 1 100%;max-width:none}}
 @media (prefers-reduced-motion:reduce){.vid-dlg[open]{animation:none}.vid-open:active{transform:none}}
 /* Eingabefelder, die der kostenlose Rechner und Speicherklar Pro teilen (seit 03.12.2026, siehe src/felder.js) */
-.in{font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
+/* :where(:not(.reveal)): Die Einblende-Klasse .in (reveal) ist kein Eingabefeld, ohne Spezifität zu ändern */
+.in:where(:not(.reveal)){font:inherit;font-size:16px;padding:8px 10px;border:1px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);width:100%;min-width:0}
 .in:focus-visible{outline:3px solid var(--sun);outline-offset:1px}
 .in.txt{width:9ch;font-family:var(--f-mono)}
 .unitin{display:flex;align-items:center;gap:8px}
