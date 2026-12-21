@@ -1,0 +1,49 @@
+{
+  "name": "reel18-ki-pv-anlage",
+  "audio": "reels/vo/reel18-ki-pv-anlage.mp3",
+  "wortzeiten": "reels/vo/reel18-ki-pv-anlage.words.json",
+  "tempo": 1.05,
+  "format": "9:16",
+  "titel": "dunkel",
+  "cover": 1,
+  "slides": [
+    {
+      "dark": true,
+      "text": "Vier KIs sagen: Speicher zu groß. Keine fragt nach deiner PV-Anlage.",
+      "html": "<div class=\"hook\"><div class=\"tag\">Dein PV-Angebot und die KI</div><h1>4 KIs: Speicher zu groß.<br><em>Keine fragt nach deiner PV-Anlage.</em></h1></div>"
+    },
+    {
+      "text": "Beide sollen zu deinem Haus passen.",
+      "html": "<div class=\"tag\">Bevor du unterschreibst</div><h2>Speicher und PV-Anlage. <em>Zusammen.</em></h2><p>Zu groß, zu klein oder genau richtig.</p>"
+    },
+    {
+      "text": "Ich rechne beides mit deinem Preis. Passt es, sag ich's auch.",
+      "html": "<div class=\"tag\">So rechne ich</div><h2>Mit deinem Angebotspreis. <em>Auch im November.</em></h2><p>Keine Provision. Passt es, sag ich's dir auch.</p>"
+    },
+    {
+      "text": "Das Angebot: [[3.000 kWh|dreitausend Kilowattstunden]] Verbrauch, [[10 kWh|zehn Kilowattstunden]] für [[6.000 €.|sechstausend Euro.]]",
+      "html": "<div class=\"tag\">Das Beispiel</div><h2>Haus in Essen</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">3.000 kWh</div><div class=\"d\">Angebot: 10 kWh Speicher für 6.000 €</div></div>"
+    },
+    {
+      "text": "Drei Kilowattstunden reichen, für [[2.940 €|zweitausendneunhundertvierzig Euro]] weniger.",
+      "html": "<div class=\"tag\">Der Speicher</div>{{wheels:2940}}<h2>Euro weniger <em>mit 3 statt 10&nbsp;kWh.</em></h2><p class=\"muted\">Nach 15 Jahren +200 € statt −827 €.</p>"
+    },
+    {
+      "text": "Mit [[11,5 kWp|elfeinhalb Kilowatt Peak]] bleiben rund [[1.500 €|fünfzehnhundert Euro]] mehr.",
+      "html": "<div class=\"tag\">Die PV-Anlage</div><div class=\"pair\"><div class=\"card\"><div class=\"k\">Angebot</div><div class=\"v\">9 kWp</div></div><div class=\"card best\"><div class=\"k\">Beste Kombination</div><div class=\"v\">11,5 kWp</div><div class=\"d\">mit 5 kWh Speicher</div></div></div><p>Rund 1.500 € mehr nach 15 Jahren.</p>"
+    },
+    {
+      "text": "Die erste Einschätzung als Ampel ist kostenlos.",
+      "html": "<div class=\"tag\">Speicherklar Pro · kostenlos</div><h2>Erste Einschätzung. <em>Kostenlos.</em></h2><div class=\"amp\"><div><i class=\"y\"></i><span>Speichergröße<small>eher zu groß</small></span></div><div><i class=\"y\"></i><span>Größe der PV-Anlage<small>größer lohnt sich</small></span></div><div><i class=\"g\"></i><span>Speicherpreis je kWh<small>üblich</small></span></div><div><i class=\"g\"></i><span>Preis der PV-Anlage je kWp<small>üblich</small></span></div></div>"
+    },
+    {
+      "text": "Der Bericht nennt die beste Kombination aus beidem, für [[49 €.|neunundvierzig Euro.]]",
+      "html": "<div class=\"tag\">Der Bericht</div><h2>Welche PV-Anlage und welcher Speicher <em>zusammenpassen.</em></h2><div class=\"pair\"><div class=\"card\"><div class=\"k\">Prüfung</div><div class=\"v\">49 €</div><div class=\"d\">bis 31.01.2027</div></div><div class=\"card best\"><div class=\"k\">Im Beispiel</div><div class=\"v\">−2.940 €</div><div class=\"d\">3 statt 10 kWh</div></div></div>"
+    },
+    {
+      "dark": true,
+      "text": "Bis [[31. Januar,|einunddreißigsten Januar,]] danach [[89.|neunundachtzig.]] Speicherklar Pro, Link in der Bio.",
+      "html": "<div class=\"tag\">Ab sofort für alle</div><h1 style=\"font-size:108px\">Speicherklar Pro</h1><div class=\"price\">49 €</div><p>bis 31.01.2027, danach 89 €. Einmalig, kein Abo.</p><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel, Angebot erfunden: PLZ 45 (Essen), 9 kWp Süd 35°, Platz für 12 kWp, 3.000 kWh im Jahr, 10 kWh nutzbar für 6.000 € (18.000 € gesamt), Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre, kleinere Speicher geschätzt (30 % Fixanteil). KI-Antworten vom 19.12.2026 (ChatGPT, Claude, Gemini, Copilot). Speicherklar Pro mit Stundenwetter, 21.12.2026.</p>"
+    }
+  ]
+}

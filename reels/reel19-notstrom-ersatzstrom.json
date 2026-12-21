@@ -1,0 +1,49 @@
+{
+  "name": "reel19-notstrom-ersatzstrom",
+  "audio": "reels/vo/reel19-notstrom-ersatzstrom.mp3",
+  "wortzeiten": "reels/vo/reel19-notstrom-ersatzstrom.words.json",
+  "tempo": 1.05,
+  "format": "9:16",
+  "titel": "bernstein",
+  "cover": 1,
+  "slides": [
+    {
+      "dark": true,
+      "text": "Stromausfall, und dein Speicher ist voll. Hast du trotzdem Strom?",
+      "html": "<div class=\"hook\"><div class=\"tag\">Speicher bei Stromausfall</div><h1 style=\"font-size:110px\">Stromausfall.<br>Speicher voll.<br><em>Hast du Strom?</em></h1></div>"
+    },
+    {
+      "text": "Nicht automatisch. Nur einige Speicher können das, oft gegen Aufpreis.",
+      "html": "<div class=\"tag\">Nicht automatisch</div><h2>Nur einige Speicher können das. <em>Oft gegen Aufpreis.</em></h2>"
+    },
+    {
+      "text": "Dein Angebot soll zu dem passen, was du wirklich brauchst.",
+      "html": "<div class=\"tag\">Warum das zählt</div><h2>Zu dem, was du <em>wirklich brauchst.</em></h2><p>Nicht zu dem, was im Prospekt steht.</p>"
+    },
+    {
+      "text": "Quelle ist die Verbraucherzentrale, und ich verdiene an keiner Variante.",
+      "html": "<div class=\"tag\">Woher ich das hab</div><h2>Quelle: <em>Verbraucherzentrale.</em></h2><p>Keine Provision. Weder an Notstrom noch an Ersatzstrom.</p>"
+    },
+    {
+      "text": "Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.",
+      "html": "<div class=\"tag\">Notstrom</div><div class=\"card\"><div class=\"k\">Notstrom</div><div class=\"v\" style=\"font-size:80px\">eine Steckdose</div><div class=\"d\">für einige wenige Geräte</div></div>"
+    },
+    {
+      "text": "Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit der Wechselrichter reicht.",
+      "html": "<div class=\"tag\">Ersatzstrom</div><div class=\"card best\"><div class=\"k\">Ersatzstrom</div><div class=\"v\" style=\"font-size:80px\">das ganze Haus</div><div class=\"d\">so viel Leistung, wie der Wechselrichter liefert</div></div>"
+    },
+    {
+      "text": "Ein Durchlauferhitzer läuft dann meist nicht.",
+      "html": "<div class=\"tag\">Die Grenze</div><h2>Durchlauferhitzer: <em>meist nicht.</em></h2><p>E-Auto laden stoppen oder stark drosseln. Herd, Backofen, Fön gleichzeitig können zu viel sein.</p>"
+    },
+    {
+      "text": "Frag im Angebot, welche Variante drin ist und was sie kostet.",
+      "html": "<div class=\"tag\">Was du tun kannst</div><h2>Welche Variante? <em>Was kostet sie?</em></h2><p>Am besten schon bei der Anfrage sagen, was du willst.</p>"
+    },
+    {
+      "dark": true,
+      "text": "Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.",
+      "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Welche Größe <em>passt zu deinem Haus?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Quelle: Verbraucherzentrale, „Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?“, Stand 02.07.2026. Mein Rechner bildet Notstrom und Ersatzstrom nicht ab.</p>"
+    }
+  ]
+}

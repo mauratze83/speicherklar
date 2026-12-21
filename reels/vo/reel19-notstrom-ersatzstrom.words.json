@@ -1,0 +1,470 @@
+{
+"quelle": "ElevenLabs-Wortzeiten (Rohaudio, vor tempo)",
+"words": [
+{
+"text": "energetic]",
+"start": 0.116,
+"end": 0.142
+},
+{
+"text": "Stromausfall,",
+"start": 0.151,
+"end": 1
+},
+{
+"text": "und",
+"start": 1.12,
+"end": 1.28
+},
+{
+"text": "dein",
+"start": 1.32,
+"end": 1.52
+},
+{
+"text": "Speicher",
+"start": 1.64,
+"end": 2
+},
+{
+"text": "ist",
+"start": 2.12,
+"end": 2.24
+},
+{
+"text": "voll.",
+"start": 2.28,
+"end": 2.84
+},
+{
+"text": "Hast",
+"start": 2.88,
+"end": 2.96
+},
+{
+"text": "du",
+"start": 3.04,
+"end": 3.12
+},
+{
+"text": "trotzdem",
+"start": 3.16,
+"end": 3.52
+},
+{
+"text": "Strom?",
+"start": 3.6,
+"end": 4.04
+},
+{
+"text": "Nicht",
+"start": 4.32,
+"end": 4.56
+},
+{
+"text": "automatisch.",
+"start": 4.64,
+"end": 5.707
+},
+{
+"text": "Nur",
+"start": 5.733,
+"end": 5.92
+},
+{
+"text": "einige",
+"start": 6,
+"end": 6.32
+},
+{
+"text": "Speicher",
+"start": 6.4,
+"end": 6.72
+},
+{
+"text": "können",
+"start": 6.76,
+"end": 6.96
+},
+{
+"text": "das,",
+"start": 7.04,
+"end": 7.4
+},
+{
+"text": "oft",
+"start": 7.44,
+"end": 7.68
+},
+{
+"text": "gegen",
+"start": 7.72,
+"end": 7.92
+},
+{
+"text": "Aufpreis.",
+"start": 8,
+"end": 8.84
+},
+{
+"text": "Dein",
+"start": 8.88,
+"end": 9.12
+},
+{
+"text": "Angebot",
+"start": 9.2,
+"end": 9.52
+},
+{
+"text": "soll",
+"start": 9.6,
+"end": 9.76
+},
+{
+"text": "zu",
+"start": 9.84,
+"end": 9.92
+},
+{
+"text": "dem",
+"start": 10.04,
+"end": 10.16
+},
+{
+"text": "passen,",
+"start": 10.24,
+"end": 10.533
+},
+{
+"text": "was",
+"start": 10.587,
+"end": 10.64
+},
+{
+"text": "du",
+"start": 10.76,
+"end": 10.88
+},
+{
+"text": "wirklich",
+"start": 10.96,
+"end": 11.28
+},
+{
+"text": "brauchst.",
+"start": 11.36,
+"end": 11.96
+},
+{
+"text": "Quelle",
+"start": 12,
+"end": 12.24
+},
+{
+"text": "ist",
+"start": 12.32,
+"end": 12.4
+},
+{
+"text": "die",
+"start": 12.48,
+"end": 12.56
+},
+{
+"text": "Verbraucherzentrale,",
+"start": 12.64,
+"end": 13.72
+},
+{
+"text": "und",
+"start": 13.76,
+"end": 13.84
+},
+{
+"text": "ich",
+"start": 13.92,
+"end": 14
+},
+{
+"text": "verdiene",
+"start": 14.08,
+"end": 14.4
+},
+{
+"text": "an",
+"start": 14.48,
+"end": 14.56
+},
+{
+"text": "keiner",
+"start": 14.64,
+"end": 14.88
+},
+{
+"text": "Variante.",
+"start": 14.96,
+"end": 15.8
+},
+{
+"text": "Notstrom",
+"start": 15.84,
+"end": 16.32
+},
+{
+"text": "heißt:",
+"start": 16.4,
+"end": 17
+},
+{
+"text": "Eine",
+"start": 17.04,
+"end": 17.2
+},
+{
+"text": "Steckdose",
+"start": 17.28,
+"end": 17.76
+},
+{
+"text": "versorgt",
+"start": 17.84,
+"end": 18.24
+},
+{
+"text": "einige",
+"start": 18.32,
+"end": 18.64
+},
+{
+"text": "wenige",
+"start": 18.72,
+"end": 19.12
+},
+{
+"text": "Geräte.",
+"start": 19.2,
+"end": 19.88
+},
+{
+"text": "Ersatzstrom",
+"start": 19.92,
+"end": 20.56
+},
+{
+"text": "heißt:",
+"start": 20.64,
+"end": 21.16
+},
+{
+"text": "Das",
+"start": 21.2,
+"end": 21.36
+},
+{
+"text": "ganze",
+"start": 21.48,
+"end": 21.68
+},
+{
+"text": "Haus",
+"start": 21.76,
+"end": 21.92
+},
+{
+"text": "läuft",
+"start": 22,
+"end": 22.24
+},
+{
+"text": "weiter,",
+"start": 22.28,
+"end": 22.68
+},
+{
+"text": "so",
+"start": 22.72,
+"end": 22.8
+},
+{
+"text": "weit",
+"start": 22.92,
+"end": 23.04
+},
+{
+"text": "der",
+"start": 23.08,
+"end": 23.12
+},
+{
+"text": "Wechselrichter",
+"start": 23.2,
+"end": 23.68
+},
+{
+"text": "reicht.",
+"start": 23.76,
+"end": 24.44
+},
+{
+"text": "Ein",
+"start": 24.48,
+"end": 24.64
+},
+{
+"text": "Durchlauferhitzer",
+"start": 24.68,
+"end": 25.44
+},
+{
+"text": "läuft",
+"start": 25.56,
+"end": 25.68
+},
+{
+"text": "dann",
+"start": 25.733,
+"end": 25.84
+},
+{
+"text": "meist",
+"start": 25.88,
+"end": 26.08
+},
+{
+"text": "nicht.",
+"start": 26.16,
+"end": 26.76
+},
+{
+"text": "Frag",
+"start": 26.8,
+"end": 26.96
+},
+{
+"text": "im",
+"start": 27.04,
+"end": 27.12
+},
+{
+"text": "Angebot,",
+"start": 27.2,
+"end": 27.6
+},
+{
+"text": "welche",
+"start": 27.64,
+"end": 27.84
+},
+{
+"text": "Variante",
+"start": 27.92,
+"end": 28.32
+},
+{
+"text": "drin",
+"start": 28.36,
+"end": 28.56
+},
+{
+"text": "ist",
+"start": 28.68,
+"end": 28.8
+},
+{
+"text": "und",
+"start": 28.88,
+"end": 28.96
+},
+{
+"text": "was",
+"start": 29,
+"end": 29.04
+},
+{
+"text": "sie",
+"start": 29.12,
+"end": 29.2
+},
+{
+"text": "kostet.",
+"start": 29.28,
+"end": 29.928
+},
+{
+"text": "upbeat]",
+"start": 29.968,
+"end": 29.992
+},
+{
+"text": "Welche",
+"start": 30,
+"end": 30.24
+},
+{
+"text": "Größe",
+"start": 30.32,
+"end": 30.64
+},
+{
+"text": "zu",
+"start": 30.72,
+"end": 30.8
+},
+{
+"text": "deinem",
+"start": 30.84,
+"end": 31.12
+},
+{
+"text": "Haus",
+"start": 31.2,
+"end": 31.36
+},
+{
+"text": "passt,",
+"start": 31.44,
+"end": 31.72
+},
+{
+"text": "rechnest",
+"start": 31.76,
+"end": 32.08
+},
+{
+"text": "du",
+"start": 32.16,
+"end": 32.24
+},
+{
+"text": "kostenlos",
+"start": 32.28,
+"end": 32.8
+},
+{
+"text": "nach.",
+"start": 32.88,
+"end": 33.32
+},
+{
+"text": "Link",
+"start": 33.36,
+"end": 33.52
+},
+{
+"text": "in",
+"start": 33.6,
+"end": 33.68
+},
+{
+"text": "der",
+"start": 33.72,
+"end": 33.76
+},
+{
+"text": "Bio.",
+"start": 33.84,
+"end": 34.32
+}
+]
+}

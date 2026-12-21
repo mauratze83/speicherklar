@@ -1,0 +1,41 @@
+{
+ "name": "reel17-chatgpt-6000-kwh",
+ "audio": "reels/vo/reel17-chatgpt-6000-kwh.mp3",
+ "wortzeiten": "reels/vo/reel17-chatgpt-6000-kwh.words.json",
+ "tempo": 0.95,
+ "format": "9:16",
+ "titel": "bernstein",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[6.000 kWh|Sechstausend Kilowattstunden]] im Jahr: Ich hab ChatGPT gefragt, welcher Speicher passt.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Speichergröße mit ChatGPT</div><h1>6.000&nbsp;kWh im Jahr.<br><em>ChatGPT sagt 8&nbsp;kWh.</em></h1></div>"
+  },
+  {
+   "text": "Die Antwort: [[8 kWh.|acht Kilowattstunden.]] Mein Rechner sagt dasselbe.",
+   "html": "<div class=\"tag\">Das Ergebnis</div><div class=\"pair\"><div class=\"card\"><div class=\"k\">ChatGPT</div><div class=\"v\">8 kWh</div></div><div class=\"card best\"><div class=\"k\">Mein Rechner</div><div class=\"v\">8 kWh</div></div></div><p>Gleiche Größe. Ich war auch überrascht.</p>"
+  },
+  {
+   "text": "Gut so, denn mit zwölf statt acht bleiben dir [[908 €|neunhundertacht Euro]] weniger.",
+   "html": "<div class=\"tag\">Was zu viel Speicher kostet</div>{{wheels:908}}<h2>Euro weniger <em>mit 12 statt 8&nbsp;kWh.</em></h2><p class=\"muted\">Nach 15 Jahren. Gleiches Haus, gleiches Dach.</p>"
+  },
+  {
+   "text": "Ich hab jede Antwort nachgerechnet, ein ganzes Jahr, auch den November.",
+   "html": "<div class=\"tag\">So hab ich geprüft</div><h2>Jede KI-Antwort <em>nachgerechnet.</em></h2><p>Ein ganzes Jahr in 5-Minuten-Schritten. Auch der November.</p>"
+  },
+  {
+   "text": "Beim Geld liegt ChatGPT rund [[800 €|achthundert Euro]] unter meiner Rechnung.",
+   "html": "<div class=\"tag\">Plus nach 15 Jahren, 8 kWh</div><div class=\"pair\"><div class=\"card\"><div class=\"k\">ChatGPT</div><div class=\"v\">+2.972 €</div></div><div class=\"card best\"><div class=\"k\">Mein Rechner</div><div class=\"v\">+3.787 €</div></div></div><p>Die Größe stimmt. Der Betrag nicht.</p>"
+  },
+  {
+   "text": "Und bei Ost-West oder E-Auto gingen die Antworten der KIs auseinander.",
+   "html": "<div class=\"tag\">Wo es schwieriger wird</div><h2>Ost-West, E-Auto: <em>Antworten gehen auseinander.</em></h2><p>4 KIs, 6 Häuser, alles im Artikel.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Was passt zu deinem Verbrauch? Kostenloser Rechner, ohne Anmeldung, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Wie viel passt <em>zu deinem Verbrauch?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Frage an ChatGPT (chatgpt.com) am 19.12.2026: Essen, 9 kWp Süd, 35°, 6.000 kWh im Jahr, Speicher 500 €/kWh, Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre. Antwort: 8 kWh, +2.972 € nach 15 Jahren. Mein Rechner (sim.js), Ruhrgebiet, gleiche Werte: 8 kWh, +3.787 €; 12 kWh +2.879 €.</p>"
+  }
+ ]
+}
