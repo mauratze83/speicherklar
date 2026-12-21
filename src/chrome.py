@@ -329,7 +329,7 @@ def footer(prefix="./"):
     <span>Speicherklar ist eine Schätzung, keine Anlagen- oder Finanzberatung. Für eine Kaufentscheidung hol dir Angebote von Fachbetrieben.</span>
     <span>Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Der Rechenweg ist <a href="{prefix}methodik.html">offen</a>.</span>
     <span>Sonnendaten: PVGIS © Europäische Union, 2001–2026.</span>
-    <span><a class="soc-f" href="{IG}" target="_blank" rel="noopener">{ICON_IG}<span>Instagram @speicherklar</span></a> · <a class="soc-f" href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span>Facebook</span></a> · <a href="{prefix}#annahmen">Annahmen</a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a></span>
+    <span><a class="soc-f" href="{IG}" target="_blank" rel="noopener">{ICON_IG}<span>Instagram @speicherklar</span></a> · <a class="soc-f" href="{FB}" target="_blank" rel="noopener">{ICON_FB}<span>Facebook</span></a> · <a href="{prefix}#annahmen">Annahmen</a> · <a href="{prefix}methodik.html">Methodik</a> · <a href="{prefix}ueber-mich.html">Über mich</a> · <a href="{prefix}kontakt.html">Kontakt</a> · <a href="{prefix}impressum.html">Impressum</a> · <a href="{prefix}datenschutz.html">Datenschutz</a> · <a href="{prefix}agb.html">AGB</a> · <a href="{prefix}widerruf.html">Widerruf</a></span>
   </div>
 </footer>"""
 
