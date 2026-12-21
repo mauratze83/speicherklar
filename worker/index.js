@@ -289,6 +289,8 @@ export default {
           "line_items[0][quantity]": "1",
           // Manuel verkauft selbst (Kleinunternehmer, § 19 UStG); Stripe ist nur Zahlungsdienst.
           // Zahlungsarten (Karte, Apple/Google Pay, PayPal) kommen aus den Einstellungen im Stripe-Dashboard.
+          // Managed Payments ist im Stripe-Konto Standard, deshalb ausdrücklich aus.
+          "managed_payments[enabled]": "false",
           locale: "de",
           submit_type: "pay",
           // Pflicht-Häkchen: sofortige Freischaltung, Widerrufsrecht erlischt (§ 356 Abs. 5 BGB).
