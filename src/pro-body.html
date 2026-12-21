@@ -6,11 +6,12 @@
       <div class="eyebrow">Speicherklar Pro · Die zweite Rechnung zu deinem Angebot</div>
       <h1>Dein Angebot soll zu deinem Haus passen. <em>Prüf’s, bevor du unterschreibst.</em></h1>
       <p class="lede">Ob Speicher und PV-Anlage für deinen Verbrauch und dein Dach zu groß, zu klein oder richtig sind, steht in keinem Angebot. Ich rechne es nach. Ich verdiene nichts an deinem Speicher. Weder am großen noch am kleinen.</p>
-      <p class="lede">Die Ampel bekommst du sofort und kostenlos. Der Bericht zeigt, was zu deinem Dach passt und was du deinen Installateur fragen solltest.</p>
       <div class="hero-cta"><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a> <a class="btn btn-on btn-line" href="#offer">Angebot kostenlos prüfen</a></div>
-      <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <b class="js-price">49 €</b> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></p>
-      <p class="hero-refund"><span class="tick" aria-hidden="true">✓</span> <span><b>14 Tage Geld zurück</b>, wenn dir der Bericht nicht hilft. <a href="#geld-zurueck">So läuft das</a></span></p>
-      <p class="hero-price"><b><span class="js-price">49 €</span> einmalig.</b> Kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen, Berichte als PDF zum Behalten.</p>
+      <ul class="hero-ticks">
+        <li><span><b><span class="js-price">49 €</span> einmalig</b>, kein Abo. Sofort freigeschaltet, 90 Tage beliebig viele Angebote prüfen.</span></li>
+        <li class="js-intro"><span><span class="frist-tag">Einführungspreis</span> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></span></li>
+        <li><span><b>14 Tage Geld zurück</b>, wenn dir der Bericht nicht hilft. <a href="#geld-zurueck">So läuft das</a></span></li>
+      </ul>
       <p class="hero-proof">Im <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 5 statt 10 kWh Speicher, geschätzt <b>2.275 € weniger</b> in der Anschaffung. <small>Beispiel, keine Zusage für dein Angebot.</small></p>
       <div class="hero-more"><!--VIDEO--></div>
       </div>
@@ -165,34 +166,46 @@
       </div>
       <div class="buy" id="buy">
         <h3>Dann der vollständige Bericht</h3>
-        <ul class="checks">
-          <li>Beste Kombination aus PV-Größe und Speicher für dein Dach, in Euro</li>
-          <li>Welche Speichergröße passt und was sie in der Anschaffung spart</li>
-          <li>Ersparnis, Amortisation und Bilanz für Angebot und passende Größe, mit Spanne: was übrig bleibt, wenn der Speicher weniger oder mehr bringt</li>
-          <li>Gerechnet mit dem Wetter in deinem PLZ-Gebiet: Sonne, Wolken und Temperatur Stunde für Stunde, gegengeprüft mit allen zehn Wetterjahren 2014–2023</li>
-          <li>November gegen Juli: wann dein Speicher voll wird und wann nicht</li>
-          <li>Wie sich die richtige Größe mit dem EEG 2027 verschiebt, dazu Strompreis, E-Auto und Wärmepumpe</li>
-          <li>Dynamischer Stromtarif und Modul 3: was dein Speicher damit bringen kann, als Spanne von ohne bis mit kluger Steuerung</li>
-          <li>Fragen an deinen Installateur, passend zu deinem Angebot</li>
-        </ul>
-        <div class="lohnt">
-          <h4>Was die Prüfung im Beispiel bringt</h4>
-          <div class="lohnt-row lohnt-big"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
-          <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
-          <div class="lohnt-row"><span>Speicherklar Pro, einmalig</span> <b class="js-price">49 €</b></div>
-          <p class="note">Aus dem <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 9 kWp Süd, 10 kWh Speicher für 6.500 €, PLZ-Gebiet 47, 4.500 kWh Haushalt, 15 Jahre. Was bei dir rauskommt, hängt von deinem Angebot ab. Passt es, steht das genauso im Bericht.</p>
+        <div class="tabs" role="tablist" aria-label="Der Bericht">
+          <button type="button" role="tab" id="tab-drin" aria-controls="tp-drin" aria-selected="true">Was drin ist</button>
+          <button type="button" role="tab" id="tab-bsp" aria-controls="tp-bsp" aria-selected="false" tabindex="-1">Beispiel</button>
+          <button type="button" role="tab" id="tab-zahl" aria-controls="tp-zahl" aria-selected="false" tabindex="-1">Laufzeit und Daten</button>
+        </div>
+        <div class="tabp" role="tabpanel" id="tp-drin" aria-labelledby="tab-drin">
+          <ul class="checks">
+            <li>Beste Kombination aus PV-Größe und Speicher für dein Dach, in Euro</li>
+            <li>Welche Speichergröße passt und was sie in der Anschaffung spart</li>
+            <li>Ersparnis, Amortisation und Bilanz für Angebot und passende Größe, mit Spanne: was übrig bleibt, wenn der Speicher weniger oder mehr bringt</li>
+            <li>Gerechnet mit dem Wetter in deinem PLZ-Gebiet: Sonne, Wolken und Temperatur Stunde für Stunde, gegengeprüft mit allen zehn Wetterjahren 2014–2023</li>
+            <li>November gegen Juli: wann dein Speicher voll wird und wann nicht</li>
+            <li>Wie sich die richtige Größe mit dem EEG 2027 verschiebt, dazu Strompreis, E-Auto und Wärmepumpe</li>
+            <li>Dynamischer Stromtarif und Modul 3: was dein Speicher damit bringen kann, als Spanne von ohne bis mit kluger Steuerung</li>
+            <li>Fragen an deinen Installateur, passend zu deinem Angebot</li>
+          </ul>
+        </div>
+        <div class="tabp" role="tabpanel" id="tp-bsp" aria-labelledby="tab-bsp" hidden>
+          <div class="lohnt">
+            <h4>Was die Prüfung im Beispiel bringt</h4>
+            <div class="lohnt-row lohnt-big"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
+            <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
+            <div class="lohnt-row"><span>Speicherklar Pro, einmalig</span> <b class="js-price">49 €</b></div>
+            <p class="note">Aus dem <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 9 kWp Süd, 10 kWh Speicher für 6.500 €, PLZ-Gebiet 47, 4.500 kWh Haushalt, 15 Jahre. Was bei dir rauskommt, hängt von deinem Angebot ab. Passt es, steht das genauso im Bericht.</p>
+          </div>
+          <p class="note"><a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF, 9 Seiten)</a>: der vollständige Bericht für ein Beispielangebot mit 9 kWp und 10 kWh. Jede Seite beantwortet eine Frage zu deinem Angebot, von der Speichergröße bis zu den Fragen an deinen Installateur.</p>
+        </div>
+        <div class="tabp" role="tabpanel" id="tp-zahl" aria-labelledby="tab-zahl" hidden>
+          <p class="note">Einmal zahlen, 90 Tage ab Freischaltung nutzen. In der Zeit prüfst du beliebig viele Angebote, auch die von anderen Installateuren. Deine PDF-Berichte bleiben dauerhaft deine. Kein Abo, keine automatische Verlängerung. Brauchst du länger, reicht eine Mail an kontakt@speicherklar.de, dann verlängere ich kostenlos.</p>
+          <p class="note">Keine Weitergabe an Installateure. Deine Mail nutze ich nur für deinen Lizenzschlüssel, nicht für einen Newsletter. Speicherklar bekommt kein Geld von Herstellern oder Installateuren. Der Bericht rechnet nur mit deinen Angaben, dem Wetter deines PLZ-Gebiets und dem <a href="../methodik.html">offenen Rechenkern</a>.</p>
         </div>
         <!--BEW-KURZ-->
-        <p class="note"><a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF, 9 Seiten)</a>: der vollständige Bericht für ein Beispielangebot mit 9 kWp und 10 kWh. Jede Seite beantwortet eine Frage zu deinem Angebot, von der Speichergröße bis zu den Fragen an deinen Installateur.</p>
         <div class="buyrow">
           <div class="price" id="b-price">49 € <small>einmalig</small></div>
           <a class="btn btn-on" id="b-btn" href="#" target="_blank" rel="noopener" data-ort="preisblock">Bericht freischalten</a>
         </div>
-        <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <b class="js-price">49 €</b> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></p>
-        <div class="refund" id="geld-zurueck"><p class="refund-h"><span class="tick" aria-hidden="true">✓</span> <b>14 Tage Geld zurück</b></p><p>Hilft dir der Bericht nicht, schreib mir innerhalb von 14 Tagen nach dem Kauf an <a href="mailto:kontakt@speicherklar.de?subject=Geld%20zur%C3%BCck%20f%C3%BCr%20Speicherklar%20Pro">kontakt@speicherklar.de</a>. Ein Satz dazu, warum er dir nicht geholfen hat, macht den Bericht für die Nächsten besser. Dein Geld bekommst du auch ohne Begründung zurück. Mit der Erstattung wird dein Schlüssel gesperrt. Diese Zusage gebe ich freiwillig, deine gesetzlichen Rechte bleiben davon unberührt.</p></div>
         <p class="note" id="b-note"></p>
-        <p class="note">Einmal zahlen, 90 Tage ab Freischaltung nutzen. In der Zeit prüfst du beliebig viele Angebote, auch die von anderen Installateuren. Deine PDF-Berichte bleiben dauerhaft deine. Kein Abo, keine automatische Verlängerung. Brauchst du länger, reicht eine Mail an kontakt@speicherklar.de, dann verlängere ich kostenlos.</p>
-        <p class="note">Keine Weitergabe an Installateure. Deine Mail nutze ich nur für deinen Lizenzschlüssel, nicht für einen Newsletter. Speicherklar bekommt kein Geld von Herstellern oder Installateuren. Der Bericht rechnet nur mit deinen Angaben, dem Wetter deines PLZ-Gebiets und dem <a href="../methodik.html">offenen Rechenkern</a>.</p>
+        <p class="frist js-intro"><span class="frist-tag">Einführungspreis</span> <b class="js-price">49 €</b> bis 31.01.2027, danach <b>89 €</b>. <span class="js-days"></span></p>
+        <div class="refund" id="geld-zurueck"><p class="refund-h"><span class="tick" aria-hidden="true">✓</span> <b>14 Tage Geld zurück</b></p><p>Hilft dir der Bericht nicht, bekommst du dein Geld zurück, auch ohne Begründung.</p>
+          <details class="refund-more"><summary>So läuft das</summary><p>Hilft dir der Bericht nicht, schreib mir innerhalb von 14 Tagen nach dem Kauf an <a href="mailto:kontakt@speicherklar.de?subject=Geld%20zur%C3%BCck%20f%C3%BCr%20Speicherklar%20Pro">kontakt@speicherklar.de</a>. Ein Satz dazu, warum er dir nicht geholfen hat, macht den Bericht für die Nächsten besser. Dein Geld bekommst du auch ohne Begründung zurück. Mit der Erstattung wird dein Schlüssel gesperrt. Diese Zusage gebe ich freiwillig, deine gesetzlichen Rechte bleiben davon unberührt.</p></details></div>
       </div>
       <div class="mykey" id="mykey" hidden>
         <span class="flabel">Dein Lizenzschlüssel</span>
@@ -222,17 +235,6 @@
   <section class="wrap vergleich" id="vergleich" aria-labelledby="vergleich-h">
     <!--VERGLEICH-->
     <p class="vgl-cta"><a class="btn btn-on btn-sun" href="#offer">Angebot eintragen</a></p>
-  </section>
-
-  <section class="wrap wer" id="wer" aria-labelledby="wer-h">
-    <div class="wer-card">
-      <img class="wer-foto" src="../img/manuel-frei-320.webp" srcset="../img/manuel-frei-320.webp 320w, ../img/manuel-frei-640.webp 640w" sizes="160px" width="320" height="320" loading="lazy" decoding="async" alt="Manuel Maurer, der Macher von Speicherklar">
-      <div class="wer-text">
-        <h2 id="wer-h">Wer dahinter steckt</h2>
-        <p>Ich bin Manuel. Verkäufer rechnen mit Juli, ich rechne auch mit November. Speicherklar rechnet dein Angebot über das ganze Jahr, ohne Provision und mit offener Rechnung – geprüft gegen 30 echte Häuser.</p>
-        <p class="wer-links"><a href="../ueber-mich.html">Mehr über mich</a> <span aria-hidden="true">·</span> <a href="../methodik.html">So rechne ich</a></p>
-      </div>
-    </div>
   </section>
 
   <section class="report-wrap" id="report-wrap" tabindex="-1" aria-label="Dein Bericht" hidden>

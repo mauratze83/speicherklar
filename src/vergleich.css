@@ -17,3 +17,26 @@
 #pro .vergleich h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;text-wrap:balance}
 #pro .vergleich .sub{margin:0 0 8px;color:var(--muted)}
 @media (max-width:560px){#pro .vergleich{padding:18px 14px}}
+/* Aufklapper (seit 21.12.2026): Vergleich auf Startseite und /pro/, Annahmen auf der Startseite. Inhalt bleibt im HTML, auch für Suchmaschinen */
+.acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:12px;align-items:center}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sun);color:var(--sun-ink);font-size:24px;font-weight:700;line-height:1}
+.acc[open]>summary::after{content:"–"}
+.acc>summary h2{margin:0 0 4px}
+.acc-sub{display:block;color:var(--muted);font-size:15.5px}
+.acc>summary:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:6px}
+.acc-body{margin-top:14px}
+.vergleich .acc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+#pro .vergleich .acc{border:0;padding:0}
+.vergleich .acc>summary h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(20px,2.4vw,26px);text-wrap:balance}
+@media (max-width:560px){.vergleich .acc{padding:16px 14px}}
+@media print{.acc>summary::after{display:none}}
+/* Wer dahinter steckt (src/vorteile.html, seit 21.12.2026 über den Kacheln auf Startseite und /pro/); nach dem Freischalten ausgeblendet */
+.wer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin:0 0 16px}
+.wer[hidden]{display:none}
+.wer-foto{display:block;width:120px;height:120px;border-radius:50%;background:var(--sun-soft);object-fit:cover;object-position:50% 0}
+.wer h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(20px,2.2vw,24px);margin:0 0 6px}
+.wer-text p{margin:0;font-size:16.5px;line-height:1.55}
+.wer-text .wer-links{margin-top:8px;font-size:15px;font-weight:600}
+@media (max-width:640px){.wer{grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}.wer-foto{width:72px;height:72px}.wer-text p{font-size:15.5px}}
+@media print{.wer{display:none}}

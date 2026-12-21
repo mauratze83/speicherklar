@@ -427,7 +427,7 @@
     var days = intro ? Math.round((Date.parse(C.introUntil + "T12:00:00Z") - Date.parse(today() + "T12:00:00Z")) / 864e5) + 1 : 0;
     [].forEach.call(document.querySelectorAll(".js-days"), function (el) { el.textContent = days > 1 ? "Noch " + days + " Tage." : "Nur noch heute."; });
     var btn = $("b-btn");
-    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy, .hero-refund"));
+    var heroBuy = [].slice.call(document.querySelectorAll(".js-buy, .hero-ticks"));
     [].forEach.call(document.querySelectorAll(".js-intro"), function (el) { el.hidden = !intro; });
     if (open) {
       btn.href = "#"; btn.textContent = "Bericht freischalten · " + price + " €"; btn.removeAttribute("target");
@@ -525,7 +525,7 @@
   function unlock(key, email, until) {
     showUntil(until);
     state.unlocked = true; state.licEmail = email || ""; $("buy").hidden = true; $("keybox").hidden = true; $("vergleich").hidden = true; if ($("wer")) $("wer").hidden = true;
-    [].forEach.call(document.querySelectorAll(".js-buy, .hero-refund, .frist"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
+    [].forEach.call(document.querySelectorAll(".js-buy, .hero-ticks, .frist"), function (el) { el.hidden = true; }); if (stickyBuy.upd) stickyBuy.upd(); $("teaser").classList.add("unlocked");
     BEWERTEN.show("ampel", false);
     showKey(key);
     if (state.result) renderReport();
@@ -943,6 +943,34 @@
   $("print").addEventListener("click", function () { track("pro-pdf"); window.print(); });
   $("edit").addEventListener("click", function () { showStep(1); });
   window.addEventListener("beforeprint", function () { document.title = "Speicherklar Angebots-Check " + (state.input && state.input.model ? state.input.model : ""); });
+
+  // ---------- Reiter im Kaufkasten, Aufklapper (seit 21.12.2026) ----------
+  (function () {
+    var tabs = [].slice.call(document.querySelectorAll('#buy [role="tab"]'));
+    function pick(t, focus) {
+      tabs.forEach(function (x) {
+        var on = x === t;
+        x.setAttribute("aria-selected", on ? "true" : "false"); x.tabIndex = on ? 0 : -1;
+        $(x.getAttribute("aria-controls")).hidden = !on;
+      });
+      if (focus) t.focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { if (t.getAttribute("aria-selected") !== "true") { pick(t); track("aufklappen", { was: "reiter-" + t.id.slice(4) }); } });
+      t.addEventListener("keydown", function (e) {
+        var k = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0;
+        if (k) { e.preventDefault(); pick(tabs[(i + k + tabs.length) % tabs.length], true); }
+      });
+    });
+    // „So läuft das“ im Kopf öffnet die Zusage im Preisblock
+    [].forEach.call(document.querySelectorAll('a[href="#geld-zurueck"]'), function (a) {
+      a.addEventListener("click", function () { var d = document.querySelector("#geld-zurueck .refund-more"); if (d) d.open = true; });
+    });
+    [].forEach.call(document.querySelectorAll("details.acc[data-was]"), function (d) {
+      var done = false;
+      d.addEventListener("toggle", function () { if (d.open && !done) { done = true; track("aufklappen", { was: d.getAttribute("data-was") }); } });
+    });
+  })();
 
   // ---------- Start ----------
   var start = fromHash() || load(KEY_IN) || { roofs: [{ kwp: "", aspect: 0, tilt: 35 }], cons: 4500, price: 33, feed: 7.7, life: 15 };

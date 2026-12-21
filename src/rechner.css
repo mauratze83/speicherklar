@@ -29,3 +29,5 @@
 .res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .res-body[hidden],.leer-box[hidden]{display:none}
 .res-tag{margin:0;background:var(--sun-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+/* Annahmen aufgeklappt erst auf Tipp (seit 21.12.2026), Band deshalb niedriger */
+#annahmen.how.band{padding-block:28px 24px}
