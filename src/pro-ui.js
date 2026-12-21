@@ -267,7 +267,33 @@
       '<a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="ampel">Bericht freischalten · ' + BUY.price + " €</a>" +
       '<p class="gap-frist">' + (BUY.intro ? "Einführungspreis bis " + dateDe(C.introUntil) + ", ab " + dateDe(nextDay(C.introUntil)) + " " + C.regularPrice + "\u00a0€. " : "") +
       "14 Tage Geld zurück.</p></div>" : "";
-    var s = '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
+    // Nächster Schritt (seit 21.12.2026, Entscheidung Manuel nach Umsatz-Review: nach roten Ampeln klickte niemand weiter):
+    // eine Frage an den Installateur kostenlos, passend zum wichtigsten Punkt der Ampel; die übrigen Fragen stehen im Bericht
+    var ask = null, band = r.storeBand;
+    var askStore = ["Frag nach dem Speicherpreis.", "Dein Speicher kostet " + nf0.format(Math.round(r.storePerKwh)) + " € je kWh, üblich sind " + nf0.format(band.lo) + " bis " + nf0.format(band.hi) + " €.", "Wie setzt sich der Speicherpreis zusammen? Bitte Speicher, Wechselrichter, Montage und Zählerschrank einzeln."];
+    if (t.storeRate === "teuer") ask = askStore;
+    else if (t.verdict === "nolohn")
+      ask = ["Frag nach dem Preis ohne Speicher.", "Bei diesem Preis holt kein Speicher seine Kosten herein.", "Was kostet die Anlage ohne Speicher, und lässt sich ein Speicher später nachrüsten?"];
+    else if (t.pvRate === "teuer")
+      ask = ["Frag nach dem Preis der PV-Anlage.", "Die PV-Anlage liegt je kWp über der üblichen Spanne.", "Was ist im Preis der PV-Anlage enthalten? Bitte Module, Wechselrichter, Gerüst, Zählerschrank und Anmeldung einzeln."];
+    else if (t.verdict === "gross")
+      ask = ["Frag nach einem kleineren Speicher.", "Der Speicher ist größer, als es sich für deinen Haushalt rechnet.", "Ist der Speicher modular, und was kostet dasselbe System mit weniger Kapazität?"];
+    else if (t.verdict === "klein")
+      ask = ["Frag nach einem größeren Speicher.", "Ein etwas größerer Speicher würde sich für deinen Haushalt besser rechnen.", "Ist der Speicher modular, und was kostet ein weiteres Modul?"];
+    else if (t.pvSize === "mehr" || t.pvSize === "offen")
+      ask = ["Frag nach mehr Modulen.", "Mehr Leistung auf dem Dach würde sich lohnen.", "Passen mehr Module aufs Dach, und was kostet jedes zusätzliche kWp?"];
+    else if (t.pvSize === "weniger")
+      ask = ["Frag nach einer kleineren Anlage.", "Eine kleinere PV-Anlage würde fast genauso viel bringen.", "Was kostet die Anlage mit weniger Modulen?"];
+    else if (t.storeRate === "hoch") ask = askStore;
+    else if (t.pvRate === "hoch")
+      ask = ["Frag nach dem Preis der PV-Anlage.", "Die PV-Anlage liegt je kWp eher am oberen Rand der üblichen Spanne.", "Was ist im Preis der PV-Anlage enthalten? Bitte Module, Wechselrichter, Gerüst, Zählerschrank und Anmeldung einzeln."];
+    var more = Math.max(0, r.questions.length - 1), ZAHL = ["", "Eine", "Zwei", "Drei", "Vier", "Fünf", "Sechs", "Sieben", "Acht", "Neun", "Zehn", "Elf", "Zwölf"];
+    var step = ask ? '<div class="gap gap-open gap-step"><h3>Nächster Schritt: ' + ask[0] + "</h3>" +
+      "<p>" + ask[1] + " Bevor du unterschreibst, frag deinen Installateur:</p>" +
+      '<blockquote class="gap-q" id="t-gap-q">' + ask[2] + "</blockquote>" +
+      '<p><button type="button" class="btn btn-on btn-line js-copy-q">Frage kopieren</button></p>' +
+      (more ? "<p>" + (ZAHL[more] || more) + (more === 1 ? " weitere Frage zu deinem Angebot steht" : " weitere Fragen zu deinem Angebot stehen") + " im Bericht, mit Begründung und zum Ausdrucken.</p>" : "") + "</div>" : "";
+    var s = step + '<div class="gap" id="t-gap"><h3>Was die Ampel nicht sagt</h3>' +
       (open && t.storeInv ? '<p class="gap-na">' + invText + "</p>" : open ? '<p class="gap-na">' + (open === 2 ? "Zwei Punkte sind offen, weil die Preise fehlen. " : "Ein Punkt ist offen, weil ein Preis fehlt. ") + priceLink + "</p>" : "") + "<ul>";
     // Größenordnung statt Betrag (seit 15.12.2026): sagt, ob sich Nachverhandeln lohnen kann, ohne den Bericht zu verraten
     var pz = r.pvSize, diff = pz.best.total - (pz.offer.pvNet + r.offer.net);
