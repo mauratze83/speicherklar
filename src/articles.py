@@ -1110,7 +1110,7 @@ ARTICLES = [
 <li><b>Das Angebot hat 8 kWh oder mehr.</b> Bei 3.000 kWh holt ein 10-kWh-Speicher seine Kosten im Beispiel gerade so in 15 Jahren rein. Frag nach, warum die Größe so gewählt ist. Gute Gründe sind ein E-Auto oder eine Wärmepumpe, die bald kommen.</li>
 <li><b>Du erwartest Unabhängigkeit im Winter.</b> Im Dezember fehlt Solarstrom, kein Speicher kann ihn herzaubern.</li>
 </ul>
-<p>Was das Modell nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife. Der Strompreis bleibt 15 Jahre bei 33 ct. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
+<p>Was der kostenlose Rechner nicht abbildet: Notstrom, Verschattung und Alterung des Speichers. Dynamische Stromtarife und Modul 3 rechnet <a href="../pro/">Speicherklar Pro</a> in einem eigenen Abschnitt, mehr unter <a href="dynamischer-stromtarif-speicher.html">Dynamischer Stromtarif mit Speicher</a>. Der Strompreis bleibt 15 Jahre bei 33 ct. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
 
 <h2>Du hast schon ein Angebot?</h2>
 <p>Dein Speicher soll zu deinem Haus passen, auch wenn der Verbrauch klein ist. Ich verdiene nichts daran, ob du 3, 4 oder 10 kWh kaufst. Trag im <a href="../#rechner">Rechner</a> deinen Verbrauch, dein Dach und deinen Speicherpreis ein, dann siehst du die beste Größe für dein Haus. Liegt ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot. Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen. Passt dein Angebot, sage ich dir das auch.</p>
@@ -1192,7 +1192,7 @@ ARTICLES = [
 <li><b>Der Speicher ist teuer.</b> Ab etwa 1.000 € je kWh bleibt im Beispiel nur ein kleiner Speicher mit 4 kWh übrig, und das Plus schrumpft auf +846 €.</li>
 <li><b>Du bist tagsüber viel zu Hause.</b> Der Rechner nutzt für den Haushalt ein typisches Lastprofil mit Spitzen morgens und abends. Wer im Homeoffice arbeitet, verbraucht mehr Solarstrom direkt. Dann passt eher eine kleinere Größe. Wie viel kleiner, bildet das Modell nicht ab.</li>
 </ul>
-<p>Was das Modell nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife. Der Strompreis bleibt 15 Jahre bei 33 ct. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
+<p>Was der kostenlose Rechner nicht abbildet: Notstrom, Verschattung und Alterung des Speichers. Dynamische Stromtarife und Modul 3 rechnet <a href="../pro/">Speicherklar Pro</a> in einem eigenen Abschnitt, mehr unter <a href="dynamischer-stromtarif-speicher.html">Dynamischer Stromtarif mit Speicher</a>. Der Strompreis bleibt 15 Jahre bei 33 ct. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
 
 <h2>Rechne dein Haus</h2>
 <p>Dein Speicher soll zu deinem Haus passen: zu deinem Verbrauch, deinem Dach und auch zum November. Ich verdiene nichts daran, ob du 6, 8 oder 12 kWh kaufst. Trag im <a href="../#rechner">Rechner</a> Haushaltsstrom, E-Auto und Wärmepumpe getrennt ein, dazu dein Dach und deinen Speicherpreis. Dann siehst du die beste Größe für dein Haus. Liegt schon ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel. Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen. Passt dein Angebot, sage ich dir das auch.</p>
@@ -1251,7 +1251,7 @@ ARTICLES = [
 <li><b>Die Größe der PV-Anlage.</b> Alle Fragen gingen von 9 kWp aus, und keine KI hat eine andere Anlagengröße vorgeschlagen. Ob mehr Module sich lohnen, bleibt offen.</li>
 <li><b>Den Verlauf.</b> Dieselbe Frage kann im nächsten Chat eine andere Antwort bekommen. Den Rechenweg zeigen die KIs meist nicht.</li>
 </ul>
-<p>Mein Rechner hat auch Grenzen. Er bildet Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife nicht ab. Der Strompreis bleibt 15 Jahre bei 33 ct, das Wetter ist ein echtes Jahr (2020) für die Region. Wie gut er echte Häuser trifft, habe ich an 30 gemessenen Häusern und meiner eigenen Anlage geprüft: <a href="stromspeicher-rechner-test-echte-daten.html">Stromspeicher-Rechner im Test mit echten Daten</a>.</p>
+<p>Mein Rechner hat auch Grenzen. Er bildet Notstrom, Verschattung und Alterung des Speichers nicht ab. Dynamische Stromtarife und Modul 3 rechnet Speicherklar Pro in einem eigenen Abschnitt, mehr unter <a href="dynamischer-stromtarif-speicher.html">Dynamischer Stromtarif mit Speicher</a>. Der Strompreis bleibt 15 Jahre bei 33 ct, das Wetter ist ein echtes Jahr (2020) für die Region. Wie gut er echte Häuser trifft, habe ich an 30 gemessenen Häusern und meiner eigenen Anlage geprüft: <a href="stromspeicher-rechner-test-echte-daten.html">Stromspeicher-Rechner im Test mit echten Daten</a>.</p>
 
 <h2>Wann die KI-Antwort eher nicht reicht</h2>
 <ul>
