@@ -229,8 +229,18 @@ a.btn[aria-disabled=true]{cursor:not-allowed;opacity:.55}
 .hero-ticks li[hidden]{display:none}
 .hero-ticks .js-days{font-weight:600;white-space:nowrap}
 .hero-ticks a{white-space:nowrap}
-.hero-proof{margin:8px 0 0;font-size:15.5px;line-height:1.45}
-.hero-proof small{display:block;color:var(--muted);font-size:13px}
+/* Vorher-nachher-Karte im Kopf (seit 21.12.2026, Zahlen aus dem Musterbericht, bei neuem Musterbericht mitziehen) */
+.ex-card{margin:18px 0 0;border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px 16px;display:grid;gap:10px;max-width:560px}
+.ex-head{margin:0;font-size:13px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.ex-cols{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);gap:10px;align-items:center}
+.ex-col{border-radius:8px;padding:10px 12px;border:1px solid var(--line)}
+.ex-col.neu{border-color:var(--pos);background:color-mix(in srgb,var(--pos) 8%,transparent)}
+.ex-col small{display:block;font-size:12.5px;color:var(--muted)}
+.ex-col b{display:block;font-family:var(--f-display);font-weight:800;font-size:24px;line-height:1.15}
+.ex-col span{display:block;font-size:13.5px}
+.ex-arrow{font-size:22px;color:var(--muted)}
+.ex-res{margin:0;font-size:15.5px;line-height:1.45}
+.ex-note{margin:0;font-size:12.5px;color:var(--muted)}
 .hero-more{margin-top:10px}
 .hero-more:empty{display:none}
 .lohnt-big{font-size:17px}
