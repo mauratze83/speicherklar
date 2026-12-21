@@ -416,3 +416,9 @@
   if(intro&&today>intro){document.getElementById("pro-price").innerHTML=b.getAttribute("data-regular")+" € <small>einmalig</small>";document.getElementById("pro-intro").hidden=true;[].forEach.call(document.querySelectorAll(".js-price"),function(el){el.textContent=b.getAttribute("data-regular")+" €";});}
   if(pub&&today>=pub){document.getElementById("pro-buy").hidden=false;document.getElementById("pro-tag").textContent="Speicherklar Pro";}
 })();
+
+// Aufklapper (Annahmen, Vergleich, seit 21.12.2026): einmal je Seitenaufruf zählen, mit was
+[].forEach.call(document.querySelectorAll("details.acc[data-was]"), function (d) {
+  var done = false;
+  d.addEventListener("toggle", function () { if (d.open && !done) { done = true; try { if (window.umami) window.umami.track("aufklappen", { was: d.getAttribute("data-was") }); } catch (e) {} } });
+});

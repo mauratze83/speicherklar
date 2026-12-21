@@ -496,6 +496,29 @@ fieldset>.hint{font-size:13px;color:var(--muted)}
 #pro .vergleich h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(22px,2.6vw,28px);margin:0 0 6px;text-wrap:balance}
 #pro .vergleich .sub{margin:0 0 8px;color:var(--muted)}
 @media (max-width:560px){#pro .vergleich{padding:18px 14px}}
+/* Aufklapper (seit 21.12.2026): Vergleich auf Startseite und /pro/, Annahmen auf der Startseite. Inhalt bleibt im HTML, auch für Suchmaschinen */
+.acc>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:minmax(0,1fr) 36px;gap:12px;align-items:center}
+.acc>summary::-webkit-details-marker{display:none}
+.acc>summary::after{content:"+";display:grid;place-items:center;width:36px;height:36px;border-radius:50%;border:1.5px solid var(--sun);color:var(--sun-ink);font-size:24px;font-weight:700;line-height:1}
+.acc[open]>summary::after{content:"–"}
+.acc>summary h2{margin:0 0 4px}
+.acc-sub{display:block;color:var(--muted);font-size:15.5px}
+.acc>summary:focus-visible{outline:2px solid var(--sun);outline-offset:4px;border-radius:6px}
+.acc-body{margin-top:14px}
+.vergleich .acc{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:20px 22px}
+#pro .vergleich .acc{border:0;padding:0}
+.vergleich .acc>summary h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(20px,2.4vw,26px);text-wrap:balance}
+@media (max-width:560px){.vergleich .acc{padding:16px 14px}}
+@media print{.acc>summary::after{display:none}}
+/* Wer dahinter steckt (src/vorteile.html, seit 21.12.2026 über den Kacheln auf Startseite und /pro/); nach dem Freischalten ausgeblendet */
+.wer{display:grid;grid-template-columns:120px minmax(0,1fr);gap:22px;align-items:center;margin:0 0 16px}
+.wer[hidden]{display:none}
+.wer-foto{display:block;width:120px;height:120px;border-radius:50%;background:var(--sun-soft);object-fit:cover;object-position:50% 0}
+.wer h2{font-family:var(--f-display);font-stretch:110%;font-weight:800;font-size:clamp(20px,2.2vw,24px);margin:0 0 6px}
+.wer-text p{margin:0;font-size:16.5px;line-height:1.55}
+.wer-text .wer-links{margin-top:8px;font-size:15px;font-weight:600}
+@media (max-width:640px){.wer{grid-template-columns:72px minmax(0,1fr);gap:14px;align-items:start}.wer-foto{width:72px;height:72px}.wer-text p{font-size:15.5px}}
+@media print{.wer{display:none}}
 /* Nur Startseite: Rechner startet ohne Beispielwerte (seit 03.12.2026). Eingebunden von build.py nur in index.html. */
 .req{font-family:var(--f-mono);font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--sun-ink);background:var(--sun-soft);border-radius:4px;padding:1px 6px;margin-left:6px;vertical-align:2px}
 .field.need.ok .req{display:none}
@@ -527,6 +550,8 @@ fieldset>.hint{font-size:13px;color:var(--muted)}
 .res-body{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;align-content:start}
 .res-body[hidden],.leer-box[hidden]{display:none}
 .res-tag{margin:0;background:var(--sun-soft);border-radius:8px;padding:10px 12px;font-size:14.5px}
+/* Annahmen aufgeklappt erst auf Tipp (seit 21.12.2026), Band deshalb niedriger */
+#annahmen.how.band{padding-block:28px 24px}
 /* Bewertungsformular für Rechner und kostenlose Ampel (src/bewerten.js); Grundstil wie das Käufer-Formular in pro.css */
 .bw-form{max-width:760px;margin:28px auto 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:22px;display:grid;gap:4px}
 .bw-form h2{font-family:var(--f-display);font-stretch:105%;font-size:20px;margin:0 0 4px}
@@ -575,9 +600,8 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <h1>Verkäufer rechnen mit Juli. <em>Ich rechne auch mit November.</em></h1>
       </div>
       <div class="hero-body">
-      <p class="lede">Speicher und PV-Anlage sollen zu deinem Haus passen, auch an einem dunklen Novemberabend. Deshalb spielt der Rechner ein ganzes Jahr in 5-Minuten-Schritten durch, mit Sonnendaten der EU-Kommission für deine Region, trüben Wochen und Abendspitzen. Am Ende siehst du, ob sich ein Speicher lohnt und welche Größe am meisten bringt.</p>
+      <p class="lede">Speicher und PV-Anlage sollen zu deinem Haus passen, auch an einem dunklen Novemberabend. Deshalb spielt der Rechner ein ganzes Jahr in 5-Minuten-Schritten durch, mit Sonnendaten der EU-Kommission für deine Region. Am Ende siehst du, ob sich ein Speicher lohnt und welche Größe am meisten bringt.</p>
       <div class="hero-cta"><a class="btn btn-on btn-sun" href="#rechner">Jetzt rechnen</a> <a class="btn btn-on btn-line" href="pro/" data-umami-event="start-zu-pro" data-umami-event-ort="kopf">Angebot prüfen</a></div>
-      <p class="hero-pro">Du hast schon ein Angebot? Mit <a href="pro/" data-umami-event="start-zu-pro" data-umami-event-ort="kopf-text">Speicherklar Pro</a> bekommst du eine erste Einschätzung kostenlos, als Ampel: grün, gelb oder rot. Der Bericht zeigt dann die beste Kombination aus PV-Anlage und Speicher für dein Dach.</p>
       <div class="hero-vid"><button type="button" class="vid-open" data-vid-ort="start"><svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="7.25" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.5 5.2v5.6L11 8z" fill="currentColor"/></svg> <span>In 75 Sekunden erklärt</span></button></div>
       </div>
       <figure class="scene" id="scene" data-season="jul">
@@ -637,13 +661,21 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
   <section class="usp-band" id="unabhaengig" aria-label="Was Speicherklar anders macht">
     <div class="wrap"><div class="usp-card">
-            <ul class="usp">
+            <div class="wer" id="wer">
+        <img class="wer-foto" src="img/manuel-frei-320.webp" srcset="img/manuel-frei-320.webp 320w, img/manuel-frei-640.webp 640w" sizes="(max-width:640px) 72px, 120px" width="320" height="320" loading="lazy" decoding="async" alt="Manuel Maurer, der Macher von Speicherklar">
+        <div class="wer-text">
+          <h2 id="wer-h">Wer dahinter steckt</h2>
+          <p>Ich bin Manuel. Verkäufer rechnen mit Juli, ich rechne auch mit November. Speicherklar rechnet dein Angebot über das ganze Jahr, ohne Provision und mit offener Rechnung – geprüft gegen 30 echte Häuser.</p>
+          <p class="wer-links"><a href="ueber-mich.html">Mehr über mich</a> <span aria-hidden="true">·</span> <a href="methodik.html">So rechne ich</a></p>
+        </div>
+      </div>
+      <ul class="usp">
         <li><svg class="usp-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5c0 4.5-3 8.2-7 10-4-1.8-7-5.5-7-10V6z"/><path d="M9 12l2 2 4-4"/></svg> <b>Keine Provision</b> <span>Kein Geld von Herstellern oder Installateuren, keine Werbung</span></li>
         <li><svg class="usp-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 11l8-7 8 7"/><path d="M6 9.5V20h12V9.5"/><path d="M10 20v-5h4v5"/></svg> <b>30 echte Häuser</b> <span>Mit Messdaten <a href="ratgeber/stromspeicher-rechner-test-echte-daten.html">geprüft</a></span></li>
         <li><svg class="usp-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 8l-4 4 4 4"/><path d="M16 8l4 4-4 4"/><path d="M13.5 6l-3 12"/></svg> <b>Offener Rechenweg</b> <span>Jede Zeile <a href="https://github.com/mauratze83/speicherklar/blob/main/src/sim.js" target="_blank" rel="noopener">auf GitHub</a></span></li>
         <li><svg class="usp-ic" viewBox="0 0 24 24" width="30" height="30" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="10.5" width="14" height="10" rx="2"/><path d="M8 10.5V8a4 4 0 0 1 8 0v2.5"/><path d="M12 14.5v2.5"/></svg> <b>Ohne Anmeldung</b> <span>Keine Mail, keine Telefonnummer, keine Anrufe</span></li>
       </ul>
-      <p class="usp-why">Viele Rechner zeigen das Ergebnis erst nach der Anmeldung. Die Seite finanziert sich nur über Speicherklar Pro. Deshalb kommt hier raus, was zu deinem Haus passt: ein kleinerer Speicher, ein größerer oder gar keiner.</p>
+      <p class="usp-why">Die Seite finanziert sich nur über Speicherklar Pro. Deshalb kommt hier raus, was zu deinem Haus passt: ein kleinerer Speicher, ein größerer oder gar keiner.</p>
     </div></div>
   </section>
 
@@ -804,7 +836,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
 
   <section class="how band" id="annahmen">
     <div class="wrap reveal">
-      <h2 class="sec">So rechnet Speicherklar</h2>
+      <details class="acc" data-was="annahmen">
+      <summary><span><h2 class="sec">So rechnet Speicherklar</h2> <span class="acc-sub">Alle Annahmen mit Quelle, der Rechenkern liegt offen auf GitHub.</span></span></summary>
+      <div class="acc-body">
       <p class="intro">Jede Annahme steht hier mit Quelle. Was dein Solarteur anders rechnet, kannst du hier nachprüfen.</p>
       <div class="tablewrap">
         <table class="stack">
@@ -823,6 +857,8 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         </table>
       </div>
       <p class="intro code-note">Der Rechenkern ist <a href="https://github.com/mauratze83/speicherklar/blob/main/src/sim.js" target="_blank" rel="noopener">öffentlich auf GitHub</a>. Wie er rechnet und wie die Ergebnisse zum Unabhängigkeitsrechner der HTW Berlin passen, steht in der <a href="methodik.html">Methodik</a>.</p>
+      </div>
+      </details>
     </div>
   </section>
 
@@ -832,10 +868,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <p class="intro">Häufige Fragen zu PV-Anlage und Stromspeicher, auch Batteriespeicher, PV-Speicher oder Solarspeicher genannt. Beantwortet mit Zahlen aus dem Rechner.</p>
       <ul class="rlist"><li class="feat"><a href="ratgeber/speichergroesse-ki-chatgpt.html"><i class="kz"><em>−871 €</em> <small>bringt im Test das 10-kWh-Angebot nach 15 Jahren. Alle vier KIs raten davon ab</small></i> <b>Speichergröße mit ChatGPT berechnen: Wie gut liegt die KI?</b> <span>Ich habe ChatGPT, Claude, Gemini und Copilot nach der Speichergröße gefragt. Beim Standard-Haus liegen alle nah dran, bei Ost-West und E-Auto nicht immer.</span></a></li>
 <li><a href="ratgeber/speichergroesse-6000-kwh.html"><i class="kz"><em>8 kWh</em> <small>rechnen sich bei 6.000 kWh im Jahr und Süddach am besten</small></i> <b>Welche Speichergröße bei 6.000 kWh Verbrauch?</b> <span>Bei 6.000 kWh im Jahr rechnet sich ein Speicher mit 8 kWh am besten: +3.787 € nach 15 Jahren. Mit E-Auto, Wärmepumpe, Ost-West und Preis je kWh.</span></a></li>
-<li><a href="ratgeber/dynamischer-stromtarif-speicher.html"><i class="kz"><em>6 kWh</em> <small>bleiben im Beispiel die beste Speichergröße, mit festem und mit dynamischem Tarif</small></i> <b>Dynamischer Stromtarif mit Speicher: Lohnt sich das?</b> <span>Dynamischer Stromtarif und Modul 3 mit PV-Speicher: Die beste Größe bleibt im Beispiel bei 6 kWh. Mehr wert wird der Speicher nur mit guter Steuerung.</span></a></li>
-<li><a href="ratgeber/speichergroesse-3000-kwh.html"><i class="kz"><em>4 kWh</em> <small>rechnen sich bei 3.000 kWh im Jahr und Süddach am besten</small></i> <b>Welche Speichergröße bei 3.000 kWh Verbrauch?</b> <span>Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +1.858 € nach 15 Jahren. 10 kWh bringen nur +129 €. Mit Ost-West und Single.</span></a></li>
-<li><a href="ratgeber/einspeiseverguetung-2027.html"><i class="kz"><em>6 kWh</em> <small>liegen im Beispiel bei jeder Einspeisevergütung von 7,70 ct bis 0 ct höchstens 66 € neben der besten Speichergröße</small></i> <b>Einspeisevergütung 2027: Was das neue EEG für deinen Stromspeicher heißt</b> <span>Bundestag und Bundesrat haben entschieden: 7 ct je kWh für neue Dachanlagen unter 20 kW ab 2027 (Stand 18.12.2026). Die beste Speichergröße bleibt im Beispiel bei 6 kWh.</span></a></li>
-<li><a href="ratgeber/speicher-e-auto.html"><i class="kz"><em>7 kWh</em> <small>reichen im Beispiel, wenn das E-Auto tagsüber lädt. Abends geladen sind es 10 kWh</small></i> <b>Stromspeicher mit E-Auto: Welche Größe passt?</b> <span>Lädt das E-Auto abends, passen im Beispiel 10 kWh Speicher. Lädt es tagsüber, reichen 7 kWh, und dein Strom kostet in 15 Jahren rund 3.360 € weniger.</span></a></li></ul>
+<li><a href="ratgeber/dynamischer-stromtarif-speicher.html"><i class="kz"><em>6 kWh</em> <small>bleiben im Beispiel die beste Speichergröße, mit festem und mit dynamischem Tarif</small></i> <b>Dynamischer Stromtarif mit Speicher: Lohnt sich das?</b> <span>Dynamischer Stromtarif und Modul 3 mit PV-Speicher: Die beste Größe bleibt im Beispiel bei 6 kWh. Mehr wert wird der Speicher nur mit guter Steuerung.</span></a></li></ul>
       <p><a href="ratgeber/">Alle Artikel</a></p>
     </div>
   </section>
@@ -847,15 +880,6 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <span class="tag" id="pro-tag">Speicherklar Pro</span>
           <h2 class="sec" style="margin-top:12px">Angebots-Check: Passen Speicher und PV-Anlage in deinem Angebot?</h2>
           <p style="color:var(--muted);margin:0">Der kostenlose Rechner zeigt, was ein Speicher grundsätzlich bringt. Speicherklar Pro prüft das konkrete Angebot deines Installateurs und findet die beste Kombination aus PV-Größe und Speicher, bevor du unterschreibst.</p>
-          <ul>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Angebot eintragen: Speichergröße, Leistung, Preis. Die Einordnung siehst du kostenlos.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Beste Kombination aus PV-Größe und Speicher für dein Dach, mit EEG heute und mit dem EEG 2027.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Welche Speichergröße passt und was sie in der Anschaffung spart, in Euro.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Preis-Check für Speicher und PV-Anlage gegen aktuelle Marktpreise.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Wetter für dein PLZ-Gebiet statt für eine Großregion: Sonne, Wolken und Temperatur Stunde für Stunde, geprüft an zehn echten Wetterjahren. Dazu mehrere Dachflächen, Verbrauch nach Monaten, E-Auto und Wärmepumpe.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Dynamischer Stromtarif und Modul 3 (zeitvariables Netzentgelt): was dein Speicher damit bringen kann, als Spanne von ohne bis mit kluger Steuerung.</span></li>
-            <li><svg width="14" height="14" viewBox="0 0 14 14" aria-hidden="true"><path d="M2 7.5l3 3 7-7" fill="none" stroke="var(--sun)" stroke-width="2.4"/></svg><span>Bericht als PDF mit Fragen an deinen Installateur, fürs nächste Gespräch.</span></li>
-          </ul>
         </div>
         <div class="pricebox" id="pricebox" data-public="2026-11-22" data-intro="2027-01-31" data-price="49" data-regular="89">
           <div class="price" id="pro-price">49 € <small>einmalig</small></div>
@@ -866,8 +890,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         </div>
       </div>
       <section class="vergleich reveal" id="vergleich" aria-labelledby="vergleich-h">
-        <h2 id="vergleich-h">Kostenlos und Speicherklar Pro im Vergleich</h2>
-<p class="sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt.</p>
+        <details class="acc" data-was="vergleich">
+<summary><span><h2 id="vergleich-h">Kostenlos und Speicherklar Pro im Vergleich</h2> <span class="acc-sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt. Elf Punkte nebeneinander, mit Preis.</span></span></summary>
+<div class="acc-body">
 <div class="tablewrap"><table class="vgl">
   <thead><tr><th scope="col">Was du bekommst</th><th scope="col">Kostenlos <small>Rechner und Ampel</small></th><th scope="col">Speicherklar Pro</th></tr></thead>
   <tbody>
@@ -885,6 +910,8 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
     <tr class="preis"><th scope="row">Preis</th><td>0 €</td><td><span class="js-price">49 €</span> <small>einmalig</small></td></tr>
   </tbody>
 </table></div>
+</div>
+</details>
         <p class="vgl-cta"><a class="btn btn-on btn-sun" href="pro/" data-umami-event="start-zu-pro" data-umami-event-ort="vergleich">Angebot prüfen</a></p>
       </section>
     </div>
@@ -1987,6 +2014,12 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   if(intro&&today>intro){document.getElementById("pro-price").innerHTML=b.getAttribute("data-regular")+" € <small>einmalig</small>";document.getElementById("pro-intro").hidden=true;[].forEach.call(document.querySelectorAll(".js-price"),function(el){el.textContent=b.getAttribute("data-regular")+" €";});}
   if(pub&&today>=pub){document.getElementById("pro-buy").hidden=false;document.getElementById("pro-tag").textContent="Speicherklar Pro";}
 })();
+
+// Aufklapper (Annahmen, Vergleich, seit 21.12.2026): einmal je Seitenaufruf zählen, mit was
+[].forEach.call(document.querySelectorAll("details.acc[data-was]"), function (d) {
+  var done = false;
+  d.addEventListener("toggle", function () { if (d.open && !done) { done = true; try { if (window.umami) window.umami.track("aufklappen", { was: d.getAttribute("data-was") }); } catch (e) {} } });
+});
 </script>
 </body>
 </html>

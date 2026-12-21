@@ -1,6 +1,7 @@
-<!-- Vergleich Kostenlos / Speicherklar Pro für Startseite (unter dem Angebots-Check) und Speicherklar Pro; build.py setzt ihn dort ein, wo VERGLEICH steht. Preis: {{PRO_PRICE}} beim Bauen, .js-price im Browser nach Datum -->
-<h2 id="vergleich-h">Kostenlos und Speicherklar Pro im Vergleich</h2>
-<p class="sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt.</p>
+<!-- Vergleich Kostenlos / Speicherklar Pro für Startseite (unter dem Angebots-Check) und Speicherklar Pro; build.py setzt ihn dort ein, wo VERGLEICH steht. Seit 21.12.2026 als Aufklapper (details.acc). Preis: {{PRO_PRICE}} beim Bauen, .js-price im Browser nach Datum -->
+<details class="acc" data-was="vergleich">
+<summary><span><h2 id="vergleich-h">Kostenlos und Speicherklar Pro im Vergleich</h2> <span class="acc-sub">Der Rechner hilft beim Planen. Ampel und Bericht prüfen ein Angebot, das schon auf dem Tisch liegt. Elf Punkte nebeneinander, mit Preis.</span></span></summary>
+<div class="acc-body">
 <div class="tablewrap"><table class="vgl">
   <thead><tr><th scope="col">Was du bekommst</th><th scope="col">Kostenlos <small>Rechner und Ampel</small></th><th scope="col">Speicherklar Pro</th></tr></thead>
   <tbody>
@@ -18,3 +19,5 @@
     <tr class="preis"><th scope="row">Preis</th><td>0 €</td><td><span class="js-price">{{PRO_PRICE}} €</span> <small>einmalig</small></td></tr>
   </tbody>
 </table></div>
+</div>
+</details>
