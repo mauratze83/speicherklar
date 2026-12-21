@@ -1010,7 +1010,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <div class="mykey" id="mykey" hidden>
         <span class="flabel">Dein Lizenzschlüssel</span>
         <div class="mykey-row"><code id="mykey-v"></code><button type="button" class="linkbtn" id="mykey-copy">Kopieren</button></div>
-        <p class="note"><span id="mykey-until"></span>Damit schaltest du Speicherklar Pro auf bis zu drei Geräten frei, 90 Tage ab der ersten Freischaltung. Du bekommst ihn auch per Mail, die Rechnung schickt Stripe separat.</p>
+        <p class="note"><span id="mykey-until"></span>Damit schaltest du Speicherklar Pro auf bis zu drei Geräten frei, 90 Tage ab der ersten Freischaltung. Du bekommst ihn auch per Mail, den Zahlungsbeleg schickt Stripe separat. Eine Rechnung schicke ich dir gern auf Wunsch.</p>
       </div>
       <details class="keybox" id="keybox">
         <summary>Schon gekauft? Lizenzschlüssel eingeben</summary>
@@ -1272,7 +1272,7 @@ if(S.get('klara.offen')===1&&V.length)auf();})();</script><footer>
     <span>Speicherklar ist eine Schätzung, keine Anlagen- oder Finanzberatung. Für eine Kaufentscheidung hol dir Angebote von Fachbetrieben.</span>
     <span>Unabhängig: kein Geld von Herstellern oder Installateuren, keine Werbung. Der Rechenweg ist <a href="../methodik.html">offen</a>.</span>
     <span>Sonnendaten: PVGIS © Europäische Union, 2001–2026.</span>
-    <span><a class="soc-f" href="https://www.instagram.com/speicherklar/" target="_blank" rel="noopener"><svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagram @speicherklar</span></a> · <a class="soc-f" href="https://www.facebook.com/profile.php?id=61596168527114" target="_blank" rel="noopener"><svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg><span>Facebook</span></a> · <a href="../#annahmen">Annahmen</a> · <a href="../methodik.html">Methodik</a> · <a href="../ueber-mich.html">Über mich</a> · <a href="../kontakt.html">Kontakt</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a></span>
+    <span><a class="soc-f" href="https://www.instagram.com/speicherklar/" target="_blank" rel="noopener"><svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.3" fill="currentColor"/></svg><span>Instagram @speicherklar</span></a> · <a class="soc-f" href="https://www.facebook.com/profile.php?id=61596168527114" target="_blank" rel="noopener"><svg class="soc-i" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.5 21v-7.6h2.6l.4-3h-3V8.5c0-.9.3-1.5 1.5-1.5h1.6V4.3c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.2H7.8v3h2.6V21z"/></svg><span>Facebook</span></a> · <a href="../#annahmen">Annahmen</a> · <a href="../methodik.html">Methodik</a> · <a href="../ueber-mich.html">Über mich</a> · <a href="../kontakt.html">Kontakt</a> · <a href="../impressum.html">Impressum</a> · <a href="../datenschutz.html">Datenschutz</a> · <a href="../agb.html">AGB</a> · <a href="../widerruf.html">Widerruf</a></span>
   </div>
 </footer>
 
@@ -1651,7 +1651,7 @@ var MARKT = {
 };
 
 /* Einstellungen für Verkauf und Freischaltung von Speicherklar Pro.
-   Bezahlung über Stripe Managed Payments (Stripe ist Merchant of Record), Freischaltung über den Cloudflare Worker in worker/.
+   Bezahlung über Stripe (Manuel verkauft selbst, Kleinunternehmer nach § 19 UStG), Freischaltung über den Cloudflare Worker in worker/.
    Solange api leer ist, zeigt die Seite "Kauf startet bald" und verkauft nichts. Preise selbst stehen in Stripe und worker/wrangler.toml. */
 var PRO_CONFIG = {
   api: "https://speicherklar-pro.speicherklar.workers.dev",                    // Adresse des Workers, z. B. "https://speicherklar-pro.<name>.workers.dev"
@@ -2627,7 +2627,7 @@ var BEWERTEN = (function () {
       BUY.go = go; btn.addEventListener("click", go);
       heroBuy.forEach(function (el) { if (el.classList.contains("js-buy")) el.addEventListener("click", go); });
       stickyBuy();
-      note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
+      note.push('Bezahlung über Stripe mit Karte, Apple Pay, Google Pay oder PayPal. Nach dem Kauf ist der Bericht sofort freigeschaltet, dein <a href="../widerruf.html">Widerrufsrecht</a> erlischt damit. Es gelten die <a href="../agb.html">AGB</a>.');
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
     } else {
       heroBuy.forEach(function (el) { el.hidden = true; });

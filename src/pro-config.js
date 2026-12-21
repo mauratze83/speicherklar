@@ -1,5 +1,5 @@
 /* Einstellungen für Verkauf und Freischaltung von Speicherklar Pro.
-   Bezahlung über Stripe Managed Payments (Stripe ist Merchant of Record), Freischaltung über den Cloudflare Worker in worker/.
+   Bezahlung über Stripe (Manuel verkauft selbst, Kleinunternehmer nach § 19 UStG), Freischaltung über den Cloudflare Worker in worker/.
    Solange api leer ist, zeigt die Seite "Kauf startet bald" und verkauft nichts. Preise selbst stehen in Stripe und worker/wrangler.toml. */
 var PRO_CONFIG = {
   api: "https://speicherklar-pro.speicherklar.workers.dev",                    // Adresse des Workers, z. B. "https://speicherklar-pro.<name>.workers.dev"

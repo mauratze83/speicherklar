@@ -451,7 +451,7 @@
       BUY.go = go; btn.addEventListener("click", go);
       heroBuy.forEach(function (el) { if (el.classList.contains("js-buy")) el.addEventListener("click", go); });
       stickyBuy();
-      note.push("Bezahlung über Stripe. Nach dem Kauf ist der Bericht sofort freigeschaltet, die Rechnung kommt per Mail.");
+      note.push('Bezahlung über Stripe mit Karte, Apple Pay, Google Pay oder PayPal. Nach dem Kauf ist der Bericht sofort freigeschaltet, dein <a href="../widerruf.html">Widerrufsrecht</a> erlischt damit. Es gelten die <a href="../agb.html">AGB</a>.');
       if (early) note.push('<strong>Vorab-Zugang aktiv:</strong> Nur dieser Browser kann vor dem ' + dateDe(C.publicFrom) + ' kaufen. Abschalten mit <a href="?vorab=0">?vorab=0</a>.');
     } else {
       heroBuy.forEach(function (el) { el.hidden = true; });

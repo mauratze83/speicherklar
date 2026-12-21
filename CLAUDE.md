@@ -1,6 +1,6 @@
 # CLAUDE.md – Speicherklar
 
-Kostenloser Stromspeicher-Rechner für **geplante** PV-Anlagen plus bezahltes Pro-Tool (Angebots-Check) auf https://speicherklar.de. Statische Seite auf GitHub Pages, Kauf und Freischaltung über einen Cloudflare Worker mit Stripe Managed Payments. Betreiber: Manuel (Kleinunternehmer § 19 UStG), Nebenprojekt mit 2–4 h/Woche – Änderungen klein, nachvollziehbar und sicher halten.
+Kostenloser Stromspeicher-Rechner für **geplante** PV-Anlagen plus bezahltes Pro-Tool (Angebots-Check) auf https://speicherklar.de. Statische Seite auf GitHub Pages, Kauf und Freischaltung über einen Cloudflare Worker mit Stripe Checkout (Manuel verkauft selbst, Karte/Wallets/PayPal). Betreiber: Manuel (Kleinunternehmer § 19 UStG), Nebenprojekt mit 2–4 h/Woche – Änderungen klein, nachvollziehbar und sicher halten.
 
 Details zu Aufbau, Lizenzen, KV und Freischlüsseln stehen im `README.md`. Diese Datei sagt, **wie hier gearbeitet wird**.
 

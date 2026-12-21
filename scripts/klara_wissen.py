@@ -125,7 +125,7 @@ Nicht im Modell: Notstrom, Verschattung, Alterung des Speichers, dynamische Stro
 
 # Abläufe nach dem Kauf, wie sie im Worker (worker/index.js) und auf der Pro-Seite (src/pro-ui.js) umgesetzt sind
 NACH_KAUF = """# Nach dem Kauf: Lizenzschlüssel, Freischalten, Geräte, Laufzeit
-- Kaufen: auf {site}pro/ über den Kaufknopf (ab {start} für alle). Bezahlt wird über Stripe. Stripe ist der Verkäufer (Merchant of Record) und schickt Zahlungsbeleg und Rechnung selbst per Mail, getrennt vom Schlüssel.
+- Kaufen: auf {site}pro/ über den Kaufknopf (ab {start} für alle). Bezahlt wird über Stripe, mit Karte, Apple Pay, Google Pay oder PayPal. Verkäufer ist Manuel (Kleinunternehmer, keine Umsatzsteuer nach § 19 UStG). Stripe schickt den Zahlungsbeleg per Mail, getrennt vom Schlüssel. Eine Rechnung schickt Manuel auf Wunsch per Mail (kontakt@speicherklar.de).
 - Nach dem Kauf erscheint der Lizenzschlüssel direkt auf der Seite (mit Knopf „Kopieren“) und kommt zusätzlich per Mail an die Adresse, mit der gekauft wurde. Kommt die Mail nicht: Spam-Ordner prüfen.
 - Freischalten auf einem anderen Gerät oder Browser: auf {site}pro/ „Schon gekauft? Lizenzschlüssel eingeben“ öffnen, Schlüssel einfügen, „Freischalten“.
 - Schlüssel weg: auf {site}pro/ unter „Schlüssel vergessen?“ die Kaufadresse eingeben und „Schlüssel schicken“. Der Schlüssel kommt dann noch einmal per Mail an die Adresse, mit der gekauft wurde (aus Datenschutzgründen sagt die Seite nicht, ob es zu einer Adresse einen Kauf gibt).
