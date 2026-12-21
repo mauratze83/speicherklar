@@ -413,7 +413,7 @@ UMAMI_TEXT = """<h2 id="reichweite">{N}. Reichweitenmessung mit Umami</h2>
 """
 
 # Impressum und Datenschutz mit derselben Kopf- und Fußzeile
-for f in ("impressum", "datenschutz"):
+for f in ("impressum", "datenschutz", "widerruf"):
     raw = (ROOT / f"src/legal/{f}.html").read_text()
     title = raw.split("<!--TITLE:", 1)[1].split("-->", 1)[0]
     body = raw.split("-->", 1)[1]

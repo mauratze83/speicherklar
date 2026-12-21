@@ -1,4 +1,4 @@
-/* Speicherklar Pro – Kauf und Freischaltung über Stripe (Managed Payments, Stripe ist Merchant of Record).
+/* Speicherklar Pro – Kauf und Freischaltung über Stripe Checkout (Manuel ist Verkäufer, Stripe nur Zahlungsdienst).
    Läuft als Cloudflare Worker. Der Lizenzschlüssel enthält die Stripe-Checkout-ID und eine Signatur.
 
    POST /checkout  {}                  → { url }            Bezahlseite (Einführungs- oder Normalpreis nach Datum)
@@ -114,14 +114,14 @@ function maskEmail(e) {
 }
 const validDevice = (d) => /^[A-Za-z0-9-]{8,64}$/.test(String(d || ""));
 
-// Bezahlt und nicht erstattet? Liefert auch die Käufer-Adresse.
+// Bezahlt, nicht erstattet und ohne Rückbuchung (Streitfall)? Liefert auch die Käufer-Adresse.
 async function paidSession(env, id) {
   let s;
   try { s = await stripe(env, "GET", `checkout/sessions/${encodeURIComponent(id)}`, { "expand[]": "payment_intent.latest_charge" }); }
   catch (e) { if (e.status === 404) return { ok: false, reason: "unknown" }; throw e; }
   if (s.payment_status !== "paid") return { ok: false, reason: "unpaid" };
   const charge = s.payment_intent && s.payment_intent.latest_charge;
-  if (charge && charge.refunded) return { ok: false, reason: "refunded" };
+  if (charge && (charge.refunded || charge.disputed)) return { ok: false, reason: "refunded" };
   return { ok: true, email: (s.customer_details && s.customer_details.email) || "" };
 }
 
@@ -287,8 +287,15 @@ export default {
           mode: "payment",
           "line_items[0][price]": price,
           "line_items[0][quantity]": "1",
-          "managed_payments[enabled]": "true",
+          // Manuel verkauft selbst (Kleinunternehmer, § 19 UStG); Stripe ist nur Zahlungsdienst.
+          // Zahlungsarten (Karte, Apple/Google Pay, PayPal) kommen aus den Einstellungen im Stripe-Dashboard.
           locale: "de",
+          submit_type: "pay",
+          // Pflicht-Häkchen: sofortige Freischaltung, Widerrufsrecht erlischt (§ 356 Abs. 5 BGB).
+          // Braucht im Stripe-Dashboard unter „Öffentliche Details“ die Adresse der AGB.
+          "consent_collection[terms_of_service]": "required",
+          "custom_text[terms_of_service_acceptance][message]": `Ich möchte, dass Speicherklar Pro sofort freigeschaltet wird, und weiß, dass mein [Widerrufsrecht](${env.SITE}/widerruf.html) damit erlischt. Es gelten die [AGB](${env.SITE}/agb.html).`,
+          "custom_text[submit][message]": "Mit „Bezahlen“ bestellst du Speicherklar Pro zahlungspflichtig. Verkäufer ist Manuel Maurer, Krefeld (Kleinunternehmer, keine Umsatzsteuer nach § 19 UStG).",
           success_url: `${env.SITE}/pro/?kauf={CHECKOUT_SESSION_ID}`,
           cancel_url: `${env.SITE}/pro/`,
         });
