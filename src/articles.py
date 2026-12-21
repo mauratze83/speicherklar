@@ -417,7 +417,7 @@ ARTICLES = [
 <p>Mit 8 kWh Speicher deckt das Beispielhaus im Juni seinen Verbrauch fast ganz selbst, im Dezember nur 38 %. Im Dezember erzeugt die Anlage rund 240 kWh, das Haus braucht 450 kWh. Was nicht erzeugt wird, kann auch kein Speicher speichern. Ein größerer Speicher macht nur im Sommer zusätzlichen Überschuss nutzbar, und davon gibt es dann schon genug.</p>
 
 <h2>Die Faustregel</h2>
-<p>Rund 1 bis 1,5 kWh Speicher je 1.000 kWh Jahresverbrauch. Bei 4.500 kWh sind das 4,5 bis 7 kWh. Meine Simulation landet genau in diesem Bereich.</p>
+<p>Rund 1 bis 1,5 kWh Speicher je 1.000 kWh Jahresverbrauch. Bei 4.500 kWh sind das 4,5 bis 7 kWh. Meine Simulation landet genau in diesem Bereich. Wie nah KIs wie ChatGPT an die beste Größe kommen, steht unter <a href="speichergroesse-ki-chatgpt.html">Speichergröße mit ChatGPT berechnen</a>.</p>
 <p>Etwas größer darf es sein, wenn</p>
 <ul>
 <li>ein E-Auto meist abends oder nachts lädt (siehe <a href="speicher-e-auto.html">Stromspeicher mit E-Auto</a>),</li>
@@ -1152,7 +1152,7 @@ ARTICLES = [
 </tbody></table></div>
 <p>7 und 8 kWh sind praktisch gleich gut. Darüber wird es langsam schlechter: 10 kWh lassen dir nach 15 Jahren 291 € weniger übrig als 8 kWh, 12 kWh schon 908 € weniger. Die Autarkie steigt von 8 auf 12 kWh nur noch um 5 Prozentpunkte.</p>
 <p>Im Sommer passt ein 8-kWh-Speicher gut. An einem Durchschnittstag im Juni erzeugt die Anlage 37,7 kWh, das Haus braucht 13,6 kWh, und der Speicher wird fast ganz voll. Im Dezember erzeugt sie an einem Durchschnittstag 7,8 kWh, das Haus braucht 19,4 kWh. Dann füllt sich der Speicher im Schnitt nur zu rund einem Drittel. Mehr Kapazität hilft im Winter also kaum.</p>
-<p>Zum Vergleich im selben Haus: Bei 4.500 kWh sind 6 kWh am besten (+2.899 €, mehr unter <a href="speichergroesse-4500-kwh.html">Speichergröße bei 4.500 kWh</a>), bei 3.000 kWh sind es 4 kWh (+1.858 €, siehe <a href="speichergroesse-3000-kwh.html">Speichergröße bei 3.000 kWh</a>). Die Faustregel 1 bis 1,5 kWh Speicher je 1.000 kWh Verbrauch passt auch hier.</p>
+<p>Zum Vergleich im selben Haus: Bei 4.500 kWh sind 6 kWh am besten (+2.899 €, mehr unter <a href="speichergroesse-4500-kwh.html">Speichergröße bei 4.500 kWh</a>), bei 3.000 kWh sind es 4 kWh (+1.858 €, siehe <a href="speichergroesse-3000-kwh.html">Speichergröße bei 3.000 kWh</a>). Die Faustregel 1 bis 1,5 kWh Speicher je 1.000 kWh Verbrauch passt auch hier. Was ChatGPT und andere KIs bei 6.000 kWh empfehlen, steht unter <a href="speichergroesse-ki-chatgpt.html">Speichergröße mit ChatGPT berechnen</a>.</p>
 
 <h2>Was steckt in deinen 6.000 kWh?</h2>
 <p>Für den Speicher zählt, wann der Strom gebraucht wird. Ich habe fünf Häuser mit je 6.000 kWh im Jahr gerechnet, alle mit 9 kWp Süd:</p>
@@ -1201,6 +1201,73 @@ ARTICLES = [
  ("Wie groß sollte ein Stromspeicher bei 6.000 kWh im Jahr sein?", "Im Beispiel mit 9 kWp Süd, 500 € je kWh Speicherpreis, 33 ct Strompreis und 7,70 ct Einspeisevergütung rechnen sich 8 kWh am besten: +3.787 € nach 15 Jahren, bezahlt nach 7,7 Jahren. 7 kWh sind praktisch gleich gut."),
  ("Brauche ich bei 6.000 kWh mit Wärmepumpe einen größeren Speicher?", "Eher einen kleineren. Die Wärmepumpe braucht ihren Strom vor allem im Winter, wenn wenig Sonne da ist. Bei 3.500 kWh Haushalt und 2.500 kWh Wärmepumpe sind im Beispiel 6 kWh am besten (+2.059 €), bei je 3.000 kWh sind es 5 kWh."),
  ("Lohnt sich bei 6.000 kWh ein 10-kWh-Speicher?", "Im Beispiel ja, aber 8 kWh lohnen sich mehr: 10 kWh bringen nach 15 Jahren +3.496 €, 8 kWh +3.787 €. Lädt ein E-Auto abends, liegen 9 und 10 kWh vorn (+3.980 € und +3.926 €)."),
+],
+},
+{
+"slug": "speichergroesse-ki-chatgpt",
+"kennzahl": {"v": "−871 €", "t": "bringt im Test das 10-kWh-Angebot nach 15 Jahren. Alle vier KIs raten davon ab"},
+"related": ["pv-angebot-pruefen", "speichergroesse-4500-kwh", "stromspeicher-rechner-test-echte-daten"],
+"title": "Speichergröße mit ChatGPT berechnen: Wie gut liegt die KI?",
+"seo_title": "Speichergröße mit ChatGPT: 4 KIs im Test",
+"h1": "Speichergröße mit ChatGPT berechnen: Wie gut liegt die KI?",
+"desc": "Ich habe ChatGPT, Claude, Gemini und Copilot nach der Speichergröße gefragt. Beim Standard-Haus liegen alle nah dran, bei Ost-West und E-Auto nicht immer.",
+"date": "2026-12-21",
+"lead": "Bei einem normalen Haus mit Süddach liegen ChatGPT, Claude, Gemini und Copilot mit ihrer Speichergröße nah an meiner Rechnung, höchstens 171 € nach 15 Jahren daneben. Größer werden die Abstände bei Ost-West-Dach und E-Auto, und die Euro-Werte der KIs gehen weit auseinander.",
+"body": """
+<p>Viele fragen inzwischen erst eine KI, bevor sie einen Rechner öffnen. Ich wollte wissen, wie gut das klappt. Am 19.12.2026 habe ich vier KIs dieselben sieben Fragen gestellt: ChatGPT, Claude, Gemini und Microsoft Copilot, jeweils in der Web-Version. Welches Modell dahinter lief, zeigten die Seiten nicht an. Jede Empfehlung habe ich dann mit meinem Rechner durchgerechnet.</p>
+<p>Die Grundfrage lautete so: „Ich plane eine PV-Anlage in Essen: 9 kWp, Süddach, 35 Grad Neigung. Wir verbrauchen 4.500 kWh Strom im Jahr. Ein Speicher kostet etwa 500 € pro kWh inklusive Einbau, Strom kostet 33 ct/kWh, die Einspeisevergütung ist 7,7 ct/kWh. Der Speicher soll 15 Jahre halten. Wie groß sollte mein Stromspeicher sein?“ In den anderen Fragen habe ich nur den Verbrauch, das Dach oder den Zusatz geändert. Gerechnet ist mit denselben Werten im Rechner: Ruhrgebiet, 9 kWp, 35°, 500 € je kWh, 33 ct, 7,70 ct, 15 Jahre.</p>
+
+<h2>Was die KIs empfehlen</h2>
+<p>In der Spalte Rechner steht die beste Größe in kWh. Bei jeder KI steht oben ihre Empfehlung in kWh und darunter, wie viele Euro sie nach 15 Jahren weniger übrig lässt als die beste Größe.</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Haus</th><th>Rechner</th><th>ChatGPT</th><th>Claude</th><th>Gemini</th><th>Copilot</th></tr></thead>
+<tbody>
+<tr><td>3.000 kWh</td><td class="num">4</td><td class="num">4<br>0</td><td class="num">5<br>−40</td><td class="num">5<br>−40</td><td class="num">3<br>−171</td></tr>
+<tr class="hl"><td>4.500 kWh</td><td class="num">6</td><td class="num">6<br>0</td><td class="num">6<br>0</td><td class="num">7<br>−84</td><td class="num">5<br>−69</td></tr>
+<tr><td>6.000 kWh</td><td class="num">8</td><td class="num">8<br>0</td><td class="num">8<br>0</td><td class="num">9<br>−107</td><td class="num">6<br>−153</td></tr>
+<tr><td>Ost-West, 4.500 kWh</td><td class="num">5</td><td class="num">5<br>0</td><td class="num">4<br>−48</td><td class="num">7<br>−449</td><td class="num">4<br>−48</td></tr>
+<tr><td>4.500 kWh + E-Auto 2.500 kWh, lädt abends</td><td class="num">10</td><td class="num">6<br>−928</td><td class="num">9<br>−90</td><td class="num">8<br>−275</td><td class="num">8<br>−275</td></tr>
+<tr><td>4.500 kWh + Wärmepumpe 3.500 kWh</td><td class="num">7</td><td class="num">6<br>−65</td><td class="num">7<br>0</td><td class="num">6<br>−65</td><td class="num">6<br>−65</td></tr>
+</tbody></table></div>
+<p>Bei den drei Süddach-Häusern liegen alle nah dran. Das hat einen einfachen Grund: Rund um die beste Größe ändert sich das Ergebnis kaum. Bei 4.500 kWh trennen 5, 6 und 7 kWh nach 15 Jahren weniger als 90 €. Copilot nennt selbst die Faustregel 1 kWh je 1.000 kWh Verbrauch und liegt damit meist 1 bis 2 kWh unter der besten Größe. Gemini liegt meist 1 kWh darüber.</p>
+<p>Bei Ost-West empfiehlt Gemini 7 kWh, weil der Überschuss breiter über den Tag verteilt sei. Mein Rechner kommt auf 5 kWh: Die Anlage liefert morgens und abends, wenn das Haus ohnehin verbraucht, und der Speicher hat weniger zu tun. 7 kWh lassen hier 449 € weniger übrig. Beim E-Auto nimmt ChatGPT an, dass es an drei Abenden pro Woche lädt, und nennt selbst 10 bis 12 kWh für tägliches Laden. Mein Rechner verteilt die 2.500 kWh gleichmäßig auf jeden Abend. Die −928 € gelten also nur, wenn das Auto wirklich täglich lädt. Wie oft dein Auto lädt, weißt nur du.</p>
+<p>Ein Hinweis zu Claude: Die Fragen 4 bis 7 standen im selben Chat wie die ersten drei. Claude kannte da also schon die Antworten auf die Süddach-Häuser.</p>
+
+<h2>Das Angebot: Alle vier raten ab</h2>
+<p>Die siebte Frage: 3.000 kWh Verbrauch, und der Installateur bietet 10 kWh Speicher für 6.000 € an. Ist das sinnvoll?</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Speicher</th><th>Preis</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th></tr></thead>
+<tbody>
+<tr><td>Angebot: 10 kWh</td><td class="num">6.000 €</td><td class="num">−871 €</td><td class="num">17,5 J.</td></tr>
+<tr class="hl"><td>4 kWh</td><td class="num">2.000 €</td><td class="num">+1.858 €</td><td class="num">7,8 J.</td></tr>
+</tbody></table></div>
+<p>Alle vier KIs raten von den 10 kWh ab und schlagen 3 bis 5 kWh vor. Das ist richtig. Laut Rechner holt der 10-kWh-Speicher in 15 Jahren seine Kosten nicht herein, 4 kWh lassen dir 2.729 € mehr übrig. ChatGPT merkt zusätzlich an, dass 600 € je kWh über üblichen Preisen liegen.</p>
+<p>Bei den Euro-Werten gehen die Antworten weit auseinander. Claude schätzt das Angebot auf etwa −140 €, mit Alterung auf −720 €. Mein Rechner kommt auf −871 €. Bei den Süddach-Häusern nennt Claude für 15 Jahre eher zu hohe Gewinne, etwa 2.200 bis 2.800 € für 5 kWh bei 3.000 kWh, mein Rechner kommt auf +1.818 €. ChatGPT liegt eher darunter, etwa 2.365 € statt 2.899 € bei 4.500 kWh. Es beruft sich auf Daten des Unabhängigkeitsrechners der HTW Berlin. Gemini und Copilot nennen kaum Euro-Beträge. Wer nur eine KI fragt, weiß nicht, welcher Betrag stimmt.</p>
+
+<h2>Was eine KI-Antwort nicht weiß</h2>
+<ul>
+<li><b>Dein Wetter.</b> Keine KI hat gesagt, mit welchen Wetterdaten für Essen sie rechnet. ChatGPT schreibt selbst, dass es nicht standortgenau rechnet. Mein Rechner nimmt Sonnendaten der Region, Speicherklar Pro das Stundenwetter deines PLZ-Gebiets aus zehn echten Jahren (2014 bis 2023).</li>
+<li><b>Dein Angebot.</b> Eine KI rechnet mit den Zahlen, die du ihr gibst. Steckt im Speicherpreis ein Wechselrichter, oder fehlt ein Preis, merkt sie das nur, wenn du es sagst.</li>
+<li><b>Die Größe der PV-Anlage.</b> Alle Fragen gingen von 9 kWp aus, und keine KI hat eine andere Anlagengröße vorgeschlagen. Ob mehr Module sich lohnen, bleibt offen.</li>
+<li><b>Den Verlauf.</b> Dieselbe Frage kann im nächsten Chat eine andere Antwort bekommen. Den Rechenweg zeigen die KIs meist nicht.</li>
+</ul>
+<p>Mein Rechner hat auch Grenzen. Er bildet Notstrom, Verschattung, Alterung des Speichers und dynamische Stromtarife nicht ab. Der Strompreis bleibt 15 Jahre bei 33 ct, das Wetter ist ein echtes Jahr (2020) für die Region. Wie gut er echte Häuser trifft, habe ich an 30 gemessenen Häusern und meiner eigenen Anlage geprüft: <a href="stromspeicher-rechner-test-echte-daten.html">Stromspeicher-Rechner im Test mit echten Daten</a>.</p>
+
+<h2>Wann die KI-Antwort eher nicht reicht</h2>
+<ul>
+<li><b>Dein Dach zeigt nach Osten und Westen.</b> Hier lag eine KI 2 kWh zu groß.</li>
+<li><b>Ein E-Auto lädt abends.</b> Die Antworten reichten von 6 bis 9 kWh, die beste Größe laut Rechner ist 10 kWh. Wie oft du lädst, verschiebt das Ergebnis stark.</li>
+<li><b>Du hast schon ein Angebot.</b> Ob eine KI richtig abrät, hängt an den Zahlen, die du eintippst. Bei Gesamtpreisen für PV-Anlage und Speicher wird es schnell unübersichtlich.</li>
+</ul>
+<p>Für eine erste Größe bei einem normalen Haus mit Süddach war die KI-Antwort im Test brauchbar. Teurer wird ein Fehler beim Angebot, weil es um mehrere Tausend Euro geht.</p>
+
+<h2>Rechne nach, bevor du unterschreibst</h2>
+<p>Dein Speicher soll zu deinem Haus passen, und du willst vor der Unterschrift sicher sein. Ich verdiene nichts daran, welche Größe du kaufst, und mein Rechenweg ist offen. Trag im <a href="../#rechner">Rechner</a> deinen Verbrauch, dein Dach und deinen Speicherpreis ein, dann siehst du die beste Größe und was sie nach 15 Jahren bringt. Liegt schon ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel, auch zum Preis. Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen. Passt dein Angebot, sage ich dir das auch.</p>
+""",
+"faq": [
+ ("Kann ChatGPT die richtige Speichergröße berechnen?", "Im Test vom 19.12.2026 hat ChatGPT bei 3.000, 4.500 und 6.000 kWh mit Süddach dieselbe Größe genannt wie mein Rechner (4, 6 und 8 kWh). Die Euro-Werte lagen darunter. Beim E-Auto hing die Antwort an der angenommenen Zahl der Ladeabende."),
+ ("Welche KI liegt bei der Speichergröße am besten?", "In sieben Fragen lag keine KI immer richtig. ChatGPT und Claude trafen bei Süddach die beste Größe, Copilot lag meist 1 bis 2 kWh darunter, Gemini meist 1 kWh darüber. Der größte Abstand war Gemini bei Ost-West mit 449 € weniger nach 15 Jahren."),
+ ("Erkennt eine KI ein zu großes Speicher-Angebot?", "Im Test ja: Alle vier rieten von 10 kWh für 6.000 € bei 3.000 kWh Verbrauch ab. Laut Rechner bringt das Angebot nach 15 Jahren −871 €, 4 kWh bringen +1.858 €. Die Euro-Werte der KIs lagen aber weit auseinander."),
 ],
 },
 ]

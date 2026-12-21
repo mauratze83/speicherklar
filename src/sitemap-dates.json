@@ -1,7 +1,7 @@
 {
  "https://speicherklar.de/": {
-  "date": "2026-12-20",
-  "hash": "229e256d190b"
+  "date": "2026-12-21",
+  "hash": "04074e904ef0"
  },
  "https://speicherklar.de/kontakt.html": {
   "date": "2026-12-15",
@@ -16,8 +16,8 @@
   "hash": "5ff05aad6d37"
  },
  "https://speicherklar.de/ratgeber/": {
-  "date": "2026-12-18",
-  "hash": "651da50cd8bf"
+  "date": "2026-12-21",
+  "hash": "5b3ae4e8a623"
  },
  "https://speicherklar.de/ratgeber/dynamischer-stromtarif-speicher.html": {
   "date": "2026-12-15",
@@ -28,12 +28,12 @@
   "hash": "b74467d38f3e"
  },
  "https://speicherklar.de/ratgeber/ost-west-dach-speicher.html": {
-  "date": "2026-12-15",
-  "hash": "fc6fb4bc6f00"
+  "date": "2026-12-21",
+  "hash": "814d0d0beee1"
  },
  "https://speicherklar.de/ratgeber/pv-angebot-pruefen.html": {
-  "date": "2026-12-15",
-  "hash": "3b9b785582ea"
+  "date": "2026-12-21",
+  "hash": "143ba2002c2e"
  },
  "https://speicherklar.de/ratgeber/pv-anlage-groesse.html": {
   "date": "2026-12-18",
@@ -48,16 +48,20 @@
   "hash": "6d1e9e524687"
  },
  "https://speicherklar.de/ratgeber/speichergroesse-4500-kwh.html": {
-  "date": "2026-12-15",
-  "hash": "ccc1835fd36a"
+  "date": "2026-12-21",
+  "hash": "8943f1104f80"
  },
  "https://speicherklar.de/ratgeber/speichergroesse-6000-kwh.html": {
-  "date": "2026-12-18",
-  "hash": "3fb7ceaa3c68"
+  "date": "2026-12-21",
+  "hash": "a03897e0da8c"
+ },
+ "https://speicherklar.de/ratgeber/speichergroesse-ki-chatgpt.html": {
+  "date": "2026-12-21",
+  "hash": "4244756af2cf"
  },
  "https://speicherklar.de/ratgeber/stromspeicher-groesse-berechnen.html": {
-  "date": "2026-12-15",
-  "hash": "6e43ce5808ef"
+  "date": "2026-12-21",
+  "hash": "bc85e6c5fc5c"
  },
  "https://speicherklar.de/ratgeber/stromspeicher-lohnt-sich-2027.html": {
   "date": "2026-12-18",
