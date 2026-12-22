@@ -4,12 +4,12 @@ Alle Zahlen frisch gerechnet am 21.12.2026: `src/sim.js` (kostenloser Rechner) b
 
 | Termin | Beitrag | Kanäle | Titelbild |
 |---|---|---|---|
-| Mo 21.12.2026, 18:00 | Reel B, Rechen-Reel: „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ | Instagram + Facebook + YouTube Short | Bernstein |
+| Mi 23.12.2026, 18:00 | Reel B, Rechen-Reel: „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ | Instagram + Facebook + YouTube Short | Bernstein |
 | Di 22.12.2026, 18:00 | Reel A, Speicherklar Pro: „4 KIs: Speicher zu groß. Keine fragt nach deiner PV-Anlage.“ | Instagram + Facebook + YouTube Short | Dunkel |
 | Mi 23.12.2026, 10:00 | Karussell: „4 KIs, 6 Häuser. Wer trifft die Speichergröße?“ | Instagram + Facebook | Hell |
 | Sa 26.12.2026, 10:00 | Reel C, ohne Zahlen: „Stromausfall. Speicher voll. Hast du Strom?“ | Instagram + Facebook + YouTube Short | Bernstein |
 
-Reel B ist für heute, 18:00 geplant und braucht die Freigabe noch heute.
+Am 21.12.2026 in Metricool eingeplant (Reel B auf Mi 23.12., 18:00 verschoben).
 
 ---
 
@@ -60,7 +60,7 @@ Alle Antworten der vier KIs und meine Nachrechnung im Artikel: https://www.speic
 
 ## Reel B: reel17-chatgpt-6000-kwh (Rechen-Reel, Verbrauchs-Hook)
 
-**Termin:** Montag, 21.12.2026, 18:00, Instagram + Facebook + YouTube Short
+**Termin:** Mittwoch, 23.12.2026, 18:00 (verschoben vom 21.12.), Instagram + Facebook + YouTube Short
 **Datei:** `reel17-chatgpt-6000-kwh.mp4` (9:16, 31,5 s), Titelbild `reel17-chatgpt-6000-kwh-titelbild.png` (Bernstein)
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
@@ -152,24 +152,29 @@ Dein Angebot kostenlos einordnen lassen, als Ampel für Speicher und PV-Anlage: 
 
 ---
 
-## Reel C: reel19-notstrom-ersatzstrom (ohne Zahlen)
+## Reel C: reel19-notstrom-ersatzstrom (ohne Zahlen), Fassung 22.12.2026
 
 **Termin:** Samstag, 26.12.2026, 10:00, Instagram + Facebook + YouTube Short
-**Datei:** `reel19-notstrom-ersatzstrom.mp4` (9:16, 33,8 s), Titelbild `reel19-notstrom-ersatzstrom-titelbild.png` (Bernstein)
+**Datei:** `reel19-notstrom-ersatzstrom.mp4` (9:16, 31,7 s), Titelbild `reel19-notstrom-ersatzstrom-titelbild.png` (Bernstein)
+**Änderung 22.12.2026 (Manuel):** Satz „Quelle ist die Verbraucherzentrale …“ aus dem vorhandenen Take herausgeschnitten (keine neue Stimme), Verbraucherzentrale aus Bild, Caption und YouTube entfernt, tempo 1,0 statt 1,05.
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
 
 1. „Stromausfall, und dein Speicher ist voll. Hast du trotzdem Strom?“ **Hook** (Kontext: gesprochen + Text „Stromausfall. Speicher voll. Hast du Strom?“; Zug: spezifisch, Alltagsfrage; Du: ja)
 2. „Nicht automatisch. Nur einige Speicher können das, oft gegen Aufpreis.“ **Hook** (Zug: unerwartet)
 3. „Dein Angebot soll zu dem passen, was du wirklich brauchst.“ **Warum**
-4. „Quelle ist die Verbraucherzentrale, und ich verdiene an keiner Variante.“ **Wie**
-5. „Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.“ **Was**
-6. „Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit der Wechselrichter reicht.“ **Was**
-7. „Ein Durchlauferhitzer läuft dann meist nicht.“ **Was** (Text: E-Auto laden stoppen oder stark drosseln)
-8. „Frag im Angebot, welche Variante drin ist und was sie kostet.“ **Was**
-9. „Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.“ **Bitte**
+4. „Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.“ **Was**
+5. „Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit der Wechselrichter reicht.“ **Was**
+6. „Ein Durchlauferhitzer läuft dann meist nicht.“ **Was** (Text: E-Auto laden stoppen oder stark drosseln)
+7. „Frag im Angebot, welche Variante drin ist und was sie kostet.“ **Was**
+8. „Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.“ **Bitte**
 
-Quelle: Verbraucherzentrale, „Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?“, Stand 02.07.2026, https://www.verbraucherzentrale.de/wissen/energie/erneuerbare-energien/lohnen-sich-batteriespeicher-fuer-photovoltaikanlagen-24589. Keine Zahlen, keine Hersteller. Der Rechner bildet Notstrom und Ersatzstrom nicht ab (steht auf der letzten Slide).
+Das Wie (keine Provision) steht jetzt nur noch in der Caption.
+
+Quellen, geprüft am 22.12.2026:
+- Kanton Aargau, energieberatungAARGAU: Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, November 2022, https://www.ag.ch/media/kanton-aargau/bvu/energie/bauen-energie/broschueren/20221102-infoblatt-inselbetrieb-pv-anlagen-speicher-dev.pdf. Belegt: Notstrom = eine Steckdose am Wechselrichter, Geräte umstecken, höchstens etwa 3 kW; Ersatzstrom = Haus läuft weiter, Leistung hängt von Speicher und Wechselrichter ab; große Verbraucher (Herd, Backofen, Heizung) bleiben dann aus; nicht jedes System kann es, Hausinstallation muss umgebaut werden.
+- BürgerNetzwerk, „Studie und Praxisleitfaden Notstrom oder Ersatzstrom“ (Bürger-Solarberatung, Stand 2026, ohne Autor): Aufpreis Notstrom etwa 500–1.500 €, Ersatzstrom etwa 2.500–5.000 €; viele Speicher mit 5–10 kWh liefern nur 3–5 kW, eine Wallbox braucht 11 kW.
+- Nicht wörtlich belegt: der Durchlauferhitzer. Er braucht deutlich mehr als 3–12 kW (übliche Geräte 18–24 kW) und fällt damit unter die „großen Verbraucher“.
 
 ### Caption
 
@@ -177,11 +182,11 @@ Stromausfall, und dein Stromspeicher ist voll. Hast du dann Strom? Nicht automat
 
 Nur einige Speicher können bei einem Stromausfall weiterliefern, oft gegen Aufpreis. Dein Angebot soll zu dem passen, was du wirklich brauchst.
 
-Ich stütze mich hier auf die Verbraucherzentrale und verdiene an keiner Variante mit.
+Ich verdiene an keiner Variante mit, weder an Notstrom noch an Ersatzstrom.
 
-Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte. Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit die Leistung des Wechselrichters reicht. Ein Durchlauferhitzer läuft dann meist nicht, und das Laden des E-Autos stoppst oder drosselst du besser. Frag deinen Installateur, welche Variante im Angebot steckt und was sie kostet. Welche Speichergröße zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.
+Notstrom heißt: Eine Steckdose am Wechselrichter versorgt einige wenige Geräte, die du dort einsteckst. Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit die Leistung von Speicher und Wechselrichter reicht. Große Verbraucher wie Durchlauferhitzer oder Herd bleiben dann meist aus, und das Laden des E-Autos stoppst oder drosselst du besser. Frag deinen Installateur, welche Variante im Angebot steckt und was sie kostet. Welche Speichergröße zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.
 
-Quelle: Verbraucherzentrale, „Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?“, Stand 02.07.2026.
+Quelle: Kanton Aargau, energieberatungAARGAU, Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, 11/2022.
 
 #stromspeicher #notstrom #photovoltaik #pvanlage #batteriespeicher
 
@@ -192,7 +197,7 @@ Worauf du im PV-Angebot sonst noch achten solltest: https://www.speicherklar.de/
 ### YouTube
 
 - **Titel:** Stromausfall: Hast du mit vollem Speicher trotzdem Strom? #shorts
-- **Beschreibung:** Nicht jeder Stromspeicher liefert bei Stromausfall Strom, oft kostet das Aufpreis. Notstrom versorgt über eine Steckdose einige Geräte, Ersatzstrom das ganze Haus, so weit der Wechselrichter reicht. Quelle: Verbraucherzentrale, Stand 02.07.2026.
+- **Beschreibung:** Nicht jeder Stromspeicher liefert bei Stromausfall Strom, oft kostet das Aufpreis. Notstrom versorgt über eine Steckdose einige Geräte, Ersatzstrom das ganze Haus, so weit Speicher und Wechselrichter reichen. Quelle: Kanton Aargau, Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, 11/2022.
   https://www.speicherklar.de/?von=youtube
   #stromspeicher #notstrom #photovoltaik
 - **Tags:** Notstrom, Ersatzstrom, Stromspeicher, Stromausfall, Batteriespeicher, PV-Anlage, Photovoltaik
@@ -201,7 +206,7 @@ Worauf du im PV-Angebot sonst noch achten solltest: https://www.speicherklar.de/
 
 ## Zeilen für „Veröffentlicht“
 
-| 21.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 31,5 s, Titel: Bernstein | „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ Zum Artikel speichergroesse-ki-chatgpt: ChatGPT und Rechner 8 kWh, 12 kWh 908 € weniger, ChatGPT beim Geld rund 800 € darunter (+2.972 € statt +3.787 €) (reel17) |
+| 23.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 31,5 s, Titel: Bernstein | „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ Zum Artikel speichergroesse-ki-chatgpt: ChatGPT und Rechner 8 kWh, 12 kWh 908 € weniger, ChatGPT beim Geld rund 800 € darunter (+2.972 € statt +3.787 €) (reel17) |
 | 22.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 34,6 s, Titel: Dunkel | „4 KIs: Speicher zu groß. Keine fragt nach deiner PV-Anlage.“ Speicherklar Pro, Haus Essen (PLZ 45, 9 kWp, 3.000 kWh, 10 kWh für 6.000 €, erfunden): 3 kWh 2.940 € weniger, +200 € statt −827 €; 11,5 kWp + 5 kWh rund 1.500 € mehr; Prüfung 49 € (reel18) |
 | 23.12.2026, 10:00 | Instagram + Facebook | Karussell, 8 Slides, Titel: Hell | „4 KIs, 6 Häuser. Wer trifft die Speichergröße?“ Zum Artikel speichergroesse-ki-chatgpt: Süddach alle höchstens 171 € daneben, Ost-West falsche Antwort −449 €, Angebot 10 kWh −871 € (alle raten ab), Tabelle 6 Häuser (post15) |
-| 26.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, 33,8 s, Titel: Bernstein | „Stromausfall. Speicher voll. Hast du Strom?“ Ohne Zahlen: Notstrom (Steckdose) gegen Ersatzstrom (ganzes Haus, Grenze Wechselrichter), oft Aufpreis; Quelle Verbraucherzentrale (reel19) |
+| 26.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, 31,7 s, Titel: Bernstein | „Stromausfall. Speicher voll. Hast du Strom?“ Ohne Zahlen: Notstrom (Steckdose) gegen Ersatzstrom (ganzes Haus, Grenze Speicher und Wechselrichter), oft Aufpreis; Quelle Infoblatt Kanton Aargau 11/2022 (reel19) |

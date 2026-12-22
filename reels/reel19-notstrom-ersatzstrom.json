@@ -2,7 +2,7 @@
   "name": "reel19-notstrom-ersatzstrom",
   "audio": "reels/vo/reel19-notstrom-ersatzstrom.mp3",
   "wortzeiten": "reels/vo/reel19-notstrom-ersatzstrom.words.json",
-  "tempo": 1.05,
+  "tempo": 1.0,
   "format": "9:16",
   "titel": "bernstein",
   "cover": 1,
@@ -19,10 +19,6 @@
     {
       "text": "Dein Angebot soll zu dem passen, was du wirklich brauchst.",
       "html": "<div class=\"tag\">Warum das zählt</div><h2>Zu dem, was du <em>wirklich brauchst.</em></h2><p>Nicht zu dem, was im Prospekt steht.</p>"
-    },
-    {
-      "text": "Quelle ist die Verbraucherzentrale, und ich verdiene an keiner Variante.",
-      "html": "<div class=\"tag\">Woher ich das hab</div><h2>Quelle: <em>Verbraucherzentrale.</em></h2><p>Keine Provision. Weder an Notstrom noch an Ersatzstrom.</p>"
     },
     {
       "text": "Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.",
@@ -43,7 +39,7 @@
     {
       "dark": true,
       "text": "Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.",
-      "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Welche Größe <em>passt zu deinem Haus?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Quelle: Verbraucherzentrale, „Lohnen sich Batteriespeicher für Photovoltaik-Anlagen?“, Stand 02.07.2026. Mein Rechner bildet Notstrom und Ersatzstrom nicht ab.</p>"
+      "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Welche Größe <em>passt zu deinem Haus?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Mein Rechner bildet Notstrom und Ersatzstrom nicht ab.</p>"
     }
   ]
 }
