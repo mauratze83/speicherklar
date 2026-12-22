@@ -155,24 +155,25 @@ Dein Angebot kostenlos einordnen lassen, als Ampel für Speicher und PV-Anlage: 
 ## Reel C: reel19-notstrom-ersatzstrom (ohne Zahlen), Fassung 22.12.2026
 
 **Termin:** Samstag, 26.12.2026, 10:00, Instagram + Facebook + YouTube Short
-**Datei:** `reel19-notstrom-ersatzstrom.mp4` (9:16, 31,7 s), Titelbild `reel19-notstrom-ersatzstrom-titelbild.png` (Bernstein)
-**Änderung 22.12.2026 (Manuel):** Satz „Quelle ist die Verbraucherzentrale …“ aus dem vorhandenen Take herausgeschnitten (keine neue Stimme), Verbraucherzentrale aus Bild, Caption und YouTube entfernt, tempo 1,0 statt 1,05.
+**Datei:** `reel19-notstrom-ersatzstrom.mp4` (9:16, 35,1 s), Titelbild `reel19-notstrom-ersatzstrom-titelbild.png` (Bernstein)
+**Änderung 22.12.2026 (Manuel):** Satz „Quelle ist die Verbraucherzentrale …“ aus dem vorhandenen Take herausgeschnitten (keine neue Stimme), Verbraucherzentrale aus Bild, Caption und YouTube entfernt, tempo 1,0 statt 1,05. Zweite Änderung 22.12.2026 (Manuel): Notstrom und Ersatzstrom alltagsnäher erklärt, nur diese Sätze neu gesprochen und eingesetzt, tempo 1,07.
 
 ### Skript (Hook-Stack und Warum/Wie/Was)
 
 1. „Stromausfall, und dein Speicher ist voll. Hast du trotzdem Strom?“ **Hook** (Kontext: gesprochen + Text „Stromausfall. Speicher voll. Hast du Strom?“; Zug: spezifisch, Alltagsfrage; Du: ja)
 2. „Nicht automatisch. Nur einige Speicher können das, oft gegen Aufpreis.“ **Hook** (Zug: unerwartet)
 3. „Dein Angebot soll zu dem passen, was du wirklich brauchst.“ **Warum**
-4. „Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.“ **Was**
-5. „Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit der Wechselrichter reicht.“ **Was**
-6. „Ein Durchlauferhitzer läuft dann meist nicht.“ **Was** (Text: E-Auto laden stoppen oder stark drosseln)
-7. „Frag im Angebot, welche Variante drin ist und was sie kostet.“ **Was**
-8. „Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.“ **Bitte**
+4. „Notstrom heißt meist: Am Wechselrichter ist eine Steckdose.“ **Was**
+5. „Da steckst du zum Beispiel den Kühlschrank ein. Der Rest vom Haus bleibt dunkel.“ **Was** (Text: Meist höchstens etwa 3 kW. Geräte steckst du von Hand um.)
+6. „Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit Speicher und Wechselrichter reichen.“ **Was**
+7. „Ein Durchlauferhitzer läuft dann meist nicht.“ **Was** (Text: E-Auto laden stoppen oder stark drosseln)
+8. „Frag im Angebot, welche Variante drin ist und was sie kostet.“ **Was**
+9. „Welche Größe zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.“ **Bitte**
 
 Das Wie (keine Provision) steht jetzt nur noch in der Caption.
 
 Quellen, geprüft am 22.12.2026:
-- Kanton Aargau, energieberatungAARGAU: Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, November 2022, https://www.ag.ch/media/kanton-aargau/bvu/energie/bauen-energie/broschueren/20221102-infoblatt-inselbetrieb-pv-anlagen-speicher-dev.pdf. Belegt: Notstrom = eine Steckdose am Wechselrichter, Geräte umstecken, höchstens etwa 3 kW; Ersatzstrom = Haus läuft weiter, Leistung hängt von Speicher und Wechselrichter ab; große Verbraucher (Herd, Backofen, Heizung) bleiben dann aus; nicht jedes System kann es, Hausinstallation muss umgebaut werden.
+- Kanton Aargau, energieberatungAARGAU: Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, November 2022, https://www.ag.ch/media/kanton-aargau/bvu/energie/bauen-energie/broschueren/20221102-infoblatt-inselbetrieb-pv-anlagen-speicher-dev.pdf. Belegt: Notstrom = eine Steckdose am Wechselrichter, Geräte von Hand umstecken, höchstens etwa 3 kW, Beispiel Kühlschrank ja, Elektroherd nein (Faustregel des Infoblatts für Steckgeräte-Anlagen), übrige Hausinstallation ohne Strom; Ersatzstrom = Haus läuft weiter, Leistung hängt von Speicher und Wechselrichter ab; große Verbraucher (Herd, Backofen, Heizung) bleiben dann aus; nicht jedes System kann es, Hausinstallation muss umgebaut werden.
 - BürgerNetzwerk, „Studie und Praxisleitfaden Notstrom oder Ersatzstrom“ (Bürger-Solarberatung, Stand 2026, ohne Autor): Aufpreis Notstrom etwa 500–1.500 €, Ersatzstrom etwa 2.500–5.000 €; viele Speicher mit 5–10 kWh liefern nur 3–5 kW, eine Wallbox braucht 11 kW.
 - Nicht wörtlich belegt: der Durchlauferhitzer. Er braucht deutlich mehr als 3–12 kW (übliche Geräte 18–24 kW) und fällt damit unter die „großen Verbraucher“.
 
@@ -184,7 +185,7 @@ Nur einige Speicher können bei einem Stromausfall weiterliefern, oft gegen Aufp
 
 Ich verdiene an keiner Variante mit, weder an Notstrom noch an Ersatzstrom.
 
-Notstrom heißt: Eine Steckdose am Wechselrichter versorgt einige wenige Geräte, die du dort einsteckst. Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit die Leistung von Speicher und Wechselrichter reicht. Große Verbraucher wie Durchlauferhitzer oder Herd bleiben dann meist aus, und das Laden des E-Autos stoppst oder drosselst du besser. Frag deinen Installateur, welche Variante im Angebot steckt und was sie kostet. Welche Speichergröße zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.
+Notstrom heißt meist: Am Wechselrichter ist eine Steckdose. Da steckst du zum Beispiel den Kühlschrank ein, der Rest vom Haus bleibt dunkel. Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit die Leistung von Speicher und Wechselrichter reicht. Große Verbraucher wie Durchlauferhitzer oder Herd bleiben dann meist aus, und das Laden des E-Autos stoppst oder drosselst du besser. Frag deinen Installateur, welche Variante im Angebot steckt und was sie kostet. Welche Speichergröße zu deinem Haus passt, rechnest du kostenlos nach. Link in der Bio.
 
 Quelle: Kanton Aargau, energieberatungAARGAU, Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, 11/2022.
 
@@ -197,7 +198,7 @@ Worauf du im PV-Angebot sonst noch achten solltest: https://www.speicherklar.de/
 ### YouTube
 
 - **Titel:** Stromausfall: Hast du mit vollem Speicher trotzdem Strom? #shorts
-- **Beschreibung:** Nicht jeder Stromspeicher liefert bei Stromausfall Strom, oft kostet das Aufpreis. Notstrom versorgt über eine Steckdose einige Geräte, Ersatzstrom das ganze Haus, so weit Speicher und Wechselrichter reichen. Quelle: Kanton Aargau, Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, 11/2022.
+- **Beschreibung:** Nicht jeder Stromspeicher liefert bei Stromausfall Strom, oft kostet das Aufpreis. Notstrom ist meist eine Steckdose am Wechselrichter, etwa für den Kühlschrank. Ersatzstrom versorgt das ganze Haus, so weit Speicher und Wechselrichter reichen. Quelle: Kanton Aargau, Infoblatt „Inselbetrieb von PV-Anlagen und Speicher“, 11/2022.
   https://www.speicherklar.de/?von=youtube
   #stromspeicher #notstrom #photovoltaik
 - **Tags:** Notstrom, Ersatzstrom, Stromspeicher, Stromausfall, Batteriespeicher, PV-Anlage, Photovoltaik
@@ -209,4 +210,4 @@ Worauf du im PV-Angebot sonst noch achten solltest: https://www.speicherklar.de/
 | 23.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 31,5 s, Titel: Bernstein | „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ Zum Artikel speichergroesse-ki-chatgpt: ChatGPT und Rechner 8 kWh, 12 kWh 908 € weniger, ChatGPT beim Geld rund 800 € darunter (+2.972 € statt +3.787 €) (reel17) |
 | 22.12.2026, 18:00 | Instagram + Facebook + YouTube | Reel 9:16, 34,6 s, Titel: Dunkel | „4 KIs: Speicher zu groß. Keine fragt nach deiner PV-Anlage.“ Speicherklar Pro, Haus Essen (PLZ 45, 9 kWp, 3.000 kWh, 10 kWh für 6.000 €, erfunden): 3 kWh 2.940 € weniger, +200 € statt −827 €; 11,5 kWp + 5 kWh rund 1.500 € mehr; Prüfung 49 € (reel18) |
 | 23.12.2026, 10:00 | Instagram + Facebook | Karussell, 8 Slides, Titel: Hell | „4 KIs, 6 Häuser. Wer trifft die Speichergröße?“ Zum Artikel speichergroesse-ki-chatgpt: Süddach alle höchstens 171 € daneben, Ost-West falsche Antwort −449 €, Angebot 10 kWh −871 € (alle raten ab), Tabelle 6 Häuser (post15) |
-| 26.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, 31,7 s, Titel: Bernstein | „Stromausfall. Speicher voll. Hast du Strom?“ Ohne Zahlen: Notstrom (Steckdose) gegen Ersatzstrom (ganzes Haus, Grenze Speicher und Wechselrichter), oft Aufpreis; Quelle Infoblatt Kanton Aargau 11/2022 (reel19) |
+| 26.12.2026, 10:00 | Instagram + Facebook + YouTube | Reel 9:16, 35,1 s, Titel: Bernstein | „Stromausfall. Speicher voll. Hast du Strom?“ Ohne Zahlen: Notstrom (Steckdose am Wechselrichter, z. B. Kühlschrank) gegen Ersatzstrom (ganzes Haus, Grenze Speicher und Wechselrichter), oft Aufpreis; Quelle Infoblatt Kanton Aargau 11/2022 (reel19) |

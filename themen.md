@@ -35,7 +35,7 @@ Erledigt:
 - 2026-12-21 post15-ki-test: „4 KIs, 6 Häuser. Wer trifft die Speichergröße?“ zum Artikel speichergroesse-ki-chatgpt (Süddach alle höchstens 171 € daneben, Ost-West falsche Antwort −449 €, Angebot 10 kWh −871 €, Tabelle 6 Häuser), Titel Hell, geplant 23.12.2026 10:00 (wochen/2026-12-21)
 - 2026-12-21 reel17-chatgpt-6000-kwh: Reel B „6.000 kWh im Jahr. ChatGPT sagt 8 kWh.“ zum Artikel speichergroesse-ki-chatgpt (Rechner auch 8 kWh, 12 kWh 908 € weniger, ChatGPT beim Geld rund 800 € darunter), 31,5 s, Titel Bernstein, geplant 23.12.2026 18:00 (wochen/2026-12-21)
 - 2026-12-21 reel18-ki-pv-anlage: Reel A Speicherklar Pro „4 KIs: Speicher zu groß. Keine fragt nach deiner PV-Anlage.“ (Haus Essen, 9 kWp, 3 kWh 2.940 € weniger, +200 € statt −827 €, 11,5 kWp + 5 kWh rund 1.500 € mehr), 34,6 s, Titel Dunkel, geplant 22.12.2026 18:00 (wochen/2026-12-21)
-- 2026-12-21 reel19-notstrom-ersatzstrom: Reel C „Stromausfall. Speicher voll. Hast du Strom?“ (ohne Zahlen, Quelle Infoblatt Kanton Aargau), 31,7 s, Titel Bernstein, geplant 26.12.2026 10:00 (wochen/2026-12-21)
+- 2026-12-21 reel19-notstrom-ersatzstrom: Reel C „Stromausfall. Speicher voll. Hast du Strom?“ (ohne Zahlen, Quelle Infoblatt Kanton Aargau), 35,1 s, Titel Bernstein, geplant 26.12.2026 10:00 (wochen/2026-12-21)
 
 Nächste freie Post-Nummer: post16. reel13 ist das Werbe-Reel „Drei Fragen“. Nächste freie Reel-Nummer: reel20.
 

@@ -2,7 +2,7 @@
   "name": "reel19-notstrom-ersatzstrom",
   "audio": "reels/vo/reel19-notstrom-ersatzstrom.mp3",
   "wortzeiten": "reels/vo/reel19-notstrom-ersatzstrom.words.json",
-  "tempo": 1.0,
+  "tempo": 1.07,
   "format": "9:16",
   "titel": "bernstein",
   "cover": 1,
@@ -21,12 +21,16 @@
       "html": "<div class=\"tag\">Warum das zählt</div><h2>Zu dem, was du <em>wirklich brauchst.</em></h2><p>Nicht zu dem, was im Prospekt steht.</p>"
     },
     {
-      "text": "Notstrom heißt: Eine Steckdose versorgt einige wenige Geräte.",
-      "html": "<div class=\"tag\">Notstrom</div><div class=\"card\"><div class=\"k\">Notstrom</div><div class=\"v\" style=\"font-size:80px\">eine Steckdose</div><div class=\"d\">für einige wenige Geräte</div></div>"
+      "text": "Notstrom heißt meist: Am Wechselrichter ist eine Steckdose.",
+      "html": "<div class=\"tag\">Notstrom</div><div class=\"card\"><div class=\"k\">Notstrom</div><div class=\"v\" style=\"font-size:80px\">eine Steckdose</div><div class=\"d\">am Wechselrichter</div></div>"
     },
     {
-      "text": "Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit der Wechselrichter reicht.",
-      "html": "<div class=\"tag\">Ersatzstrom</div><div class=\"card best\"><div class=\"k\">Ersatzstrom</div><div class=\"v\" style=\"font-size:80px\">das ganze Haus</div><div class=\"d\">so viel Leistung, wie der Wechselrichter liefert</div></div>"
+      "text": "Da steckst du zum Beispiel den Kühlschrank ein. Der Rest vom Haus bleibt dunkel.",
+      "html": "<div class=\"tag\">Notstrom</div><h2>Kühlschrank einstecken. <em>Der Rest bleibt dunkel.</em></h2><p>Meist höchstens etwa 3 kW. Geräte steckst du von Hand um.</p>"
+    },
+    {
+      "text": "Ersatzstrom heißt: Das ganze Haus läuft weiter, so weit Speicher und Wechselrichter reichen.",
+      "html": "<div class=\"tag\">Ersatzstrom</div><div class=\"card best\"><div class=\"k\">Ersatzstrom</div><div class=\"v\" style=\"font-size:80px\">das ganze Haus</div><div class=\"d\">so weit Speicher und Wechselrichter reichen</div></div>"
     },
     {
       "text": "Ein Durchlauferhitzer läuft dann meist nicht.",
