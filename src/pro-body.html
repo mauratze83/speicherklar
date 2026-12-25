@@ -8,7 +8,7 @@
       <div class="ex-card"><p class="ex-head">Beispiel: Musterangebot, PLZ 47051</p>
         <div class="ex-cols"><div class="ex-col"><small>Im Angebot</small> <b>10 kWh</b> <span>Speicher 6.500 €</span></div> <div class="ex-arrow" aria-hidden="true">→</div>
           <div class="ex-col neu"><small>Zweite Rechnung</small> <b>5 kWh</b> <span>Speicher 4.225 €</span></div></div>
-        <p class="ex-res"><b>2.275 € weniger</b> in der Anschaffung, nach 15 Jahren 476 € mehr übrig.</p>
+        <p class="ex-res"><b>2.275 € weniger</b> in der Anschaffung, nach 15 Jahren 404 € mehr übrig.</p>
         <p class="ex-note">Beispiel, keine Zusage für dein Angebot. <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF)</a></p></div>
       <div class="hero-cta"><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a> <a class="btn btn-on btn-line" href="#offer">Angebot kostenlos prüfen</a></div>
       <ul class="hero-ticks">
@@ -134,12 +134,12 @@
           <input type="range" id="f-price" min="20" max="45" step="0.5" value="33"></div>
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
-            <button type="button" data-v="now" aria-pressed="true">EEG heute</button>
-            <button type="button" data-v="reform" aria-pressed="false">EEG 2027</button>
+            <button type="button" data-v="now" aria-pressed="false">EEG heute</button>
+            <button type="button" data-v="reform" aria-pressed="true">EEG 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
         <div class="field nr" id="feedfield"><div class="row"><label for="f-feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="f-feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
-          <input type="range" id="f-feed" min="0" max="12.5" step="0.1" value="7.7"></div>
+          <input type="range" id="f-feed" min="0" max="12.5" step="0.1" value="7"></div>
         <div class="field nr"><div class="row"><label for="f-life">Lebensdauer des Speichers</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="f-life" data-min="8" data-max="25" data-w="4" aria-label="Lebensdauer des Speichers in Jahren" autocomplete="off"> <span class="u">Jahre</span></span></div>
           <input type="range" id="f-life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
@@ -190,7 +190,7 @@
           <div class="lohnt">
             <h4>Was die Prüfung im Beispiel bringt</h4>
             <div class="lohnt-row lohnt-big"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
-            <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
+            <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+404 €</b></div>
             <div class="lohnt-row"><span>Speicherklar Pro, einmalig</span> <b class="js-price">49 €</b></div>
             <p class="note">Aus dem <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 9 kWp Süd, 10 kWh Speicher für 6.500 €, PLZ-Gebiet 47, 4.500 kWh Haushalt, 15 Jahre. Was bei dir rauskommt, hängt von deinem Angebot ab. Passt es, steht das genauso im Bericht.</p>
           </div>

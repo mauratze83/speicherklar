@@ -852,7 +852,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <div class="ex-card"><p class="ex-head">Beispiel: Musterangebot, PLZ 47051</p>
         <div class="ex-cols"><div class="ex-col"><small>Im Angebot</small> <b>10 kWh</b> <span>Speicher 6.500 €</span></div> <div class="ex-arrow" aria-hidden="true">→</div>
           <div class="ex-col neu"><small>Zweite Rechnung</small> <b>5 kWh</b> <span>Speicher 4.225 €</span></div></div>
-        <p class="ex-res"><b>2.275 € weniger</b> in der Anschaffung, nach 15 Jahren 476 € mehr übrig.</p>
+        <p class="ex-res"><b>2.275 € weniger</b> in der Anschaffung, nach 15 Jahren 404 € mehr übrig.</p>
         <p class="ex-note">Beispiel, keine Zusage für dein Angebot. <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht ansehen (PDF)</a></p></div>
       <div class="hero-cta"><a class="btn btn-on btn-sun js-buy" href="#buy" data-ort="hero">Bericht freischalten · <span class="js-price">49 €</span></a> <a class="btn btn-on btn-line" href="#offer">Angebot kostenlos prüfen</a></div>
       <ul class="hero-ticks">
@@ -991,12 +991,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <input type="range" id="f-price" min="20" max="45" step="0.5" value="33"></div>
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
-            <button type="button" data-v="now" aria-pressed="true">EEG heute</button>
-            <button type="button" data-v="reform" aria-pressed="false">EEG 2027</button>
+            <button type="button" data-v="now" aria-pressed="false">EEG heute</button>
+            <button type="button" data-v="reform" aria-pressed="true">EEG 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
         <div class="field nr" id="feedfield"><div class="row"><label for="f-feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="f-feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
-          <input type="range" id="f-feed" min="0" max="12.5" step="0.1" value="7.7"></div>
+          <input type="range" id="f-feed" min="0" max="12.5" step="0.1" value="7"></div>
         <div class="field nr"><div class="row"><label for="f-life">Lebensdauer des Speichers</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="f-life" data-min="8" data-max="25" data-w="4" aria-label="Lebensdauer des Speichers in Jahren" autocomplete="off"> <span class="u">Jahre</span></span></div>
           <input type="range" id="f-life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
@@ -1047,7 +1047,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <div class="lohnt">
             <h4>Was die Prüfung im Beispiel bringt</h4>
             <div class="lohnt-row lohnt-big"><span>Speicher geschätzt günstiger, 5 statt 10 kWh</span> <b>2.275 €</b></div>
-            <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+476 €</b></div>
+            <div class="lohnt-row"><span>Dazu mehr übrig nach 15 Jahren</span> <b class="pos">+404 €</b></div>
             <div class="lohnt-row"><span>Speicherklar Pro, einmalig</span> <b class="js-price">49 €</b></div>
             <p class="note">Aus dem <a href="musterbericht.pdf" target="_blank" rel="noopener" data-umami-event="pro-musterbericht">Musterbericht</a>: 9 kWp Süd, 10 kWh Speicher für 6.500 €, PLZ-Gebiet 47, 4.500 kWh Haushalt, 15 Jahre. Was bei dir rauskommt, hängt von deinem Angebot ab. Passt es, steht das genauso im Bericht.</p>
           </div>
@@ -1911,7 +1911,7 @@ var PRO = (function () {
     if (r.storeRate === "hoch" || r.storeRate === "teuer") q.push(["Wie setzt sich der Speicherpreis zusammen?", "Mit " + nf(r.storePerKwh) + " € je kWh liegt er über der üblichen Spanne von " + nf(r.storeBand.lo) + "–" + nf(r.storeBand.hi) + " €. Frag nach Speicher, Wechselrichter, Montage und Zählerschrank einzeln."]);
     if (r.pvRate === "hoch" || r.pvRate === "teuer") q.push(["Was ist im PV-Preis enthalten?", "Mit " + nf(r.pvPerKwp) + " € je kWp liegt die Anlage über der üblichen Spanne. Gerüst, Zählerschrank, Anmeldung und Optimierer erklären einen Teil davon, aber nicht beliebig viel."]);
     q.push(["Welche Garantie gibt es auf die Restkapazität?", "Üblich sind 10 Jahre mit mindestens 60–80 % Restkapazität. Wichtig ist, was bei weniger passiert und wer dann zahlt."]);
-    q.push(["Sind Smart Meter und Steuerbox im Angebot, und wer zahlt den Messstellenbetrieb?", "Neue Anlagen ohne diese Technik dürfen nach dem Solarspitzengesetz nur 60 % ihrer Leistung einspeisen. Die jährlichen Messkosten gehören in die Rechnung."]);
+    q.push(["Sind Smart Meter und Steuerbox im Angebot, und wer zahlt den Messstellenbetrieb?", (o.eeg === "reform" ? "Neue Dachanlagen ab 2027 ohne diese Technik dürfen nach dem EEG 2027 nur 50 % ihrer Leistung einspeisen." : "Neue Anlagen ohne diese Technik dürfen nach dem Solarspitzengesetz nur 60 % ihrer Leistung einspeisen.") + " Die jährlichen Messkosten gehören in die Rechnung."]);
     q.push(["Ist Notstrom oder Ersatzstrom enthalten, und was kostet er extra?", "Nicht jeder braucht ihn. Wenn er im Preis steckt, sollte er auch zu deinem Bedarf passen."]);
     return q;
   }
@@ -2137,14 +2137,14 @@ var FELDER = (function () {
     var t = e.target; if (t.classList && t.classList.contains("nr-in") && t.hasAttribute("data-v")) t.value = fmt(t, +t.getAttribute("data-v"));
   }, true);
 
-  // „(33 ct Strom, 7,7 ct Einspeisung, 15 Jahre)“ hinter „Annahmen anpassen“
+  // „(33 ct Strom, 7 ct Einspeisung, 15 Jahre)“ hinter „Annahmen anpassen“
   function assumeText(price, feed, life) {
     var f = nf(2);
     return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
   }
   var EEG_HINT = {
     reform: "EEG 2027: 7 ct für neue Dachanlagen unter 20 kW bei Inbetriebnahme 2027 oder 2028, Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp ohne Vergütung gerechnet. Vom Bundestag am 10.12.2026 beschlossen, Bundesrat am 18.12.2026 passiert, EU-Genehmigung steht aus.",
-    now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp. Für Anlagen ab 2027 den Knopf „EEG 2027“ wählen."
+    now: "7,70 ct gelten 20 Jahre ab Inbetriebnahme, für Anlagen bis 10 kWp, die noch bis 31.12.2026 ans Netz gehen. Für Anlagen ab 2027 gilt „EEG 2027“."
   };
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
 })();
@@ -2243,7 +2243,7 @@ var BEWERTEN = (function () {
   var KEY_IN = "sk-pro-eingabe", KEY_LIC = "sk-pro-lizenz";
   var REDUCE = false; try { REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var SCROLL = REDUCE ? "auto" : "smooth";
-  var state = { capKind: "nutzbar", evTime: "eve", eeg: "now", roofs: [], monthly: null, result: null, input: null, unlocked: false };
+  var state = { capKind: "nutzbar", evTime: "eve", eeg: "reform", roofs: [], monthly: null, result: null, input: null, unlocked: false };
 
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -2376,7 +2376,7 @@ var BEWERTEN = (function () {
   seg("capkind", "capKind"); seg("invkind", "inv"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
     if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 7); }
-    else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
+    else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 && +state.prevFeed !== 7 ? state.prevFeed : 7.7);
     assumeSum();
   });
 
@@ -2405,7 +2405,7 @@ var BEWERTEN = (function () {
     $("f-total").value = o.total || ""; $("f-store").value = o.store || ""; $("f-plz").value = o.plz || "";
     FELDER.set("f-cons", o.cons || 4500); FELDER.set("f-ev", o.ev || 0); FELDER.set("f-hp", o.hp || 0);
     FELDER.set("f-price", o.price || 33); FELDER.set("f-feed", o.feed != null && o.feed !== "" ? o.feed : 7.7); FELDER.set("f-life", o.life || 15);
-    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
+    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "reform");
     state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
     state.monthsApplied = false; state.consYear = null;
@@ -2423,7 +2423,7 @@ var BEWERTEN = (function () {
     var roofs = q.aspect === "ow" ? [{ kwp: "", aspect: -90, tilt: tilt }, { kwp: "", aspect: 90, tilt: tilt }] : [{ kwp: "", aspect: +q.aspect || 0, tilt: tilt }];
     history.replaceState(null, "", location.pathname + location.search);
     return { fromRechner: true, plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",
-      price: +q.price || 33, eeg: q.eeg === "reform" ? "reform" : "now", feed: q.feed != null ? +q.feed : 7.7, life: +q.life || 15 };
+      price: +q.price || 33, eeg: q.eeg === "now" ? "now" : "reform", feed: q.feed != null ? +q.feed : (q.eeg === "now" ? 7.7 : 7), life: +q.life || 15 };
   }
 
   // ---------- Kostenlose Einordnung ----------

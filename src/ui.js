@@ -3,7 +3,7 @@
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
   var nf2=new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   var $=function(id){return document.getElementById(id);};
-  var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
+  var state={aspect:null,evTime:"eve",eeg:"reform",region:"4"};
   // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
   // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
   var batAuto=true,example=false,saved="",quiet=false;
@@ -248,7 +248,7 @@
   seg("eeg","eeg",function(){
     // EEG 2027 (Bundestag 10.12.2026): 7 ct für Dachanlagen unter 20 kW, Einspeisung höchstens 50 % bis zum Smart Meter
     if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",7);}
-    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7);
+    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0&&+state.prevFeed!==7?state.prevFeed:7.7);
   });
 
   // Zählung ohne Cookies (Umami), nur wenn das Skript geladen ist; keine Eingabewerte
