@@ -15,7 +15,7 @@
   var KEY_IN = "sk-pro-eingabe", KEY_LIC = "sk-pro-lizenz";
   var REDUCE = false; try { REDUCE = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
   var SCROLL = REDUCE ? "auto" : "smooth";
-  var state = { capKind: "nutzbar", evTime: "eve", eeg: "now", roofs: [], monthly: null, result: null, input: null, unlocked: false };
+  var state = { capKind: "nutzbar", evTime: "eve", eeg: "reform", roofs: [], monthly: null, result: null, input: null, unlocked: false };
 
   function store(k, v) { try { if (v === null) localStorage.removeItem(k); else localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
@@ -148,7 +148,7 @@
   seg("capkind", "capKind"); seg("invkind", "inv"); seg("evtime", "evTime");
   seg("eeg", "eeg", function () {
     if (state.eeg === "reform") { state.prevFeed = FELDER.val("f-feed"); FELDER.set("f-feed", 7); }
-    else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 ? state.prevFeed : 7.7);
+    else FELDER.set("f-feed", state.prevFeed && +state.prevFeed > 0 && +state.prevFeed !== 7 ? state.prevFeed : 7.7);
     assumeSum();
   });
 
@@ -177,7 +177,7 @@
     $("f-total").value = o.total || ""; $("f-store").value = o.store || ""; $("f-plz").value = o.plz || "";
     FELDER.set("f-cons", o.cons || 4500); FELDER.set("f-ev", o.ev || 0); FELDER.set("f-hp", o.hp || 0);
     FELDER.set("f-price", o.price || 33); FELDER.set("f-feed", o.feed != null && o.feed !== "" ? o.feed : 7.7); FELDER.set("f-life", o.life || 15);
-    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "now");
+    setSeg("capkind", "capKind", o.capKind || "nutzbar"); setSeg("invkind", "inv", o.inv || "nein"); setSeg("evtime", "evTime", o.evTime || "eve"); setSeg("eeg", "eeg", o.eeg || "reform");
     state.roofs = (o.roofs && o.roofs.length ? o.roofs : [{ kwp: "", aspect: 0, tilt: 35 }]).map(function (r) { return { kwp: r.kwp, aspect: r.aspect, tilt: r.tilt, max: r.max || "" }; });
     drawRoofs();
     state.monthsApplied = false; state.consYear = null;
@@ -195,7 +195,7 @@
     var roofs = q.aspect === "ow" ? [{ kwp: "", aspect: -90, tilt: tilt }, { kwp: "", aspect: 90, tilt: tilt }] : [{ kwp: "", aspect: +q.aspect || 0, tilt: tilt }];
     history.replaceState(null, "", location.pathname + location.search);
     return { fromRechner: true, plz: q.plz || "", roofs: roofs, cons: +q.cons || 4500, ev: +q.ev || 0, hp: +q.hp || 0, evTime: q.evt === "day" ? "day" : "eve", cap: "",
-      price: +q.price || 33, eeg: q.eeg === "reform" ? "reform" : "now", feed: q.feed != null ? +q.feed : 7.7, life: +q.life || 15 };
+      price: +q.price || 33, eeg: q.eeg === "now" ? "now" : "reform", feed: q.feed != null ? +q.feed : (q.eeg === "now" ? 7.7 : 7), life: +q.life || 15 };
   }
 
   // ---------- Kostenlose Einordnung ----------

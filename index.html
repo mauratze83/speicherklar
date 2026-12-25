@@ -743,12 +743,12 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
           <input type="range" id="price" min="20" max="45" step="0.5" value="33"></div>
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
-            <button type="button" data-v="now" aria-pressed="true">EEG heute</button>
-            <button type="button" data-v="reform" aria-pressed="false">EEG 2027</button>
+            <button type="button" data-v="now" aria-pressed="false">EEG heute</button>
+            <button type="button" data-v="reform" aria-pressed="true">EEG 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
         <div class="field nr"><div class="row"><label for="feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
-          <input type="range" id="feed" min="0" max="12.5" step="0.1" value="7.7"></div>
+          <input type="range" id="feed" min="0" max="12.5" step="0.1" value="7"></div>
         <div class="field nr"><div class="row"><label for="life">Lebensdauer des Speichers</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="life" data-min="8" data-max="25" data-w="4" aria-label="Lebensdauer des Speichers in Jahren" autocomplete="off"> <span class="u">Jahre</span></span></div>
           <input type="range" id="life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
@@ -768,14 +768,14 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
         </ul>
         <div class="leer-ghost" aria-hidden="true"><i style="height:22%"></i><i style="height:46%"></i><i style="height:68%"></i><i style="height:82%"></i><i style="height:90%"></i><i style="height:84%"></i><i style="height:72%"></i><i style="height:58%"></i><i style="height:44%"></i><i style="height:30%"></i></div>
         <p class="leer-txt">Hier siehst du dann, ob sich ein Speicher für dein Haus lohnt, welche Größe am meisten bringt und nach wie vielen Jahren er bezahlt ist.</p>
-        <p class="leer-bsp">Zum Vergleich das Beispielhaus: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +2.899&nbsp;€ nach 15 Jahren, bezahlt nach 7,6 Jahren.</p>
+        <p class="leer-bsp">Zum Vergleich das Beispielhaus: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,00 ct (EEG 2027, höchstens 50 % der Leistung), 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +3.165&nbsp;€ nach 15 Jahren, bezahlt nach 7,3 Jahren.</p>
         <button type="button" class="btn leer-btn" id="beispiel" data-plz="44135" data-aspect="0" data-pv="9" data-cons="4500">Mit Beispielhaus ausfüllen</button>
         <p class="leer-upl" id="upl-l">Schon ein Angebot da? Lieber als PDF oder Foto hochladen, statt Zahlen abzutippen? Das gibt es noch nicht. <button type="button" class="linkbtn" id="upl-l-btn">Würde ich nutzen</button></p>
       </div>
       <div class="res-body" id="res-body" hidden>
       <p class="res-tag" id="res-tag" hidden>Das ist das Beispielhaus. Trag deine Werte ein, dann rechne ich für dein Haus.</p>
       <div>
-        <p class="verdict" id="verdict">Mit 8 kWh <span class="ok">rechnet sich der Speicher nach etwa 9,0 Jahren.</span> Am meisten bleibt bei 6 kWh übrig.</p>
+        <p class="verdict" id="verdict">Mit 8 kWh <span class="ok">rechnet sich der Speicher nach etwa 8,6 Jahren.</span> Am meisten bleibt bei 6 kWh übrig.</p>
         <p class="yield" id="yield"></p>
       </div>
 
@@ -786,9 +786,9 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       </div>
 
       <div class="kpis">
-        <div class="kpi"><div class="k">Ersparnis pro Jahr</div> <div class="v" id="k-save">443 €</div> <div class="d">gegenüber ohne Speicher</div></div>
-        <div class="kpi"><div class="k">Amortisation</div> <div class="v" id="k-pay">9,0 J.</div> <div class="d" id="k-cost">bei 4.000 € Anschaffung</div></div>
-        <div class="kpi"><div class="k">Bilanz nach Lebensdauer</div> <div class="v" id="k-net" style="color:var(--pos)">+2.646 €</div> <div class="d" id="k-netd">nach 15 Jahren</div></div>
+        <div class="kpi"><div class="k">Ersparnis pro Jahr</div> <div class="v" id="k-save">463 €</div> <div class="d">gegenüber ohne Speicher</div></div>
+        <div class="kpi"><div class="k">Amortisation</div> <div class="v" id="k-pay">8,6 J.</div> <div class="d" id="k-cost">bei 4.000 € Anschaffung</div></div>
+        <div class="kpi"><div class="k">Bilanz nach Lebensdauer</div> <div class="v" id="k-net" style="color:var(--pos)">+2.940 €</div> <div class="d" id="k-netd">nach 15 Jahren</div></div>
       </div>
 
       <div class="procta" id="procta">
@@ -822,7 +822,7 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
       <div class="sweep">
         <h3>Welche Größe rechnet sich am besten?</h3>
         <p>Gewinn oder Verlust über die Lebensdauer, für jede Größe von 1 bis 15 kWh.</p>
-        <p class="sweepsum" id="sweepsum">Beispiel: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,70 ct, 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +2.899&nbsp;€ nach 15 Jahren, bezahlt nach 7,6 Jahren.</p>
+        <p class="sweepsum" id="sweepsum">Beispiel: Ruhrgebiet, 9 kWp Süd, 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 €/kWh, Strompreis 33,00 ct, Einspeisung 7,00 ct (EEG 2027, höchstens 50 % der Leistung), 15 Jahre. Am meisten bleibt bei <b>6&nbsp;kWh</b>: +3.165&nbsp;€ nach 15 Jahren, bezahlt nach 7,3 Jahren.</p>
         <div class="chartwrap"><svg id="chart" viewBox="0 0 560 210" role="img" aria-label="Bilanz je Speichergröße"></svg></div>
         <div class="legend"><span class="lbest">beste Größe</span> <span class="lpick">deine Wahl</span></div>
       </div>
@@ -847,8 +847,8 @@ matchMedia('(min-width:841px)').addEventListener('change',function(m){if(m.match
             <tr><td>Anlagenverluste</td><td class="num">ca. 21 %</td><td>Wechselrichter, Kabel, Wärme, Verschmutzung, Reflexion bei flachem Lichteinfall</td></tr>
             <tr><td>Verbrauchsprofil</td><td class="num">Standardlastprofil H0</td><td>Morgen- und Abendspitze, im Winter mehr als im Sommer, kurze Lastspitzen in 5-Minuten-Schritten. Eine Wärmepumpe rechnet der Rechner getrennt: vor allem im Winter und gleichmäßig über den Tag, ohne kurze Spitzen.</td></tr>
             <tr><td>Speicher</td><td class="num">88 % je Zyklus, 25 W Standby</td><td>Ladeleistung: halbe Kapazität pro Stunde, höchstens 5 kW.</td></tr>
-            <tr><td>EEG heute</td><td class="num">7,70 ct/kWh</td><td>Neue Anlagen bis 10 kWp, Teileinspeisung, Inbetriebnahme 01.08.2026–31.12.2026 <small>(Bundesnetzagentur, Stand 24.11.2026)</small></td></tr>
             <tr><td>EEG 2027</td><td class="num">7 ct, max. 50 %</td><td>Neue Dachanlagen unter 20 kW, Inbetriebnahme 2027 oder 2028 (2029: 6,5 ct, 2030: 6 ct), 20 Jahre; Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp rechne ich ohne Vergütung. Vom Bundestag am 10.12.2026 beschlossen, vom Bundesrat am 18.12.2026 gebilligt, EU-Genehmigung steht aus <small>(Bundestag, Drucksache 21/9691; Bundesrat, 1071. Sitzung)</small>.</td></tr>
+            <tr><td>EEG heute</td><td class="num">7,70 ct/kWh</td><td>Neue Anlagen bis 10 kWp, Teileinspeisung, Inbetriebnahme 01.08.2026–31.12.2026 <small>(Bundesnetzagentur, Stand 24.11.2026)</small></td></tr>
             <tr><td>Strompreis</td><td class="num">33 ct/kWh</td><td>Neukunden im günstigsten Tarif Ø 33,32 ct am 08.11.2026 <small>(StromAuskunft)</small></td></tr>
             <tr><td>Nicht drin</td><td class="num">–</td><td>Verschattung, Alterung des Akkus, Strompreis-Steigerungen, Zinsen, dynamische Tarife. Das gleicht sich grob aus, ersetzt aber kein Angebot. Dynamische Tarife und Modul 3 rechnet <a href="pro/">Speicherklar Pro</a> in einem eigenen Abschnitt.</td></tr>
           </tbody>
@@ -1504,14 +1504,14 @@ var FELDER = (function () {
     var t = e.target; if (t.classList && t.classList.contains("nr-in") && t.hasAttribute("data-v")) t.value = fmt(t, +t.getAttribute("data-v"));
   }, true);
 
-  // „(33 ct Strom, 7,7 ct Einspeisung, 15 Jahre)“ hinter „Annahmen anpassen“
+  // „(33 ct Strom, 7 ct Einspeisung, 15 Jahre)“ hinter „Annahmen anpassen“
   function assumeText(price, feed, life) {
     var f = nf(2);
     return "(" + f.format(price) + " ct Strom, " + f.format(feed) + " ct Einspeisung, " + life + " Jahre)";
   }
   var EEG_HINT = {
     reform: "EEG 2027: 7 ct für neue Dachanlagen unter 20 kW bei Inbetriebnahme 2027 oder 2028, Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp ohne Vergütung gerechnet. Vom Bundestag am 10.12.2026 beschlossen, Bundesrat am 18.12.2026 passiert, EU-Genehmigung steht aus.",
-    now: "Gilt 20 Jahre ab Inbetriebnahme, für Anlagen ab August 2026 bis 10 kWp. Für Anlagen ab 2027 den Knopf „EEG 2027“ wählen."
+    now: "7,70 ct gelten 20 Jahre ab Inbetriebnahme, für Anlagen bis 10 kWp, die noch bis 31.12.2026 ans Netz gehen. Für Anlagen ab 2027 gilt „EEG 2027“."
   };
   return { val: val, set: set, init: init, assumeText: assumeText, EEG_HINT: EEG_HINT };
 })();
@@ -1593,13 +1593,13 @@ var BEWERTEN = (function () {
   return { show: show };
 })();
 
-var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":3500,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7.7,\"feedLimit\":0}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 11.581187623369225, "imp": 0.06494657654573051, "direct": 6.264978741353902, "charge": 6.306435784710903, "dis": 5.551725706672765, "exp": 22.48231925876214, "hp": 1.691856530566206}, "nov": {"gen": 12.876956126196774, "load": 26.769989887241266, "imp": 16.94042070148369, "direct": 5.78792863274871, "charge": 5.1355045282266385, "dis": 4.540374433711185, "exp": 1.8522568459237618, "hp": 13.403263403263406}}};
+var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect\":0}],\"cons\":4500,\"ev\":0,\"hp\":3500,\"evTime\":\"eve\",\"bat\":8,\"bprice\":500,\"life\":15,\"price\":33,\"feed\":7,\"feedLimit\":0.5}|44135", "data": {"jul": {"gen": 35.353270383623794, "load": 11.581187623369225, "imp": 0.06494657654573051, "direct": 6.264978741353902, "charge": 6.306435784710903, "dis": 5.551725706672765, "exp": 20.026793510389936, "hp": 1.691856530566206}, "nov": {"gen": 12.876956126196774, "load": 26.769989887241266, "imp": 16.94042070148369, "direct": 5.78792863274871, "charge": 5.1355045282266385, "dis": 4.540374433711185, "exp": 1.8522568459237618, "hp": 13.403263403263406}}};
 (function(){
   var nf0=new Intl.NumberFormat("de-DE",{maximumFractionDigits:0});
   var nf1=new Intl.NumberFormat("de-DE",{minimumFractionDigits:1,maximumFractionDigits:1});
   var nf2=new Intl.NumberFormat("de-DE",{minimumFractionDigits:2,maximumFractionDigits:2});
   var $=function(id){return document.getElementById(id);};
-  var state={aspect:null,evTime:"eve",eeg:"now",region:"4"};
+  var state={aspect:null,evTime:"eve",eeg:"reform",region:"4"};
   // Start ohne Beispielwerte (seit 03.12.2026): gerechnet wird erst, wenn PLZ, Ausrichtung, PV-Leistung und
   // Haushaltsstrom da sind. Die Speichergröße folgt der besten Größe, bis jemand sie selbst verschiebt.
   var batAuto=true,example=false,saved="",quiet=false;
@@ -1844,7 +1844,7 @@ var SCENE0={"key": "{\"region\":\"4\",\"roofs\":[{\"kwp\":9,\"tilt\":35,\"aspect
   seg("eeg","eeg",function(){
     // EEG 2027 (Bundestag 10.12.2026): 7 ct für Dachanlagen unter 20 kW, Einspeisung höchstens 50 % bis zum Smart Meter
     if(state.eeg==="reform"){state.prevFeed=V("feed");FELDER.set("feed",7);}
-    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0?state.prevFeed:7.7);
+    else FELDER.set("feed",state.prevFeed&&+state.prevFeed>0&&+state.prevFeed!==7?state.prevFeed:7.7);
   });
 
   // Zählung ohne Cookies (Umami), nur wenn das Skript geladen ist; keine Eingabewerte

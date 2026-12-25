@@ -14,7 +14,7 @@ MUSTER = {
     "total": 19000, "store": 6500, "plz": "47051",
     "roofs": [{"kwp": 9, "aspect": 0, "tilt": 35, "max": 15}],
     "cons": 4500, "ev": 0, "evTime": "eve", "hp": 0,
-    "price": 33, "eeg": "now", "feed": 7.7, "life": 15,
+    "price": 33, "eeg": "reform", "feed": 7, "life": 15,
 }
 
 

@@ -9,7 +9,7 @@ const nf1 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 1, maximumFr
 const nf2 = new Intl.NumberFormat("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 const euro = v => (v < 0 ? "−" : "") + nf0.format(Math.abs(v)) + " €";
 const p = { region: d.region, roofs: [{ kwp: d.pv, tilt: d.tilt, aspect: 0 }], cons: d.cons, ev: d.ev, evTime: "eve",
-  bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: 0 };
+  bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: d.feedLimit || 0 };
 const res = sim.evaluate(p), c = res.chosen, best = res.best;
 let v = c.net >= 0
   ? `Mit ${p.bat} kWh <span class="ok">rechnet sich der Speicher nach etwa ${nf1.format(c.payback)} Jahren.</span>`
@@ -24,7 +24,7 @@ const sweep = best.net > 0
 // Beispielhaus mit Heizungs-Wärmepumpe: SCENE_HP muss gleich sein wie SCENE_HP in src/ui.js.
 const SCENE_HP = 3500;
 const pRead = { region: String(d.region), roofs: [{ kwp: d.pv, tilt: d.tilt, aspect: 0 }], cons: d.cons, ev: d.ev, hp: SCENE_HP, evTime: "eve",
-  bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: 0 };
+  bat: d.bat, bprice: d.bprice, life: d.life, price: d.price, feed: d.feed, feedLimit: d.feedLimit || 0 };
 const pr = sim.profiles(pRead), days = sim.daySeries(pr.gen, pr.load, pRead.bat, pr.fc), sum24 = a => { let s = 0; for (let i = 0; i < 24; i++) s += a[i]; return s; };
 const MD = [31, 28, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31];
 const hpDay = m => { let h0 = 0, s = 0; for (let i = 0; i < m; i++) h0 += MD[i] * 24; for (let j = h0; j < h0 + MD[m] * 24; j++) s += pr.load.steady[j]; return s / MD[m]; };
@@ -42,6 +42,6 @@ console.log(JSON.stringify({
   sweep,
   // Ein Satz für die Beschreibung des Beispiels (Startseite, llms.txt), mit allen Annahmen
   example: `Beispiel: ${sim.REGIONS[d.region].n.split(",")[0]}, ${Number.isInteger(d.pv) ? nf0.format(d.pv) : nf1.format(d.pv)} kWp Süd, ${d.tilt}° Neigung, ${nf0.format(d.cons)} kWh Verbrauch im Jahr, `
-    + `Speicher ${nf0.format(d.bprice)} €/kWh, Strompreis ${nf2.format(d.price)} ct, Einspeisung ${nf2.format(d.feed)} ct, ${d.life} Jahre.`,
+    + `Speicher ${nf0.format(d.bprice)} €/kWh, Strompreis ${nf2.format(d.price)} ct, Einspeisung ${nf2.format(d.feed)} ct${d.feedLimit ? " (EEG 2027, höchstens " + nf0.format(d.feedLimit * 100) + " % der Leistung)" : ""}, ${d.life} Jahre.`,
   best: { cap: best.cap, net: Math.round(best.net), payback: Math.round(best.payback * 10) / 10, save: Math.round(best.save) },
 }));

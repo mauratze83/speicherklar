@@ -29,6 +29,10 @@ def prerender(body):
     assert bsp("aspect") == "0", "prerender rechnet nur Süd"
     d = {k: int(v) if v == int(v) else v for k, v in d.items()}
     d["plz"] = bsp("plz")
+    # Startwert der Einspeiseregeln (seit 25.12.2026 „EEG 2027“): 50-%-Grenze wie read() in ui.js
+    if _re0.search(r'data-v="reform" aria-pressed="true"', body):
+        d["feedLimit"] = 0.5
+        assert d["pv"] < 20, "prerender: EEG 2027 ab 20 kWp ohne Vergütung nicht abgebildet"
     d["region"] = d["plz"][0]
     r = json.loads(subprocess.run(["node", str(S.parent / "scripts/prerender.js"), json.dumps(d)], check=True, capture_output=True, text=True).stdout)
     global PRERENDER; PRERENDER = r

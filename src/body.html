@@ -140,12 +140,12 @@
           <input type="range" id="price" min="20" max="45" step="0.5" value="33"></div>
         <div class="field"><span class="flabel" id="l-eeg">Einspeiseregeln</span>
           <div class="seg" role="group" aria-labelledby="l-eeg" id="eeg">
-            <button type="button" data-v="now" aria-pressed="true">EEG heute</button>
-            <button type="button" data-v="reform" aria-pressed="false">EEG 2027</button>
+            <button type="button" data-v="now" aria-pressed="false">EEG heute</button>
+            <button type="button" data-v="reform" aria-pressed="true">EEG 2027</button>
           </div>
           <span class="hint" id="h-eeg"></span></div>
         <div class="field nr"><div class="row"><label for="feed">Einspeisevergütung</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="decimal" data-for="feed" data-min="0" data-max="15" data-dec="2" data-w="6" aria-label="Einspeisevergütung in Cent je kWh" autocomplete="off"> <span class="u">ct/kWh</span></span></div>
-          <input type="range" id="feed" min="0" max="12.5" step="0.1" value="7.7"></div>
+          <input type="range" id="feed" min="0" max="12.5" step="0.1" value="7"></div>
         <div class="field nr"><div class="row"><label for="life">Lebensdauer des Speichers</label><span class="nrbox"><input class="in nr-in" type="text" inputmode="numeric" data-for="life" data-min="8" data-max="25" data-w="4" aria-label="Lebensdauer des Speichers in Jahren" autocomplete="off"> <span class="u">Jahre</span></span></div>
           <input type="range" id="life" min="10" max="20" step="1" value="15"></div>
       </fieldset>
@@ -244,8 +244,8 @@
             <tr><td>Anlagenverluste</td><td class="num">ca. 21 %</td><td>Wechselrichter, Kabel, Wärme, Verschmutzung, Reflexion bei flachem Lichteinfall</td></tr>
             <tr><td>Verbrauchsprofil</td><td class="num">Standardlastprofil H0</td><td>Morgen- und Abendspitze, im Winter mehr als im Sommer, kurze Lastspitzen in 5-Minuten-Schritten. Eine Wärmepumpe rechnet der Rechner getrennt: vor allem im Winter und gleichmäßig über den Tag, ohne kurze Spitzen.</td></tr>
             <tr><td>Speicher</td><td class="num">88 % je Zyklus, 25 W Standby</td><td>Ladeleistung: halbe Kapazität pro Stunde, höchstens 5 kW.</td></tr>
-            <tr><td>EEG heute</td><td class="num">7,70 ct/kWh</td><td>Neue Anlagen bis 10 kWp, Teileinspeisung, Inbetriebnahme 01.08.2026–31.12.2026 <small>(Bundesnetzagentur, Stand 24.11.2026)</small></td></tr>
             <tr><td>EEG 2027</td><td class="num">7 ct, max. 50 %</td><td>Neue Dachanlagen unter 20 kW, Inbetriebnahme 2027 oder 2028 (2029: 6,5 ct, 2030: 6 ct), 20 Jahre; Einspeisung höchstens 50 % der Anlagenleistung, bis ein Smart Meter mit Steuerbox eingebaut ist. Ab 20 kWp rechne ich ohne Vergütung. Vom Bundestag am 10.12.2026 beschlossen, vom Bundesrat am 18.12.2026 gebilligt, EU-Genehmigung steht aus <small>(Bundestag, Drucksache 21/9691; Bundesrat, 1071. Sitzung)</small>.</td></tr>
+            <tr><td>EEG heute</td><td class="num">7,70 ct/kWh</td><td>Neue Anlagen bis 10 kWp, Teileinspeisung, Inbetriebnahme 01.08.2026–31.12.2026 <small>(Bundesnetzagentur, Stand 24.11.2026)</small></td></tr>
             <tr><td>Strompreis</td><td class="num">33 ct/kWh</td><td>Neukunden im günstigsten Tarif Ø 33,32 ct am 08.11.2026 <small>(StromAuskunft)</small></td></tr>
             <tr><td>Nicht drin</td><td class="num">–</td><td>Verschattung, Alterung des Akkus, Strompreis-Steigerungen, Zinsen, dynamische Tarife. Das gleicht sich grob aus, ersetzt aber kein Angebot. Dynamische Tarife und Modul 3 rechnet <a href="pro/">Speicherklar Pro</a> in einem eigenen Abschnitt.</td></tr>
           </tbody>
