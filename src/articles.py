@@ -315,7 +315,7 @@ ARTICLES = [
 <li>Du hast eine Wärmepumpe. Dann trag ihren Strom im Rechner getrennt ein, sie verschiebt die beste Größe.</li>
 <li>Du hast einen dynamischen Tarif. Den bildet der Rechner nicht ab, er rechnet mit festem Strompreis.</li>
 </ul>
-<p>„Senkung nur 2027“ heißt in der Rechnung: ein Jahr mit 30,68 ct, danach 14 Jahre mit 33 ct. Weitere Preisänderungen rechne ich nicht ein.</p>
+<p>„Senkung nur 2027“ heißt in der Rechnung: ein Jahr mit 30,68 ct, danach 14 Jahre mit 33 ct. Weitere Preisänderungen rechne ich hier nicht ein. Was ein höherer oder steigender Strompreis ändert, steht unter <a href="strompreis-speicher.html">Lohnt sich ein Speicher mehr, wenn der Strompreis steigt?</a></p>
 """,
 "faq": [
  ("Wie hoch ist die Stromsteuer für Haushalte?", "Bis Ende 2026 sind es 2,05 ct je kWh laut § 3 Stromsteuergesetz, plus 19 % Umsatzsteuer, also rund 2,44 ct je kWh auf deiner Rechnung. Für 2027 hat der Bundestag 0,1 ct beschlossen, das EU-Minimum."),
@@ -370,7 +370,7 @@ ARTICLES = [
 <li><b>500 €/kWh:</b> beste Größe 6 kWh, bezahlt nach 7,3 Jahren</li>
 <li><b>700 €/kWh:</b> beste Größe 5 kWh, bezahlt nach 9,4 Jahren</li>
 </ul>
-<p>Hol dir deshalb mindestens zwei Angebote und rechne den Preis pro kWh nutzbarer Kapazität aus. Wird der Speicher mit der PV-Anlage zusammen gekauft, ist er meist günstiger als beim Nachrüsten.</p>
+<p>Hol dir deshalb mindestens zwei Angebote und rechne den Preis pro kWh nutzbarer Kapazität aus. Wird der Speicher mit der PV-Anlage zusammen gekauft, ist er meist günstiger als beim Nachrüsten. Wie stark der Strompreis das Ergebnis verschiebt, steht unter <a href="strompreis-speicher.html">Lohnt sich ein Speicher mehr, wenn der Strompreis steigt?</a></p>
 
 <h2>Wann sich ein Speicher eher nicht lohnt</h2>
 <ul>
@@ -1272,6 +1272,74 @@ ARTICLES = [
  ("Kann ChatGPT die richtige Speichergröße berechnen?", "Im Test vom 19.12.2026 hat ChatGPT bei 3.000, 4.500 und 6.000 kWh mit Süddach dieselbe Größe genannt wie mein Rechner (4, 6 und 8 kWh). Die Euro-Werte lagen darunter. Beim E-Auto hing die Antwort an der angenommenen Zahl der Ladeabende."),
  ("Welche KI liegt bei der Speichergröße am besten?", "In sieben Fragen lag keine KI immer richtig. ChatGPT und Claude trafen bei Süddach die beste Größe, Copilot lag meist 1 bis 2 kWh darunter, Gemini meist 1 kWh darüber. Der größte Abstand war Gemini bei Ost-West mit 449 € weniger nach 15 Jahren."),
  ("Erkennt eine KI ein zu großes Speicher-Angebot?", "Im Test ja: Alle vier rieten von 10 kWh für 6.000 € bei 3.000 kWh Verbrauch ab. Laut Rechner bringt das Angebot nach 15 Jahren −871 €, 4 kWh bringen +1.858 €. Die Euro-Werte der KIs lagen aber weit auseinander."),
+],
+},
+{
+"slug": "strompreis-speicher",
+"kennzahl": {"v": "7 kWh", "t": "rechnen sich bei 40,3 ct Strompreis am besten, bei 33 ct sind es 6"},
+"related": ["stromsteuer-stromspeicher", "stromspeicher-lohnt-sich-2027", "dynamischer-stromtarif-speicher"],
+"chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße bei drei Strompreisen", "caption": "9 kWp Süd, 35°, Ruhrgebiet, 4.500 kWh, Speicher 500 €/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre. 40,3 ct: Neuverträge laut BDEW, Stand 15.12.2026. 30,68 ct: 33 ct mit voll weitergegebener Stromsteuer-Senkung. Der Punkt markiert die wirtschaftlichste Größe.",
+  "series": [{"label": "30,68 ct", "p": {"price": 30.68}}, {"label": "33 ct (Startwert im Rechner)", "p": {}}, {"label": "40,3 ct", "p": {"price": 40.3}}]},
+"title": "Lohnt sich ein Speicher mehr, wenn der Strompreis steigt?",
+"seo_title": "Strompreis steigt: Lohnt sich Speicher mehr?",
+"h1": "Lohnt sich ein Speicher mehr, wenn der Strompreis steigt?",
+"desc": "Ja, aber er wird kaum größer. Bei 40,3 statt 33 ct bringt der Speicher im Beispiel +5.081 € statt +3.165 €, die beste Größe steigt von 6 auf 7 kWh.",
+"date": "2026-12-28",
+"lead": "Ja. Je teurer der Strom aus dem Netz, desto mehr spart jede kWh aus dem Speicher. Bei 40,3 statt 33 ct bleiben im Beispiel nach 15 Jahren +5.081 € statt +3.165 € übrig. Die beste Größe wächst dabei nur von 6 auf 7 kWh.",
+"body": """
+<p>Gerechnet hab ich mit meinem Standard-Haus: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, 4.500 kWh Verbrauch im Jahr, Speicher 500 € je kWh inklusive Einbau, 15 Jahre Nutzung. Für die Einspeisung gilt das EEG 2027: 7 ct je kWh und höchstens 50 % der Leistung, bis Smart Meter und Steuerbox eingebaut sind. Geändert habe ich nur den Strompreis.</p>
+
+<h2>Was Strom gerade kostet</h2>
+<p>Mein Rechner startet mit 33 ct je kWh. Laut BDEW lag der Strompreis für Haushalte 2026 im Schnitt bei 37,3 ct (3.500 kWh im Jahr, vorläufiger Wert, <a href="https://www.bdew.de/media/documents/BDEW_Strompreisanalyse_102026_1.pdf" rel="noopener">BDEW-Strompreisanalyse Oktober 2026</a>). Wer jetzt einen neuen Vertrag abschließt, zahlt im Schnitt 40,3 ct, 3,1 ct mehr als zu Jahresbeginn (Stand 15.12.2026, <a href="https://www.bdew.de/media/documents/BDEW_Quick_Check_Gas_und_Strompreise_261222_1.pdf" rel="noopener">BDEW Quick-Check vom 22.12.2026</a>).</p>
+<p>In die andere Richtung wirkt die Stromsteuer. Sie sinkt ab 01.01.2027 aufs EU-Minimum, befristet auf 2027 (verkündet am 21.12.2026, BGBl. 2026 I Nr. 393). Gibt dein Versorger das voll weiter, wird Strom um 2,32 ct je kWh billiger. Ob die Senkung über 2027 hinaus gilt, ist noch nicht beschlossen. Mehr dazu unter <a href="stromsteuer-stromspeicher.html">Stromsteuer sinkt 2027</a>.</p>
+
+<h2>Die beste Größe je Strompreis</h2>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Strompreis</th><th>Beste Größe</th><th>Plus nach 15 J.</th><th>Bezahlt nach</th></tr></thead>
+<tbody>
+<tr><td>28 ct</td><td class="num">5 kWh</td><td class="num">+1.918 €</td><td class="num">8,5 J.</td></tr>
+<tr><td>30,68 ct</td><td class="num">6 kWh</td><td class="num">+2.574 €</td><td class="num">8,1 J.</td></tr>
+<tr><td>33 ct</td><td class="num">6 kWh</td><td class="num">+3.165 €</td><td class="num">7,3 J.</td></tr>
+<tr><td>37,3 ct</td><td class="num">7 kWh</td><td class="num">+4.266 €</td><td class="num">6,8 J.</td></tr>
+<tr class="hl"><td>40,3 ct</td><td class="num">7 kWh</td><td class="num">+5.081 €</td><td class="num">6,1 J.</td></tr>
+<tr><td>45 ct</td><td class="num">8 kWh</td><td class="num">+6.365 €</td><td class="num">5,8 J.</td></tr>
+</tbody></table></div>
+<p>Zwischen 33 und 40,3 ct wächst das Plus um fast 2.000 €. Der Speicher hat dabei dieselbe Arbeit: Er spart in beiden Fällen gleich viele kWh aus dem Netz, nur ist jede davon mehr wert. Ein 6-kWh-Speicher spart im Jahr 411 € bei 33 ct und 535 € bei 40,3 ct.</p>
+<p>Die beste Größe wandert dagegen langsam. Bei 40,3 ct liegen 6, 7 und 8 kWh nur 58 € auseinander (+5.023 €, +5.081 €, +5.024 €). Wer 6 kWh plant, liegt also auch bei teurerem Strom richtig. Ein 10-kWh-Speicher bringt bei 40,3 ct +4.569 €, also 512 € weniger als 7 kWh. Bei 33 ct sind es +2.363 €, 802 € weniger als 6 kWh.</p>
+
+<h2>Und wenn der Strom jedes Jahr teurer wird?</h2>
+<p>Der Rechner nimmt einen festen Preis für alle 15 Jahre. Weil er ohne Zinsen rechnet, kommt bei einem steigenden Preis dasselbe heraus wie mit dem Mittelwert über die 15 Jahre. Zwei Beispiele, beide mit 33 ct im ersten Jahr:</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Preis steigt jährlich</th><th>Im 15. Jahr</th><th>Mittel</th><th>Beste Größe</th><th>Plus nach 15 J.</th></tr></thead>
+<tbody>
+<tr><td>gar nicht</td><td class="num">33 ct</td><td class="num">33 ct</td><td class="num">6 kWh</td><td class="num">+3.165 €</td></tr>
+<tr class="hl"><td>um 2 %</td><td class="num">43,5 ct</td><td class="num">38,1 ct</td><td class="num">7 kWh</td><td class="num">+4.468 €</td></tr>
+<tr><td>um 3 %</td><td class="num">49,9 ct</td><td class="num">40,9 ct</td><td class="num">7 kWh</td><td class="num">+5.249 €</td></tr>
+</tbody></table></div>
+<p>Wie sich der Strompreis in 15 Jahren entwickelt, weiß niemand. Die 2 und 3 % sind Annahmen zum Durchrechnen. Trag im Rechner einfach den Mittelwert ein, mit dem du rechnen willst.</p>
+
+<h2>Was der Strompreis sonst verschiebt</h2>
+<ul>
+<li><b>Großer Verbrauch.</b> Bei 6.000 kWh sind es bei 33 ct 8 kWh (+4.133 €), bei 40,3 ct 9 kWh (+6.588 €). 8 und 10 kWh liegen höchstens 75 € dahinter. Mehr unter <a href="speichergroesse-6000-kwh.html">Speichergröße bei 6.000 kWh</a>.</li>
+<li><b>Kleiner Verbrauch.</b> Bei 3.000 kWh sind es bei 33 ct 4 kWh (+2.045 €), bei 40,3 ct 5 kWh (+3.404 €). Ein 10-kWh-Speicher bleibt hier auch bei teurem Strom weit hinten (+1.989 €).</li>
+<li><b>Anlage noch 2026 am Netz.</b> Mit 7,70 ct und ohne 50-%-Grenze sind es bei 40,3 ct ebenfalls 7 kWh, +4.799 €.</li>
+</ul>
+
+<h2>Wann ein größerer Speicher trotz teurem Strom eher nicht passt</h2>
+<ul>
+<li><b>Du hast einen dynamischen Stromtarif.</b> Dann zählt, wann du Strom kaufst. Das bildet der kostenlose Rechner nicht ab. Speicherklar Pro rechnet dynamische Tarife und Modul 3 in einem eigenen Abschnitt, mehr unter <a href="dynamischer-stromtarif-speicher.html">Dynamischer Stromtarif mit Speicher</a>.</li>
+<li><b>Der Speicher ist teuer.</b> Der Speicherpreis wiegt schwerer als ein paar Cent beim Strom. Was üblich ist, steht unter <a href="stromspeicher-preis-pro-kwh.html">Was darf ein Stromspeicher pro kWh kosten?</a></li>
+<li><b>Ein großer Teil deines Verbrauchs ist Wärmepumpe.</b> Sie braucht ihren Strom vor allem im Winter, wenn der Speicher kaum voll wird. Teurer Strom ändert daran nichts. Trag die Wärmepumpe im Rechner getrennt ein.</li>
+</ul>
+<p>Was der kostenlose Rechner außerdem nicht abbildet: Notstrom, Verschattung, Alterung des Speichers und Zinsen. Die Sonnendaten sind ein echtes Wetterjahr (2020) für die Region, kein Wetter für deine Adresse.</p>
+
+<h2>Rechne mit deinem Strompreis</h2>
+<p>Dein Speicher soll zu deinem Haus passen, auch wenn sich der Strompreis ändert. Ich verdiene nichts daran, ob du 6, 7 oder 10 kWh kaufst. Trag im <a href="../#rechner">Rechner</a> unter „Annahmen anpassen“ deinen eigenen Strompreis ein, dazu Verbrauch, Dach und Speicherpreis. Dann siehst du die beste Größe für dein Haus. Liegt schon ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel. Im Bericht steht auch, was übrig bleibt, wenn der Strom 5 ct billiger oder teurer wird. Passt dein Angebot, sage ich dir das auch.</p>
+""",
+"faq": [
+ ("Brauche ich einen größeren Speicher, wenn der Strompreis steigt?", "Kaum. Im Beispiel mit 9 kWp Süd und 4.500 kWh steigt die beste Größe von 6 kWh bei 33 ct auf 7 kWh bei 40,3 ct. Bei 40,3 ct liegen 6, 7 und 8 kWh nur 58 € auseinander."),
+ ("Wie viel bringt ein Speicher bei 40 ct Strompreis?", "Bei 40,3 ct je kWh, dem BDEW-Schnitt für Neuverträge am 15.12.2026, bringen 7 kWh im Beispiel nach 15 Jahren +5.081 € und sind nach 6,1 Jahren bezahlt. Bei 33 ct sind es mit 6 kWh +3.165 € und 7,3 Jahre."),
+ ("Mit welchem Strompreis soll ich rechnen?", "Mit dem Preis aus deinem Vertrag, oder mit dem Mittelwert, den du für die nächsten 15 Jahre erwartest. Steigt der Preis von 33 ct jedes Jahr um 2 %, liegt der Mittelwert bei rund 38 ct."),
 ],
 },
 ]
