@@ -46,3 +46,7 @@ Offen (oben zuerst; jede Woche zwei, eins davon passend zum neuen Ratgeber-Artik
 - Beispielhaus Oberbayern: Wärmepumpe und Winter (10 kWp, 4.500 + 3.500 kWh, beste Größe 8 kWh)
 - Notstrom: was der Speicher kann und was nicht
 - Speicher nach 4 Jahren: echte Zahlen (nur mit Manuels Daten, nicht automatisch)
+- 2026-12-28 post16-strompreis: „Strom wird teurer. Der Speicher kaum größer.“ zum Artikel strompreis-speicher (33 ct 6 kWh +3.165 €, 40,3 ct 7 kWh +5.081 €, 10 kWh −512 €, Tabelle 28–45 ct, EEG 2027), Titel Hell, geplant 29.12.2026 10:00 (wochen/2026-12-28)
+- 2026-12-28 reel20-strompreis-7-kwh: „4.500 kWh. Strom wird teurer? 7 kWh reichen.“ zum Artikel strompreis-speicher, 33,4 s, Titel Dunkel, geplant 28.12.2026 18:00 (wochen/2026-12-28)
+- 2026-12-28 reel21-waermepumpe-8000-kwh: „8.000 kWh mit Wärmepumpe? 7 kWh reichen.“ (4.500 + 3.500 kWh, 15 kWh −2.065 €, ohne WP 6 kWh), 35,1 s, Titel Bernstein, geplant 30.12.2026 18:00 (wochen/2026-12-28)
+- 2026-12-28 reel22-neues-jahr-strompreis: „Neuer Strompreis? Dein Speicher wächst kaum mit.“ (wenig Zahlen, Abend bestimmt die Größe), 32,9 s, Titel Dunkel, geplant 02.01.2027 10:00 (wochen/2026-12-28)

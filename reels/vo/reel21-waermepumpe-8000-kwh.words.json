@@ -1,0 +1,445 @@
+{
+"quelle": "ElevenLabs-Wortzeiten (Rohaudio, vor tempo)",
+"words": [
+{
+"text": "Achttausend",
+"start": 0.073,
+"end": 0.56
+},
+{
+"text": "Kilowattstunden",
+"start": 0.64,
+"end": 1.36
+},
+{
+"text": "im",
+"start": 1.44,
+"end": 1.52
+},
+{
+"text": "Jahr,",
+"start": 1.56,
+"end": 1.92
+},
+{
+"text": "mit",
+"start": 2.0,
+"end": 2.16
+},
+{
+"text": "Wärmepumpe?",
+"start": 2.24,
+"end": 3.08
+},
+{
+"text": "Dann",
+"start": 3.28,
+"end": 3.44
+},
+{
+"text": "reichen",
+"start": 3.48,
+"end": 3.76
+},
+{
+"text": "dir",
+"start": 3.84,
+"end": 3.92
+},
+{
+"text": "sieben",
+"start": 4.0,
+"end": 4.16
+},
+{
+"text": "Kilowattstunden",
+"start": 4.32,
+"end": 4.96
+},
+{
+"text": "Speicher.",
+"start": 5.08,
+"end": 5.76
+},
+{
+"text": "Mit",
+"start": 5.84,
+"end": 5.92
+},
+{
+"text": "fünfzehn",
+"start": 6.0,
+"end": 6.48
+},
+{
+"text": "bleiben",
+"start": 6.56,
+"end": 6.8
+},
+{
+"text": "dir",
+"start": 6.92,
+"end": 7.04
+},
+{
+"text": "zweitausendfünfundsechzig",
+"start": 7.08,
+"end": 8.32
+},
+{
+"text": "Euro",
+"start": 8.48,
+"end": 8.64
+},
+{
+"text": "weniger.",
+"start": 8.72,
+"end": 9.52
+},
+{
+"text": "Ich",
+"start": 9.6,
+"end": 9.68
+},
+{
+"text": "rechne",
+"start": 9.72,
+"end": 9.92
+},
+{
+"text": "das",
+"start": 10.0,
+"end": 10.16
+},
+{
+"text": "ganze",
+"start": 10.24,
+"end": 10.48
+},
+{
+"text": "Jahr",
+"start": 10.56,
+"end": 10.72
+},
+{
+"text": "in",
+"start": 10.8,
+"end": 10.88
+},
+{
+"text": "Fünf-Minuten-Schritten,",
+"start": 10.96,
+"end": 12.08
+},
+{
+"text": "auch",
+"start": 12.16,
+"end": 12.32
+},
+{
+"text": "den",
+"start": 12.36,
+"end": 12.4
+},
+{
+"text": "November.",
+"start": 12.48,
+"end": 13.28
+},
+{
+"text": "Das",
+"start": 13.36,
+"end": 13.44
+},
+{
+"text": "Beispiel:",
+"start": 13.52,
+"end": 14.32
+},
+{
+"text": "neun",
+"start": 14.4,
+"end": 14.56
+},
+{
+"text": "Kilowatt",
+"start": 14.64,
+"end": 14.96
+},
+{
+"text": "Peak",
+"start": 15.12,
+"end": 15.28
+},
+{
+"text": "Süd",
+"start": 15.36,
+"end": 15.6
+},
+{
+"text": "im",
+"start": 15.64,
+"end": 15.68
+},
+{
+"text": "Ruhrgebiet,",
+"start": 15.76,
+"end": 16.48
+},
+{
+"text": "Haushalt",
+"start": 16.52,
+"end": 17.04
+},
+{
+"text": "plus",
+"start": 17.16,
+"end": 17.28
+},
+{
+"text": "Wärmepumpe.",
+"start": 17.36,
+"end": 18.32
+},
+{
+"text": "Die",
+"start": 18.4,
+"end": 18.48
+},
+{
+"text": "Wärmepumpe",
+"start": 18.507,
+"end": 19.12
+},
+{
+"text": "braucht",
+"start": 19.16,
+"end": 19.36
+},
+{
+"text": "ihren",
+"start": 19.4,
+"end": 19.6
+},
+{
+"text": "Strom",
+"start": 19.68,
+"end": 19.92
+},
+{
+"text": "im",
+"start": 20.0,
+"end": 20.08
+},
+{
+"text": "Winter,",
+"start": 20.24,
+"end": 20.48
+},
+{
+"text": "wenn",
+"start": 20.533,
+"end": 20.64
+},
+{
+"text": "kaum",
+"start": 20.72,
+"end": 20.88
+},
+{
+"text": "Sonne",
+"start": 20.96,
+"end": 21.2
+},
+{
+"text": "da",
+"start": 21.28,
+"end": 21.36
+},
+{
+"text": "ist.",
+"start": 21.48,
+"end": 22.0
+},
+{
+"text": "Mit",
+"start": 22.21,
+"end": 22.24
+},
+{
+"text": "sieben",
+"start": 22.32,
+"end": 22.56
+},
+{
+"text": "stehen",
+"start": 22.72,
+"end": 22.96
+},
+{
+"text": "nach",
+"start": 23.04,
+"end": 23.2
+},
+{
+"text": "fünfzehn",
+"start": 23.24,
+"end": 23.627
+},
+{
+"text": "Jahren",
+"start": 23.68,
+"end": 24.0
+},
+{
+"text": "zweitausendachthundertvier",
+"start": 24.08,
+"end": 25.44
+},
+{
+"text": "Euro",
+"start": 25.52,
+"end": 25.76
+},
+{
+"text": "im",
+"start": 25.84,
+"end": 25.92
+},
+{
+"text": "Plus.",
+"start": 26.0,
+"end": 26.68
+},
+{
+"text": "Ohne",
+"start": 26.72,
+"end": 26.96
+},
+{
+"text": "Wärmepumpe",
+"start": 26.987,
+"end": 27.6
+},
+{
+"text": "wären",
+"start": 27.64,
+"end": 27.84
+},
+{
+"text": "es",
+"start": 27.92,
+"end": 28.0
+},
+{
+"text": "sechs.",
+"start": 28.08,
+"end": 28.72
+},
+{
+"text": "Fast",
+"start": 28.88,
+"end": 29.04
+},
+{
+"text": "doppelt",
+"start": 29.12,
+"end": 29.36
+},
+{
+"text": "so",
+"start": 29.44,
+"end": 29.52
+},
+{
+"text": "viel",
+"start": 29.6,
+"end": 29.68
+},
+{
+"text": "Strom,",
+"start": 29.76,
+"end": 30.24
+},
+{
+"text": "nur",
+"start": 30.28,
+"end": 30.56
+},
+{
+"text": "eine",
+"start": 30.64,
+"end": 30.8
+},
+{
+"text": "Nummer",
+"start": 30.88,
+"end": 31.04
+},
+{
+"text": "größer.",
+"start": 31.12,
+"end": 31.84
+},
+{
+"text": "Trag",
+"start": 31.912,
+"end": 32.08
+},
+{
+"text": "Haushalt",
+"start": 32.12,
+"end": 32.56
+},
+{
+"text": "und",
+"start": 32.64,
+"end": 32.72
+},
+{
+"text": "Wärmepumpe",
+"start": 32.8,
+"end": 33.28
+},
+{
+"text": "getrennt",
+"start": 33.36,
+"end": 33.76
+},
+{
+"text": "ein.",
+"start": 33.84,
+"end": 34.24
+},
+{
+"text": "Kostenloser",
+"start": 34.347,
+"end": 34.8
+},
+{
+"text": "Rechner,",
+"start": 34.88,
+"end": 35.36
+},
+{
+"text": "Link",
+"start": 35.44,
+"end": 35.52
+},
+{
+"text": "in",
+"start": 35.6,
+"end": 35.64
+},
+{
+"text": "der",
+"start": 35.68,
+"end": 35.76
+},
+{
+"text": "Bio.",
+"start": 35.84,
+"end": 36.32
+}
+]
+}

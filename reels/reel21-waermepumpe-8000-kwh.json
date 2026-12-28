@@ -1,0 +1,45 @@
+{
+ "name": "reel21-waermepumpe-8000-kwh",
+ "audio": "reels/vo/reel21-waermepumpe-8000-kwh.mp3",
+ "wortzeiten": "reels/vo/reel21-waermepumpe-8000-kwh.words.json",
+ "tempo": 1.07,
+ "format": "9:16",
+ "titel": "bernstein",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[8.000 kWh|Achttausend Kilowattstunden]] im Jahr, mit Wärmepumpe? Dann reichen dir [[7 kWh|sieben Kilowattstunden]] Speicher.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Speicher mit Wärmepumpe</div><h1 style=\"font-size:96px\">8.000&nbsp;kWh mit Wärmepumpe?<br><em>7&nbsp;kWh reichen.</em></h1></div>"
+  },
+  {
+   "text": "Mit [[15 kWh|fünfzehn]] bleiben dir [[2.065 €|zweitausendfünfundsechzig Euro]] weniger.",
+   "html": "<div class=\"tag\">Was zu viel Speicher kostet</div>{{wheels:2065}}<h2>Euro weniger <em>mit 15 statt 7&nbsp;kWh.</em></h2><p class=\"muted\">Nach 15 Jahren. Gleiches Haus, gleiches Dach.</p>"
+  },
+  {
+   "text": "Ich rechne das ganze Jahr in Fünf-Minuten-Schritten, auch den November.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Ein ganzes Jahr. <em>Auch der November.</em></h2><p>In 5-Minuten-Schritten. An 30 gemessenen Häusern geprüft, Wärmepumpe nach gemessenen Häusern verteilt.</p>"
+  },
+  {
+   "text": "Das Beispiel: [[9 kWp|neun Kilowatt Peak]] Süd im Ruhrgebiet, Haushalt plus Wärmepumpe.",
+   "html": "<div class=\"tag\">Das Beispiel</div><h2>Haus mit Wärmepumpe</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">4.500 + 3.500 kWh</div><div class=\"d\">Haushalt + Wärmepumpe, Speicher 500 € je kWh</div></div>"
+  },
+  {
+   "text": "Die Wärmepumpe braucht ihren Strom im Winter, wenn kaum Sonne da ist.",
+   "html": "<div class=\"tag\">Der Grund</div><h2>Strom im Winter, <em>Sonne im Sommer.</em></h2><p>Ein größerer Speicher hilft im Winter wenig, weil er kaum voll wird.</p>"
+  },
+  {
+   "text": "Mit [[7 kWh|sieben]] stehen nach fünfzehn Jahren [[2.804 €|zweitausendachthundertvier Euro]] im Plus.",
+   "html": "<div class=\"tag\">Nach 15 Jahren</div><div class=\"pair\"><div class=\"card best\"><div class=\"k\">7 kWh</div><div class=\"v\">+2.804 €</div><div class=\"d\">bezahlt nach 8,3 Jahren</div></div><div class=\"card\"><div class=\"k\">15 kWh</div><div class=\"v\">+739 €</div><div class=\"d\">kostet 4.000 € mehr</div></div></div><p>Autarkie mit 7 kWh: 53 %.</p>"
+  },
+  {
+   "text": "Ohne Wärmepumpe wären es [[6.|sechs.]] Fast doppelt so viel Strom, nur eine Nummer größer.",
+   "html": "<div class=\"tag\">Zum Vergleich</div><div class=\"pair\"><div class=\"card\"><div class=\"k\">4.500 kWh</div><div class=\"v\">6 kWh</div><div class=\"d\">nur Haushalt</div></div><div class=\"card best\"><div class=\"k\">8.000 kWh</div><div class=\"v\">7 kWh</div><div class=\"d\">mit Wärmepumpe</div></div></div>"
+  },
+  {
+   "dark": true,
+   "text": "Trag Haushalt und Wärmepumpe getrennt ein. Kostenloser Rechner, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Was passt <em>zu deinem Haus?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, Haushalt 4.500 kWh + Wärmepumpe 3.500 kWh im Jahr, Speicher 500 €/kWh, Strom 33 ct, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre, ohne Zinsen und Alterung. Kostenloser Rechner (sim.js), 28.12.2026.</p>"
+  }
+ ]
+}

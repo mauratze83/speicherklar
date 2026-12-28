@@ -577,6 +577,40 @@ posts["post15-ki-test"] = [
   frame(f'<h1>Rechne nach, <em>bevor du unterschreibst.</em></h1><p>Verbrauch, Dach und Speicherpreis eingeben. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Fragen am 19.12.2026 an ChatGPT, Claude, Gemini und Microsoft Copilot (Web-Versionen): Essen, 9 kWp, 35°, Speicher 500 €/kWh, Strom 33 ct, Einspeisung 7,70 ct, 15 Jahre. Gerechnet mit meinem Rechner (sim.js), Ruhrgebiet, gleiche Werte. E-Auto 2.500 kWh, lädt abends; Wärmepumpe 3.500 kWh; Angebot 600 €/kWh. 21.12.2026.</p>', 8, T, tp, dark=True),
 ]
 
+# ---------- Post 16: Strompreis und Speichergröße (8 Slides), zum Artikel strompreis-speicher, sim.js 28.12.2026, EEG 2027, Titel: Hell ----------
+_js16 = r"""
+const S=require(process.argv[1]);
+const b={region:"4",roofs:[{kwp:9,tilt:35,aspect:0}],cons:4500,ev:0,hp:0,evTime:"eve",bat:6,bprice:500,life:15,feed:7,feedLimit:0.5};
+const o={};for(const p of [28,30.68,33,37.3,40.3,45]){const r=S.evaluate({...b,price:p});const sw={};for(const x of r.sweep)sw[x.cap]=Math.round(x.net);
+ o[p]={best:r.best.cap,net:Math.round(r.best.net),pb:Math.round(r.best.payback*10)/10,sw:sw};}
+console.log(JSON.stringify(o));
+"""
+SP = json.loads(subprocess.run(["node", "-e", _js16, str(SITE / "src/sim.js")], capture_output=True, text=True, check=True).stdout)
+SPK = ("28", "30.68", "33", "37.3", "40.3", "45")
+assert [SP[k]["best"] for k in SPK] == [5, 6, 6, 7, 7, 8] and SP["33"]["net"] == 3165 and SP["40.3"]["net"] == 5081, "Zahlen haben sich verschoben, Post 16 umschreiben"
+S33, S40 = SP["33"], SP["40.3"]
+L10 = S40["net"] - S40["sw"]["10"]
+def table16():
+    th = 'style="text-align:right;font-family:JetBrains Mono;font-size:24px;color:var(--muted);font-weight:500;padding:0 0 10px"'
+    td = 'style="text-align:right;font-family:Archivo;font-weight:800;font-stretch:90%"'
+    rows = "".join(f'<tr style="border-top:1px solid var(--line){";background:#FDF3E1" if k in ("33", "40.3") else ""}"><td style="padding:14px 0 14px 8px">{de(k)} ct</td><td {td}>{SP[k]["best"]} kWh</td><td {td}>+{fmt(SP[k]["net"])} €</td><td {td} style="padding-right:8px">{de(SP[k]["pb"])} J.</td></tr>'.replace(f'<td {td} style="padding-right:8px">', '<td style="text-align:right;font-family:Archivo;font-weight:800;font-stretch:90%;padding-right:8px">') for k in SPK)
+    return f'<div class="card" style="padding:24px 28px"><table style="width:100%;border-collapse:collapse;font-size:38px"><tr><td style="font-family:JetBrains Mono;font-size:24px;color:var(--muted);padding:0 0 10px 8px">STROM</td><td {th}>SPEICHER</td><td {th}>PLUS 15 J.</td><td {th}>BEZAHLT</td></tr>{rows}</table></div>'
+T = 8; tp = "Strompreis"
+posts["post16-strompreis"] = [
+  frame(f'<h1>Strom wird teurer. <em>Der Speicher kaum größer.</em></h1><div class="pair"><div class="card"><div class="k">Strom 33 ct</div><div class="v">{S33["best"]} kWh</div><div class="d">+{fmt(S33["net"])} € nach 15 J.</div></div><div class="card"><div class="k">Strom 40,3 ct</div><div class="v" style="color:var(--sun-ink)">{S40["best"]} kWh</div><div class="d">+{fmt(S40["net"])} € nach 15 J.</div></div></div><p class="promise">Was der Strompreis mit deiner Speichergröße macht. Hab’s durchgerechnet.</p>', 1, T, tp),
+  frame(f'<h2>Dein Speicher soll zu deinem Haus passen</h2>{wheels(L10)}<p>Euro weniger in 15 Jahren, wenn du wegen teurem Strom gleich 10 statt {S40["best"]}&nbsp;kWh kaufst. Gerechnet mit 40,3&nbsp;ct.</p>', 2, T, tp),
+  frame('<h2>So rechne ich</h2>' + summary(["Ein ganzes Jahr in 5-Minuten-Schritten, auch der November.", "Jede Größe von 1 bis 15 kWh, bei jedem Strompreis.", "An 30 gemessenen Häusern geprüft. Keine Provision."]), 3, T, tp),
+  frame('<h2>Teurer Strom, mehr Plus</h2><p class="muted" style="font-size:32px">4.500 kWh, 9 kWp Süd. Beste Größe, Bilanz nach 15 Jahren</p>'
+        + hbars([(f"{de(k)} ct: {SP[k]['best']} kWh", SP[k]["net"], "#E39A0B" if k in ("33", "40.3") else "#B9C3CB", k in ("33", "40.3")) for k in ("28", "33", "37.3", "40.3", "45")], 0, 7000)
+        + '<p>Jede kWh aus dem Speicher ersetzt teureren Netzstrom. Die Größe wächst nur langsam mit.</p>', 4, T, tp),
+  frame(f'<h2>Zum Speichern: dein Strompreis</h2>{table16()}<p class="muted" style="font-size:30px">4.500 kWh, 9 kWp Süd, 500 €/kWh. 30,68 ct = 33 ct mit voll weitergegebener Stromsteuer-Senkung 2027.</p>', 5, T, tp),
+  frame('<h2>Oben ist es flach</h2><p class="muted" style="font-size:32px">40,3 ct, 4.500 kWh, 9 kWp Süd. Bilanz nach 15 Jahren</p>'
+        + hbars([(f"{c} kWh" + (" (beste Größe)" if c == S40["best"] else ""), S40["sw"][str(c)], "#E39A0B" if c == S40["best"] else "#B9C3CB", c == S40["best"]) for c in (5, 6, 7, 8, 10, 12)], 0, 6000)
+        + f'<p>6, 7 und 8&nbsp;kWh trennen nur {S40["net"] - min(S40["sw"]["6"], S40["sw"]["8"])}&nbsp;€. Teuer wird erst der große Sprung.</p>', 6, T, tp),
+  frame('<h2>Kurz gesagt</h2>' + summary(["Teurer Strom macht den Speicher wertvoller.", f"33 → 40,3&nbsp;ct: beste Größe {S33['best']} → {S40['best']}&nbsp;kWh.", f"10&nbsp;kWh lassen auch bei 40,3&nbsp;ct {fmt(L10)}&nbsp;€ liegen.", "Rechne mit deinem Verbrauch und deinem Tarif."]), 7, T, tp),
+  frame(f'<h1>Welcher Speicher <em>bei deinem Strompreis?</em></h1><p>Strompreis unter „Annahmen anpassen“ eintragen. Kostenlos, ohne Anmeldung. Link in der Bio.</p><div><span class="cta">speicherklar.de</span></div><p class="src">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh im Jahr, Speicher 500 €/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre, ohne Zinsen und Alterung. 37,3 ct: BDEW-Durchschnitt 2026; 40,3 ct: BDEW, Neuverträge, Stand 15.12.2026. Eigene Simulation (sim.js), 28.12.2026.</p>', 8, T, tp, dark=True),
+]
+
 PROFILE = f"""<div style="width:1080px;height:1080px;background:#15212B;display:flex;align-items:center;justify-content:center">
 <svg width="620" height="620" viewBox="0 0 26 26"><rect x="5.6" y="4.4" width="14.8" height="19" rx="2.6" fill="none" stroke="#E6ECF1" stroke-width="1.7"/><rect x="10" y="1.7" width="6" height="2.6" rx="0.9" fill="#E6ECF1"/><rect x="8.2" y="13.6" width="9.6" height="7.4" rx="1" fill="#E39A0B"/><rect x="8.2" y="9.4" width="9.6" height="2.8" rx="1" fill="#E39A0B" opacity=".45"/></svg></div>"""
 

@@ -1,0 +1,45 @@
+{
+ "name": "reel20-strompreis-7-kwh",
+ "audio": "reels/vo/reel20-strompreis-7-kwh.mp3",
+ "wortzeiten": "reels/vo/reel20-strompreis-7-kwh.words.json",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "[[4.500 kWh|Viertausendfünfhundert Kilowattstunden]] im Jahr, und dein Strom wird teurer? Dann reichen trotzdem [[7 kWh.|sieben Kilowattstunden.]]",
+   "html": "<div class=\"hook\"><div class=\"tag\">Strompreis und Speichergröße</div><h1 style=\"font-size:104px\">4.500&nbsp;kWh. Strom wird teurer?<br><em>7&nbsp;kWh reichen.</em></h1></div>"
+  },
+  {
+   "text": "Wer deshalb gleich zehn kauft, hat nach fünfzehn Jahren [[512 €|fünfhundertzwölf Euro]] weniger.",
+   "html": "<div class=\"tag\">Was zu viel Speicher kostet</div>{{wheels:512}}<h2>Euro weniger <em>mit 10 statt 7&nbsp;kWh.</em></h2><p class=\"muted\">Nach 15 Jahren, bei 40,3&nbsp;ct Strompreis.</p>"
+  },
+  {
+   "text": "Ich rechne das ganze Jahr in Fünf-Minuten-Schritten, auch den November.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Ein ganzes Jahr. <em>Auch der November.</em></h2><p>In 5-Minuten-Schritten, jede Größe bei jedem Strompreis. An 30 gemessenen Häusern geprüft.</p>"
+  },
+  {
+   "text": "Das Beispiel: [[9 kWp|neun Kilowatt Peak]] auf dem Süddach im Ruhrgebiet.",
+   "html": "<div class=\"tag\">Das Beispiel</div><h2>Familie im Ruhrgebiet</h2><div class=\"card\"><div class=\"k\">PV-Anlage</div><div class=\"v\">9 kWp Süd</div><div class=\"k\" style=\"margin-top:22px\">Verbrauch</div><div class=\"v\">4.500 kWh</div><div class=\"d\">Speicher 500 € je kWh</div></div>"
+  },
+  {
+   "text": "Bei [[33 Cent|dreiunddreißig Cent]] passen [[6 kWh.|sechs Kilowattstunden.]]",
+   "html": "<div class=\"tag\">Heute: 33 ct</div><div class=\"card best\"><div class=\"k\">Beste Größe</div><div class=\"v\">6 kWh</div><div class=\"d\">+3.165 € nach 15 Jahren, bezahlt nach 7,3 Jahren</div></div>"
+  },
+  {
+   "text": "Bei [[40,3 Cent|vierzig Komma drei Cent]] sind es [[7,|sieben,]] mit [[5.081 €|fünftausendeinundachtzig Euro]] Plus.",
+   "html": "<div class=\"tag\">Neuverträge: 40,3 ct</div><div class=\"pair\"><div class=\"card\"><div class=\"k\">33 ct</div><div class=\"v\">6 kWh</div><div class=\"d\">+3.165 €</div></div><div class=\"card best\"><div class=\"k\">40,3 ct</div><div class=\"v\">7 kWh</div><div class=\"d\">+5.081 €</div></div></div><p>6, 7 und 8&nbsp;kWh liegen bei 40,3&nbsp;ct nur 58&nbsp;€ auseinander.</p>"
+  },
+  {
+   "text": "Teurer Strom macht deinen Speicher wertvoller, aber kaum größer.",
+   "html": "<div class=\"tag\">Kurz gesagt</div><h2>Mehr wert. <em>Kaum größer.</em></h2><p>Jede kWh aus dem Speicher ersetzt teureren Netzstrom. Am Abendverbrauch ändert der Preis nichts.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Rechne mit deinem Strompreis. Kostenloser Rechner, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Was passt <em>bei deinem Strompreis?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh im Jahr, Speicher 500 €/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre, ohne Zinsen und Alterung. 40,3 ct: BDEW, Neuverträge, Stand 15.12.2026. Kostenloser Rechner (sim.js), 28.12.2026.</p>"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "name": "reel22-neues-jahr-strompreis",
+ "audio": "reels/vo/reel22-neues-jahr-strompreis.mp3",
+ "wortzeiten": "reels/vo/reel22-neues-jahr-strompreis.words.json",
+ "tempo": 1.05,
+ "format": "9:16",
+ "titel": "dunkel",
+ "cover": 1,
+ "slides": [
+  {
+   "dark": true,
+   "text": "Neues Jahr, neuer Strompreis? Dein Speicher muss deshalb kaum größer werden.",
+   "html": "<div class=\"hook\"><div class=\"tag\">Zum Jahreswechsel</div><h1 style=\"font-size:100px\">Neuer Strompreis?<br><em>Dein Speicher wächst kaum mit.</em></h1></div>"
+  },
+  {
+   "text": "Du willst einen Speicher, der zu deinem Haus passt. Auch wenn sich der Preis nächstes Jahr wieder ändert.",
+   "html": "<div class=\"tag\">Worum es geht</div><h2>Passend für dein Haus. <em>Auch nächstes Jahr.</em></h2>"
+  },
+  {
+   "text": "Ich hab jede Größe bei vielen Strompreisen durchgerechnet, das ganze Jahr, auch den November.",
+   "html": "<div class=\"tag\">So rechne ich</div><h2>Jede Größe, <em>jeder Strompreis.</em></h2><p>Ein ganzes Jahr in 5-Minuten-Schritten. Auch der November.</p>"
+  },
+  {
+   "text": "Die Größe bestimmt dein Abend: wie viel Strom du brauchst, wenn die Sonne weg ist.",
+   "html": "<div class=\"tag\">Was die Größe bestimmt</div><h2>Dein Abend <em>entscheidet.</em></h2><p>Der Speicher hilft nur mit Strom, den du nach Sonnenuntergang brauchst.</p>"
+  },
+  {
+   "text": "Ein teurer Strompreis macht jede gespeicherte Kilowattstunde wertvoller.",
+   "html": "<div class=\"tag\">Was teurer Strom ändert</div><h2>Jede gespeicherte kWh <em>ist mehr wert.</em></h2>"
+  },
+  {
+   "text": "Mehr Abend bekommt dein Haus dadurch aber nicht.",
+   "html": "<div class=\"tag\">Was gleich bleibt</div><h2>Dein Abend <em>bleibt gleich lang.</em></h2>"
+  },
+  {
+   "text": "Deshalb wächst die beste Größe meist nur um [[1 kWh.|eine Kilowattstunde.]]",
+   "html": "<div class=\"tag\">Im Beispielhaus</div>{{wheels:1}}<h2>kWh mehr <em>bei teurerem Strom.</em></h2><p class=\"muted\">Rechne lieber mit deinem Verbrauch als mit der Schlagzeile.</p>"
+  },
+  {
+   "dark": true,
+   "text": "Rechne mit deinem Verbrauch und deinem Tarif. Kostenloser Rechner, Link in der Bio.",
+   "html": "<div class=\"tag\">Kostenlos, ohne Anmeldung</div><h1 style=\"font-size:112px\">Was passt <em>zu deinem Abend?</em></h1><div><span class=\"cta\">Link in der Bio</span></div><p class=\"src\">Beispiel zur Größe: Ruhrgebiet, 9 kWp Süd, 35°, 4.500 kWh, Speicher 500 €/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre. 33 ct: 6 kWh, 40,3 ct: 7 kWh. Kostenloser Rechner (sim.js), 28.12.2026.</p>"
+  }
+ ]
+}
