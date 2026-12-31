@@ -606,6 +606,7 @@ ARTICLES = [
 },
 {
 "slug": "stromspeicher-groesse-berechnen",
+"related": ["strompreis-speicher", "speichergroesse-ki-chatgpt", "speichergroesse-6000-kwh"],
 "kennzahl": {"v": "1 kWh", "t": "Speicher je 1.000 kWh Jahresverbrauch trifft meist die beste Größe"},
 "chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße und Verbrauch", "caption": "9 kWp Süd, 35°, Speicher 500 €/kWh, Strom 33 ct/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre. Der Punkt markiert die wirtschaftlichste Größe.",
   "series": [{"label": "3.000 kWh Verbrauch", "p": {"cons": 3000}}, {"label": "4.500 kWh", "p": {}}, {"label": "6.000 kWh", "p": {"cons": 6000}}]},
@@ -1061,14 +1062,26 @@ ARTICLES = [
 "chart": {"kind": "sweep", "title": "Gewinn nach 15 Jahren je Speichergröße bei 3.000 kWh Verbrauch", "caption": "9 kWp, 35°, Ruhrgebiet, Speicher 500 €/kWh, Strom 33 ct/kWh, Einspeisung 7 ct mit höchstens 50 % (EEG 2027), 15 Jahre. Ost-West: je 4,5 kWp nach Osten und Westen. Der Punkt markiert die wirtschaftlichste Größe.",
   "series": [{"label": "3.000 kWh, Süd", "p": {"cons": 3000}}, {"label": "3.000 kWh, Ost-West", "p": {"cons": 3000, "roofs": [{"kwp": 4.5, "tilt": 35, "aspect": -90}, {"kwp": 4.5, "tilt": 35, "aspect": 90}]}}, {"label": "zum Vergleich 4.500 kWh, Süd", "p": {}}]},
 "title": "Welche Speichergröße bei 3.000 kWh Verbrauch?",
-"seo_title": "Stromspeicher bei 3.000 kWh: 4 kWh reichen",
+"seo_title": "Sind 3.000 kWh viel? Welcher Speicher passt",
 "h1": "Welche Speichergröße bei 3.000 kWh Verbrauch?",
-"desc": "Bei 3.000 kWh im Jahr rechnet sich ein Speicher mit 4 kWh am besten: +2.045 € nach 15 Jahren. 10 kWh bringen nur +363 €. Mit Ost-West und Single.",
+"desc": "3.000 kWh im Jahr sind für zwei Personen im Haus normal, für eine viel. Am besten rechnet sich dann ein Speicher mit 4 kWh: +2.045 € nach 15 Jahren.",
 "date": "2026-12-07",
-"updated": "2026-12-26",
+"updated": "2026-12-31",
 "lead": "Bei 3.000 kWh im Jahr rechnet sich im Beispiel ein Stromspeicher mit 4 kWh nutzbarer Kapazität am besten. 3 und 5 kWh liegen knapp dahinter. Ab 8 kWh bleibt vom Speicher nach 15 Jahren nur noch wenig übrig.",
 "body": """
 <p>3.000 kWh im Jahr verbraucht zum Beispiel ein Paar ohne Wärmepumpe und ohne E-Auto, oder ein Single in einem älteren Haus mit vielen Geräten. Gerechnet hab ich mit meinem Standard-Haus, nur mit kleinerem Verbrauch: Ruhrgebiet, 9 kWp auf einem Süddach mit 35° Neigung, Speicher 500 € je kWh inklusive Einbau, Strompreis 33 ct, Einspeisevergütung 7 ct mit höchstens 50 % Einspeisung (EEG 2027), 15 Jahre Nutzung.</p>
+
+<h2>Sind 3.000 kWh im Jahr viel?</h2>
+<p>Für zwei Personen im Einfamilienhaus sind 3.000 kWh normal. Für eine Person ist das viel, für vier wenig. So viel verbrauchen Haushalte im Einfamilienhaus im Schnitt pro Jahr:</p>
+<div class="tablewrap"><table class="fit">
+<thead><tr><th>Personen</th><th>Warmwasser ohne Strom</th><th>Warmwasser mit Strom</th></tr></thead>
+<tbody>
+<tr><td>1</td><td class="num">1.800 kWh</td><td class="num">2.100 kWh</td></tr>
+<tr class="hl"><td>2</td><td class="num">2.700 kWh</td><td class="num">3.200 kWh</td></tr>
+<tr><td>3</td><td class="num">3.500 kWh</td><td class="num">4.100 kWh</td></tr>
+<tr><td>4</td><td class="num">3.800 kWh</td><td class="num">4.700 kWh</td></tr>
+</tbody></table></div>
+<p>Quelle: <a href="https://www.co2online.de/energie-sparen/strom-sparen/strom-sparen-stromspartipps/stromverbrauch-im-haushalt/" rel="noopener">co2online, Durchschnittswerte aus dem Stromspiegel</a>, Stand Mai 2025. In einer Wohnung ist der Verbrauch niedriger, dort sind es bei zwei Personen im Schnitt 1.900 kWh. Deinen eigenen Wert findest du auf der letzten Jahresabrechnung.</p>
 
 <h2>Die beste Größe bei 3.000 kWh</h2>
 <div class="tablewrap"><table class="fit">
@@ -1120,6 +1133,7 @@ ARTICLES = [
 <p>Dein Speicher soll zu deinem Haus passen, auch wenn der Verbrauch klein ist. Ich verdiene nichts daran, ob du 3, 4 oder 10 kWh kaufst. Trag im <a href="../#rechner">Rechner</a> deinen Verbrauch, dein Dach und deinen Speicherpreis ein, dann siehst du die beste Größe für dein Haus. Liegt ein Angebot auf dem Tisch, gibt dir <a href="../pro/">Speicherklar Pro</a> kostenlos eine erste Einschätzung als Ampel: grün, gelb oder rot. Im Bericht steht dann, welche PV-Anlage und welcher Speicher am besten zusammenpassen. Passt dein Angebot, sage ich dir das auch.</p>
 """,
 "faq": [
+ ("Sind 3.000 kWh Strom im Jahr viel?", "Für zwei Personen im Einfamilienhaus ist das normal: Im Schnitt sind es 2.700 kWh, mit elektrischer Warmwasserbereitung 3.200 kWh (co2online, Stromspiegel, Stand Mai 2025). Für eine Person ist es viel (Schnitt 1.800 kWh), für vier Personen wenig (Schnitt 3.800 kWh)."),
  ("Wie groß sollte ein Stromspeicher bei 3.000 kWh im Jahr sein?", "Im Beispiel mit 9 kWp Süd, 500 € je kWh Speicherpreis, 33 ct Strompreis und 7 ct Einspeisevergütung mit höchstens 50 % Einspeisung (EEG 2027) rechnen sich 4 kWh am besten: +2.045 € nach 15 Jahren, bezahlt nach 7,4 Jahren. 3 und 5 kWh liegen knapp dahinter."),
  ("Lohnt sich ein Speicher bei kleinem Verbrauch überhaupt?", "Im Beispiel ja, wenn er klein bleibt. Schon 2 kWh bringen nach 15 Jahren +1.305 €. Ein 10-kWh-Speicher bringt bei 3.000 kWh nur noch +363 €, bei Speicherpreisen ab rund 1.200 € je kWh rechnet sich keine Größe mehr."),
  ("Brauche ich bei 3.000 kWh und Ost-West-Dach einen kleineren Speicher?", "Etwas kleiner. Mit 9 kWp Ost-West liegen 3 und 4 kWh fast gleichauf (+1.618 € und +1.646 €), mit 6 kWp Ost-West sind 3 kWh am besten (+1.418 €)."),
